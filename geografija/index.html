@@ -194,7 +194,14 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 
 #nf input{font:700 20px/1.2 Nunito,sans-serif;padding:14px 16px;border-radius:16px;border:3px solid #d6d0ea;text-align:center;min-height:56px}
 #nf input:focus{outline:none;border-color:#7a5cff}
 .btn.big{width:100%;font-size:26px;min-height:64px;letter-spacing:.04em}
-.lnk{margin-top:14px;font:800 15px/1 'Baloo 2',sans-serif;color:#7a5cff;text-decoration:underline;min-height:44px}
+.plist{display:grid;gap:10px;text-align:left}
+.pbtn{display:flex;align-items:center;gap:12px;width:100%;padding:10px 14px;border-radius:18px;background:#f6f3ff;border:3px solid transparent;box-shadow:0 4px 0 #d6d0ea;min-height:64px}
+.pbtn.on{border-color:#7a5cff;background:#efe9ff}
+.pbtn i{font-style:normal;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;font:800 22px/1 'Baloo 2',sans-serif;flex:none;box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.pbtn span{text-align:left;flex:1}
+.pbtn b{display:block;font:800 20px/1.1 'Baloo 2',sans-serif}
+.pbtn small{font-weight:700;color:var(--mut)}
+.lnk{display:block;margin:14px auto 0;font:800 15px/1 'Baloo 2',sans-serif;color:#7a5cff;text-decoration:underline;min-height:44px}
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 @keyframes pop{0%{transform:scale(.2);opacity:0}70%{transform:scale(1.12);opacity:1}100%{transform:scale(1)}}
 @keyframes fall{to{transform:translateY(110vh) rotate(600deg)}}
@@ -542,10 +549,14 @@ const STATIONS=[];
 lvOf(ONLY).forEach(L=>{STATIONS.push(L);Object.entries(BOSSES).forEach(([id,B])=>{if(B.after===L.id){const M=Object.assign({id,w:ONLY,kind:'mini',items:[],col:'#e63946'},B);BYID[id]=M;STATIONS.push(M)}})});
 
 const KEY='verinGeografija1';
-let S={world:ONLY,name:'',stars:{},letters:{},ok:{},miss:{},xp:0,sound:true};
-try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(S,JSON.parse(raw))}catch(e){}
+const blank=()=>({world:ONLY,name:'',stars:{},letters:{},ok:{},miss:{},xp:0,sound:true});
+let DB={cur:null,players:{},order:[]};
+try{const raw=JSON.parse(localStorage.getItem(KEY)||'null');if(raw&&raw.players)DB=raw;else if(raw){const id='p'+Date.now();DB={cur:id,players:{[id]:Object.assign(blank(),raw)},order:[id]}}}catch(e){}
+if(DB.cur&&!DB.players[DB.cur])DB.cur=null;
+let S=DB.cur?DB.players[DB.cur]:blank();
+
 S.world=ONLY;
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function save(){try{if(DB.cur){DB.players[DB.cur]=S;localStorage.setItem(KEY,JSON.stringify(DB))}}catch(e){}}
 
 /* ---------- ZVUK ---------- */
 let AC=null;
@@ -669,7 +680,8 @@ const XS=[50,76,50,24];
 const done=L=>(S.stars[L.id]||0)>=1;
 function unlocked(i){return i===0||done(STATIONS[i-1])||(S.stars[STATIONS[i].id]||0)>0}
 function lvLabel(L){return L.kind?L.name:'Level '+(lvOf(ONLY).indexOf(L)+1)}
-const NM=()=>S.name||'Igrač 1';
+const NM=()=>S.name||'Igrač';
+const PNUM=()=>Math.max(1,DB.order.indexOf(DB.cur)+1);
 const LOCK='<svg viewBox="0 0 24 24" width="34" height="34"><rect x="5" y="10" width="14" height="11" rx="3" fill="#fff"/><path d="M8 10V7.5a4 4 0 018 0V10" stroke="#fff" stroke-width="2.6" fill="none"/><circle cx="12" cy="15.5" r="1.8" fill="#8d8a99"/></svg>';
 function toast(msg){const e=document.createElement('div');e.className='toast';e.textContent=msg;document.body.appendChild(e);setTimeout(()=>e.remove(),2200)}
 function renderHome(){
@@ -879,7 +891,10 @@ document.addEventListener('click',e=>{
   else if(a==='sound'){S.sound=!S.sound;save();renderHome();if(S.sound)sfx('tap')}
   else if(a==='lv'){sfx('tap');renderIntro(BYID[b.dataset.id])}
   else if(a==='lk'){const i=+b.dataset.i;sfx('bad');b.classList.remove('shk');void b.offsetWidth;b.classList.add('shk');toast('Zaključano! Prvo prijeđi: '+lvLabel(STATIONS[i-1]))}
-  else if(a==='name')showSplash(true);
+  else if(a==='name')showSplash('pick');
+  else if(a==='newp')showSplash('new');
+  else if(a==='editp')showSplash('edit');
+  else if(a==='pick'){DB.cur=b.dataset.p;S=DB.players[DB.cur];S.world=ONLY;save();hideSplash();const ov=document.getElementById('ov');ov.className='';ov.innerHTML='';R=null;renderHome();sfx('win')}
   else if(a==='start'){hideSplash();sfx('tap')}
   else if(a==='close'||a==='home'||a==='quit')closeOv();
   else if(a==='play')startRun('play',BYID[document.getElementById('ov').dataset.lv]);
@@ -900,16 +915,27 @@ let rw=window.innerWidth;window.addEventListener('resize',()=>{if(Math.abs(windo
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();inst=e;if(!document.getElementById('ov').innerHTML)renderHome()});
 window.addEventListener('appinstalled',()=>{inst=null;renderHome()});
 if('serviceWorker' in navigator)window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});
-function showSplash(edit){
+function pStars(P){return Object.keys(P.stars||{}).filter(k=>BYID[k]).reduce((a,k)=>a+P.stars[k],0)}
+function showSplash(mode){
   const sp=document.getElementById('sp');sp.className='sp';
-  sp.innerHTML=`<div class="spc"><div class="slogo">${shield()}</div><h1>Verina geografija</h1><p class="p1">Igrač 1</p>
-  ${edit?`<form id="nf"><label for="pname">Kako se zoveš?</label><input id="pname" maxlength="16" autocomplete="off" placeholder="Upiši svoje ime" value="${esc(S.name)}"><button class="btn big" type="submit">IGRAJ</button></form>`
-  :`<div class="hi">Bok, ${esc(S.name)}!</div><button class="btn big" data-a="start">IGRAJ</button><button class="lnk" data-a="name">Promijeni ime</button>`}</div>`;
-  if(edit)setTimeout(()=>{const i=document.getElementById('pname');if(i)i.focus()},50);
+  if(mode==='pick'&&!DB.order.length)mode='new';
+  let body='';
+  if(mode==='pick'){
+    body=`<p class="hi" style="margin-bottom:12px">Tko igra?</p><div class="plist">${DB.order.map((id,k)=>{const P=DB.players[id];return `<button class="pbtn${id===DB.cur?' on':''}" data-a="pick" data-p="${id}"><i style="background:${COLORS[k%COLORS.length]}">${esc((P.name||'?')[0].toUpperCase())}</i><span><b>${esc(P.name)}</b><small>Igrač ${k+1} · ★ ${pStars(P)} · ${P.xp||0} XP</small></span></button>`}).join('')}</div>
+    <button class="btn pur big" data-a="newp" style="margin-top:14px;font-size:20px">+ Novi igrač</button>${DB.cur?'<button class="lnk" data-a="editp">Promijeni ime igrača '+esc(NM())+'</button>':''}`;
+  }else{
+    const edit=mode==='edit';
+    body=`<p class="p1">${edit?'Igrač '+PNUM():'Igrač '+(DB.order.length+1)}</p><form id="nf" data-m="${mode}"><label for="pname">${edit?'Novo ime':'Kako se zoveš?'}</label><input id="pname" maxlength="16" autocomplete="off" placeholder="Upiši ime" value="${edit?esc(S.name):''}"><button class="btn big" type="submit">${edit?'SPREMI':'IGRAJ'}</button></form>${DB.order.length?'<button class="lnk" data-a="name">Natrag na igrače</button>':''}`;
+  }
+  sp.innerHTML=`<div class="spc"><div class="slogo">${shield()}</div><h1>Verina geografija</h1>${body}</div>`;
+  if(mode!=='pick')setTimeout(()=>{const i=document.getElementById('pname');if(i)i.focus()},50);
 }
 function hideSplash(){const sp=document.getElementById('sp');sp.className='';sp.innerHTML=''}
-document.addEventListener('submit',e=>{if(e.target.id!=='nf')return;e.preventDefault();const i=document.getElementById('pname');const v=i.value.trim();if(!v){i.classList.remove('shk');void i.offsetWidth;i.classList.add('shk');return}S.name=v.slice(0,16);save();hideSplash();renderHome();sfx('win')});
-decoLayer();renderHome();showSplash(!S.name);
+document.addEventListener('submit',e=>{if(e.target.id!=='nf')return;e.preventDefault();const i=document.getElementById('pname');const v=i.value.trim().slice(0,16);if(!v){i.classList.remove('shk');void i.offsetWidth;i.classList.add('shk');return}
+  if(e.target.dataset.m==='edit'){S.name=v;save()}
+  else{const id='p'+Date.now();DB.players[id]=Object.assign(blank(),{name:v});DB.order.push(id);DB.cur=id;S=DB.players[id];save()}
+  hideSplash();const ov=document.getElementById('ov');ov.className='';ov.innerHTML='';R=null;renderHome();sfx('win')});
+decoLayer();renderHome();showSplash('pick');
 }
 </script>
 </body>
