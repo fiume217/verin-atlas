@@ -149,26 +149,26 @@ i.av svg{position:absolute;inset:0;width:100%!important;height:100%!important}
 .scene{height:clamp(118px,28vw,180px)!important}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .duob{display:flex;align-items:center;gap:10px;text-align:left;background:#fff;border-radius:18px;padding:8px 12px;min-height:64px;box-shadow:0 5px 0 rgba(0,0,0,.14);color:var(--ink)}
-.duob .ic{font-size:30px;line-height:1}.duob b{display:block;font:800 20px/1.1 'Baloo 2',sans-serif}.duob small{font:700 14.5px/1.2 Nunito,sans-serif;color:var(--mut)}
+.duob .ic{font-size:30px;line-height:1}.duob b{display:block;font:800 22px/1.1 'Baloo 2',sans-serif}.duob small{font:700 16px/1.2 Nunito,sans-serif;color:var(--mut)}
 .pzb .pzt{width:68px;flex:none}.pzb .pzt .puz{border-radius:6px}
 .miss{margin-top:10px!important}.btn.sm{min-height:44px}
 .grid{position:relative;margin-top:16px}
 .grid>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .gw{position:absolute;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding-top:6px}
-.gw .st{width:56px;height:56px;font-size:26px;box-shadow:0 5px 0 color-mix(in srgb,var(--c) 60%,#000),inset 0 -5px 0 rgba(0,0,0,.12),inset 0 4px 0 rgba(255,255,255,.35)}
-.gw .st.bs{width:60px;height:60px;margin-bottom:6px}.gw .st.bs.fin{width:66px;height:66px}
+.gw .st{width:64px;height:64px;font-size:28px;box-shadow:0 5px 0 color-mix(in srgb,var(--c) 60%,#000),inset 0 -5px 0 rgba(0,0,0,.12),inset 0 4px 0 rgba(255,255,255,.35)}
+.gw .st.bs{width:70px;height:70px;margin-bottom:6px}.gw .st.bs.fin{width:78px;height:78px}
 .gw .st.sty{box-shadow:0 5px 0 #a8792a}.gw .st.sty .scr{font-size:28px}
 .gw .st.lock{box-shadow:0 5px 0 #7d7a8c}
 .gw .st .ring{inset:-6px}
 .gw .st .g{font-size:28px}
-.gw .rib{font-size:11px;padding:3px 7px;bottom:-9px}
+.gw .rib{font-size:12px;padding:3px 8px;bottom:-9px}
 .gw .won{width:22px;height:22px;font-size:13px;top:-5px;right:-5px}
-.gw .stl{padding:4px 6px;border-radius:10px;font-size:14px;max-width:98%;box-shadow:0 2px 0 rgba(0,0,0,.12)}
-.gw .stl .lvn{font-size:13.5px}.gw .stl .lvn.bo{color:var(--ink);font-size:14px;line-height:1.1}
-.gw .stl .nm{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;line-height:1.12;font-weight:800}
-.gw .stl .stars{font-size:13px;letter-spacing:0}
+.gw .stl{padding:4px 8px;border-radius:12px;font-size:16px;max-width:96%;box-shadow:0 2px 0 rgba(0,0,0,.12)}
+.gw .stl .lvn{font-size:16px}.gw .stl .lvn.bo{color:var(--ink);font-size:16.5px;line-height:1.1}
+.gw .stl .nm{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:16.5px;line-height:1.12;font-weight:800}
+.gw .stl .stars{font-size:15px;letter-spacing:1px}
 .gw.lk .stl{opacity:.7}
-.me2{position:absolute;top:0;left:calc(50% - 46px);width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#fff6d6,#ffd36b);border:2px solid #fff;box-shadow:0 3px 0 rgba(0,0,0,.2);overflow:hidden;z-index:3;pointer-events:none;animation:bob 1.6s ease-in-out infinite}.me2 svg{width:100%;height:100%;display:block}
+.me2{position:absolute;top:0;left:calc(50% - 54px);width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#fff6d6,#ffd36b);border:2px solid #fff;box-shadow:0 3px 0 rgba(0,0,0,.2);overflow:hidden;z-index:3;pointer-events:none;animation:bob 1.6s ease-in-out infinite}.me2 svg{width:100%;height:100%;display:block}
 .gw .st .qm{font:800 30px/1 'Baloo 2',sans-serif;color:rgba(255,255,255,.85)}
 .gw .st.bs.lock svg{filter:brightness(0);opacity:.28}
 .gw .st.bs.lock{background:#cfccd9}
@@ -969,9 +969,9 @@ function renderHome(){
   SCN=SCN||(w==='geo'?geoScene():povScene());
   const n=daysTo(W.date),letters=gl(W.word);
   const slots=Ls.map((L,i)=>`<div class="slot${S.letters[L.id]?' on':''}"><span class="g">${letters[i]}</span><span class="l">${W.word[i]}</span></div>`).join('');
-  const narrow=window.innerWidth<=420,cols=window.innerWidth>=700?6:4,CW=100/cols,RH=narrow?132:140,rows=Math.ceil(STATIONS.length/cols),H=rows*RH;
+  const narrow=window.innerWidth<=420,cols=window.innerWidth>=700?6:window.innerWidth>=470?4:3,CW=100/cols,RH=narrow?150:150,rows=Math.ceil(STATIONS.length/cols),H=rows*RH;
   const cell=STATIONS.map((L,i)=>{const r=Math.floor(i/cols),c0=i%cols,c=r%2?cols-1-c0:c0;return[c,r]});
-  const pts=cell.map(([c,r])=>[(c+.5)*CW,r*RH+34]);
+  const pts=cell.map(([c,r])=>[(c+.5)*CW,r*RH+40]);
   let d=`M${pts[0][0]} ${pts[0][1]}`;for(let i=1;i<pts.length;i++)d+=` L${pts[i][0]} ${pts[i][1]}`;
   const missN=worldItems(w).filter(i=>S.miss[i.id]).length;
   let li=0;const me=avOf(S);let meI=STATIONS.findIndex((L,i)=>unlocked(i)&&!done(L));if(meI<0)meI=STATIONS.length-1;
@@ -1055,7 +1055,7 @@ function renderStory(){prepQ();
    <div class="sth"><div class="bc${SR.talk?' talking':''}">${charSvg('drziha','idle')}</div><div><p class="sub" style="margin:0">${esc(STY.narr)} pripovijeda</p><h2>${esc(chTitle(SR.c))}</h2><p class="sub" style="margin:2px 0 0">${esc(sub)}</p></div><button class="ib" data-a="stclose" aria-label="Zatvori">${IC.x}</button></div>
    <div class="stb">${body}</div>
    <div class="dots">${P.map((_,i)=>`<i class="${i===SR.p?'on':''}"></i>`).join('')}</div>
-   <div class="row">${SR.p?'<button class="btn sec" data-a="stprev">‹ Natrag</button>':`<button class="btn sec" data-a="stlist">${SR.launch?'Preskoči':'Sva poglavlja'}</button>`}${nxt}</div>
+   <div class="row">${SR.p?'<button class="btn sec" data-a="stprev">‹ Natrag</button>':SR.launch?'<button class="btn sec" data-a="stlist">Preskoči</button>':''}${nxt}</div>
    ${hasVoice()&&pg.k!=='q'?`<button class="voice${SR.talk?' on':''}" data-a="sttalk">${SR.talk?'⏸ Zaustavi Držihu':'▶ Neka mi Držiha pročita'}</button>`:''}</div>`;
   ov.scrollTop=0;
 }
