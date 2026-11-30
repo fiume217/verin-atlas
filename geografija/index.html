@@ -1083,7 +1083,7 @@ function renderStoryList(){
    <div class="row"><button class="btn sec" data-a="stclose">Na kartu</button></div></div>`;
   ov.scrollTop=0;
 }
-function stDone(){if(!DB.cur)return;S.story=S.story||{};if(!S.story[SR.c]){S.story[SR.c]=1;S.xp+=15;popText('+15 XP')}save();sfx('win')}
+function stDone(){if(!DB.cur)return;S.story=S.story||{};if(!S.story[SR.c]){S.story[SR.c]=1;if(SR.c>0){S.xp+=15;popText('+15')}}save();sfx('win')}
 let AU=null,AUK='',AUC={};
 function auKey(){const pg=storyPages(SR.c)[SR.p];return pg&&pg.k!=='q'?SR.c+'-'+SR.p:''}
 function auUrl(k){if(AUC[k])return Promise.resolve(AUC[k]);return fetch('audio/'+k+'.mp3').then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>AUC[k]=URL.createObjectURL(b))}
