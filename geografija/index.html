@@ -181,7 +181,7 @@ i.av svg{position:absolute;inset:0;width:100%!important;height:100%!important}
 .ptop{display:flex;gap:10px;justify-content:center;margin:0 0 14px}.ptop button{flex:1;max-width:190px;display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:16px;background:#fff4d6;box-shadow:0 4px 0 rgba(0,0,0,.12);font:800 22px/1 Nunito,sans-serif;color:var(--ink)}.ptop b{font:800 17px/1.1 'Baloo 2',sans-serif}
 .pcard{display:flex;flex-direction:column}.pico{display:flex;gap:8px;justify-content:flex-end;margin:6px 4px 4px}.pico button{min-height:40px;padding:0 14px;border-radius:12px;background:#efeaff;font:800 15px/1 'Baloo 2',sans-serif;color:var(--ink);box-shadow:0 2px 0 rgba(0,0,0,.1)}
 .plk .pbtn{opacity:.5;filter:grayscale(.6);box-shadow:none}.plk .pbtn .pxp::after{content:'🔒';margin-left:6px}.plk{margin-bottom:6px}
-.lockn{margin:14px 4px 0;text-align:center;font:600 15px/1.4 Nunito,sans-serif;color:var(--mut);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;border-radius:12px;padding:8px;transition:background 3s linear}.lockn.hold{background:#ffe9a8}
+.lockn{margin:14px 4px 0;text-align:center;font:600 15px/1.4 Nunito,sans-serif;color:var(--mut);border-radius:12px;padding:8px}
 .resn{margin:10px 0 0;text-align:center;font:700 15px/1.4 Nunito,sans-serif;color:var(--mut)}.resn .lnk{display:inline;margin-left:4px}
 .paus{position:absolute;bottom:-4px;right:-6px;width:26px;height:26px;border-radius:50%;background:#ffc21a;color:#3a2a00;display:grid;place-items:center;font:800 13px/1 Nunito;box-shadow:0 3px 0 #b8860b;z-index:2}
 .verd{margin-top:12px;padding:10px 14px;border-radius:14px;font:800 20px/1.2 'Baloo 2',sans-serif}.verd small{display:block;font:700 14px/1.3 Nunito,sans-serif;margin-top:2px;opacity:.85}.verd.ok{background:#dff7e6;color:#127a3a}.verd.bad{background:#ffe6ea;color:#b3123a}
@@ -331,10 +331,10 @@ i.av svg{position:absolute;inset:0;width:100%!important;height:100%!important}
 .spc h1{font:800 clamp(34px,8vw,46px)/1.05 'Baloo 2',sans-serif;margin:8px 0 4px;letter-spacing:-.02em}
 .p1{display:inline-block;background:linear-gradient(90deg,#ff5d73,#7a5cff);color:#fff;border-radius:99px;padding:6px 16px;font:800 16px/1 'Baloo 2',sans-serif;letter-spacing:.06em;margin:4px 0 14px}
 .hi{font:800 26px/1.2 'Baloo 2',sans-serif;margin-bottom:16px}
-#nf,#cf{display:grid;gap:12px}
+#nf,#cf,#pf{display:grid;gap:12px}
 #nf label,#cf label{font:800 18px/1.2 'Baloo 2',sans-serif}
-#nf input,#cf input{font:700 20px/1.2 Nunito,sans-serif;padding:14px 16px;border-radius:16px;border:3px solid #d6d0ea;text-align:center;min-height:56px}
-#nf input:focus,#cf input:focus{outline:none;border-color:#7a5cff}
+#nf input,#cf input,#pf input{font:700 20px/1.2 Nunito,sans-serif;padding:14px 16px;border-radius:16px;border:3px solid #d6d0ea;text-align:center;min-height:56px}
+#nf input:focus,#cf input:focus,#pf input:focus{outline:none;border-color:#7a5cff}
 .btn.big{width:100%;font-size:26px;min-height:64px;letter-spacing:.04em}
 .plist{display:grid;gap:10px;text-align:left}
 .pbtn{display:flex;align-items:center;gap:12px;width:100%;padding:10px 14px;border-radius:18px;background:#f6f3ff;border:3px solid transparent;box-shadow:0 4px 0 #d6d0ea;min-height:64px}
@@ -1480,6 +1480,7 @@ document.addEventListener('click',e=>{
   else if(a==='avp'){if(b.dataset.p&&!canUse(b.dataset.p))return;sfx('tap');if(b.dataset.p){DB.cur=b.dataset.p;S=DB.players[DB.cur];PICKRET=true}showSplash('av')}
   else if(a==='setav'){S.av=b.dataset.v;save();sfx('win');if(PICKRET){PICKRET=false;showSplash('pick');return}hideSplash();const ov=document.getElementById('ov');ov.className='';ov.innerHTML='';R=null;renderHome();maybeProlog()}
   else if(a==='avdone'){PICKRET=false;showSplash('pick')}
+  else if(a==='pinask'){sfx('tap');showSplash('pin')}
   else if(a==='plk'){sfx('bad');toast('🔒 '+DB.players[b.dataset.p].name+' igra na svom uređaju.')}
   else if(a==='pick'){if(!canUse(b.dataset.p))return;clearTips();if(!lockedId()){setLock(DB.players[b.dataset.p]);toast('🔒 Ovaj uređaj je sad igrača '+DB.players[b.dataset.p].name)}DB.cur=b.dataset.p;S=DB.players[DB.cur];S.world=ONLY;save();if(AV.length&&!S.av){showSplash('av');return}hideSplash();const ov=document.getElementById('ov');ov.className='';ov.innerHTML='';R=null;renderHome();sfx('win');maybeProlog()}
   else if(a==='start'){hideSplash();sfx('tap')}
@@ -1534,8 +1535,10 @@ function showSplash(mode){
   if(mode==='pick'&&!DB.order.length&&!fam)mode='new';sp.dataset.m=mode;
   let body='';
   if(mode==='pick'){
-    body=`<div class="ptop"><button data-a="board">🏆<b>Ljestvica</b></button><button data-a="help">❓<b>Kako se igra</b></button></div><p class="hi" style="margin-bottom:12px">Tko igra?</p><div class="plist">${DB.order.map((id,k)=>[id,k]).sort((x,y)=>(DB.players[y[0]].xp||0)-(DB.players[x[0]].xp||0)||x[1]-y[1]).map(([id,k],r)=>{const P=DB.players[id],xp=P.xp||0,md=xp?['gold','silver','bronze'][r]||'':'';const lk=!canUse(id);return `<div class="pcard${lk?' plk':''}"><button class="pbtn${id===DB.cur&&!lk?' on':''}${md?' '+md:''}" data-a="${lk?'plk':'pick'}" data-p="${id}"${lk?' aria-disabled="true"':''}>${pIcon(P,k)}<span><b>${esc(P.name)}</b><small>${avOf(P)?esc(avOf(P).name)+' · ':''}★ ${pStars(P)}</small></span><span class="pxp">${md?`<span class="md">${{gold:'🥇',silver:'🥈',bronze:'🥉'}[md]}</span>`:''}<b>${xp}</b><small>bodova</small></span></button>${lk?'':`<div class="pico">${AV.length?`<button data-a="avp" data-p="${id}" aria-label="Promijeni lik za ${esc(P.name)}">👑 Lik</button>`:''}<button data-a="editp" data-p="${id}" aria-label="Promijeni ime za ${esc(P.name)}">✏️ Ime</button></div>`}</div>`}).join('')}</div>${lockedId()?`<p class="lockn" id="lockn">🔒 Ovaj uređaj pripada igraču <b>${esc(DB.players[lockedId()].name)}</b>. Drugi igrači igraju na svojim uređajima.</p>`:''}
+    body=`<div class="ptop"><button data-a="board">🏆<b>Ljestvica</b></button><button data-a="help">❓<b>Kako se igra</b></button></div><p class="hi" style="margin-bottom:12px">Tko igra?</p><div class="plist">${DB.order.map((id,k)=>[id,k]).sort((x,y)=>(DB.players[y[0]].xp||0)-(DB.players[x[0]].xp||0)||x[1]-y[1]).map(([id,k],r)=>{const P=DB.players[id],xp=P.xp||0,md=xp?['gold','silver','bronze'][r]||'':'';const lk=!canUse(id);return `<div class="pcard${lk?' plk':''}"><button class="pbtn${id===DB.cur&&!lk?' on':''}${md?' '+md:''}" data-a="${lk?'plk':'pick'}" data-p="${id}"${lk?' aria-disabled="true"':''}>${pIcon(P,k)}<span><b>${esc(P.name)}</b><small>${avOf(P)?esc(avOf(P).name)+' · ':''}★ ${pStars(P)}</small></span><span class="pxp">${md?`<span class="md">${{gold:'🥇',silver:'🥈',bronze:'🥉'}[md]}</span>`:''}<b>${xp}</b><small>bodova</small></span></button>${lk?'':`<div class="pico">${AV.length?`<button data-a="avp" data-p="${id}" aria-label="Promijeni lik za ${esc(P.name)}">👑 Lik</button>`:''}<button data-a="editp" data-p="${id}" aria-label="Promijeni ime za ${esc(P.name)}">✏️ Ime</button></div>`}</div>`}).join('')}</div>${lockedId()?`<p class="lockn">🔒 Ovaj uređaj pripada igraču <b>${esc(DB.players[lockedId()].name)}</b>. Drugi igrači igraju na svojim uređajima.</p><button class="lnk" data-a="pinask">🔓 Otključaj uređaj (roditeljski PIN)</button>`:''}
     ${lockedId()?'':'<button class="btn pur big" data-a="newp" style="margin-top:14px;font-size:20px">+ Novi igrač</button>'}`;
+  }else if(mode==='pin'){
+    body=`<p class="p1">Roditeljski PIN</p><p class="sinfo">Upiši PIN da otključaš uređaj. Nakon toga može se odabrati bilo koji igrač.</p><form id="pf"><input id="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" placeholder="••••" style="letter-spacing:10px;font-size:28px;width:100%;box-sizing:border-box"><button class="btn big" type="submit">OTKLJUČAJ</button></form><button class="lnk" data-a="name">Natrag</button>`;
   }else if(mode==='start'){
     body=`<div class="stbig">${charSvg('drziha','laugh')}</div><p class="hi" style="margin:6px 0 4px">Dobro došli!</p><p class="sinfo">Prije igre opat Držiha će vam ispričati kako je sve počelo – priču o Hrvatskoj u ranom srednjem vijeku.</p><button class="btn big" data-a="startstory">▶ Započni priču</button><button class="lnk" data-a="skipstory">Preskoči priču</button>`;
   }else if(mode==='av'){
@@ -1549,17 +1552,18 @@ function showSplash(mode){
     body=`<p class="p1">${edit?'Igrač '+PNUM():'Igrač '+(DB.order.length+1)}</p><form id="nf" data-m="${mode}"><label for="pname">${edit?'Novo ime':'Kako se zoveš?'}</label><input id="pname" maxlength="16" autocomplete="off" placeholder="Upiši ime" value="${edit?esc(S.name):''}"><button class="btn big" type="submit">${edit?'SPREMI':'IGRAJ'}</button></form>${DB.order.length?'<button class="lnk" data-a="name">Natrag na igrače</button>':''}`;
   }
   sp.innerHTML=`<div class="spc"><div class="slogo">${shield()}</div><h1>Verina geografija</h1>${body}</div>`;
+  if(mode==='pin')setTimeout(()=>{const i=document.getElementById('pin');if(i)i.focus()},50);
   if(mode==='new'||mode==='edit')setTimeout(()=>{const i=document.getElementById('pname');if(i)i.focus()},50);
 }
 function hideSplash(){const sp=document.getElementById('sp');sp.className='';sp.innerHTML=''}
+const PINOK='1hcp';function pinHash(p){let x=7;for(const c of String(p))x=(x*31+c.charCodeAt(0))%1000003;return x.toString(36)}
+document.addEventListener('submit',e=>{if(e.target.id!=='pf')return;e.preventDefault();const i=document.getElementById('pin');if(pinHash(i.value.trim())!==PINOK){i.value='';i.classList.remove('shk');void i.offsetWidth;i.classList.add('shk');sfx('bad');return}setLock(null);sfx('win');toast('🔓 Uređaj je otključan – odaberi igrača');showSplash('pick')});
 document.addEventListener('submit',e=>{if(e.target.id!=='cf')return;e.preventDefault();const i=document.getElementById('fkod');const v=i.value.toUpperCase().replace(/[^A-Z0-9-]/g,'');if(!/^[A-Z0-9-]{8,20}$/.test(v)){i.classList.remove('shk');void i.offsetWidth;i.classList.add('shk');return}sfx('win');setFam(v);showSplash('sync')});
 document.addEventListener('submit',e=>{if(e.target.id!=='nf')return;e.preventDefault();const i=document.getElementById('pname');const v=i.value.trim().slice(0,16);if(!v){i.classList.remove('shk');void i.offsetWidth;i.classList.add('shk');return}
   if(e.target.dataset.m==='edit'){const wasMine=lockedId()===DB.cur;S.name=v;if(wasMine)setLock(S);save();if(PICKRET){PICKRET=false;sfx('tap');showSplash('pick');return}}
   else{if(lockedId())return;const id='p'+Date.now();DB.players[id]=Object.assign(blank(),{name:v});DB.order.push(id);DB.cur=id;S=DB.players[id];setLock(S);save();if(AV.length){showSplash('av');return}}
   hideSplash();const ov=document.getElementById('ov');ov.className='';ov.innerHTML='';R=null;renderHome();sfx('win')});
-{const l=lockedId();if(l&&DB.cur!==l){DB.cur=l;S=DB.players[l]}}let LT=null;document.addEventListener('pointerdown',e=>{const n=e.target.closest&&e.target.closest('#lockn');if(!n)return;n.classList.add('hold');LT=setTimeout(()=>{LT=null;if(confirm('Otključati ovaj uređaj? Tada se na njemu može odabrati bilo koji igrač.')){setLock(null);sfx('win');showSplash('pick')}else n.classList.remove('hold')},3000)});
-['pointerup','pointercancel','pointerleave'].forEach(t=>document.addEventListener(t,()=>{if(LT){clearTimeout(LT);LT=null;const n=document.getElementById('lockn');if(n)n.classList.remove('hold')}},true));
-decoLayer();renderHome();showSplash('pick');cloudStart();addEventListener('pagehide',()=>{if(R&&!R.fin)save()});document.addEventListener('visibilitychange',()=>{if(document.hidden&&R&&!R.fin)save()});
+{const l=lockedId();if(l&&DB.cur!==l){DB.cur=l;S=DB.players[l]}}decoLayer();renderHome();showSplash('pick');cloudStart();addEventListener('pagehide',()=>{if(R&&!R.fin)save()});document.addEventListener('visibilitychange',()=>{if(document.hidden&&R&&!R.fin)save()});
 }
 </script>
 </body>
