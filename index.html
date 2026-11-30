@@ -1,18 +1,51 @@
 <!DOCTYPE html>
-<html lang="hr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Verine učilice</title><link rel="stylesheet" href="povijest/fonts.css"><link rel="icon" href="povijest/icon-192.png">
+<html lang="hr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Verine učilice</title>
+<meta name="theme-color" content="#ff5d73">
+<meta name="description" content="Kviz-igre za učenje: Verina povijest i Verina geografija.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Učilice"><meta name="mobile-web-app-capable" content="yes">
+<meta property="og:title" content="Verine učilice"><meta property="og:description" content="Kviz-igre za povijest i geografiju. Otvori i igraj!"><meta property="og:image" content="https://fiume217.github.io/verin-atlas/icon-512.png">
+<link rel="stylesheet" href="povijest/fonts.css">
 <style>
-*{box-sizing:border-box}html,body{height:100%;margin:0}
-body{font:17px/1.5 Nunito,system-ui,sans-serif;display:grid;grid-template-rows:auto 1fr 1fr;color:#1b1a1f}
+*{box-sizing:border-box}html,body{min-height:100%;margin:0}
+body{font:17px/1.5 Nunito,system-ui,sans-serif;display:flex;flex-direction:column;color:#1b1a1f;min-height:100vh;min-height:100dvh}
 h1{margin:0;padding:14px 16px;text-align:center;font:800 clamp(26px,6vw,38px)/1.1 'Baloo 2',sans-serif;background:linear-gradient(90deg,#ff5d73,#7a5cff);color:#fff}
-a{display:grid;place-items:center;align-content:center;gap:14px;text-decoration:none;color:inherit;padding:24px;text-align:center}
-a img{width:min(34vw,150px);border-radius:28%;box-shadow:0 8px 0 rgba(0,0,0,.15)}
-a b{font:800 clamp(30px,7vw,46px)/1 'Baloo 2',sans-serif}
-a span{font-weight:700;max-width:30ch}
-.p{background:#ece3d3}.g{background:#0b6db5;color:#fff}
-@media (min-width:760px){body{grid-template-rows:auto 1fr;grid-template-columns:1fr 1fr}h1{grid-column:1/-1}}
+a.t{flex:1;display:grid;place-items:center;align-content:center;gap:14px;text-decoration:none;color:inherit;padding:24px;text-align:center}
+a.t img{width:min(34vw,150px);border-radius:28%;box-shadow:0 8px 0 rgba(0,0,0,.15)}
+a.t b{font:800 clamp(30px,7vw,46px)/1 'Baloo 2',sans-serif}
+.p{background:#ece3d3}a.t.g{background:#0b6db5;color:#fff}
+.inst{display:none;background:#fff8e7;border-bottom:3px solid #e0b96a;padding:14px 16px;text-align:center}
+.inst.on{display:block}
+.inst p{margin:0 0 10px;font-weight:700;max-width:520px;margin-inline:auto}
+.inst .ib{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:10px 22px;border:0;border-radius:99px;background:#ffc21a;color:#1b1a1f;font:800 20px/1 'Baloo 2',sans-serif;box-shadow:0 4px 0 #b8860b;cursor:pointer}
+.inst ol{text-align:left;max-width:420px;margin:6px auto 0;padding-left:24px;font-weight:700}
+.inst small{display:block;margin-top:8px;color:#6b6478;font-weight:600}
+.sh{display:inline-block;border:2px solid currentColor;border-radius:5px;padding:0 5px;font-size:15px;line-height:1.3}
+@media (min-width:760px){body{flex-flow:row wrap;align-content:stretch}h1,.inst{flex-basis:100%}a.t{flex:1 1 50%;min-height:calc(100vh - 70px)}}
 </style></head><body>
 <h1>Verine učilice</h1>
-<a class="p" href="povijest/"><img src="povijest/icon-512.png" alt=""><b>Verina povijest</b></a>
-<a class="g" href="geografija/"><img src="geografija/icon-512.png" alt=""><b>Verina geografija</b></a>
+<div class="inst" id="inst"></div>
+<a class="t p" href="povijest/"><img src="povijest/icon-512.png" alt=""><b>Verina povijest</b></a>
+<a class="t g" href="geografija/"><img src="geografija/icon-512.png" alt=""><b>Verina geografija</b></a>
+<script>
+(function(){
+  const box=document.getElementById('inst'),ua=navigator.userAgent;
+  const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+  const mobile=/Android|iPhone|iPad|iPod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  const ios=/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  const inApp=/Viber|FBAN|FBAV|Instagram|WhatsApp|Line\//i.test(ua);
+  let deferred=null;
+  function show(html){box.innerHTML=html;box.classList.add('on')}
+  if(standalone)return;
+  if(inApp){show(ios?'<p>📲 Za instalaciju otvori ovu stranicu u <b>Safariju</b>: dodirni ⋯ ili ikonu kompasa dolje desno pa „Otvori u Safariju”.</p><small>Igrati možeš i ovdje, odmah.</small>':'<p>📲 Za instalaciju otvori ovu stranicu u <b>Chromeu</b>: dodirni ⋮ gore desno pa „Otvori u pregledniku”.</p><small>Igrati možeš i ovdje, odmah.</small>');return}
+  if(ios){show('<p>📲 Stavi igru na početni zaslon:</p><ol><li>Dodirni <span class="sh">⬆︎</span> <b>Dijeli</b> (dolje ili gore u Safariju)</li><li>Odaberi <b>„Dodaj na početni zaslon”</b></li><li>Dodirni <b>Dodaj</b></li></ol>');return}
+  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;show('<p>📲 Instaliraj Verine učilice na mobitel – dobit ćeš ikonu kao prava igrica.</p><button class="ib" id="ib">📲 Instaliraj</button>');
+    document.getElementById('ib').onclick=async()=>{deferred.prompt();const r=await deferred.userChoice;deferred=null;if(r.outcome==='accepted')show('<p>✅ Instalirano! Igru nađeš na početnom zaslonu.</p>');}});
+  window.addEventListener('appinstalled',()=>show('<p>✅ Instalirano! Igru nađeš na početnom zaslonu.</p>'));
+  if(mobile)setTimeout(()=>{if(!deferred&&!box.classList.contains('on'))show('<p>📲 Za instalaciju dodirni ⋮ gore desno pa <b>„Instaliraj aplikaciju”</b> ili <b>„Dodaj na početni zaslon”</b>.</p>')},2500);
+})();
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script>
 </body></html>

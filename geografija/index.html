@@ -120,6 +120,7 @@ i.av svg{position:absolute;inset:0;width:100%!important;height:100%!important}
 .me.r{left:calc(50% + var(--s)/2 - 8px)}.me.l{right:calc(50% + var(--s)/2 - 8px)}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 .phav{width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#fff6d6,#ffd36b);overflow:hidden;flex:none;box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.stbig{width:150px;height:150px;margin:0 auto;border-radius:50%;background:radial-gradient(circle at 50% 40%,#fff6d6,#ffd36b);overflow:hidden;box-shadow:0 6px 0 rgba(0,0,0,.12)}.stbig svg{width:100%;height:100%;display:block}
 .tipc{position:fixed;left:50%;top:14px;transform:translateX(-50%);width:min(94vw,560px);z-index:60;display:grid;grid-template-columns:58px minmax(0,1fr);gap:12px;align-items:start;background:#fffaf0;border:3px solid #e0b96a;border-radius:22px;padding:12px 14px;box-shadow:0 10px 0 rgba(0,0,0,.18),0 0 0 100vmax rgba(20,16,30,.12);animation:tpop .35s both}
 .tipc.bot{top:auto;bottom:14px}
 .tipc .ti{width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#fff6d6,#ffd36b);overflow:hidden;display:grid;place-items:center;font-size:30px}.tipc .ti svg{width:100%;height:100%;display:block}
@@ -929,12 +930,12 @@ function renderStory(){
   else if(pg.k==='tip')body=`<div class="sttip"><b>💡 ${esc(pg.h)}</b>${pg.l.map(x=>`<p>${esc(x)}</p>`).join('')}</div>`;
   else body=`<p class="stq0">❓ Jesi li razumjela? Odgovori naglas, pa provjeri.</p>${pg.q.map((q,i)=>`<div class="stq"><p><b>${i+1}.</b> ${esc(q[0])}</p>${SR.rev[i]?`<p class="sta">✔ ${esc(q[1])}</p>`:`<button class="btn sec sm" data-a="strev" data-i="${i}">Pokaži odgovor</button>`}</div>`).join('')}`;
   const sub=SR.c===0?'Priča o Hrvatskoj u ranom srednjem vijeku':STY.ch[SR.c-1].sub;
-  const nxt=last?(SR.c<5?`<button class="btn" data-a="stdone" data-n="1">Sljedeće poglavlje ›</button>`:`<button class="btn" data-a="stdone">U igru!</button>`):`<button class="btn" data-a="stnext">Dalje ›</button>`;
+  const nxt=last&&SR.launch?`<button class="btn" data-a="stlaunch">Kreni u igru! ›</button>`:last?(SR.c<5?`<button class="btn" data-a="stdone" data-n="1">Sljedeće poglavlje ›</button>`:`<button class="btn" data-a="stdone">U igru!</button>`):`<button class="btn" data-a="stnext">Dalje ›</button>`;
   ov.innerHTML=`<div class="sheet story" role="dialog" aria-modal="true">
    <div class="sth"><div class="bc${SR.talk?' talking':''}">${charSvg('drziha','idle')}</div><div><p class="sub" style="margin:0">${esc(STY.narr)} pripovijeda</p><h2>${esc(chTitle(SR.c))}</h2><p class="sub" style="margin:2px 0 0">${esc(sub)}</p></div><button class="ib" data-a="stclose" aria-label="Zatvori">${IC.x}</button></div>
    <div class="stb">${body}</div>
    <div class="dots">${P.map((_,i)=>`<i class="${i===SR.p?'on':''}"></i>`).join('')}</div>
-   <div class="row">${SR.p?'<button class="btn sec" data-a="stprev">‹ Natrag</button>':`<button class="btn sec" data-a="stlist">Sva poglavlja</button>`}${nxt}</div>
+   <div class="row">${SR.p?'<button class="btn sec" data-a="stprev">‹ Natrag</button>':`<button class="btn sec" data-a="stlist">${SR.launch?'Preskoči':'Sva poglavlja'}</button>`}${nxt}</div>
    ${hasVoice()&&pg.k!=='q'?`<button class="voice${SR.talk?' on':''}" data-a="sttalk">${SR.talk?'⏸ Zaustavi Držihu':'▶ Neka mi Držiha pročita'}</button>`:''}</div>`;
   ov.scrollTop=0;
 }
@@ -947,7 +948,7 @@ function renderStoryList(){
    <div class="row"><button class="btn sec" data-a="stclose">Na kartu</button></div></div>`;
   ov.scrollTop=0;
 }
-function stDone(){S.story=S.story||{};if(!S.story[SR.c]){S.story[SR.c]=1;S.xp+=15;popText('+15 XP')}save();sfx('win')}
+function stDone(){if(!DB.cur)return;S.story=S.story||{};if(!S.story[SR.c]){S.story[SR.c]=1;S.xp+=15;popText('+15 XP')}save();sfx('win')}
 let AU=null,AUK='',AUC={};
 function auKey(){const pg=storyPages(SR.c)[SR.p];return pg&&pg.k!=='q'?SR.c+'-'+SR.p:''}
 function auUrl(k){if(AUC[k])return Promise.resolve(AUC[k]);return fetch('audio/'+k+'.mp3').then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>AUC[k]=URL.createObjectURL(b))}
@@ -960,7 +961,10 @@ function talk(){const k=auKey();if(!k||!hasVoice())return;stopTalk();SR.talk=tru
   auUrl(k).then(u=>{if(!SR||AUK!==k||!SR.talk)return;AU=AU||new Audio();AU.src=u;AU.onended=()=>{if(SR&&AUK===k){SR.talk=false;renderStory()}};return AU.play()}).catch(()=>{if(SR&&AUK===k){SR.talk=false;renderStory()}});
   const P=storyPages(SR.c);if(SR.p+1<P.length&&P[SR.p+1].k!=='q')auUrl(SR.c+'-'+(SR.p+1)).catch(()=>{})}
 function autoTalk(){if(hasVoice()&&S.voice!==false&&auKey())talk()}
-function maybeProlog(){if(STY&&!(S.story&&S.story[0]))setTimeout(()=>openStory(0,0),250)}
+function prologSeen(){try{return localStorage.getItem('verinProlog')==='1'}catch(e){return true}}
+function setPrologSeen(){try{localStorage.setItem('verinProlog','1')}catch(e){}}
+function maybeProlog(){if(STY&&!prologSeen()&&!(S.story&&S.story[0]))setTimeout(()=>openStory(0,0),250)}
+function launchDone(){stopTalk();SR=null;setPrologSeen();const ov=document.getElementById('ov');ov.className='';ov.innerHTML='';showSplash('pick')}
 
 /* ---------- SAVJETI (postupno) ---------- */
 const TIPS={
@@ -1213,6 +1217,9 @@ document.addEventListener('click',e=>{
   else if(a==='opt')answerMC(+b.dataset.j);
   else if(a==='jk')useJoker(b.dataset.k);
   else if(a==='tipok'){tipOk()}
+  else if(a==='startstory'){hideSplash();openStory(0,0);SR.launch=true;renderStory()}
+  else if(a==='skipstory'){setPrologSeen();showSplash('pick')}
+  else if(a==='stlaunch'){launchDone()}
   else if(a==='tipreset'){S.tips={};save();sfx('win');toast('Savjeti će se opet pojaviti dok igraš.')}
   else if(a==='story'){sfx('tap');stopTalk();renderStoryList()}
   else if(a==='stopen'){sfx('tap');openStory(+b.dataset.c,0)}
@@ -1220,9 +1227,9 @@ document.addEventListener('click',e=>{
   else if(a==='stprev'){stopTalk();SR.p--;renderStory();autoTalk()}
   else if(a==='strev'){SR.rev[+b.dataset.i]=1;sfx('ok',0);renderStory()}
   else if(a==='sttalk'){if(SR.talk){stopTalk();S.voice=false;save();renderStory()}else{S.voice=true;save();talk()}}
-  else if(a==='stlist'){renderStoryList()}
+  else if(a==='stlist'){if(SR&&SR.launch){launchDone();return}renderStoryList()}
   else if(a==='stdone'){stopTalk();stDone();if(b.dataset.n)openStory(SR.c+1,0);else{SR=null;closeOv()}}
-  else if(a==='stclose'){stopTalk();SR=null;closeOv()}
+  else if(a==='stclose'){if(SR&&SR.launch){launchDone();return}stopTalk();SR=null;closeOv()}
   else if(a==='help'){sfx('tap');S.tips=S.tips||{};if(!S.tips.help){S.tips.help=1;save()}clearTips();if(document.getElementById('sp').classList.contains('sp'))hideSplash();renderHelp()}
   else if(a==='hclose'){closeOv();if(!DB.cur)showSplash('pick')}
   else if(a==='next')nextStep();
@@ -1246,6 +1253,8 @@ function showSplash(mode){
   if(mode==='pick'){
     body=`<p class="hi" style="margin-bottom:12px">Tko igra?</p><div class="plist">${DB.order.map((id,k)=>{const P=DB.players[id];return `<button class="pbtn${id===DB.cur?' on':''}" data-a="pick" data-p="${id}">${pIcon(P,k)}<span><b>${esc(P.name)}</b><small>${avOf(P)?esc(avOf(P).name)+' · ':''}Igrač ${k+1} · ★ ${pStars(P)} · ${P.xp||0} XP</small></span></button>`}).join('')}</div>
     <button class="btn pur big" data-a="newp" style="margin-top:14px;font-size:20px">+ Novi igrač</button>${DB.cur&&AV.length?'<button class="lnk" data-a="avp">👑 '+(avOf(S)?'Promijeni vladara':'Odaberi vladara')+' za igrača '+esc(NM())+'</button>':''}${DB.cur?'<button class="lnk" data-a="editp">Promijeni ime igrača '+esc(NM())+'</button>':''}<button class="lnk" data-a="help">❓ Kako se igra</button>`;
+  }else if(mode==='start'){
+    body=`<div class="stbig">${charSvg('drziha','laugh')}</div><p class="hi" style="margin:6px 0 4px">Dobro došli!</p><p class="sinfo">Prije igre opat Držiha će vam ispričati kako je sve počelo – priču o Hrvatskoj u ranom srednjem vijeku.</p><button class="btn big" data-a="startstory">▶ Započni priču</button><button class="lnk" data-a="skipstory">Preskoči priču</button>`;
   }else if(mode==='av'){
     body=`<p class="p1">Igrač ${PNUM()}: ${esc(NM())}</p><p class="hi" style="margin:0 0 10px">Odaberi svog vladara</p><p class="sinfo">On te prati kroz cijelu igru.</p><div class="avg">${AV.map(a=>`<button class="avb${S.av===a.id?' on':''}" data-a="setav" data-v="${a.id}"><span class="avc">${avSvg(a,'laugh')}</span><b>${esc(a.name)}</b><small>${esc(a.t)}</small></button>`).join('')}</div>${S.av?'<button class="lnk" data-a="avdone">Natrag</button>':''}`;
   }else if(mode==='sync'){
@@ -1265,7 +1274,7 @@ document.addEventListener('submit',e=>{if(e.target.id!=='nf')return;e.preventDef
   if(e.target.dataset.m==='edit'){S.name=v;save()}
   else{const id='p'+Date.now();DB.players[id]=Object.assign(blank(),{name:v});DB.order.push(id);DB.cur=id;S=DB.players[id];save();if(AV.length){showSplash('av');return}}
   hideSplash();const ov=document.getElementById('ov');ov.className='';ov.innerHTML='';R=null;renderHome();sfx('win')});
-decoLayer();renderHome();showSplash('pick');cloudStart();
+decoLayer();renderHome();showSplash(STY&&!prologSeen()?'start':'pick');cloudStart();
 }
 </script>
 </body>
