@@ -120,6 +120,13 @@ i.av svg{position:absolute;inset:0;width:100%!important;height:100%!important}
 .me.r{left:calc(50% + var(--s)/2 - 8px)}.me.l{right:calc(50% + var(--s)/2 - 8px)}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 .phav{width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#fff6d6,#ffd36b);overflow:hidden;flex:none;box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.tipc{position:fixed;left:50%;top:14px;transform:translateX(-50%);width:min(94vw,560px);z-index:60;display:grid;grid-template-columns:58px minmax(0,1fr);gap:12px;align-items:start;background:#fffaf0;border:3px solid #e0b96a;border-radius:22px;padding:12px 14px;box-shadow:0 10px 0 rgba(0,0,0,.18),0 0 0 100vmax rgba(20,16,30,.12);animation:tpop .35s both}
+.tipc.bot{top:auto;bottom:14px}
+.tipc .ti{width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#fff6d6,#ffd36b);overflow:hidden;display:grid;place-items:center;font-size:30px}.tipc .ti svg{width:100%;height:100%;display:block}
+.tipc p{margin:0 0 10px;font:600 16.5px/1.45 Nunito,sans-serif;color:#2b2420}.tipc b{font-weight:800}
+.hlp2{min-height:40px;padding:6px 14px;border-radius:99px;background:#ffc21a;color:#1b1a1f;font:800 16px/1 'Baloo 2',sans-serif;box-shadow:0 3px 0 #b8860b;white-space:nowrap}
+.hlp2.pulse{animation:hpulse 1.4s ease-in-out infinite}
+@keyframes hpulse{0%,100%{transform:scale(1);box-shadow:0 3px 0 #b8860b,0 0 0 0 rgba(255,194,26,.7)}50%{transform:scale(1.07);box-shadow:0 3px 0 #b8860b,0 0 0 10px rgba(255,194,26,0)}}
 .ex{margin:8px 0 10px!important;font:700 16px/1.35 Nunito,sans-serif!important;color:var(--ink)}
 .mig{margin-top:10px;background:#fff6d6;border-radius:14px;padding:10px 12px;font:700 15px/1.35 Nunito,sans-serif}
 .jks{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
@@ -869,18 +876,19 @@ function renderHome(){
   document.getElementById('app').innerHTML=`
   <div class="top"><div class="logo">${shield()}Verina geografija</div>
    ${inst?'<button class="inst" data-a="install">Instaliraj</button>':''}<button class="ib" data-a="sound" aria-label="Zvuk">${S.sound?IC.son:IC.soff}</button></div>
-  <div class="scene">${SCN}<div class="hud"><button class="plr" data-a="name">${avOf(S)?`<i class="av">${avSvg(avOf(S))}</i>`:`<i>${esc(NM()[0].toUpperCase())}</i>`}${esc(NM())}</button><button class="ib hlp" data-a="help" aria-label="Pomoć">?</button><span>★ ${totalStars()}</span><span>XP ${S.xp} <i class="xpb"><b style="width:${xpIn/2.5}%"></b></i></span></div>${W.exam?`<div class="exam"><span class="${n<=1&&n>=0?'hot':''}">${W.exam} · ${dayLabel(n)}</span></div>`:''}</div>
+  <div class="scene">${SCN}<div class="hud"><button class="plr" data-a="name">${avOf(S)?`<i class="av">${avSvg(avOf(S))}</i>`:`<i>${esc(NM()[0].toUpperCase())}</i>`}${esc(NM())}</button><button class="hlp2${S.tips&&S.tips.help?'':' pulse'}" data-a="help" aria-label="Pomoć – kako se igra">❓ Pomoć</button><span>★ ${totalStars()}</span><span>XP ${S.xp} <i class="xpb"><b style="width:${xpIn/2.5}%"></b></i></span></div>${W.exam?`<div class="exam"><span class="${n<=1&&n>=0?'hot':''}">${W.exam} · ${dayLabel(n)}</span></div>`:''}</div>
   ${STY?`<button class="storyb" data-a="story"><span class="bc">${charSvg('drziha','idle')}</span><span><b>📜 Priča o Hrvatskoj</b><small>${readN()?'Pročitano '+readN()+' od 6':'Opat Držiha ti priča kako je sve počelo'}</small></span><span class="go">›</span></button>`:''}
   <div class="panel"><div class="wordh"><span>Skupi slova: ${W.word}</span><small>2 zvjezdice = novo slovo</small></div><div class="word">${slots}</div></div>
   ${missN?`<div class="miss"><button class="btn red" data-a="miss">Ponovi greške (${missN})</button></div>`:''}
   <div class="path" style="height:${H+40}px"><svg viewBox="0 0 100 ${H+40}" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" fill="none" stroke="rgba(0,0,0,.12)" stroke-width="16" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="${d}" fill="none" stroke="var(--pathc)" stroke-width="7" stroke-dasharray="3 15" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>${st}</div>
   <p class="foot">Pitanja i odgovori su iz Verinih bilješki i pripreme za ispit. Zanimljivosti nisu za ispit. Napredak se pamti na ovom uređaju.</p>`;
+  if(DB.cur){tip('map');if(STY)tip('story');tip('help');if(missN)tip('miss')}
 }
 
 /* ---------- UVOD ---------- */
 function box(cls,title,text){return `<div class="box ${cls}">${IC[cls]}<p><b>${title}</b>${esc(text)}</p></div>`}
 function storyBtns(L){const cs=STY&&STY.lv[L.id];if(!cs)return '';return `<div class="stbtns"><span>📜 Priča:</span>${cs.map(c=>`<button class="chip${S.story&&S.story[c]?' on':''}" data-a="stopen" data-c="${c}">${c===0?'Uvod':c+'. pogl.'}</button>`).join('')}</div>`}
-function renderIntro(L){
+function renderIntro(L){tip(L.kind?'boss':'intro');
   const ov=document.getElementById('ov');ov.className='ov dim';ov.dataset.lv=L.id;
   if(L.kind){
     const from=L.kind==='mini'?L.from.map(id=>BYID[id].name).join(' i '):'svih tema';
@@ -954,6 +962,34 @@ function talk(){const k=auKey();if(!k||!hasVoice())return;stopTalk();SR.talk=tru
 function autoTalk(){if(hasVoice()&&S.voice!==false&&auKey())talk()}
 function maybeProlog(){if(STY&&!(S.story&&S.story[0]))setTimeout(()=>openStory(0,0),250)}
 
+/* ---------- SAVJETI (postupno) ---------- */
+const TIPS={
+ map:'Ovo je tvoja karta. Dodirni <b>Level 1</b> za početak. Leveli s lokotom otvore se kad na prethodnom dobiješ barem 1 ★.',
+ story:'📜 Ovdje te čeka <b>priča</b> o Hrvatskoj. Pročitaj je kad god želiš – Držiha će ti je i ispričati.',
+ help:'Žuti gumb <b>❓ Pomoć</b> gore uvijek objašnjava sve: kako se igra, džokere i tko je tko.',
+ intro:'Prije igre pročitaj <b>Zapamti</b>. <b>Igraj</b> je kviz, a <b>Kartice</b> su za vježbu naglas.',
+ boss:'Ovo je <b>boss</b>! Svaki točan odgovor mu odnosi jedan život. Ti imaš 3 srca – krivi odgovor odnese jedno.',
+ mc:'Dodirni točan odgovor. Ako zapneš, ispod odgovora su <b>džokeri</b>: ✂️ 50:50 i 💡 Mig – svaki jednom po igri.',
+ shield:'U borbi imaš i 🛡️ <b>Štit</b>: sljedeći krivi odgovor neće odnijeti srce.',
+ wrong:'Nema veze! Ovo pitanje vratit će se malo kasnije – tada ga popravi. Pročitaj 📖 objašnjenje.',
+ pairs:'<b>Poveži parove:</b> dodirni pojam lijevo, pa ono što mu pripada desno.',
+ lenta:'<b>Lenta vremena:</b> dodiruj događaje redom – od najstarijeg prema najnovijem.',
+ cards:'<b>Kartice:</b> pročitaj pitanje i odgovori naglas, pa okreni karticu i iskreno odaberi.',
+ stars:'Zvjezdice dobivaš za točne odgovore iz prve. <b>2 ★</b> na levelu otkriju jedno glagoljsko slovo tajne riječi!',
+ miss:'Gumb <b>Ponovi greške</b> skuplja sva pitanja koja nisu išla iz prve. Odlična vježba!'
+};
+let TQ=[],TT=null;
+function tip(k){if(!DB.cur||!TIPS[k]||(S.tips&&S.tips[k])||TQ.includes(k))return;TQ.push(k);clearTimeout(TT);TT=setTimeout(showTip,500)}
+function showTip(){
+  if(document.querySelector('.tipc')||!TQ.length)return;
+  if(document.getElementById('sp').classList.contains('sp')||SR){TT=setTimeout(showTip,1000);return}
+  const k=TQ[0],e=document.createElement('div');e.className='tipc'+(R?' bot':'');e.setAttribute('role','status');
+  e.innerHTML=`<span class="ti">${STY?charSvg('drziha','laugh'):'💡'}</span><div><p>${TIPS[k]}</p><button class="btn sm" data-a="tipok">U redu ✓</button></div>`;
+  document.body.appendChild(e);sfx('tap');
+}
+function tipOk(){const e=document.querySelector('.tipc');const k=TQ.shift();if(k){S.tips=S.tips||{};S.tips[k]=1;save()}if(e)e.remove();if(TQ.length)TT=setTimeout(showTip,350)}
+function clearTips(){TQ=[];const e=document.querySelector('.tipc');if(e)e.remove()}
+
 /* ---------- POMOĆ ---------- */
 function renderHelp(){
   const ov=document.getElementById('ov');ov.className='ov dim';
@@ -983,7 +1019,7 @@ function renderHelp(){
    ${bs.map(L=>`<div class="hb"><div class="bc">${charSvg(L.ch,'idle')}</div><p><b>${esc(L.name)}</b>${esc(L.who||'')}</p></div>`).join('')}
    <h3>Za pomagače</h3>
    <p>Sjednite uz Veru i neka ona čita pitanje naglas. Nakon odgovora zajedno pročitajte objašnjenje 📖. Kod kartica neka prvo kaže odgovor, pa tek onda okreni. Pitanja su iz Verinih bilješki i učiteljičine pripreme.</p>
-   <div class="row"><button class="btn" data-a="hclose">Zatvori</button></div></div>`;
+   <div class="row"><button class="btn sec" data-a="tipreset">💡 Ponovi savjete u igri</button><button class="btn" data-a="hclose">Zatvori</button></div></div>`;
   ov.scrollTop=0;
 }
 
@@ -1064,6 +1100,7 @@ function renderPlay(){
   }
   ov.innerHTML=`<div class="pw">${head()}${R.battle?bossPanel():''}${body}<div class="spacer"></div>${fb}</div>`;
   if(R.battle)R.battle.anim='';
+  if(s.k==='mc'&&!R.ans){tip('mc');if(R.battle)tip('shield')}else if(s.k==='pairs')tip('pairs');else if(s.k==='lenta')tip('lenta');else if(s.k==='card')tip('cards');if(R.ans&&!R.ans.ok)tip('wrong');
 }
 function jokerBar(s){const J=R.jk,B=R.battle;
   const b=(k,ic,t,show)=>show?`<button class="jk" data-a="jk" data-k="${k}"${J[k]?'':' disabled'}><i>${ic}</i>${t}</button>`:'';
@@ -1143,6 +1180,7 @@ function finish(){
   </div></div>`;
   if(B&&R.won){sfx('fan');confetti()}else if(!B&&R.mode==='play'&&stars>0){sfx('win');confetti()}
   if(newLetter)setTimeout(()=>sfx('bell'),800);
+  if(!B&&R.mode==='play')tip('stars');
 }
 function closeOv(){if(typeof stopTalk==='function')stopTalk();const ov=document.getElementById('ov');ov.className='';ov.innerHTML='';R=null;renderHome()}
 
@@ -1165,7 +1203,7 @@ document.addEventListener('click',e=>{
   else if(a==='avp'){sfx('tap');showSplash('av')}
   else if(a==='setav'){S.av=b.dataset.v;save();sfx('win');hideSplash();const ov=document.getElementById('ov');ov.className='';ov.innerHTML='';R=null;renderHome();maybeProlog()}
   else if(a==='avdone'){showSplash('pick')}
-  else if(a==='pick'){DB.cur=b.dataset.p;S=DB.players[DB.cur];S.world=ONLY;save();if(AV.length&&!S.av){showSplash('av');return}hideSplash();const ov=document.getElementById('ov');ov.className='';ov.innerHTML='';R=null;renderHome();sfx('win');maybeProlog()}
+  else if(a==='pick'){clearTips();DB.cur=b.dataset.p;S=DB.players[DB.cur];S.world=ONLY;save();if(AV.length&&!S.av){showSplash('av');return}hideSplash();const ov=document.getElementById('ov');ov.className='';ov.innerHTML='';R=null;renderHome();sfx('win');maybeProlog()}
   else if(a==='start'){hideSplash();sfx('tap')}
   else if(a==='close'||a==='home'||a==='quit')closeOv();
   else if(a==='play')startRun('play',BYID[document.getElementById('ov').dataset.lv]);
@@ -1174,6 +1212,8 @@ document.addEventListener('click',e=>{
   else if(a==='again-run'){const L=R.L,m=R.mode;startRun(m,L)}
   else if(a==='opt')answerMC(+b.dataset.j);
   else if(a==='jk')useJoker(b.dataset.k);
+  else if(a==='tipok'){tipOk()}
+  else if(a==='tipreset'){S.tips={};save();sfx('win');toast('Savjeti će se opet pojaviti dok igraš.')}
   else if(a==='story'){sfx('tap');stopTalk();renderStoryList()}
   else if(a==='stopen'){sfx('tap');openStory(+b.dataset.c,0)}
   else if(a==='stnext'){stopTalk();SR.p++;renderStory();autoTalk()}
@@ -1183,7 +1223,7 @@ document.addEventListener('click',e=>{
   else if(a==='stlist'){renderStoryList()}
   else if(a==='stdone'){stopTalk();stDone();if(b.dataset.n)openStory(SR.c+1,0);else{SR=null;closeOv()}}
   else if(a==='stclose'){stopTalk();SR=null;closeOv()}
-  else if(a==='help'){sfx('tap');if(document.getElementById('sp').classList.contains('sp'))hideSplash();renderHelp()}
+  else if(a==='help'){sfx('tap');S.tips=S.tips||{};if(!S.tips.help){S.tips.help=1;save()}clearTips();if(document.getElementById('sp').classList.contains('sp'))hideSplash();renderHelp()}
   else if(a==='hclose'){closeOv();if(!DB.cur)showSplash('pick')}
   else if(a==='next')nextStep();
   else if(a==='flip'){R.steps[R.i].flip=true;sfx('tap');renderPlay()}
