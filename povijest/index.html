@@ -174,6 +174,11 @@ i.av svg{position:absolute;inset:0;width:100%!important;height:100%!important}
 .gw .st.bs.lock{background:#cfccd9}
 .gw.lk .rib{background:#8d8a9c;box-shadow:none}
 .gw .st.lock{opacity:.85}
+.guide{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center;background:#fffaf0;border:2px solid #e0b96a;border-radius:18px;padding:10px 12px;margin:10px 0}
+.gbc{width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#fff6d6,#ffd36b);overflow:hidden;display:block}.gbc svg{width:100%;height:100%;display:block}
+.gbc.talking svg{animation:talkb .5s ease-in-out infinite}
+.guide b{display:block;font:800 17px/1.1 'Baloo 2',sans-serif}.guide small{display:block;font:600 14px/1.3 Nunito,sans-serif;color:var(--mut);margin:2px 0 6px}
+.gbtn{min-height:42px;padding:6px 14px;border-radius:99px;background:#2b2b33;color:#fff;font:800 15px/1 'Baloo 2',sans-serif;box-shadow:0 3px 0 rgba(0,0,0,.25)}.gbtn.on{background:#b8862b}
 .tipc{position:fixed;left:50%;top:14px;transform:translateX(-50%);width:min(94vw,560px);z-index:60;display:grid;grid-template-columns:58px minmax(0,1fr);gap:12px;align-items:start;background:#fffaf0;border:3px solid #e0b96a;border-radius:22px;padding:12px 14px;box-shadow:0 10px 0 rgba(0,0,0,.18),0 0 0 100vmax rgba(20,16,30,.12);animation:tpop .35s both}
 .tipc.bot{top:auto;bottom:14px}
 .tipc .ti{width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#fff6d6,#ffd36b);overflow:hidden;display:grid;place-items:center;font-size:30px}.tipc .ti svg{width:100%;height:100%;display:block}
@@ -1001,28 +1006,30 @@ function box(cls,title,text){return `<div class="box ${cls}">${IC[cls]}<p><b>${t
 const BOSS_CH={};
 function storyNeed(L){if(!STY||!L||!L.kind)return [];return (BOSS_CH[L.id]||[]).filter(c=>!storyDone(c))}
 function storyBtns(L){return '';const cs=STY&&STY.lv[L.id];if(!cs)return '';return `<div class="stbtns"><span>📜 Priča:</span>${cs.map(c=>`<button class="chip${S.story&&S.story[c]?' on':''}" data-a="stopen" data-c="${c}">${c===0?'Uvod':c+'. pogl.'}</button>`).join('')}</div>`}
-function renderIntro(L){tip(L.kind?'boss':'intro');if(storyNeed(L).length)tip('gate');
+function renderIntro(L){if(L.kind)tip('boss');else if(!hasVoice())tip('intro');if(storyNeed(L).length)tip('gate');
   const ov=document.getElementById('ov');ov.className='ov dim';ov.dataset.lv=L.id;
   if(L.kind){
     const from=L.kind==='mini'?L.from.map(id=>BYID[id].name).join(' i '):'svih tema';
     ov.innerHTML=`<div class="sheet" role="dialog" aria-modal="true">
      <div class="bintro"><div class="bc">${charSvg(L.ch,'laugh')}</div><div><p class="sub" style="margin:0 0 4px">${L.kind==='mini'?'Podbos':'Završni boss'}</p><h2>${esc(L.name)}</h2></div></div>
      <div class="bubble">${esc(L.taunt)}</div>
+     ${guideBar('g-'+L.id,'Reći ću ti tko je to.')}
      ${L.who?`<div class="who"><b>Tko je to?</b>${esc(L.who)}</div>`:''}
      ${storyBtns(L)}
      <p class="mast">Pitanja iz: ${esc(from)}. Pobijedi ga s ${L.hp} točnih odgovora, a imaš 3 srca.</p>
      ${L.kind==='fin'?box('zap','Zapamti',L.zap):''}
      ${storyNeed(L).length?`<div class="gate">🔒 <b>Prije borbe treba pečat priče.</b> Pročitaj ${storyNeed(L).length>1?'poglavlja':'poglavlje'} i točno odgovori na pitanja:<div class="stbtns">${storyNeed(L).map(c=>`<button class="chip" data-a="stopen" data-c="${c}">📜 ${c}. poglavlje</button>`).join('')}</div></div>`:''}
      <div class="row">${storyNeed(L).length?'<button class="btn red" disabled style="opacity:.45">🔒 Bori se!</button>':'<button class="btn red" data-a="play">Bori se!</button>'}<button class="btn sec" data-a="close">Natrag na kartu</button></div></div>`;
-    return;
+    guideSay('g-'+L.id);return;
   }
   const n=L.items.length,done=L.items.filter(i=>S.ok[i.id]).length;
   ov.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" style="--c:${L.col}">
    <div class="lvh"><h2>${esc(L.name)}</h2><p class="sub">${WORLDS[L.w].name} · ${n} pitanja${L.lenta?' · lenta vremena':''}${L.pairs?' · poveži parove':''}</p></div>
-   ${storyBtns(L)}${box('why','Zašto ti ovo treba',L.hook)}${box('zap','Zapamti',L.zap)}
+   ${guideBar('g-'+L.id,'Reći ću ti zašto ti ovo treba i što da zapamtiš.')}${box('why','Zašto ti ovo treba',L.hook)}${box('zap','Zapamti',L.zap)}
    <p class="mast">Riješeno iz prve: ${done} od ${n}</p>
    <div class="row"><button class="btn" data-a="play">Igraj</button><button class="btn pur" data-a="cards">${L.w==='geo'?'Kartice za usmeni':'Kartice'}</button></div>
    <div class="row"><button class="btn sec" data-a="close">Natrag na kartu</button></div></div>`;
+  guideSay('g-'+L.id);
 }
 
 /* ---------- PRIČA ---------- */
@@ -1076,7 +1083,13 @@ const SIL='data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAg
 function unlockAudio(){if(AUOK)return;AUOK=true;try{AU=AU||new Audio();AU.src=SIL;const p=AU.play();if(p&&p.catch)p.then(()=>{if(AU.src===SIL)AU.pause()}).catch(()=>{AUOK=false})}catch(e){AUOK=false}}
 document.addEventListener('pointerdown',unlockAudio,true);document.addEventListener('keydown',unlockAudio,true);
 function hasVoice(){return !!STY&&!!STY.audio}
-function stopTalk(){if(AU){AU.pause();AU.onended=null}if(SR)SR.talk=false}
+function stopTalk(){if(AU){AU.pause();AU.onended=null}if(SR)SR.talk=false;if(GK){GK='';guideUI()}}
+let GK='';
+const GUIDE=k=>hasVoice()&&['g-p4','g-p2','g-p3','g-p1','g-p7','g-p6','g-p5','g-pb1','g-pb2','g-pb3','g-p8'].includes(k)||(hasVoice()&&k.startsWith('t-'));
+function guideSay(k,force){if(!GUIDE(k))return;if(!force&&S.voice===false)return;stopTalk();GK=k;guideUI();
+  auUrl(k).then(u=>{if(GK!==k)return;AU=AU||new Audio();AU.src=u;AU.onended=()=>{if(GK===k){GK='';guideUI()}};return AU.play()}).catch(()=>{if(GK===k){GK='';guideUI()}})}
+function guideUI(){document.querySelectorAll('.gbtn').forEach(b=>{const on=b.dataset.gk===GK;b.classList.toggle('on',on);b.textContent=on?'⏸ Zaustavi':'▶ Poslušaj Držihu'});document.querySelectorAll('.gbc').forEach(e=>e.classList.toggle('talking',!!GK&&e.dataset.gk===GK))}
+function guideBar(k,txt){if(!GUIDE(k))return '';return `<div class="guide"><span class="gbc" data-gk="${k}">${charSvg('drziha','laugh')}</span><div><b>Opat Držiha</b><small>${txt}</small><button class="gbtn" data-a="gsay" data-gk="${k}">▶ Poslušaj Držihu</button></div></div>`}
 function talk(){const k=auKey();if(!k||!hasVoice())return;stopTalk();SR.talk=true;AUK=k;renderStory();
   auUrl(k).then(u=>{if(!SR||AUK!==k||!SR.talk)return;AU=AU||new Audio();AU.src=u;AU.onended=()=>{if(SR&&AUK===k){SR.talk=false;renderStory()}};return AU.play()}).catch(()=>{if(SR&&AUK===k){SR.talk=false;renderStory()}});
   const P=storyPages(SR.c);if(SR.p+1<P.length&&P[SR.p+1].k!=='q')auUrl(SR.c+'-'+(SR.p+1)).catch(()=>{})}
@@ -1113,8 +1126,9 @@ function showTip(){
   const k=TQ[0],e=document.createElement('div');e.className='tipc'+(R?' bot':'');e.setAttribute('role','status');
   e.innerHTML=`<span class="ti">${STY?charSvg('drziha','laugh'):'💡'}</span><div><p>${TIPS[k]}</p><button class="btn sm" data-a="tipok">U redu ✓</button></div>`;
   document.body.appendChild(e);sfx('tap');
+  if(!GK&&!(SR&&SR.talk)&&!(AU&&!AU.paused))guideSay('t-'+k);
 }
-function tipOk(){const e=document.querySelector('.tipc');const k=TQ.shift();if(k){S.tips=S.tips||{};S.tips[k]=1;save()}if(e)e.remove();if(TQ.length)TT=setTimeout(showTip,350)}
+function tipOk(){const e=document.querySelector('.tipc');const k=TQ.shift();if(k&&GK==='t-'+k)stopTalk();if(k){S.tips=S.tips||{};S.tips[k]=1;save()}if(e)e.remove();if(TQ.length)TT=setTimeout(showTip,350)}
 function clearTips(){TQ=[];const e=document.querySelector('.tipc');if(e)e.remove()}
 
 /* ---------- LJESTVICA ---------- */
@@ -1191,7 +1205,7 @@ function pickItems(list,n){const a=shuf(list.filter(i=>!S.ok[i.id])),b=shuf(list
 function diff(it){let s=Array.isArray(it.d)?2:1;if(it.a.length>70)s++;if(/Dopuni|Točno\?|tri |posljedic|značio|emljovid|Darovnica:|Arhiđakon:|Porfirogenet:|ploča:|Pismo pape:/.test(it.q))s++;return s}
 const byDiff=a=>a.sort((x,y)=>diff(x)-diff(y));
 function mcStep(it){return {k:'mc',it,opts:optionsFor(it)}}
-function startRun(mode,L){
+function startRun(mode,L){stopTalk();
   const steps=[];const w=ONLY;let battle=null,pool=null;
   if(mode==='cards'){shuf(L.items).forEach(it=>steps.push({k:'card',it}))}
   else if(mode==='miss'){pickItems(worldItems(w).filter(i=>S.miss[i.id]),15).forEach(it=>steps.push(mcStep(it)))}
@@ -1366,6 +1380,7 @@ document.addEventListener('click',e=>{
   else if(a==='opt')answerMC(+b.dataset.j);
   else if(a==='jk')useJoker(b.dataset.k);
   else if(a==='tipok'){tipOk()}
+  else if(a==='gsay'){const k=b.dataset.gk;if(GK===k){stopTalk();S.voice=false;save()}else{S.voice=true;save();guideSay(k,true)}}
   else if(a==='stq'){ansStQ(+b.dataset.i,+b.dataset.j)}
   else if(a==='plocaplay'){playPloca()}
   else if(a==='puzzle'){sfx('tap');renderPuzzle()}
