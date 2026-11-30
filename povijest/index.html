@@ -1187,15 +1187,15 @@ function boardRows(tab){
   let r=tab==='all'?(()=>{const m={};mine.concat(oth).forEach(x=>{const k=x.name.trim().toLowerCase();if(!m[k])m[k]={name:x.name,xp:0,st:0,lt:0,av:null,id:null};m[k].xp+=x.xp;m[k].st+=x.st;m[k].lt+=x.lt;if(x.av)m[k].av=x.av});mine.forEach(x=>{const k=x.name.trim().toLowerCase();m[k].id=x.id;if(x.av)m[k].av=x.av});return Object.values(m)})():tab===ONLY?mine:oth;
   return r.sort((a,b)=>b.xp-a.xp||b.st-a.st||a.name.localeCompare(b.name,'hr'))}
 function myRank(){const r=boardRows(ONLY);const i=r.findIndex(x=>x.id===DB.cur);return{pos:i+1,n:r.length,lead:r[0]}}
-let BTAB=null;
+let BTAB=null;const SOLO=true; // geografija privremeno skrivena
 function renderBoard(tab){
-  BTAB=tab||BTAB||ONLY;const ov=document.getElementById('ov');ov.className='ov dim';
+  BTAB=SOLO?ONLY:(tab||BTAB||ONLY);const ov=document.getElementById('ov');ov.className='ov dim';
   const other=ONLY==='pov'?'geo':'pov',rows=boardRows(BTAB),md=['🥇','🥈','🥉'];
   const tb=(k,t,dis)=>`<button class="btab${BTAB===k?' on':''}" data-a="btab" data-t="${k}"${dis?' disabled':''}>${t}</button>`;
   const icon=x=>{const a=x.av?AV.find(v=>v.id===x.av):null;return a?`<i class="av">${avSvg(a)}</i>`:`<i style="background:${COLORS[Math.abs([...x.name].reduce((s,c)=>s+c.charCodeAt(0),0))%COLORS.length]}">${esc((x.name||'?')[0].toUpperCase())}</i>`};
   ov.innerHTML=`<div class="sheet board" role="dialog" aria-modal="true">
    <div class="bh"><h2>🏆 Obiteljska ljestvica</h2><button class="ib" data-a="close" aria-label="Zatvori">${IC.x}</button></div>
-   <div class="btabs">${tb(ONLY,WN[ONLY])}${tb(other,WN[other],!OTHER)}${tb('all','Ukupno',!OTHER)}</div>
+   ${SOLO?'':`<div class="btabs">${tb(ONLY,WN[ONLY])}${tb(other,WN[other],!OTHER)}${tb('all','Ukupno',!OTHER)}</div>`}
    <div class="brows">${rows.map((x,i)=>`<div class="brow${x.id&&x.id===DB.cur?' mine':''}${i<3&&x.xp?' top':''}"><span class="rk">${x.xp&&i<3?md[i]:i+1}</span>${icon(x)}<span class="nm"><b>${esc(x.name)}</b><small>★ ${x.st} · ${x.lt}/8 komada</small></span><span class="pts">${x.xp}<small>bodova</small></span></div>`).join('')||'<p class="sub">Još nema igrača.</p>'}</div>
    <p class="sub" style="margin:12px 0 0">Bodovi: za svaki točan odgovor (najviše kad je iz prve – 10), za pobjedu nad bosom (podbos 40, završni 80) za prvo čitanje poglavlja priče (15) i za pitanja iz priče (do 25 po pitanju + 🏅 pečat 20).</p>
    <div class="row"><button class="btn" data-a="close">Natrag na kartu</button></div></div>`;
