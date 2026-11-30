@@ -189,10 +189,10 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 
 .spc h1{font:800 clamp(34px,8vw,46px)/1.05 'Baloo 2',sans-serif;margin:8px 0 4px;letter-spacing:-.02em}
 .p1{display:inline-block;background:linear-gradient(90deg,#ff5d73,#7a5cff);color:#fff;border-radius:99px;padding:6px 16px;font:800 16px/1 'Baloo 2',sans-serif;letter-spacing:.06em;margin:4px 0 14px}
 .hi{font:800 26px/1.2 'Baloo 2',sans-serif;margin-bottom:16px}
-#nf{display:grid;gap:12px}
-#nf label{font:800 18px/1.2 'Baloo 2',sans-serif}
-#nf input{font:700 20px/1.2 Nunito,sans-serif;padding:14px 16px;border-radius:16px;border:3px solid #d6d0ea;text-align:center;min-height:56px}
-#nf input:focus{outline:none;border-color:#7a5cff}
+#nf,#cf{display:grid;gap:12px}
+#nf label,#cf label{font:800 18px/1.2 'Baloo 2',sans-serif}
+#nf input,#cf input{font:700 20px/1.2 Nunito,sans-serif;padding:14px 16px;border-radius:16px;border:3px solid #d6d0ea;text-align:center;min-height:56px}
+#nf input:focus,#cf input:focus{outline:none;border-color:#7a5cff}
 .btn.big{width:100%;font-size:26px;min-height:64px;letter-spacing:.04em}
 .plist{display:grid;gap:10px;text-align:left}
 .pbtn{display:flex;align-items:center;gap:12px;width:100%;padding:10px 14px;border-radius:18px;background:#f6f3ff;border:3px solid transparent;box-shadow:0 4px 0 #d6d0ea;min-height:64px}
@@ -201,6 +201,10 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 
 .pbtn span{text-align:left;flex:1}
 .pbtn b{display:block;font:800 20px/1.1 'Baloo 2',sans-serif}
 .pbtn small{font-weight:700;color:var(--mut)}
+.fcode{font:800 30px/1 'Baloo 2',sans-serif;letter-spacing:.08em;background:#fff6d6;border:3px dashed #ffb703;border-radius:18px;padding:14px 10px;margin:4px 0 12px;user-select:all}
+.sinfo{font:600 15px/1.4 Nunito,sans-serif;margin:0 0 12px;color:#3d3556}
+#cf input{text-transform:uppercase}
+.lnk.cl{color:#2a9be6}
 .lnk{display:block;margin:14px auto 0;font:800 15px/1 'Baloo 2',sans-serif;color:#7a5cff;text-decoration:underline;min-height:44px}
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 @keyframes pop{0%{transform:scale(.2);opacity:0}70%{transform:scale(1.12);opacity:1}100%{transform:scale(1)}}
@@ -556,7 +560,75 @@ if(DB.cur&&!DB.players[DB.cur])DB.cur=null;
 let S=DB.cur?DB.players[DB.cur]:blank();
 
 S.world=ONLY;
-function save(){try{if(DB.cur){DB.players[DB.cur]=S;localStorage.setItem(KEY,JSON.stringify(DB))}}catch(e){}}
+function save(){try{if(DB.cur){S.t=Date.now();DB.players[DB.cur]=S;localStorage.setItem(KEY,JSON.stringify(DB));if(fam){dirty[DB.cur]=1;dirty._o=1;pushSoon()}}}catch(e){}}
+/* ---- Oblak: sinkronizacija preko Firebasea ---- */
+const FBC={apiKey:"AIzaSyBz7B7e0RScUkrhwSPMvi3NowpdvsLM5XY",authDomain:"verin-atlas.firebaseapp.com",projectId:"verin-atlas",storageBucket:"verin-atlas.firebasestorage.app",messagingSenderId:"776359473099",appId:"1:776359473099:web:4e82665a996c673b0b904e"};
+const FAM='verinObitelj';
+let fam='';try{fam=localStorage.getItem(FAM)||''}catch(e){}
+let fref=null,fsub=null,syncSt=fam?'spajam':'off',dirty={},pushT=null,firstSnap=true;
+function stab(o){if(Array.isArray(o))return '['+o.map(stab).join(',')+']';if(o&&typeof o==='object')return '{'+Object.keys(o).sort().map(k=>JSON.stringify(k)+':'+stab(o[k])).join(',')+'}';return JSON.stringify(o)}
+function loadJs(u){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+function mergeP(loc,rem){
+  const nw=(loc.t||0)>=(rem.t||0)?loc:rem;const o=JSON.parse(JSON.stringify(nw));
+  o.stars={};[rem.stars||{},loc.stars||{}].forEach(s=>Object.keys(s).forEach(k=>{o.stars[k]=Math.max(o.stars[k]||0,s[k]||0)}));
+  o.letters=Object.assign({},rem.letters||{},loc.letters||{});
+  o.xp=Math.max(loc.xp||0,rem.xp||0);o.sound=loc.sound!==false;o.world=ONLY;
+  return o;
+}
+function pclean(P){const o=Object.assign({},P);delete o.sound;return o}
+function onRemote(r){
+  const rp=(r&&r.players)||{},ro=(r&&r.order)||[];let chg=false;
+  if(firstSnap){ // isto ime na dva uređaja = isti igrač
+    Object.keys(DB.players).forEach(lid=>{if(rp[lid])return;const nm=(DB.players[lid].name||'').trim().toLowerCase();
+      const rid=Object.keys(rp).find(x=>!DB.players[x]&&(rp[x].name||'').trim().toLowerCase()===nm);
+      if(rid){DB.players[rid]=DB.players[lid];delete DB.players[lid];DB.order=DB.order.map(x=>x===lid?rid:x);if(DB.cur===lid)DB.cur=rid;chg=true}});
+    firstSnap=false;
+  }
+  Object.keys(rp).forEach(id=>{const R=rp[id];if(!R||typeof R!=='object')return;
+    if(!DB.players[id]){DB.players[id]=Object.assign(blank(),R,{sound:true,world:ONLY});chg=true;return}
+    const m=mergeP(DB.players[id],R);
+    if(stab(pclean(m))!==stab(pclean(DB.players[id]))){DB.players[id]=m;chg=true}
+    if(stab(pclean(m))!==stab(pclean(R)))dirty[id]=1;
+  });
+  Object.keys(DB.players).forEach(id=>{if(!rp[id])dirty[id]=1});
+  ro.forEach(id=>{if(DB.players[id]&&!DB.order.includes(id)){DB.order.push(id);chg=true}});
+  if(DB.order.some(id=>!ro.includes(id)))dirty._o=1;
+  if(chg){if(DB.cur&&DB.players[DB.cur]){S=DB.players[DB.cur];S.world=ONLY}try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}refreshAfterSync()}
+  if(Object.keys(dirty).length)pushSoon(300);
+}
+function refreshAfterSync(){
+  const sp=document.getElementById('sp');
+  if(sp.classList.contains('sp')){if(sp.dataset.m==='pick'||sp.dataset.m==='sync')showSplash(sp.dataset.m)}
+  else if(!document.getElementById('ov').innerHTML)renderHome();
+}
+function pushSoon(ms){clearTimeout(pushT);pushT=setTimeout(push,ms==null?1200:ms)}
+function push(){
+  if(!fref||!Object.keys(dirty).length)return;
+  const u={};Object.keys(dirty).forEach(id=>{if(id!=='_o'&&DB.players[id])u[ONLY+'.players.'+id]=pclean(DB.players[id])});
+  u[ONLY+'.order']=firebase.firestore.FieldValue.arrayUnion(...DB.order);u.ts=firebase.firestore.FieldValue.serverTimestamp();
+  dirty={};
+  fref.update(u).catch(e=>{if(e&&e.code==='not-found')fref.set({ts:Date.now()},{merge:true}).then(()=>{Object.keys(DB.players).forEach(id=>dirty[id]=1);dirty._o=1;pushSoon(100)});else{syncSt='greska';syncUI()}});
+}
+function syncUI(){const sp=document.getElementById('sp');if(sp.classList.contains('sp')&&sp.dataset.m==='sync')showSplash('sync')}
+async function cloudStart(){
+  if(!fam)return;syncSt='spajam';syncUI();
+  try{
+    if(!window.firebase||!firebase.firestore){const b='https://www.gstatic.com/firebasejs/10.14.1/';await loadJs(b+'firebase-app-compat.js');await loadJs(b+'firebase-auth-compat.js');await loadJs(b+'firebase-firestore-compat.js')}
+    if(!firebase.apps.length)firebase.initializeApp(FBC);
+    await firebase.auth().signInAnonymously();
+    if(fsub)fsub();
+    fref=firebase.firestore().collection('obitelji').doc(fam);firstSnap=true;
+    fsub=fref.onSnapshot(sn=>{syncSt='ok';const d=sn.exists?sn.data():null;
+      if(!d){Object.keys(DB.players).forEach(id=>dirty[id]=1);dirty._o=1;fref.set({ts:Date.now()},{merge:true}).then(()=>pushSoon(100)).catch(()=>{syncSt='greska';syncUI()})}
+      else onRemote(d[ONLY]);syncUI()},
+      e=>{syncSt='greska';syncUI()});
+  }catch(e){syncSt='offline';syncUI()}
+}
+function cloudStop(){if(fsub)fsub();fsub=null;fref=null;fam='';syncSt='off';try{localStorage.removeItem(FAM)}catch(e){}}
+function mkCode(){const a='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let s='';const r=new Uint32Array(6);crypto.getRandomValues(r);r.forEach(x=>s+=a[x%a.length]);return 'VERA-'+s}
+function setFam(c){fam=c;try{localStorage.setItem(FAM,c)}catch(e){}cloudStart()}
+window.addEventListener('online',()=>{if(fam&&syncSt!=='ok')cloudStart()});
+
 
 /* ---------- ZVUK ---------- */
 let AC=null;
@@ -894,6 +966,9 @@ document.addEventListener('click',e=>{
   else if(a==='name')showSplash('pick');
   else if(a==='newp')showSplash('new');
   else if(a==='editp')showSplash('edit');
+  else if(a==='sync'){sfx('tap');showSplash('sync')}
+  else if(a==='mkcode'){sfx('win');setFam(mkCode());showSplash('sync')}
+  else if(a==='unsync'){cloudStop();showSplash('pick')}
   else if(a==='pick'){DB.cur=b.dataset.p;S=DB.players[DB.cur];S.world=ONLY;save();hideSplash();const ov=document.getElementById('ov');ov.className='';ov.innerHTML='';R=null;renderHome();sfx('win')}
   else if(a==='start'){hideSplash();sfx('tap')}
   else if(a==='close'||a==='home'||a==='quit')closeOv();
@@ -918,24 +993,29 @@ if('serviceWorker' in navigator)window.addEventListener('load',()=>{navigator.se
 function pStars(P){return Object.keys(P.stars||{}).filter(k=>BYID[k]).reduce((a,k)=>a+P.stars[k],0)}
 function showSplash(mode){
   const sp=document.getElementById('sp');sp.className='sp';
-  if(mode==='pick'&&!DB.order.length)mode='new';
+  if(mode==='pick'&&!DB.order.length&&!fam)mode='new';sp.dataset.m=mode;
   let body='';
   if(mode==='pick'){
     body=`<p class="hi" style="margin-bottom:12px">Tko igra?</p><div class="plist">${DB.order.map((id,k)=>{const P=DB.players[id];return `<button class="pbtn${id===DB.cur?' on':''}" data-a="pick" data-p="${id}"><i style="background:${COLORS[k%COLORS.length]}">${esc((P.name||'?')[0].toUpperCase())}</i><span><b>${esc(P.name)}</b><small>Igrač ${k+1} · ★ ${pStars(P)} · ${P.xp||0} XP</small></span></button>`}).join('')}</div>
-    <button class="btn pur big" data-a="newp" style="margin-top:14px;font-size:20px">+ Novi igrač</button>${DB.cur?'<button class="lnk" data-a="editp">Promijeni ime igrača '+esc(NM())+'</button>':''}`;
+    <button class="btn pur big" data-a="newp" style="margin-top:14px;font-size:20px">+ Novi igrač</button>${DB.cur?'<button class="lnk" data-a="editp">Promijeni ime igrača '+esc(NM())+'</button>':''}<button class="lnk cl" data-a="sync">${fam?'☁️ Sinkronizacija: '+({ok:'uključena',spajam:'spajam se…',offline:'bez interneta',greska:'greška'}[syncSt]||''):'☁️ Igraj na više uređaja'}</button>`;
+  }else if(mode==='sync'){
+    const st={ok:'✅ Spojeno – napredak se sprema u oblak.',spajam:'⏳ Spajam se…',offline:'📴 Nema interneta. Napredak se čuva na uređaju i šalje kad se spojiš.',greska:'⚠️ Spajanje nije uspjelo. Provjeri kod i internet.'}[syncSt]||'';
+    body=fam?`<p class="p1">Obiteljski kod</p><div class="fcode">${esc(fam)}</div><p class="sinfo">${st}</p><p class="sinfo">Na drugom uređaju (tablet, mobitel, Nonino računalo) otvori igru, dodirni <b>☁️ Igraj na više uređaja</b> i upiši ovaj kod.</p><button class="btn big" data-a="name">GOTOVO</button><button class="lnk" data-a="unsync">Odspoji ovaj uređaj</button>`
+    :`<p class="p1">Igraj na više uređaja</p><p class="sinfo">Napredak svih igrača bit će isti na svakom uređaju koji ima isti obiteljski kod.</p><form id="cf"><label for="fkod">Već imaš kod? Upiši ga:</label><input id="fkod" maxlength="20" autocomplete="off" autocapitalize="characters" placeholder="VERA-XXXXXX"><button class="btn big" type="submit">SPOJI</button></form><button class="btn pur" data-a="mkcode" style="margin-top:10px">Prvi put? Napravi novi kod</button><button class="lnk" data-a="name">Natrag</button>`;
   }else{
     const edit=mode==='edit';
-    body=`<p class="p1">${edit?'Igrač '+PNUM():'Igrač '+(DB.order.length+1)}</p><form id="nf" data-m="${mode}"><label for="pname">${edit?'Novo ime':'Kako se zoveš?'}</label><input id="pname" maxlength="16" autocomplete="off" placeholder="Upiši ime" value="${edit?esc(S.name):''}"><button class="btn big" type="submit">${edit?'SPREMI':'IGRAJ'}</button></form>${DB.order.length?'<button class="lnk" data-a="name">Natrag na igrače</button>':''}`;
+    body=`<p class="p1">${edit?'Igrač '+PNUM():'Igrač '+(DB.order.length+1)}</p><form id="nf" data-m="${mode}"><label for="pname">${edit?'Novo ime':'Kako se zoveš?'}</label><input id="pname" maxlength="16" autocomplete="off" placeholder="Upiši ime" value="${edit?esc(S.name):''}"><button class="btn big" type="submit">${edit?'SPREMI':'IGRAJ'}</button></form>${DB.order.length?'<button class="lnk" data-a="name">Natrag na igrače</button>':'<button class="lnk cl" data-a="sync">☁️ Već igraš na drugom uređaju? Spoji se</button>'}`;
   }
   sp.innerHTML=`<div class="spc"><div class="slogo">${shield()}</div><h1>Verina povijest</h1>${body}</div>`;
-  if(mode!=='pick')setTimeout(()=>{const i=document.getElementById('pname');if(i)i.focus()},50);
+  if(mode==='new'||mode==='edit')setTimeout(()=>{const i=document.getElementById('pname');if(i)i.focus()},50);
 }
 function hideSplash(){const sp=document.getElementById('sp');sp.className='';sp.innerHTML=''}
+document.addEventListener('submit',e=>{if(e.target.id!=='cf')return;e.preventDefault();const i=document.getElementById('fkod');const v=i.value.toUpperCase().replace(/[^A-Z0-9-]/g,'');if(!/^[A-Z0-9-]{8,20}$/.test(v)){i.classList.remove('shk');void i.offsetWidth;i.classList.add('shk');return}sfx('win');setFam(v);showSplash('sync')});
 document.addEventListener('submit',e=>{if(e.target.id!=='nf')return;e.preventDefault();const i=document.getElementById('pname');const v=i.value.trim().slice(0,16);if(!v){i.classList.remove('shk');void i.offsetWidth;i.classList.add('shk');return}
   if(e.target.dataset.m==='edit'){S.name=v;save()}
   else{const id='p'+Date.now();DB.players[id]=Object.assign(blank(),{name:v});DB.order.push(id);DB.cur=id;S=DB.players[id];save()}
   hideSplash();const ov=document.getElementById('ov');ov.className='';ov.innerHTML='';R=null;renderHome();sfx('win')});
-decoLayer();renderHome();showSplash('pick');
+decoLayer();renderHome();showSplash('pick');cloudStart();
 }
 </script>
 </body>
