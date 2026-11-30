@@ -1,7 +1,7 @@
 {
  "name": "Verine učilice",
  "short_name": "Učilice",
- "description": "Kviz-igre za učenje: Verina povijest i Verina geografija.",
+ "description": "Kviz-igra za učenje povijesti.",
  "lang": "hr",
  "start_url": "./",
  "scope": "./",
