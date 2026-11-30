@@ -179,6 +179,11 @@ i.av svg{position:absolute;inset:0;width:100%!important;height:100%!important}
 .gbc.talking svg{animation:talkb .5s ease-in-out infinite}
 .guide b{display:block;font:800 17px/1.1 'Baloo 2',sans-serif}.guide small{display:block;font:600 14px/1.3 Nunito,sans-serif;color:var(--mut);margin:2px 0 6px}
 .cardhint{margin:10px 0 0;font:600 15px/1.4 Nunito,sans-serif;color:var(--mut)}
+.pbtn .pxp{flex:none;text-align:right;display:grid;justify-items:end}.pbtn .pxp .md{font-size:24px;line-height:1}.pbtn .pxp b{font:800 20px/1 'Baloo 2',sans-serif;color:#7a5cff}.pbtn .pxp small{font:700 11px/1.2 Nunito,sans-serif;color:var(--mut)}
+.plist .pbtn.gold{background:linear-gradient(135deg,#fff3c4,#ffd36b);border-color:#e8a90c;box-shadow:0 4px 0 #c98a00}
+.plist .pbtn.silver{background:linear-gradient(135deg,#f4f6fa,#d9dee8);box-shadow:0 4px 0 #a9b0bf}
+.plist .pbtn.bronze{background:linear-gradient(135deg,#fbe9dc,#e9b48c);box-shadow:0 4px 0 #b97a4a}
+.plist .pbtn.gold.on,.plist .pbtn.silver.on,.plist .pbtn.bronze.on{border-color:#7a5cff}
 .gbtn{min-height:42px;padding:6px 14px;border-radius:99px;background:#2b2b33;color:#fff;font:800 15px/1 'Baloo 2',sans-serif;box-shadow:0 3px 0 rgba(0,0,0,.25)}.gbtn.on{background:#b8862b}
 .tipc{position:fixed;left:50%;top:14px;transform:translateX(-50%);width:min(94vw,560px);z-index:60;display:grid;grid-template-columns:58px minmax(0,1fr);gap:12px;align-items:start;background:#fffaf0;border:3px solid #e0b96a;border-radius:22px;padding:12px 14px;box-shadow:0 10px 0 rgba(0,0,0,.18),0 0 0 100vmax rgba(20,16,30,.12);animation:tpop .35s both}
 .tipc.bot{top:auto;bottom:14px}
@@ -1424,7 +1429,7 @@ function showSplash(mode){
   if(mode==='pick'&&!DB.order.length&&!fam)mode='new';sp.dataset.m=mode;
   let body='';
   if(mode==='pick'){
-    body=`<p class="hi" style="margin-bottom:12px">Tko igra?</p><div class="plist">${DB.order.map((id,k)=>{const P=DB.players[id];return `<button class="pbtn${id===DB.cur?' on':''}" data-a="pick" data-p="${id}">${pIcon(P,k)}<span><b>${esc(P.name)}</b><small>${avOf(P)?esc(avOf(P).name)+' · ':''}Igrač ${k+1} · ★ ${pStars(P)} · ${P.xp||0} XP</small></span></button>`}).join('')}</div>
+    body=`<p class="hi" style="margin-bottom:12px">Tko igra?</p><div class="plist">${DB.order.map((id,k)=>[id,k]).sort((x,y)=>(DB.players[y[0]].xp||0)-(DB.players[x[0]].xp||0)||x[1]-y[1]).map(([id,k],r)=>{const P=DB.players[id],xp=P.xp||0,md=xp?['gold','silver','bronze'][r]||'':'';return `<button class="pbtn${id===DB.cur?' on':''}${md?' '+md:''}" data-a="pick" data-p="${id}">${pIcon(P,k)}<span><b>${esc(P.name)}</b><small>${avOf(P)?esc(avOf(P).name)+' · ':''}★ ${pStars(P)}</small></span><span class="pxp">${md?`<span class="md">${{gold:'🥇',silver:'🥈',bronze:'🥉'}[md]}</span>`:''}<b>${xp}</b><small>bodova</small></span></button>`}).join('')}</div>
     <button class="btn pur big" data-a="newp" style="margin-top:14px;font-size:20px">+ Novi igrač</button>${DB.cur&&AV.length?'<button class="lnk" data-a="avp">👑 '+(avOf(S)?'Promijeni vladara':'Odaberi vladara')+' za igrača '+esc(NM())+'</button>':''}${DB.cur?'<button class="lnk" data-a="editp">Promijeni ime igrača '+esc(NM())+'</button>':''}<button class="lnk" data-a="board">🏆 Obiteljska ljestvica</button><button class="lnk" data-a="help">❓ Kako se igra</button><button class="lnk" data-a="exit">⏏ Izlaz na Verine učilice</button>`;
   }else if(mode==='start'){
     body=`<div class="stbig">${charSvg('drziha','laugh')}</div><p class="hi" style="margin:6px 0 4px">Dobro došli!</p><p class="sinfo">Prije igre opat Držiha će vam ispričati kako je sve počelo – priču o Hrvatskoj u ranom srednjem vijeku.</p><button class="btn big" data-a="startstory">▶ Započni priču</button><button class="lnk" data-a="skipstory">Preskoči priču</button>`;
