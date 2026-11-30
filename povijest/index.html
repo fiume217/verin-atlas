@@ -248,8 +248,8 @@ const G=a=>String.fromCodePoint(...a);
 const GL={H:0x2C18,R:0x2C13,V:0x2C02,A:0x2C00,T:0x2C15,S:0x2C14,K:0x2C0D,Z:0x2C08,O:0x2C11,N:0x2C10,I:0x2C0B,M:0x2C0F,E:0x2C05};
 const gl=w=>[...w].map(c=>G([GL[c]]));
 const WORLDS={
-  geo:{name:'Geografija',tab:'usmeni u utorak',exam:'Usmeni · uto 1. 12. u 12:00',date:new Date(2026,11,1),word:'HRVATSKA'},
-  pov:{name:'Povijest',tab:'ispit u srijedu',exam:'Pisani ispit · sri 2. 12.',date:new Date(2026,11,2),word:'ZVONIMIR'}
+  geo:{name:'Geografija',tab:'usmeni u utorak',exam:'',date:new Date(2026,11,1),word:'HRVATSKA'},
+  pov:{name:'Povijest',tab:'ispit u srijedu',exam:'',date:new Date(2026,11,2),word:'ZVONIMIR'}
 };
 const ONLY='pov';
 
@@ -799,7 +799,7 @@ function renderHome(){
   document.getElementById('app').innerHTML=`
   <div class="top"><div class="logo">${shield()}Verina povijest</div>
    ${inst?'<button class="inst" data-a="install">Instaliraj</button>':''}<button class="ib" data-a="sound" aria-label="Zvuk">${S.sound?IC.son:IC.soff}</button></div>
-  <div class="scene">${SCN}<div class="hud"><button class="plr" data-a="name"><i>${esc(NM()[0].toUpperCase())}</i>${esc(NM())}</button><button class="ib hlp" data-a="help" aria-label="Pomoć">?</button><span>★ ${totalStars()}</span><span>XP ${S.xp} <i class="xpb"><b style="width:${xpIn/2.5}%"></b></i></span></div><div class="exam"><span class="${n<=1&&n>=0?'hot':''}">${W.exam} · ${dayLabel(n)}</span></div></div>
+  <div class="scene">${SCN}<div class="hud"><button class="plr" data-a="name"><i>${esc(NM()[0].toUpperCase())}</i>${esc(NM())}</button><button class="ib hlp" data-a="help" aria-label="Pomoć">?</button><span>★ ${totalStars()}</span><span>XP ${S.xp} <i class="xpb"><b style="width:${xpIn/2.5}%"></b></i></span></div>${W.exam?`<div class="exam"><span class="${n<=1&&n>=0?'hot':''}">${W.exam} · ${dayLabel(n)}</span></div>`:''}</div>
   <div class="panel"><div class="wordh"><span>Skupi slova: ${W.word}</span><small>2 zvjezdice = novo slovo</small></div><div class="word">${slots}</div></div>
   ${missN?`<div class="miss"><button class="btn red" data-a="miss">Ponovi greške (${missN})</button></div>`:''}
   <div class="path" style="height:${H+40}px"><svg viewBox="0 0 100 ${H+40}" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" fill="none" stroke="rgba(0,0,0,.12)" stroke-width="16" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="${d}" fill="none" stroke="var(--pathc)" stroke-width="7" stroke-dasharray="3 15" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>${st}</div>
