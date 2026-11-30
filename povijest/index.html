@@ -121,6 +121,7 @@ i.av svg{position:absolute;inset:0;width:100%!important;height:100%!important}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 .phav{width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#fff6d6,#ffd36b);overflow:hidden;flex:none;box-shadow:0 3px 0 rgba(0,0,0,.18)}
 .stbig{width:150px;height:150px;margin:0 auto;border-radius:50%;background:radial-gradient(circle at 50% 40%,#fff6d6,#ffd36b);overflow:hidden;box-shadow:0 6px 0 rgba(0,0,0,.12)}.stbig svg{width:100%;height:100%;display:block}
+.exitb{min-height:46px;padding:8px 14px;border-radius:16px;background:#fff;color:var(--ink);font:800 16px/1 'Baloo 2',sans-serif;box-shadow:0 4px 0 rgba(0,0,0,.18);white-space:nowrap}
 .tipc{position:fixed;left:50%;top:14px;transform:translateX(-50%);width:min(94vw,560px);z-index:60;display:grid;grid-template-columns:58px minmax(0,1fr);gap:12px;align-items:start;background:#fffaf0;border:3px solid #e0b96a;border-radius:22px;padding:12px 14px;box-shadow:0 10px 0 rgba(0,0,0,.18),0 0 0 100vmax rgba(20,16,30,.12);animation:tpop .35s both}
 .tipc.bot{top:auto;bottom:14px}
 .tipc .ti{width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#fff6d6,#ffd36b);overflow:hidden;display:grid;place-items:center;font-size:30px}.tipc .ti svg{width:100%;height:100%;display:block}
@@ -876,7 +877,7 @@ function renderHome(){
   const xpIn=S.xp%250;
   document.getElementById('app').innerHTML=`
   <div class="top"><div class="logo">${shield()}Verina povijest</div>
-   ${inst?'<button class="inst" data-a="install">Instaliraj</button>':''}<button class="ib" data-a="sound" aria-label="Zvuk">${S.sound?IC.son:IC.soff}</button></div>
+   ${inst?'<button class="inst" data-a="install">Instaliraj</button>':''}<button class="ib" data-a="sound" aria-label="Zvuk">${S.sound?IC.son:IC.soff}</button><button class="exitb" data-a="exit" aria-label="Izlaz – natrag na Verine učilice">⏏ Izlaz</button></div>
   <div class="scene">${SCN}<div class="hud"><button class="plr" data-a="name">${avOf(S)?`<i class="av">${avSvg(avOf(S))}</i>`:`<i>${esc(NM()[0].toUpperCase())}</i>`}${esc(NM())}</button><button class="hlp2${S.tips&&S.tips.help?'':' pulse'}" data-a="help" aria-label="Pomoć – kako se igra">❓ Pomoć</button><span>★ ${totalStars()}</span><span>XP ${S.xp} <i class="xpb"><b style="width:${xpIn/2.5}%"></b></i></span></div>${W.exam?`<div class="exam"><span class="${n<=1&&n>=0?'hot':''}">${W.exam} · ${dayLabel(n)}</span></div>`:''}</div>
   ${STY?`<button class="storyb" data-a="story"><span class="bc">${charSvg('drziha','idle')}</span><span><b>📜 Priča o Hrvatskoj</b><small>${readN()?'Pročitano '+readN()+' od 6':'Opat Držiha ti priča kako je sve počelo'}</small></span><span class="go">›</span></button>`:''}
   <div class="panel"><div class="wordh"><span>Skupi slova: ${W.word}</span><small>2 zvjezdice = novo slovo</small></div><div class="word">${slots}</div></div>
@@ -1217,6 +1218,7 @@ document.addEventListener('click',e=>{
   else if(a==='opt')answerMC(+b.dataset.j);
   else if(a==='jk')useJoker(b.dataset.k);
   else if(a==='tipok'){tipOk()}
+  else if(a==='exit'){stopTalk();clearTips();save();location.href='../'}
   else if(a==='startstory'){hideSplash();openStory(0,0);SR.launch=true;renderStory()}
   else if(a==='skipstory'){setPrologSeen();showSplash('pick')}
   else if(a==='stlaunch'){launchDone()}
@@ -1252,7 +1254,7 @@ function showSplash(mode){
   let body='';
   if(mode==='pick'){
     body=`<p class="hi" style="margin-bottom:12px">Tko igra?</p><div class="plist">${DB.order.map((id,k)=>{const P=DB.players[id];return `<button class="pbtn${id===DB.cur?' on':''}" data-a="pick" data-p="${id}">${pIcon(P,k)}<span><b>${esc(P.name)}</b><small>${avOf(P)?esc(avOf(P).name)+' · ':''}Igrač ${k+1} · ★ ${pStars(P)} · ${P.xp||0} XP</small></span></button>`}).join('')}</div>
-    <button class="btn pur big" data-a="newp" style="margin-top:14px;font-size:20px">+ Novi igrač</button>${DB.cur&&AV.length?'<button class="lnk" data-a="avp">👑 '+(avOf(S)?'Promijeni vladara':'Odaberi vladara')+' za igrača '+esc(NM())+'</button>':''}${DB.cur?'<button class="lnk" data-a="editp">Promijeni ime igrača '+esc(NM())+'</button>':''}<button class="lnk" data-a="help">❓ Kako se igra</button>`;
+    <button class="btn pur big" data-a="newp" style="margin-top:14px;font-size:20px">+ Novi igrač</button>${DB.cur&&AV.length?'<button class="lnk" data-a="avp">👑 '+(avOf(S)?'Promijeni vladara':'Odaberi vladara')+' za igrača '+esc(NM())+'</button>':''}${DB.cur?'<button class="lnk" data-a="editp">Promijeni ime igrača '+esc(NM())+'</button>':''}<button class="lnk" data-a="help">❓ Kako se igra</button><button class="lnk" data-a="exit">⏏ Izlaz na Verine učilice</button>`;
   }else if(mode==='start'){
     body=`<div class="stbig">${charSvg('drziha','laugh')}</div><p class="hi" style="margin:6px 0 4px">Dobro došli!</p><p class="sinfo">Prije igre opat Držiha će vam ispričati kako je sve počelo – priču o Hrvatskoj u ranom srednjem vijeku.</p><button class="btn big" data-a="startstory">▶ Započni priču</button><button class="lnk" data-a="skipstory">Preskoči priču</button>`;
   }else if(mode==='av'){
