@@ -28,7 +28,7 @@ a.t b{font:800 clamp(30px,7vw,46px)/1 'Baloo 2',sans-serif}
 <h1>Verine učilice</h1>
 <div class="inst" id="inst"></div>
 <a class="t p" href="povijest/"><img src="povijest/icon-512.png" alt=""><b>Verina povijest</b></a>
-<a class="t g" href="geografija/"><img src="geografija/icon-512.png" alt=""><b>Verina geografija</b></a>
+<!-- geografija privremeno skrivena dok se ne sredi -->
 <script>
 (function(){
   const box=document.getElementById('inst'),ua=navigator.userAgent;
@@ -38,7 +38,7 @@ a.t b{font:800 clamp(30px,7vw,46px)/1 'Baloo 2',sans-serif}
   const inApp=/Viber|FBAN|FBAV|Instagram|WhatsApp|Line\//i.test(ua);
   let deferred=null;
   function show(html){box.innerHTML=html;box.classList.add('on')}
-  if(standalone)return;
+  if(standalone){location.replace('povijest/');return}
   if(inApp){show(ios?'<p>📲 Za instalaciju otvori ovu stranicu u <b>Safariju</b>: dodirni ⋯ ili ikonu kompasa dolje desno pa „Otvori u Safariju”.</p><small>Igrati možeš i ovdje, odmah.</small>':'<p>📲 Za instalaciju otvori ovu stranicu u <b>Chromeu</b>: dodirni ⋮ gore desno pa „Otvori u pregledniku”.</p><small>Igrati možeš i ovdje, odmah.</small>');return}
   if(ios){show('<p>📲 Stavi igru na početni zaslon:</p><ol><li>Dodirni <span class="sh">⬆︎</span> <b>Dijeli</b> (dolje ili gore u Safariju)</li><li>Odaberi <b>„Dodaj na početni zaslon”</b></li><li>Dodirni <b>Dodaj</b></li></ol>');return}
   window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;show('<p>📲 Instaliraj Verine učilice na mobitel – dobit ćeš ikonu kao prava igrica.</p><button class="ib" id="ib">📲 Instaliraj</button>');

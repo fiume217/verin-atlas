@@ -178,6 +178,8 @@ i.av svg{position:absolute;inset:0;width:100%!important;height:100%!important}
 .gbc{width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#fff6d6,#ffd36b);overflow:hidden;display:block}.gbc svg{width:100%;height:100%;display:block}
 .gbc.talking svg{animation:talkb .5s ease-in-out infinite}
 .guide b{display:block;font:800 17px/1.1 'Baloo 2',sans-serif}.guide small{display:block;font:600 14px/1.3 Nunito,sans-serif;color:var(--mut);margin:2px 0 6px}
+.ptop{display:flex;gap:10px;justify-content:center;margin:0 0 14px}.ptop button{flex:1;max-width:190px;display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:16px;background:#fff4d6;box-shadow:0 4px 0 rgba(0,0,0,.12);font:800 22px/1 Nunito,sans-serif;color:var(--ink)}.ptop b{font:800 17px/1.1 'Baloo 2',sans-serif}
+.pcard{display:flex;flex-direction:column}.pico{display:flex;gap:8px;justify-content:flex-end;margin:6px 4px 4px}.pico button{min-height:40px;padding:0 14px;border-radius:12px;background:#efeaff;font:800 15px/1 'Baloo 2',sans-serif;color:var(--ink);box-shadow:0 2px 0 rgba(0,0,0,.1)}
 .resn{margin:10px 0 0;text-align:center;font:700 15px/1.4 Nunito,sans-serif;color:var(--mut)}.resn .lnk{display:inline;margin-left:4px}
 .paus{position:absolute;bottom:-4px;right:-6px;width:26px;height:26px;border-radius:50%;background:#ffc21a;color:#3a2a00;display:grid;place-items:center;font:800 13px/1 Nunito;box-shadow:0 3px 0 #b8860b;z-index:2}
 .cans{width:100%;margin-top:10px;padding:12px 14px;border-radius:14px;border:3px solid #d6d0ea;font:600 18px/1.4 Nunito,sans-serif;resize:vertical;min-height:84px;background:#fff;color:var(--ink)}.cans:focus{outline:none;border-color:#7a5cff}
@@ -1033,7 +1035,7 @@ function renderHome(){
   const xpIn=S.xp%250;
   document.getElementById('app').innerHTML=`
   <div class="top"><div class="logo">${shield()}Verina geografija</div>
-   ${inst?'<button class="inst" data-a="install">Instaliraj</button>':''}<button class="ib" data-a="sound" aria-label="Zvuk">${S.sound?IC.son:IC.soff}</button><button class="exitb" data-a="exit" aria-label="Izlaz – natrag na Verine učilice">⏏ Izlaz</button></div>
+   ${inst?'<button class="inst" data-a="install">Instaliraj</button>':''}<button class="ib" data-a="sound" aria-label="Zvuk">${S.sound?IC.son:IC.soff}</button><button class="exitb" data-a="exit" aria-label="Izlaz – natrag na izbor igrača">⏏ Izlaz</button></div>
   <div class="scene">${SCN}<div class="hud"><button class="plr" data-a="name">${avOf(S)?`<i class="av">${avSvg(avOf(S))}</i>`:`<i>${esc(NM()[0].toUpperCase())}</i>`}${esc(NM())}</button><button class="hlp2${S.tips&&S.tips.help?'':' pulse'}" data-a="help" aria-label="Pomoć – kako se igra">❓ Pomoć</button><span>★ ${totalStars()}</span><span title="Bodovi">🏅 ${S.xp} <i class="xpb"><b style="width:${xpIn/2.5}%"></b></i></span></div>${W.exam?`<div class="exam"><span class="${n<=1&&n>=0?'hot':''}">${W.exam} · ${dayLabel(n)}</span></div>`:''}</div>
   <div class="duo">${DB.cur?(()=>{const m=myRank();return `<button class="duob" data-a="board"><span class="ic">🏆</span><span><b>${m.pos===1?'Vodiš!':m.pos+'. od '+m.n}</b><small>${m.pos===1?'Obiteljska ljestvica':'vodi '+esc(m.lead?m.lead.name:'')}</small></span></button>`})():''}${(()=>{const got=pzGot(S),k=got.filter(Boolean).length;return `<button class="duob pzb" data-a="puzzle"><span class="pzt">${puzzleSvg(ONLY,got,{id:'thumb',whole:k===got.length})}</span><span><b>${k} / ${got.length}</b><small>${ONLY==='pov'?'ploča':'razglednica'}</small></span></button>`})()}</div>
   ${missN?`<div class="miss"><button class="btn red sm" data-a="miss">Ponovi greške (${missN})</button></div>`:''}
@@ -1076,7 +1078,7 @@ function renderIntro(L){if(L.kind)tip('boss');else if(!hasVoice())tip('intro');i
 
 /* ---------- PRIČA ---------- */
 const STY=(typeof STORY!=='undefined'&&STORY[ONLY])||null;
-let SR=null;
+let SR=null,PICKRET=false;
 function storyPages(c){
   if(c===0)return STY.hello.map(t=>({k:'t',t})).concat([{k:'tip',h:STY.pre.t,l:STY.pre.l}]);
   const C=STY.ch[c-1];return C.p.map(t=>({k:'t',t})).concat([{k:'tip',h:C.tip[0],l:[C.tip[1]]},{k:'q',q:C.q}]);
@@ -1424,16 +1426,16 @@ document.addEventListener('click',e=>{
   else if(a==='lk'){const i=+b.dataset.i;sfx('bad');b.classList.remove('shk');void b.offsetWidth;b.classList.add('shk');toast('Još je skriveno! Prvo prijeđi prethodnu postaju.')}
   else if(a==='name')showSplash('pick');
   else if(a==='newp')showSplash('new');
-  else if(a==='editp')showSplash('edit');
+  else if(a==='editp'){if(b.dataset.p){DB.cur=b.dataset.p;S=DB.players[DB.cur];PICKRET=true}showSplash('edit')}
   else if(a==='sync'){sfx('tap');showSplash('sync')}
   else if(a==='mkcode'){sfx('win');setFam(mkCode());showSplash('sync')}
   else if(a==='unsync'){cloudStop();showSplash('pick')}
-  else if(a==='avp'){sfx('tap');showSplash('av')}
-  else if(a==='setav'){S.av=b.dataset.v;save();sfx('win');hideSplash();const ov=document.getElementById('ov');ov.className='';ov.innerHTML='';R=null;renderHome();maybeProlog()}
-  else if(a==='avdone'){showSplash('pick')}
+  else if(a==='avp'){sfx('tap');if(b.dataset.p){DB.cur=b.dataset.p;S=DB.players[DB.cur];PICKRET=true}showSplash('av')}
+  else if(a==='setav'){S.av=b.dataset.v;save();sfx('win');if(PICKRET){PICKRET=false;showSplash('pick');return}hideSplash();const ov=document.getElementById('ov');ov.className='';ov.innerHTML='';R=null;renderHome();maybeProlog()}
+  else if(a==='avdone'){PICKRET=false;showSplash('pick')}
   else if(a==='pick'){clearTips();DB.cur=b.dataset.p;S=DB.players[DB.cur];S.world=ONLY;save();if(AV.length&&!S.av){showSplash('av');return}hideSplash();const ov=document.getElementById('ov');ov.className='';ov.innerHTML='';R=null;renderHome();sfx('win');maybeProlog()}
   else if(a==='start'){hideSplash();sfx('tap')}
-  else if(a==='close'||a==='home'||a==='quit'){if(a==='quit'&&R&&!R.fin){save();if(R.L&&runOf(R.L))popText('💾 Spremljeno – nastavit ćeš ovdje')}closeOv();if(!DB.cur)showSplash('pick')}
+  else if(a==='close'||a==='home'||a==='quit'){if(PICKRET&&a==='close'&&!R){PICKRET=false;closeOv();showSplash('pick');return}PICKRET=false;if(a==='quit'&&R&&!R.fin){save();if(R.L&&runOf(R.L))popText('💾 Spremljeno – nastavit ćeš ovdje')}closeOv();if(!DB.cur)showSplash('pick')}
   else if(a==='play'){const L=BYID[document.getElementById('ov').dataset.lv];if(runOf(L))resumeRun(L);else startRun('play',L)}
   else if(a==='restart'){const L=BYID[document.getElementById('ov').dataset.lv];if(S.run)delete S.run[L.id];save();startRun('play',L)}
   else if(a==='cards')startRun('cards',BYID[document.getElementById('ov').dataset.lv]);
@@ -1446,9 +1448,9 @@ document.addEventListener('click',e=>{
   else if(a==='stq'){ansStQ(+b.dataset.i,+b.dataset.j)}
   else if(a==='plocaplay'){playPloca()}
   else if(a==='puzzle'){sfx('tap');renderPuzzle()}
-  else if(a==='board'){sfx('tap');if(document.getElementById('sp').classList.contains('sp'))hideSplash();renderBoard(BTAB||ONLY)}
+  else if(a==='board'){sfx('tap');if(document.getElementById('sp').classList.contains('sp')){hideSplash();PICKRET=true}renderBoard(BTAB||ONLY)}
   else if(a==='btab'){sfx('tap');renderBoard(b.dataset.t)}
-  else if(a==='exit'){stopTalk();clearTips();save();location.href='../'}
+  else if(a==='exit'){stopTalk();clearTips();save();const ov=document.getElementById('ov');ov.className='';ov.innerHTML='';R=null;showSplash('pick')}
   else if(a==='startstory'){hideSplash();openStory(0,0);SR.launch=true;renderStory()}
   else if(a==='skipstory'){setPrologSeen();showSplash('pick')}
   else if(a==='stlaunch'){launchDone()}
@@ -1462,7 +1464,7 @@ document.addEventListener('click',e=>{
   else if(a==='stlist'){if(SR&&SR.launch){launchDone();return}renderStoryList()}
   else if(a==='stdone'){stopTalk();stDone();if(b.dataset.n)openStory(SR.c+1,0);else{SR=null;closeOv()}}
   else if(a==='stclose'){if(SR&&SR.launch){launchDone();return}stopTalk();SR=null;closeOv()}
-  else if(a==='help'){sfx('tap');S.tips=S.tips||{};if(!S.tips.help){S.tips.help=1;save()}clearTips();if(document.getElementById('sp').classList.contains('sp'))hideSplash();renderHelp()}
+  else if(a==='help'){sfx('tap');S.tips=S.tips||{};if(!S.tips.help){S.tips.help=1;save()}clearTips();if(document.getElementById('sp').classList.contains('sp')){hideSplash();PICKRET=true}renderHelp()}
   else if(a==='hclose'){closeOv();if(!DB.cur)showSplash('pick')}
   else if(a==='next')nextStep();
   else if(a==='flip'){const ta=document.getElementById('cans');if(ta)R.steps[R.i].typed=ta.value;R.steps[R.i].flip=true;sfx('tap');renderPlay()}
@@ -1483,12 +1485,12 @@ function showSplash(mode){
   if(mode==='pick'&&!DB.order.length&&!fam)mode='new';sp.dataset.m=mode;
   let body='';
   if(mode==='pick'){
-    body=`<p class="hi" style="margin-bottom:12px">Tko igra?</p><div class="plist">${DB.order.map((id,k)=>[id,k]).sort((x,y)=>(DB.players[y[0]].xp||0)-(DB.players[x[0]].xp||0)||x[1]-y[1]).map(([id,k],r)=>{const P=DB.players[id],xp=P.xp||0,md=xp?['gold','silver','bronze'][r]||'':'';return `<button class="pbtn${id===DB.cur?' on':''}${md?' '+md:''}" data-a="pick" data-p="${id}">${pIcon(P,k)}<span><b>${esc(P.name)}</b><small>${avOf(P)?esc(avOf(P).name)+' · ':''}★ ${pStars(P)}</small></span><span class="pxp">${md?`<span class="md">${{gold:'🥇',silver:'🥈',bronze:'🥉'}[md]}</span>`:''}<b>${xp}</b><small>bodova</small></span></button>`}).join('')}</div>
-    <button class="btn pur big" data-a="newp" style="margin-top:14px;font-size:20px">+ Novi igrač</button>${DB.cur&&AV.length?'<button class="lnk" data-a="avp">👑 '+(avOf(S)?'Promijeni lik':'Odaberi lik')+' za igrača '+esc(NM())+'</button>':''}${DB.cur?'<button class="lnk" data-a="editp">Promijeni ime igrača '+esc(NM())+'</button>':''}<button class="lnk" data-a="board">🏆 Obiteljska ljestvica</button><button class="lnk" data-a="help">❓ Kako se igra</button><button class="lnk" data-a="exit">⏏ Izlaz na Verine učilice</button>`;
+    body=`<div class="ptop"><button data-a="board">🏆<b>Ljestvica</b></button><button data-a="help">❓<b>Kako se igra</b></button></div><p class="hi" style="margin-bottom:12px">Tko igra?</p><div class="plist">${DB.order.map((id,k)=>[id,k]).sort((x,y)=>(DB.players[y[0]].xp||0)-(DB.players[x[0]].xp||0)||x[1]-y[1]).map(([id,k],r)=>{const P=DB.players[id],xp=P.xp||0,md=xp?['gold','silver','bronze'][r]||'':'';return `<div class="pcard"><button class="pbtn${id===DB.cur?' on':''}${md?' '+md:''}" data-a="pick" data-p="${id}">${pIcon(P,k)}<span><b>${esc(P.name)}</b><small>${avOf(P)?esc(avOf(P).name)+' · ':''}★ ${pStars(P)}</small></span><span class="pxp">${md?`<span class="md">${{gold:'🥇',silver:'🥈',bronze:'🥉'}[md]}</span>`:''}<b>${xp}</b><small>bodova</small></span></button><div class="pico">${AV.length?`<button data-a="avp" data-p="${id}" aria-label="Promijeni lik za ${esc(P.name)}">👑 Lik</button>`:''}<button data-a="editp" data-p="${id}" aria-label="Promijeni ime za ${esc(P.name)}">✏️ Ime</button></div></div>`}).join('')}</div>
+    <button class="btn pur big" data-a="newp" style="margin-top:14px;font-size:20px">+ Novi igrač</button>`;
   }else if(mode==='start'){
     body=`<div class="stbig">${charSvg('drziha','laugh')}</div><p class="hi" style="margin:6px 0 4px">Dobro došli!</p><p class="sinfo">Prije igre opat Držiha će vam ispričati kako je sve počelo – priču o Hrvatskoj u ranom srednjem vijeku.</p><button class="btn big" data-a="startstory">▶ Započni priču</button><button class="lnk" data-a="skipstory">Preskoči priču</button>`;
   }else if(mode==='av'){
-    body=`<p class="p1">Igrač ${PNUM()}: ${esc(NM())}</p><p class="hi" style="margin:0 0 10px">Odaberi svoj lik</p><p class="sinfo">Knez, kralj, papa… ili negativac! On te prati kroz cijelu igru.</p>${[...new Set(AV.map(a=>a.g))].map(g=>`<h3 class="avgh">${g}</h3><div class="avg">${AV.filter(a=>a.g===g).map(a=>`<button class="avb${S.av===a.id?' on':''}" data-a="setav" data-v="${a.id}"><span class="avc">${avSvg(a,'laugh')}</span><b>${esc(a.name)}</b><small>${esc(a.t)}</small></button>`).join('')}</div>`).join('')}${S.av?'<button class="lnk" data-a="avdone">Natrag</button>':''}`;
+    body=`<p class="p1">Igrač ${PNUM()}: ${esc(NM())}</p><p class="hi" style="margin:0 0 10px">Odaberi svoj lik</p><p class="sinfo">Knez, kralj, papa… ili negativac! On te prati kroz cijelu igru.</p>${[...new Set(AV.map(a=>a.g))].map(g=>`<h3 class="avgh">${g}</h3><div class="avg">${AV.filter(a=>a.g===g).map(a=>`<button class="avb${S.av===a.id?' on':''}" data-a="setav" data-v="${a.id}"><span class="avc">${avSvg(a,'laugh')}</span><b>${esc(a.name)}</b><small>${esc(a.t)}</small></button>`).join('')}</div>`).join('')}${S.av||PICKRET?'<button class="lnk" data-a="avdone">Natrag</button>':''}`;
   }else if(mode==='sync'){
     const st={ok:'✅ Spojeno – napredak se sprema u oblak.',spajam:'⏳ Spajam se…',offline:'📴 Nema interneta. Napredak se čuva na uređaju i šalje kad se spojiš.',greska:'⚠️ Spajanje nije uspjelo. Provjeri kod i internet.'}[syncSt]||'';
     body=fam?`<p class="p1">Obiteljski kod</p><div class="fcode">${esc(fam)}</div><p class="sinfo">${st}</p><p class="sinfo">Na drugom uređaju (tablet, mobitel, Nonino računalo) otvori igru, dodirni <b>☁️ Igraj na više uređaja</b> i upiši ovaj kod.</p><button class="btn big" data-a="name">GOTOVO</button><button class="lnk" data-a="unsync">Odspoji ovaj uređaj</button>`
@@ -1503,7 +1505,7 @@ function showSplash(mode){
 function hideSplash(){const sp=document.getElementById('sp');sp.className='';sp.innerHTML=''}
 document.addEventListener('submit',e=>{if(e.target.id!=='cf')return;e.preventDefault();const i=document.getElementById('fkod');const v=i.value.toUpperCase().replace(/[^A-Z0-9-]/g,'');if(!/^[A-Z0-9-]{8,20}$/.test(v)){i.classList.remove('shk');void i.offsetWidth;i.classList.add('shk');return}sfx('win');setFam(v);showSplash('sync')});
 document.addEventListener('submit',e=>{if(e.target.id!=='nf')return;e.preventDefault();const i=document.getElementById('pname');const v=i.value.trim().slice(0,16);if(!v){i.classList.remove('shk');void i.offsetWidth;i.classList.add('shk');return}
-  if(e.target.dataset.m==='edit'){S.name=v;save()}
+  if(e.target.dataset.m==='edit'){S.name=v;save();if(PICKRET){PICKRET=false;sfx('tap');showSplash('pick');return}}
   else{const id='p'+Date.now();DB.players[id]=Object.assign(blank(),{name:v});DB.order.push(id);DB.cur=id;S=DB.players[id];save();if(AV.length){showSplash('av');return}}
   hideSplash();const ov=document.getElementById('ov');ov.className='';ov.innerHTML='';R=null;renderHome();sfx('win')});
 decoLayer();renderHome();showSplash('pick');cloudStart();addEventListener('pagehide',()=>{if(R&&!R.fin)save()});document.addEventListener('visibilitychange',()=>{if(document.hidden&&R&&!R.fin)save()});
