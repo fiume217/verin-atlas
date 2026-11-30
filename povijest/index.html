@@ -215,7 +215,9 @@ i.av svg{position:absolute;inset:0;width:100%!important;height:100%!important}
 .help ol{margin:0;padding-left:22px;display:grid;gap:8px;font:600 16px/1.4 Nunito,sans-serif}
 .help p{font:600 16px/1.45 Nunito,sans-serif;margin:0}
 .jl{list-style:none;margin:0;padding:0;display:grid;gap:8px;font:600 16px/1.4 Nunito,sans-serif}
-.jl li{display:flex;gap:10px;align-items:flex-start}.jl i{font-style:normal;font-size:22px}
+.ptab{width:100%;border-collapse:collapse;font:600 16px/1.35 Nunito,sans-serif}.ptab td{padding:7px 4px;border-bottom:1px solid #ece8f7}.ptab td:last-child{text-align:right;font-weight:800;color:var(--ok);white-space:nowrap}
+.hn{margin:8px 0 0;font:600 15px/1.4 Nunito,sans-serif;color:var(--mut)}
+.jl li{display:flex;gap:10px;align-items:flex-start}.jl i{font-style:normal;font-size:22px;width:30px;flex:0 0 30px;text-align:center}
 .hb{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center;margin:8px 0;background:#f7f4ff;border-radius:16px;padding:8px 12px}
 .hb .bc svg{width:64px;height:64px;display:block}.hb p{font:600 15px/1.4 Nunito,sans-serif}.hb b{display:block;font:800 17px/1.2 'Baloo 2',sans-serif}
 .box{border-radius:18px;padding:14px 16px;margin:10px 0;display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start}
@@ -1149,8 +1151,8 @@ function launchDone(){stopTalk();SR=null;setPrologSeen();const ov=document.getEl
 const TIPS={
  map:'Ovo je tvoja karta. Kreni od prve postaje. Skrivene postaje (?) otvaraju se jedna po jedna – kad prijeđeš prethodnu (barem 1 ★).',
  story:'📜 Na putu su <b>postaje s pričom</b>. Držiha ti priča poglavlje, a na kraju su pitanja – točni odgovori daju 🏅 pečat i otvaraju put dalje.',
- help:'Žuti gumb <b>❓ Pomoć</b> gore uvijek objašnjava sve: kako se igra, džokere i tko je tko.',
- intro:'Prije igre pročitaj <b>Zapamti</b>. <b>Igraj</b> je kviz, a <b>Kartice</b> su za vježbu naglas.',
+ help:'Žuti gumb <b>❓ Pomoć</b> gore uvijek objašnjava sve: kako se igra, bodove, džokere i tko je tko.',
+ intro:'Prije igre pročitaj <b>Zapamti</b>, pa dodirni <b>▶ Igraj</b>.',
  gate:'📜 Ovaj boss traži <b>pečat priče</b>: pročitaj poglavlje do kraja i točno odgovori na pitanja – dobiješ i puno bodova!',
  boss:'Ovo je <b>boss</b>! Svaki točan odgovor mu odnosi jedan život. Ti imaš 3 srca – krivi odgovor odnese jedno.',
  mc:'Dodirni točan odgovor. Ako zapneš, ispod odgovora su <b>džokeri</b>: ✂️ 50:50 i 💡 Mig – svaki jednom po igri.',
@@ -1158,7 +1160,7 @@ const TIPS={
  wrong:'Nema veze! Ovo pitanje vratit će se malo kasnije – tada ga popravi. Pročitaj 📖 objašnjenje.',
  pairs:'<b>Poveži parove:</b> dodirni pojam lijevo, pa ono što mu pripada desno.',
  lenta:'<b>Lenta vremena:</b> dodiruj događaje redom – od najstarijeg prema najnovijem.',
- cards:'✍️ <b>Odgovori sam:</b> ovdje nema ponuđenih odgovora – kao na pravom ispitu. Smisli odgovor, pa ga provjeri i iskreno odaberi.',
+ cards:'✍️ <b>Odgovori sam:</b> ovdje nema ponuđenih odgovora – kao na pravom ispitu. Upiši odgovor u polje (ili ga reci naglas), pa ga provjeri i iskreno odaberi.',
  stars:'Zvjezdice dobivaš za točne odgovore iz prve. <b>2 ★</b> na levelu donesu novi komad slagalice na karti – složi je cijelu!',
  board:'🏆 Na <b>ljestvici</b> vidiš tko u obitelji ima najviše bodova. Uhvati ih!',
  miss:'Gumb <b>Ponovi greške</b> skuplja sva pitanja koja nisu išla iz prve. Odlična vježba!'
@@ -1203,33 +1205,67 @@ function renderBoard(tab){
 /* ---------- POMOĆ ---------- */
 function renderHelp(){
   const ov=document.getElementById('ov');ov.className='ov dim';
-  const bs=STATIONS.filter(L=>L.kind);
+  const bs=STATIONS.filter(L=>L.kind&&L.kind!=='story'),pzn=ONLY==='pov'?'Bašćanska ploča':'razglednica Hrvatske';
+  const li=(ic,t,d)=>`<li><i>${ic}</i><span><b>${t}</b> ${d}</span></li>`;
   ov.innerHTML=`<div class="sheet help" role="dialog" aria-modal="true">
-   <h2>Pomoć</h2>
-   <h3>Kako se igra</h3>
-   <ol>
-    <li><b>Igrač:</b> gore lijevo je ime. Dodirni ga za promjenu igrača ili za novog igrača (npr. nona, tata).</li>
-    <li><b>Leveli:</b> idu redom, Level 1 je najlakši. Sljedeći se otvori kad dobiješ barem 1 zvjezdicu.</li>
-    <li><b>Zvjezdice:</b> broje se odgovori točni iz prve. Pola i više = 1 ★, tri četvrtine = 2 ★, gotovo sve = 3 ★.</li>
-    <li><b>Slova:</b> 2 zvjezdice na levelu donesu novi komad slagalice (u povijesti Bašćanska ploča, u geografiji razglednica Hrvatske). Završni boss donosi zadnji komad.</li>
-    <li><b>Bosovi:</b> svaki točan odgovor oduzme bosu jedan život. Ti imaš 3 srca, a svaki krivi odgovor odnese jedno.</li>
-    <li><b>Greške:</b> krivo pitanje vraća se kasnije u istoj igri. Gumb „Ponovi greške” na karti skuplja sva kriva pitanja.</li>
-    <li><b>✍️ Odgovori sam:</b> u svakoj postaji ima i pitanja bez ponuđenih odgovora, kao na ispitu. Smisli odgovor (naglas ili na papir), dodirni „Pokaži odgovor” i iskreno odaberi. Točno = 10 bodova; ako nije, pitanje se vrati s ponuđenim odgovorima.</li>
-    ${STY?'<li><b>📜 Priča:</b> priča o Hrvatskoj odmotava se na putu: 📜 postaje između levela. Držiha čita poglavlje, a na kraju su pitanja: točno iz prve +25, obje točne = 🏅 pečat +20 i otvara se sljedeća postaja. Gumb je na karti, a uz svaki level piše koje poglavlje mu pripada.</li>':''}
-    <li><b>🏆 Ljestvica:</b> bodovi se skupljaju za točne odgovore, pobjede nad bosovima i pročitanu priču. Tko ima najviše bodova, vodi u obitelji!</li>
-    <li><b>Objašnjenje 📖:</b> nakon odgovora piše kratko zašto je tako.</li>
-    <li><b>☁️ Više uređaja:</b> napredak se sam sprema u oblak i isti je na svakom uređaju.</li>
-   </ol>
-   <h3>Džokeri (svaki jednom u igri)</h3>
+   <h2>❓ Kako se igra</h2>
+   <h3>1. Tko igra</h3>
    <ul class="jl">
-    <li><i>✂️</i><span><b>50:50</b> makne dva kriva odgovora.</span></li>
-    <li><i>💡</i><span><b>Mig</b> pokaže „Zapamti” iz te teme.</span></li>
-    <li><i>🛡️</i><span><b>Štit</b> (samo kod bosa): sljedeći krivi odgovor ne odnosi srce.</span></li>
+    ${li('👤','Odaberi sebe','na početnom zaslonu „Tko igra?”. Ispod svakog igrača su 👑 <b>Lik</b> i ✏️ <b>Ime</b>.')}
+    ${STY?li('📜','Uvod','Prvi put opat Držiha ispriča kako je sve počelo.'):''}
+    ${li('⏏','Izlaz','gore desno vraća na „Tko igra?”. Sve se samo sprema.')}
    </ul>
+   <h3>2. Karta</h3>
+   <ul class="jl">
+    ${li('▶','Postaje idu redom.','Sljedeća se otvori kad na prethodnoj dobiješ barem 1 ★.')}
+    ${li('❔','Upitnik','je skrivena postaja, a siva sjena je bos koji te čeka.')}
+    ${STY?li('📜','Priča','se odmotava na putu: Držiha čita poglavlje, a točni odgovori donose 🏅 pečat. Neki bosovi traže pečat prije borbe.'):''}
+    ${li('⏸','Nedovršeno','– igra pamti gdje si stao. Dodirni postaju i ▶ <b>Nastavi</b>.')}
+    ${li('🔊','Držiha','na svakoj postaji objašnjava zašto ti to treba i što da zapamtiš.')}
+   </ul>
+   <h3>3. Zadatci u postaji</h3>
+   <ul class="jl">
+    ${li('🅰️','Kviz','– dodirni točan odgovor.')}
+    ${li('🔗','Poveži parove','– dodirni lijevo, pa ono što mu pripada desno.')}
+    ${li('🕰️','Lenta vremena','– slaži događaje od najstarijeg.')}
+    ${li('✍️','Odgovori sam','– kao na ispitu: upiši odgovor u polje (ili ga reci naglas), pa „Pokaži odgovor”. Igra prebroji ključne riječi, a ti iskreno odabereš je li bilo točno.')}
+    ${li('📖','Objašnjenje','nakon svakog odgovora kaže zašto je tako.')}
+   </ul>
+   <p class="hn">Prve postaje su kraće, a svaka sljedeća ima malo više zadataka.</p>
+   <h3>4. Zvjezdice i slagalica</h3>
+   <ul class="jl">
+    ${li('★','Zvjezdice','dobivaš za točno iz prve: pola = 1 ★, tri četvrtine = 2 ★, gotovo sve = 3 ★.')}
+    ${li('🧩','Slagalica','– 2 ★ na postaji donose novi komad: '+pzn+'. Završni bos donosi zadnji.')}
+   </ul>
+   <h3>5. Bosovi</h3>
+   <ul class="jl">
+    ${li('⚔️','Borba','– svaki točan odgovor bosu odnese život. Ti imaš 3 srca, krivi odgovor odnese jedno.')}
+   </ul>
+   <h3>6. Džokeri (svaki jednom u igri)</h3>
+   <ul class="jl">
+    ${li('✂️','50:50','makne dva kriva odgovora.')}
+    ${li('💡','Mig','pokaže „Zapamti” iz te teme.')}
+    ${li('🛡️','Štit','(samo kod bosa) – sljedeći krivi odgovor ne odnosi srce.')}
+   </ul>
+   <h3>7. Greške</h3>
+   <ul class="jl">
+    ${li('🔁','Krivo pitanje','vraća se malo kasnije u istoj igri. Gumb <b>Ponovi greške</b> na karti skuplja sva kriva pitanja.')}
+   </ul>
+   <h3>8. Bodovi i 🏆 ljestvica</h3>
+   <table class="ptab">
+    <tr><td>Točan odgovor iz prve</td><td>+10</td></tr>
+    <tr><td>✍️ Odgovori sam – točno</td><td>+10</td></tr>
+    <tr><td>Par ili lenta iz prve</td><td>+6</td></tr>
+    <tr><td>Popravljeno pitanje</td><td>+4</td></tr>
+    <tr><td>Završena postaja</td><td>+20</td></tr>
+    <tr><td>Pobijeđen podbos / završni bos</td><td>+40 / +80</td></tr>
+    ${STY?'<tr><td>📜 Pročitano poglavlje</td><td>+15</td></tr><tr><td>📜 Pitanje iz priče iz prve</td><td>+25</td></tr><tr><td>🏅 Pečat priče</td><td>+20</td></tr>':''}
+   </table>
+   <p class="hn">Tko ima najviše bodova, vodi u obitelji 🥇. Napredak je isti na svakom uređaju.</p>
    <h3>Tko je tko</h3>
    ${bs.map(L=>`<div class="hb"><div class="bc">${charSvg(L.ch,'idle')}</div><p><b>${esc(L.name)}</b>${esc(L.who||'')}</p></div>`).join('')}
    <h3>Za pomagače</h3>
-   <p>Sjednite uz Veru i neka ona čita pitanje naglas. Nakon odgovora zajedno pročitajte objašnjenje 📖. Kod kartica neka prvo kaže odgovor, pa tek onda okreni. Pitanja su iz Verinih bilješki i učiteljičine pripreme.</p>
+   <p>Sjednite uz Veru i neka ona čita pitanje naglas. Kod „Odgovori sam” neka prvo sama upiše ili kaže odgovor, a tek onda dodirne „Pokaži odgovor”. Nakon odgovora zajedno pročitajte 📖 objašnjenje. Pitanja su iz Verinih bilješki i učiteljičine pripreme.</p>
    <div class="row"><button class="btn sec" data-a="tipreset">💡 Ponovi savjete u igri</button><button class="btn" data-a="hclose">Zatvori</button></div></div>`;
   ov.scrollTop=0;
 }
