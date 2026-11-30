@@ -1,0 +1,30 @@
+{
+ "name": "Verina povijest",
+ "short_name": "Povijest",
+ "description": "Kviz-igra za pisani ispit iz povijesti: Hrvatska u ranom srednjem vijeku.",
+ "lang": "hr",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#ece3d3",
+ "theme_color": "#ece3d3",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

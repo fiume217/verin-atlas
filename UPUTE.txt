@@ -1,0 +1,21 @@
+VERIN ATLAS – dvije web-aplikacije (PWA)
+
+Sadržaj mape:
+  index.html      početna stranica s dvije pločice
+  povijest/       aplikacija „Verina povijest”
+  geografija/     aplikacija „Verina geografija”
+
+Objava na GitHub Pages (besplatno):
+  1. Na github.com napravi novi javni repozitorij, npr. verin-atlas.
+  2. Add file → Upload files: povuci SAV sadržaj ove mape (ne samu mapu), pa Commit.
+  3. Settings → Pages → Source: Deploy from a branch → main / (root) → Save.
+  4. Za minutu-dvije aplikacije su na:
+       https://<tvoje-korisničko-ime>.github.io/verin-atlas/povijest/
+       https://<tvoje-korisničko-ime>.github.io/verin-atlas/geografija/
+
+Na Verinu tabletu (Chrome): otvori link, pa gumb „Instaliraj” u aplikaciji
+ili izbornik ⋮ → „Instaliraj aplikaciju”. Svaka igra dobije svoju ikonu,
+otvara se preko cijelog zaslona i radi i bez interneta.
+
+Napomena: stranica je javna (tko ima link, može je otvoriti).
+Napredak se pamti na uređaju na kojem se igra.
