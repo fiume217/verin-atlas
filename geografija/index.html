@@ -146,6 +146,29 @@ i.av svg{position:absolute;inset:0;width:100%!important;height:100%!important}
 .sgate{position:absolute;top:-8px;left:-8px;width:32px;height:32px;border-radius:50%;background:#fff3dc;border:2px solid #e0b96a;display:grid;place-items:center;font-size:17px;z-index:2}
 .st.sty{background:radial-gradient(circle at 50% 40%,#fff3c4,#e8b85a);box-shadow:0 7px 0 #a8792a,inset 0 -6px 0 rgba(0,0,0,.1)}
 .st.sty .scr{font-size:38px;line-height:1}.lvn.sty{color:#a8792a!important}
+.scene{height:clamp(118px,28vw,180px)!important}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.duob{display:flex;align-items:center;gap:10px;text-align:left;background:#fff;border-radius:18px;padding:8px 12px;min-height:64px;box-shadow:0 5px 0 rgba(0,0,0,.14);color:var(--ink)}
+.duob .ic{font-size:30px;line-height:1}.duob b{display:block;font:800 18px/1.1 'Baloo 2',sans-serif}.duob small{font:700 12.5px/1.2 Nunito,sans-serif;color:var(--mut)}
+.pzb .pzt{width:68px;flex:none}.pzb .pzt .puz{border-radius:6px}
+.miss{margin-top:10px!important}.btn.sm{min-height:44px}
+.grid{position:relative;margin-top:16px}
+.grid>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.gw{position:absolute;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding-top:6px}
+.gw .st{width:56px;height:56px;font-size:26px;box-shadow:0 5px 0 color-mix(in srgb,var(--c) 60%,#000),inset 0 -5px 0 rgba(0,0,0,.12),inset 0 4px 0 rgba(255,255,255,.35)}
+.gw .st.bs{width:60px;height:60px;margin-bottom:6px}.gw .st.bs.fin{width:66px;height:66px}
+.gw .st.sty{box-shadow:0 5px 0 #a8792a}.gw .st.sty .scr{font-size:28px}
+.gw .st.lock{box-shadow:0 5px 0 #7d7a8c}
+.gw .st .ring{inset:-6px}
+.gw .st .g{font-size:28px}
+.gw .rib{font-size:9px;padding:3px 6px;bottom:-8px}
+.gw .won{width:22px;height:22px;font-size:13px;top:-5px;right:-5px}
+.gw .stl{padding:3px 6px;border-radius:10px;font-size:12px;max-width:96%;box-shadow:0 2px 0 rgba(0,0,0,.12)}
+.gw .stl .lvn{font-size:11px}.gw .stl .lvn.bo{color:var(--ink);font-size:11.5px;line-height:1.1}
+.gw .stl .nm{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:11.5px;line-height:1.12}
+.gw .stl .stars{font-size:10px;letter-spacing:0}
+.gw.lk .stl{opacity:.7}
+.me2{position:absolute;top:0;left:calc(50% - 46px);width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#fff6d6,#ffd36b);border:2px solid #fff;box-shadow:0 3px 0 rgba(0,0,0,.2);overflow:hidden;z-index:3;pointer-events:none;animation:bob 1.6s ease-in-out infinite}.me2 svg{width:100%;height:100%;display:block}
 .tipc{position:fixed;left:50%;top:14px;transform:translateX(-50%);width:min(94vw,560px);z-index:60;display:grid;grid-template-columns:58px minmax(0,1fr);gap:12px;align-items:start;background:#fffaf0;border:3px solid #e0b96a;border-radius:22px;padding:12px 14px;box-shadow:0 10px 0 rgba(0,0,0,.18),0 0 0 100vmax rgba(20,16,30,.12);animation:tpop .35s both}
 .tipc.bot{top:auto;bottom:14px}
 .tipc .ti{width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#fff6d6,#ffd36b);overflow:hidden;display:grid;place-items:center;font-size:30px}.tipc .ti svg{width:100%;height:100%;display:block}
@@ -854,6 +877,11 @@ function puzzleSvg(w,got,opts){opts=opts||{};const n=PC*PR,uid='pz'+w+(opts.id||
   return `<svg class="puz" viewBox="0 0 ${PW} ${PH}" role="img" aria-label="${PZ[w].t}">${d}${g}</svg>`}
 function pzGot(P){const Ls=lvOf(ONLY);const got=Ls.map(L=>!!(P.letters&&P.letters[L.id]));return got}
 
+function renderPuzzle(){const ov=document.getElementById('ov');ov.className='ov dim';const got=pzGot(S),k=got.filter(Boolean).length,all=k===got.length;
+  ov.innerHTML=`<div class="sheet" role="dialog" aria-modal="true"><div class="bh"><h2>${all?'🏅 '+PZ[ONLY].done:'🧩 '+PZ[ONLY].t}</h2><button class="ib" data-a="close" aria-label="Zatvori">${IC.x}</button></div>
+   <p class="sub">${all?'':'Imaš '+k+' od '+got.length+' komada. Svaki level s 2 ★ donosi jedan komad, a završni boss zadnji.'}</p>${puzzleSvg(ONLY,got,{id:'big',whole:all})}
+   ${all?`<p class="pzcap">${PZ[ONLY].cap}</p>${ONLY==='pov'&&hasVoice()?'<button class="voice" data-a="plocaplay">▶ Neka Držiha pročita ploču</button>':''}`:''}
+   <div class="row"><button class="btn" data-a="close">Natrag na kartu</button></div></div>`}
 /* ---------- SLIKE ---------- */
 function starSvg(on){return `<svg viewBox="0 0 100 92" class="${on?'on':''}"><path d="M50 10l12.6 27.4 29.9 3.3-22.3 20.2 6.2 29.4L50 75.3 23.6 90.3l6.2-29.4L7.5 40.7l29.9-3.3z" fill="${on?'#ffc21a':'#ece8f5'}" stroke="${on?'#d68f00':'#d6d0ea'}" stroke-width="5" stroke-linejoin="round"/></svg>`}
 const IC={
@@ -936,9 +964,10 @@ function renderHome(){
   SCN=SCN||(w==='geo'?geoScene():povScene());
   const n=daysTo(W.date),letters=gl(W.word);
   const slots=Ls.map((L,i)=>`<div class="slot${S.letters[L.id]?' on':''}"><span class="g">${letters[i]}</span><span class="l">${W.word[i]}</span></div>`).join('');
-  const narrow=window.innerWidth<=420,gap=narrow?150:162,H=STATIONS.length*gap;
-  const pts=STATIONS.map((L,i)=>[XS[i%4],52+i*gap]);
-  let d=`M${pts[0][0]} ${pts[0][1]}`;for(let i=1;i<pts.length;i++){const [x0,y0]=pts[i-1],[x1,y1]=pts[i];d+=` C${x0} ${y0+gap*.55} ${x1} ${y1-gap*.55} ${x1} ${y1}`}
+  const narrow=window.innerWidth<=420,cols=window.innerWidth>=700?6:4,CW=100/cols,RH=narrow?112:126,rows=Math.ceil(STATIONS.length/cols),H=rows*RH;
+  const cell=STATIONS.map((L,i)=>{const r=Math.floor(i/cols),c0=i%cols,c=r%2?cols-1-c0:c0;return[c,r]});
+  const pts=cell.map(([c,r])=>[(c+.5)*CW,r*RH+34]);
+  let d=`M${pts[0][0]} ${pts[0][1]}`;for(let i=1;i<pts.length;i++)d+=` L${pts[i][0]} ${pts[i][1]}`;
   const missN=worldItems(w).filter(i=>S.miss[i.id]).length;
   let li=0;const me=avOf(S);let meI=STATIONS.findIndex((L,i)=>unlocked(i)&&!done(L));if(meI<0)meI=STATIONS.length-1;
   const st=STATIONS.map((L,i)=>{
@@ -947,19 +976,18 @@ function renderHome(){
     else if(L.kind){const fin=L.kind==='fin';size=narrow?(fin?100:86):(fin?116:96);cls+=' bs'+(fin?' fin':'');inner=charSvg(L.ch,s?'down':'idle');extra=`<span class="rib${fin?' fin':''}">${fin?'BOSS':'PODBOS'}</span>${s?'<span class="won">✓</span>':''}${!s&&storyNeed(L).length?'<span class="sgate" title="Treba pečat priče">📜</span>':''}`;if(fin)li++}
     else{size=narrow?70:80;inner=S.letters[L.id]?`<span class="g">${letters[li]}</span>`:String(li+1);li++;extra=`<span class="ring" style="--p:${p}%"></span>`}
     if(lk&&L.kind==='story'){inner=LOCK;extra=''}else if(lk){inner=L.kind?inner:LOCK;extra=L.kind?extra.replace('</span>','</span><span class="lockb">'+LOCK+'</span>'):''}
-    const lab=L.kind==='story'?`<b class="lvn sty">📜 Priča</b>${esc(L.name)}`:L.kind?esc(L.name):`<b class="lvn">${lvLabel(L)}</b>${esc(L.name)}`;
-    return `<div class="stw${lk?' lk':''}" style="left:${pts[i][0]}%;top:${pts[i][1]-size/2}px"><button class="${cls}" style="--c:${L.col}" data-a="${lk?'lk':'lv'}" data-id="${L.id}" data-i="${i}" aria-label="${esc(lvLabel(L)+(lk?', zaključano':''))}">${extra}${inner}</button>${me&&i===meI?`<span class="me ${XS[i%4]>60?'l':'r'}" style="--s:${size}px">${avSvg(me,'laugh')}</span>`:''}<div class="stl">${lab}${L.kind==='story'?`<span class="stars">${storyDone(L.c)?'<b>pečat ✓</b>':''}</span>`:`<span class="stars">${[0,1,2].map(k=>k<s?'<b>★</b>':'★').join('')}</span>`}</div></div>`;
+    const lab=L.kind==='story'?`<b class="lvn sty">${L.c?'Priča '+L.c:'Uvod'}</b>`:L.kind?`<b class="lvn bo">${esc(L.name)}</b>`:`<b class="lvn">Level ${lvOf(ONLY).indexOf(L)+1}</b><span class="nm">${esc(L.name)}</span>`;
+    return `<div class="gw${lk?' lk':''}" style="left:${cell[i][0]*CW}%;top:${cell[i][1]*RH}px;width:${CW}%"><button class="${cls}" style="--c:${L.col}" data-a="${lk?'lk':'lv'}" data-id="${L.id}" data-i="${i}" aria-label="${esc(lvLabel(L)+(lk?', zaključano':''))}">${extra}${inner}</button>${me&&i===meI?`<span class="me2">${avSvg(me,'laugh')}</span>`:''}<div class="stl">${lab}${L.kind==='story'?`<span class="stars">${storyDone(L.c)?'<b>pečat ✓</b>':''}</span>`:`<span class="stars">${[0,1,2].map(k=>k<s?'<b>★</b>':'★').join('')}</span>`}</div></div>`;
   }).join('');
   const xpIn=S.xp%250;
   document.getElementById('app').innerHTML=`
   <div class="top"><div class="logo">${shield()}Verina geografija</div>
    ${inst?'<button class="inst" data-a="install">Instaliraj</button>':''}<button class="ib" data-a="sound" aria-label="Zvuk">${S.sound?IC.son:IC.soff}</button><button class="exitb" data-a="exit" aria-label="Izlaz – natrag na Verine učilice">⏏ Izlaz</button></div>
   <div class="scene">${SCN}<div class="hud"><button class="plr" data-a="name">${avOf(S)?`<i class="av">${avSvg(avOf(S))}</i>`:`<i>${esc(NM()[0].toUpperCase())}</i>`}${esc(NM())}</button><button class="hlp2${S.tips&&S.tips.help?'':' pulse'}" data-a="help" aria-label="Pomoć – kako se igra">❓ Pomoć</button><span>★ ${totalStars()}</span><span title="Bodovi">🏅 ${S.xp} <i class="xpb"><b style="width:${xpIn/2.5}%"></b></i></span></div>${W.exam?`<div class="exam"><span class="${n<=1&&n>=0?'hot':''}">${W.exam} · ${dayLabel(n)}</span></div>`:''}</div>
-  ${DB.cur?(()=>{const m=myRank();return `<button class="boardb" data-a="board"><span class="tr">🏆</span><span><b>Obiteljska ljestvica</b><small>${m.pos===1?'Ti vodiš! 👑':'Ti si '+m.pos+'. od '+m.n+(m.lead?' · vodi '+esc(m.lead.name):'')}</small></span><span class="go">›</span></button>`})():''}
-  ${(()=>{const got=pzGot(S),k=got.filter(Boolean).length,all=k===got.length;return `<div class="panel pz${all?' full':''}"><div class="wordh"><span>${all?'🏅 '+PZ[ONLY].done:PZ[ONLY].t}</span><small>${all?'':k+' / '+got.length+' · 2 ★ na levelu = novi komad'}</small></div>${puzzleSvg(ONLY,got,{id:'map',whole:all})}${all?`<p class="pzcap">${PZ[ONLY].cap}</p>${ONLY==='pov'&&hasVoice()?'<button class="voice" data-a="plocaplay">▶ Neka Držiha pročita ploču</button>':''}`:''}</div>`})()}
-  ${missN?`<div class="miss"><button class="btn red" data-a="miss">Ponovi greške (${missN})</button></div>`:''}
-  <div class="path" style="height:${H+40}px"><svg viewBox="0 0 100 ${H+40}" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" fill="none" stroke="rgba(0,0,0,.12)" stroke-width="16" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="${d}" fill="none" stroke="var(--pathc)" stroke-width="7" stroke-dasharray="3 15" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>${st}</div>
-  <p class="foot">Pitanja i odgovori su iz Verinih bilješki i pripreme za ispit. Zanimljivosti nisu za ispit. Napredak se pamti na ovom uređaju.</p>`;
+  <div class="duo">${DB.cur?(()=>{const m=myRank();return `<button class="duob" data-a="board"><span class="ic">🏆</span><span><b>${m.pos===1?'Vodiš!':m.pos+'. od '+m.n}</b><small>${m.pos===1?'Obiteljska ljestvica':'vodi '+esc(m.lead?m.lead.name:'')}</small></span></button>`})():''}${(()=>{const got=pzGot(S),k=got.filter(Boolean).length;return `<button class="duob pzb" data-a="puzzle"><span class="pzt">${puzzleSvg(ONLY,got,{id:'thumb',whole:k===got.length})}</span><span><b>${k} / ${got.length}</b><small>${ONLY==='pov'?'ploča':'razglednica'}</small></span></button>`})()}</div>
+  ${missN?`<div class="miss"><button class="btn red sm" data-a="miss">Ponovi greške (${missN})</button></div>`:''}
+  <div class="grid" style="height:${H}px"><svg viewBox="0 0 100 ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" fill="none" stroke="rgba(0,0,0,.12)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="${d}" fill="none" stroke="var(--pathc)" stroke-width="5" stroke-dasharray="2 10" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>${st}</div>
+  <p class="foot">Pitanja i odgovori su iz Verinih bilješki i pripreme za ispit.</p>`;
   if(DB.cur){tip('map');if(STY)tip('story');tip('help');tip('board');if(missN)tip('miss')}
 }
 
@@ -1335,6 +1363,7 @@ document.addEventListener('click',e=>{
   else if(a==='tipok'){tipOk()}
   else if(a==='stq'){ansStQ(+b.dataset.i,+b.dataset.j)}
   else if(a==='plocaplay'){playPloca()}
+  else if(a==='puzzle'){sfx('tap');renderPuzzle()}
   else if(a==='board'){sfx('tap');if(document.getElementById('sp').classList.contains('sp'))hideSplash();renderBoard(BTAB||ONLY)}
   else if(a==='btab'){sfx('tap');renderBoard(b.dataset.t)}
   else if(a==='exit'){stopTalk();clearTips();save();location.href='../'}
