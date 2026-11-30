@@ -652,7 +652,7 @@ function onRemote(r){
     if(stab(pclean(m))!==stab(pclean(R)))dirty[id]=1;
   });
   Object.keys(DB.players).forEach(id=>{if(!rp[id])dirty[id]=1});
-  ro.forEach(id=>{if(DB.players[id]&&!DB.order.includes(id)){DB.order.push(id);chg=true}});
+  {const no=ro.filter(id=>DB.players[id]).concat(DB.order.filter(id=>!ro.includes(id)&&DB.players[id]));if(no.join()!==DB.order.join()){DB.order=no;chg=true}}
   if(DB.order.some(id=>!ro.includes(id)))dirty._o=1;
   if(chg){if(DB.cur&&DB.players[DB.cur]){S=DB.players[DB.cur];S.world=ONLY}try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}refreshAfterSync()}
   if(Object.keys(dirty).length)pushSoon(300);
