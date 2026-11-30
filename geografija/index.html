@@ -140,10 +140,12 @@ i.av svg{position:absolute;inset:0;width:100%!important;height:100%!important}
 .pfresh{animation:pfresh 1.6s ease-out both}
 @keyframes pfresh{0%{opacity:0;transform:translateY(-14px)}60%{opacity:1}100%{opacity:1;transform:none}}
 .sqo{display:grid;gap:8px}.opt.sm{min-height:48px;padding:8px 10px;font-size:15px}.opt.sm .k{width:30px;height:30px;font-size:15px}
-.stw{color:var(--bad);font-weight:800;margin:6px 0 0!important}
+.sqw{color:var(--bad);font-weight:800;margin:6px 0 0!important}
 .seal{margin-top:10px;background:linear-gradient(135deg,#fff3c4,#ffd36b);border:2px solid #e8a90c;border-radius:16px;padding:10px 14px;font:800 18px/1.2 'Baloo 2',sans-serif;text-align:center;animation:tpop .4s both}
 .gate{background:#fff3dc;border:2px dashed #e0b96a;border-radius:16px;padding:12px 14px;margin:10px 0;font:600 15px/1.45 Nunito,sans-serif}.gate b{font-weight:800}
 .sgate{position:absolute;top:-8px;left:-8px;width:32px;height:32px;border-radius:50%;background:#fff3dc;border:2px solid #e0b96a;display:grid;place-items:center;font-size:17px;z-index:2}
+.st.sty{background:radial-gradient(circle at 50% 40%,#fff3c4,#e8b85a);box-shadow:0 7px 0 #a8792a,inset 0 -6px 0 rgba(0,0,0,.1)}
+.st.sty .scr{font-size:38px;line-height:1}.lvn.sty{color:#a8792a!important}
 .tipc{position:fixed;left:50%;top:14px;transform:translateX(-50%);width:min(94vw,560px);z-index:60;display:grid;grid-template-columns:58px minmax(0,1fr);gap:12px;align-items:start;background:#fffaf0;border:3px solid #e0b96a;border-radius:22px;padding:12px 14px;box-shadow:0 10px 0 rgba(0,0,0,.18),0 0 0 100vmax rgba(20,16,30,.12);animation:tpop .35s both}
 .tipc.bot{top:auto;bottom:14px}
 .tipc .ti{width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#fff6d6,#ffd36b);overflow:hidden;display:grid;place-items:center;font-size:30px}.tipc .ti svg{width:100%;height:100%;display:block}
@@ -624,9 +626,9 @@ const BOSSES={
  gb2:{w:'geo',after:'g4',from:['g3','g4'],ch:'medvjed',name:'Medvjed iz Gorskog kotara',hp:6,taunt:'Grrr! U mojoj šumi rastu bukva i jela. A što ti znaš?',hit:['Grrr… točno!','Au, moja šapa!','Hmm, pametna si.'],laugh:['Grrr-ha-ha!','Krivo! Idem po med.'],win:'Dobro, dobro… idem na zimski san.',who:'Smeđi medvjed živi u šumama Gorskog kotara, gdje rastu bukva i jela.'},
  gb3:{w:'geo',after:'g6',from:['g5','g6'],ch:'pracovjek',name:'Krapinski pračovjek',hp:6,taunt:'Uga! Ja sam ovdje bio prije svih popisa stanovništva!',hit:['Uga?!','Au, moja toljaga!','Uga-buga, točno!'],laugh:['Uga-ha-ha!','Krivo, i ja to znam!'],win:'Uga-buga… pametnija si od mene.',who:'Krapinski pračovjek (neandertalac) živio je kod Krapine prije više od 100 000 godina.'},
  g8:{ch:'bura',name:'Bura',hp:10,taunt:'Puhat ću dok ti ne odnesem sve odgovore!',hit:['Fiiiju… au!','Stišavam se!','Točno, brrr!'],laugh:['Huuu-ha-ha!','Odnijela sam ti odgovor!'],win:'Fiju… stišala sam se. Sretno na usmenom!',who:'Bura je jak, hladan vjetar koji puše s kopna prema moru. Završna borba ima pitanja iz svih tema.'},
- pb1:{w:'pov',after:'p2',from:['p4','p2'],ch:'duzd',name:'Mletački dužd',hp:5,taunt:'Venecija vlada morem! Možeš li me pobijediti kao Mislav?',hit:['Mamma mia!','Au, moja kapa!','Točno, per Bacco!'],laugh:['Ha-ha, krivo!','More je moje!'],win:'Mamma mia! Sklapam mir.',who:'Dužd je bio gradski knez Venecije (Mletačke Republike). Mlečani su se s hrvatskim knezovima borili za Jadran: Mislav ih je porazio 839., a Domagoja su zvali „najgorim knezom Slavena”.'},
- pb2:{w:'pov',after:'p1',from:['p3','p1'],ch:'ladislav',name:'Kralj Ladislav',hp:6,taunt:'Moja sestra Jelena bila je hrvatska kraljica. Sad ja dolazim po Slavoniju!',hit:['Moja kruna!','Au, točno!','Hmm, znaš ti povijest.'],laugh:['Ha! Krivo!','Slavonija je moja!'],win:'Dobro, vraćam se u Ugarsku… ali pazi, stiže Koloman!',who:'Ugarski kralj, brat Jelene Lijepe (Zvonimirove žene). Nakon Zvonimirove smrti zauzeo je Slavoniju i 1094. osnovao Zagrebačku biskupiju.'},
- pb3:{w:'pov',after:'p6',from:['p7','p6'],ch:'toma',name:'Toma Arhiđakon',hp:7,taunt:'Pišem kroniku. Hoću li zapisati da znaš sve?',hit:['Zapisujem: točno!','Ups, prolio sam tintu!','Hmm, dobar odgovor.'],laugh:['Zapisujem: krivo!','Ha, to ide u kroniku!'],win:'Zapisujem: pobjeda je tvoja!',who:'Splitski svećenik i pisac iz 13. stoljeća. U kronici „Salonitanska povijest” opisao je stare Hrvate kao nestalne ljude koji vole oružje i pljačku – zato je ljuti boss.'},
+ pb1:{w:'pov',after:'p2',from:['p4','p2'],ch:'frank',name:'Franački grof',hp:5,taunt:'Franci su ovdje gospodari! Hoćeš li slušati kao Borna ili se buniti kao Ljudevit?',hit:['Au, moj šljem!','Točno, i to me boli!','Uf, Ljudevit bi bio ponosan!'],laugh:['Ha! Krivo!','Franci pobjeđuju!'],win:'Dobro, dobro… vraćam se u Franačku!',who:'Franci su oko 800. godine bili gospodari Hrvata. Prema narodu su bili nasilni i grubi, pa je knez Ljudevit Posavski 819. digao ustanak protiv njih. Knez Borna ostao je na strani Franaka.'},
+ pb2:{w:'pov',after:'p1',from:['p3','p1'],ch:'duzd',name:'Mletački dužd',hp:6,taunt:'Venecija vlada morem! Možeš li me pobijediti kao Mislav?',hit:['Mamma mia!','Au, moja kapa!','Točno, per Bacco!'],laugh:['Ha-ha, krivo!','More je moje!'],win:'Mamma mia! Sklapam mir.',who:'Dužd je bio gradski knez Venecije (Mletačke Republike). Mlečani su se s hrvatskim knezovima borili za Jadran: Mislav ih je porazio 839., a Domagoja su zvali „najgorim knezom Slavena”.'},
+ pb3:{w:'pov',after:'p6',from:['p7','p6'],ch:'ladislav',name:'Kralj Ladislav',hp:7,taunt:'Moja sestra Jelena bila je hrvatska kraljica. Sad ja dolazim po Slavoniju!',hit:['Moja kruna!','Au, točno!','Hmm, znaš ti povijest.'],laugh:['Ha! Krivo!','Slavonija je moja!'],win:'Dobro, vraćam se u Ugarsku… ali pazi, stiže Koloman!',who:'Ugarski kralj, brat Jelene Lijepe (Zvonimirove žene). Nakon Zvonimirove smrti zauzeo je Slavoniju i 1094. osnovao Zagrebačku biskupiju.'},
  p8:{ch:'koloman',name:'Kralj Koloman',hp:10,taunt:'Pobijedio sam na Gvozdu! Znaš li ti cijelu priču do 1102.?',hit:['Moja kruna!','Au, točno!','Hmm, Jelena bi bila ponosna.','Uf, to je bilo jako!'],laugh:['Ha! Krivo!','Petar Snačić bi bolje znao!'],win:'Dobro, potpisujem Pacta conventa i poštujem hrvatska prava!',who:'Ugarski kralj iz dinastije Arpadovića. 1097. pobijedio je Petra Snačića na Gvozdu, a 1102. postao prvi ugarsko-hrvatski kralj (Pacta conventa). Tu završava doba hrvatskih narodnih vladara.'}
 };
 
@@ -642,7 +644,11 @@ LEVELS.forEach((L,i)=>{BYID[L.id]=L;L.col=COLORS[i%COLORS.length];L.items=(L.mc|
 const lvOf=w=>LEVELS.filter(L=>L.w===w);
 const worldItems=w=>lvOf(w).flatMap(L=>L.items);
 const STATIONS=[];
-lvOf(ONLY).forEach(L=>{STATIONS.push(L);Object.entries(BOSSES).forEach(([id,B])=>{if(B.after===L.id){const M=Object.assign({id,w:ONLY,kind:'mini',items:[],col:'#e63946'},B);BYID[id]=M;STATIONS.push(M)}})});
+const SPATH={pov:{start:0,after:{p4:1,pb1:2,p3:3,pb2:4,p7:5}}};
+const _ST=(typeof STORY!=='undefined'&&STORY[ONLY])||null,_SP=_ST&&SPATH[ONLY];
+function stStation(c){const S0={id:'s'+c,w:ONLY,kind:'story',c,items:[],col:'#b8862b',name:c?`${c}. ${_ST.ch[c-1].t}`:'Uvod – opat Držiha'};BYID[S0.id]=S0;STATIONS.push(S0)}
+if(_SP)stStation(_SP.start);
+lvOf(ONLY).forEach(L=>{STATIONS.push(L);if(_SP&&_SP.after[L.id]!=null)stStation(_SP.after[L.id]);Object.entries(BOSSES).forEach(([id,B])=>{if(B.after===L.id){const M=Object.assign({id,w:ONLY,kind:'mini',items:[],col:'#e63946'},B);BYID[id]=M;STATIONS.push(M);if(_SP&&_SP.after[id]!=null)stStation(_SP.after[id])}})});
 
 const KEY='verinGeografija1';
 const blank=()=>({world:ONLY,name:'',stars:{},letters:{},ok:{},miss:{},xp:0,sound:true});
@@ -768,6 +774,7 @@ function charSvg(ch,mood){
   else if(ch==='duzd')b=`<path d="M14 120 Q60 88 106 120z" fill="#c1121f" ${OL}/><path d="M50 98 L60 120 L70 98" fill="#ffd166"/><ellipse cx="60" cy="70" rx="27" ry="29" fill="#f2c29b" ${OL}/><path d="M36 82 Q60 116 84 82 Q72 92 60 90 Q48 92 36 82z" fill="#fff" ${OL}/><path d="M30 54 Q28 22 62 14 Q96 12 92 54z" fill="#e8b120" ${OL}/><path d="M74 16 Q96 4 94 30" fill="#e8b120" ${OL}/><rect x="28" y="48" width="66" height="10" rx="5" fill="#c1121f" ${OL}/><circle cx="61" cy="34" r="5" fill="#c1121f"/>${face(60,68,11,mood,.9)}`;
   else if(ch==='koloman')b=`<path d="M10 120 Q60 84 110 120z" fill="#6a1b9a" ${OL}/><path d="M42 96 h36 l-4 24 h-28z" fill="#ffd166" opacity=".9"/><ellipse cx="60" cy="72" rx="28" ry="30" fill="#f4c7a1" ${OL}/><path d="M30 52 L34 22 L46 38 L60 16 L74 38 L86 22 L90 52z" fill="#ffc21a" ${OL}/><circle cx="60" cy="40" r="5" fill="#e63946"/><circle cx="44" cy="45" r="3.5" fill="#3a86ff"/><circle cx="76" cy="45" r="3.5" fill="#3a86ff"/><path d="M44 86 q8 -7 16 0 q8 -7 16 0 q-4 6 -8 3 q-4 -3 -8 0 q-4 -3 -8 0 q-4 3 -8 -3z" fill="#6b3e1f"/>${face(60,68,12,mood,.9)}`;
   else if(ch==='ladislav')b=`<path d="M10 120 Q60 84 110 120z" fill="#c1121f" ${OL}/><path d="M36 104 L84 104 M30 112 L90 112" stroke="#fff" stroke-width="4"/><path d="M30 64 Q28 40 60 38 Q92 40 90 64 L92 90 L80 74 L40 74 L28 90z" fill="#e8b120" ${OL}/><ellipse cx="60" cy="72" rx="26" ry="28" fill="#f4c7a1" ${OL}/><path d="M32 50 L34 26 L46 38 L60 20 L74 38 L86 26 L88 50z" fill="#ffc21a" ${OL}/><path d="M56 20 h8 M60 12 v14" stroke="#1b1a1f" stroke-width="3"/><circle cx="60" cy="42" r="4.5" fill="#13b5a0"/><circle cx="45" cy="45" r="3" fill="#e63946"/><circle cx="75" cy="45" r="3" fill="#e63946"/>${face(60,70,12,mood,.9)}`;
+  else if(ch==='frank')b=`<path d="M10 120 Q60 84 110 120z" fill="#1d4ed8" ${OL}/><path d="M30 104 Q60 92 90 104" stroke="#ffc21a" stroke-width="5" fill="none"/><circle cx="60" cy="108" r="6" fill="#ffc21a" ${OL}/><ellipse cx="60" cy="72" rx="26" ry="28" fill="#f2c29b" ${OL}/><path d="M42 88 q9 -7 18 0 q9 -7 18 0 q-4 6 -9 4 q-5 -3 -9 0 q-4 -3 -9 0 q-5 2 -9 -4z" fill="#8a5a2b"/><path d="M33 60 Q34 24 60 18 Q86 24 87 60z" fill="#9aa5b1" ${OL}/><path d="M60 18 L60 60" stroke="#7d8894" stroke-width="3"/><rect x="30" y="54" width="60" height="9" rx="4.5" fill="#7d8894" ${OL}/><rect x="57" y="58" width="6" height="17" rx="2" fill="#7d8894" ${OL}/>${face(60,72,13,mood,.9)}`;
   else if(ch==='drziha')b=`<path d="M14 120 Q14 44 60 30 Q106 44 106 120z" fill="#2b2b33" ${OL}/><ellipse cx="60" cy="70" rx="25" ry="27" fill="#f2c29b" ${OL}/><path d="M36 58 Q38 42 60 40 Q82 42 84 58 Q72 50 60 50 Q48 50 36 58z" fill="#2b2b33"/><path d="M38 80 Q60 114 82 80 Q72 92 60 90 Q48 92 38 80z" fill="#d8d8d8" ${OL}/><rect x="62" y="86" width="44" height="32" rx="4" fill="#cfc6b0" ${OL}/><path d="M68 94 h8 M80 94 h6 M90 94 h10 M68 102 h12 M84 102 h6 M94 102 h6 M68 110 h6 M78 110 h10 M92 110 h8" stroke="#6b5f45" stroke-width="2.5" stroke-linecap="round"/>${face(60,68,11,mood,.9)}`;
   else if(ch==='toma')b=`<path d="M16 120 Q16 40 60 28 Q104 40 104 120z" fill="#7b5534" ${OL}/><ellipse cx="60" cy="72" rx="26" ry="28" fill="#f2c29b" ${OL}/><path d="M34 60 Q36 40 60 38 Q84 40 86 60 Q74 50 60 50 Q46 50 34 60z" fill="#7b5534"/><rect x="14" y="88" width="40" height="30" rx="4" fill="#2b59c3" ${OL}/><rect x="18" y="92" width="32" height="22" rx="2" fill="#fff8e1"/><path d="M96 70 Q112 86 98 118 Q92 96 96 70z" fill="#fff" ${OL}/><line x1="97" y1="78" x2="98" y2="116" stroke="#1b1a1f" stroke-width="2"/>${face(60,68,11,mood,.9)}`;
   else if(ch==='zmaj')b=`<path d="M30 40 L22 10 L44 30z M90 40 L98 10 L76 30z" fill="#efe6cf" ${OL}/><path d="M24 120 Q22 60 60 34 Q98 60 96 120z" fill="#7fa57a" ${OL}/><ellipse cx="60" cy="88" rx="28" ry="18" fill="#a9c79f" ${OL}/><circle cx="50" cy="86" r="3.4" fill="#1b1a1f"/><circle cx="70" cy="86" r="3.4" fill="#1b1a1f"/><path d="M38 100 l5 8 l5 -8 l5 8 l5 -8 l5 8 l5 -8 l5 8 l4 -8" fill="#fff" ${OL}/><g fill="none" stroke="#3e5a3b" stroke-width="3"><path d="M30 116 q8 -10 16 0 q8 10 16 0 q8 -10 16 0 q8 10 16 0"/><path d="M30 116 q8 10 16 0 q8 -10 16 0 q8 10 16 0 q8 -10 16 0"/></g><circle cx="20" cy="70" r="6" fill="#d9d9d9" opacity=".8"/><circle cx="12" cy="60" r="4" fill="#d9d9d9" opacity=".6"/>${face(60,60,14,mood)}`;
@@ -915,11 +922,11 @@ function daysTo(d){const t=new Date();t.setHours(0,0,0,0);const x=new Date(d);x.
 function dayLabel(n){return n<0?'prošlo':n===0?'danas':n===1?'sutra':'za '+n+' dana'}
 function totalStars(){return Object.keys(S.stars).filter(k=>BYID[k]).reduce((a,k)=>a+S.stars[k],0)}
 function level(){return 1+Math.floor(S.xp/250)}
-function mastery(L){if(L.kind)return S.stars[L.id]?1:0;const n=L.items.length;return n?L.items.filter(i=>S.ok[i.id]).length/n:0}
+function mastery(L){if(L.kind==='story')return storyDone(L.c)?1:0;if(L.kind)return S.stars[L.id]?1:0;const n=L.items.length;return n?L.items.filter(i=>S.ok[i.id]).length/n:0}
 const XS=[50,76,50,24];
-const done=L=>(S.stars[L.id]||0)>=1;
-function unlocked(i){return i===0||done(STATIONS[i-1])||(S.stars[STATIONS[i].id]||0)>0}
-function lvLabel(L){return L.kind?L.name:'Level '+(lvOf(ONLY).indexOf(L)+1)}
+const done=L=>L.kind==='story'?storyDone(L.c):(S.stars[L.id]||0)>=1;
+function unlocked(i){const L=STATIONS[i];return i===0||done(STATIONS[i-1])||(S.stars[L.id]||0)>0||(L.kind==='story'&&!!(S.story&&S.story[L.c]))}
+function lvLabel(L){if(L.kind==='story')return L.c?L.c+'. poglavlje priče':'Uvod priče';return L.kind?L.name:'Level '+(lvOf(ONLY).indexOf(L)+1)}
 const NM=()=>S.name||'Igrač';
 const PNUM=()=>Math.max(1,DB.order.indexOf(DB.cur)+1);
 const LOCK='<svg viewBox="0 0 24 24" width="34" height="34"><rect x="5" y="10" width="14" height="11" rx="3" fill="#fff"/><path d="M8 10V7.5a4 4 0 018 0V10" stroke="#fff" stroke-width="2.6" fill="none"/><circle cx="12" cy="15.5" r="1.8" fill="#8d8a99"/></svg>';
@@ -933,21 +940,21 @@ function renderHome(){
   const pts=STATIONS.map((L,i)=>[XS[i%4],52+i*gap]);
   let d=`M${pts[0][0]} ${pts[0][1]}`;for(let i=1;i<pts.length;i++){const [x0,y0]=pts[i-1],[x1,y1]=pts[i];d+=` C${x0} ${y0+gap*.55} ${x1} ${y1-gap*.55} ${x1} ${y1}`}
   const missN=worldItems(w).filter(i=>S.miss[i.id]).length;
-  let li=0;const me=avOf(S);let meI=STATIONS.findIndex((L,i)=>unlocked(i)&&!(S.stars[L.id]>0));if(meI<0)meI=STATIONS.length-1;
+  let li=0;const me=avOf(S);let meI=STATIONS.findIndex((L,i)=>unlocked(i)&&!done(L));if(meI<0)meI=STATIONS.length-1;
   const st=STATIONS.map((L,i)=>{
     const s=S.stars[L.id]||0,p=Math.round(mastery(L)*100),lk=!unlocked(i);let inner,cls='st'+(lk?' lock':''),size,extra='';
-    if(L.kind){const fin=L.kind==='fin';size=narrow?(fin?100:86):(fin?116:96);cls+=' bs'+(fin?' fin':'');inner=charSvg(L.ch,s?'down':'idle');extra=`<span class="rib${fin?' fin':''}">${fin?'BOSS':'PODBOS'}</span>${s?'<span class="won">✓</span>':''}${!s&&storyNeed(L).length?'<span class="sgate" title="Treba pečat priče">📜</span>':''}`;if(fin)li++}
+    if(L.kind==='story'){size=narrow?72:80;cls+=' sty';const dn=storyDone(L.c);inner=`<span class="scr">📜</span>`;extra=dn?'<span class="won">🏅</span>':''}
+    else if(L.kind){const fin=L.kind==='fin';size=narrow?(fin?100:86):(fin?116:96);cls+=' bs'+(fin?' fin':'');inner=charSvg(L.ch,s?'down':'idle');extra=`<span class="rib${fin?' fin':''}">${fin?'BOSS':'PODBOS'}</span>${s?'<span class="won">✓</span>':''}${!s&&storyNeed(L).length?'<span class="sgate" title="Treba pečat priče">📜</span>':''}`;if(fin)li++}
     else{size=narrow?70:80;inner=S.letters[L.id]?`<span class="g">${letters[li]}</span>`:String(li+1);li++;extra=`<span class="ring" style="--p:${p}%"></span>`}
-    if(lk){inner=L.kind?inner:LOCK;extra=L.kind?extra.replace('</span>','</span><span class="lockb">'+LOCK+'</span>'):''}
-    const lab=L.kind?esc(L.name):`<b class="lvn">${lvLabel(L)}</b>${esc(L.name)}`;
-    return `<div class="stw${lk?' lk':''}" style="left:${pts[i][0]}%;top:${pts[i][1]-size/2}px"><button class="${cls}" style="--c:${L.col}" data-a="${lk?'lk':'lv'}" data-id="${L.id}" data-i="${i}" aria-label="${esc(lvLabel(L)+(lk?', zaključano':''))}">${extra}${inner}</button>${me&&i===meI?`<span class="me ${XS[i%4]>60?'l':'r'}" style="--s:${size}px">${avSvg(me,'laugh')}</span>`:''}<div class="stl">${lab}<span class="stars">${[0,1,2].map(k=>k<s?'<b>★</b>':'★').join('')}</span></div></div>`;
+    if(lk&&L.kind==='story'){inner=LOCK;extra=''}else if(lk){inner=L.kind?inner:LOCK;extra=L.kind?extra.replace('</span>','</span><span class="lockb">'+LOCK+'</span>'):''}
+    const lab=L.kind==='story'?`<b class="lvn sty">📜 Priča</b>${esc(L.name)}`:L.kind?esc(L.name):`<b class="lvn">${lvLabel(L)}</b>${esc(L.name)}`;
+    return `<div class="stw${lk?' lk':''}" style="left:${pts[i][0]}%;top:${pts[i][1]-size/2}px"><button class="${cls}" style="--c:${L.col}" data-a="${lk?'lk':'lv'}" data-id="${L.id}" data-i="${i}" aria-label="${esc(lvLabel(L)+(lk?', zaključano':''))}">${extra}${inner}</button>${me&&i===meI?`<span class="me ${XS[i%4]>60?'l':'r'}" style="--s:${size}px">${avSvg(me,'laugh')}</span>`:''}<div class="stl">${lab}${L.kind==='story'?`<span class="stars">${storyDone(L.c)?'<b>pečat ✓</b>':''}</span>`:`<span class="stars">${[0,1,2].map(k=>k<s?'<b>★</b>':'★').join('')}</span>`}</div></div>`;
   }).join('');
   const xpIn=S.xp%250;
   document.getElementById('app').innerHTML=`
   <div class="top"><div class="logo">${shield()}Verina geografija</div>
    ${inst?'<button class="inst" data-a="install">Instaliraj</button>':''}<button class="ib" data-a="sound" aria-label="Zvuk">${S.sound?IC.son:IC.soff}</button><button class="exitb" data-a="exit" aria-label="Izlaz – natrag na Verine učilice">⏏ Izlaz</button></div>
   <div class="scene">${SCN}<div class="hud"><button class="plr" data-a="name">${avOf(S)?`<i class="av">${avSvg(avOf(S))}</i>`:`<i>${esc(NM()[0].toUpperCase())}</i>`}${esc(NM())}</button><button class="hlp2${S.tips&&S.tips.help?'':' pulse'}" data-a="help" aria-label="Pomoć – kako se igra">❓ Pomoć</button><span>★ ${totalStars()}</span><span title="Bodovi">🏅 ${S.xp} <i class="xpb"><b style="width:${xpIn/2.5}%"></b></i></span></div>${W.exam?`<div class="exam"><span class="${n<=1&&n>=0?'hot':''}">${W.exam} · ${dayLabel(n)}</span></div>`:''}</div>
-  ${STY?`<button class="storyb" data-a="story"><span class="bc">${charSvg('drziha','idle')}</span><span><b>📜 Priča o Hrvatskoj</b><small>${readN()?'Pročitano '+readN()+' od 6':'Opat Držiha ti priča kako je sve počelo'}</small></span><span class="go">›</span></button>`:''}
   ${DB.cur?(()=>{const m=myRank();return `<button class="boardb" data-a="board"><span class="tr">🏆</span><span><b>Obiteljska ljestvica</b><small>${m.pos===1?'Ti vodiš! 👑':'Ti si '+m.pos+'. od '+m.n+(m.lead?' · vodi '+esc(m.lead.name):'')}</small></span><span class="go">›</span></button>`})():''}
   ${(()=>{const got=pzGot(S),k=got.filter(Boolean).length,all=k===got.length;return `<div class="panel pz${all?' full':''}"><div class="wordh"><span>${all?'🏅 '+PZ[ONLY].done:PZ[ONLY].t}</span><small>${all?'':k+' / '+got.length+' · 2 ★ na levelu = novi komad'}</small></div>${puzzleSvg(ONLY,got,{id:'map',whole:all})}${all?`<p class="pzcap">${PZ[ONLY].cap}</p>${ONLY==='pov'&&hasVoice()?'<button class="voice" data-a="plocaplay">▶ Neka Držiha pročita ploču</button>':''}`:''}</div>`})()}
   ${missN?`<div class="miss"><button class="btn red" data-a="miss">Ponovi greške (${missN})</button></div>`:''}
@@ -958,9 +965,9 @@ function renderHome(){
 
 /* ---------- UVOD ---------- */
 function box(cls,title,text){return `<div class="box ${cls}">${IC[cls]}<p><b>${title}</b>${esc(text)}</p></div>`}
-const BOSS_CH={pb1:[2],pb2:[4],pb3:[5],p8:[1,2,3,4,5]};
+const BOSS_CH={};
 function storyNeed(L){if(!STY||!L||!L.kind)return [];return (BOSS_CH[L.id]||[]).filter(c=>!storyDone(c))}
-function storyBtns(L){const cs=STY&&STY.lv[L.id];if(!cs)return '';return `<div class="stbtns"><span>📜 Priča:</span>${cs.map(c=>`<button class="chip${S.story&&S.story[c]?' on':''}" data-a="stopen" data-c="${c}">${c===0?'Uvod':c+'. pogl.'}</button>`).join('')}</div>`}
+function storyBtns(L){return '';const cs=STY&&STY.lv[L.id];if(!cs)return '';return `<div class="stbtns"><span>📜 Priča:</span>${cs.map(c=>`<button class="chip${S.story&&S.story[c]?' on':''}" data-a="stopen" data-c="${c}">${c===0?'Uvod':c+'. pogl.'}</button>`).join('')}</div>`}
 function renderIntro(L){tip(L.kind?'boss':'intro');if(storyNeed(L).length)tip('gate');
   const ov=document.getElementById('ov');ov.className='ov dim';ov.dataset.lv=L.id;
   if(L.kind){
@@ -1008,9 +1015,9 @@ function renderStory(){prepQ();
   if(pg.k==='t')body=`<p class="stt">${esc(pg.t)}</p>`;
   else if(pg.k==='tip')body=`<div class="sttip"><b>💡 ${esc(pg.h)}</b>${pg.l.map(x=>`<p>${esc(x)}</p>`).join('')}</div>`;
   else{const sq=(S.sq&&S.sq[SR.c])||{};
-    body=`<p class="stq0">❓ Provjeri što pamtiš. Točno iz prve = <b>+25 bodova</b>, obje točne = 🏅 <b>pečat poglavlja +20</b>.</p>${pg.q.map((q,i)=>{const o=SR.qo[i],st=SR.qs[i]||{};return `<div class="stq"><p><b>${i+1}.</b> ${esc(q[0])}</p><div class="sqo">${o.map((t,j)=>{let c='';if(st.ok&&t===q.o0)c=' ok';else if(st.bad&&st.bad.includes(j))c=' bad';return `<button class="opt sm${c}" style="--kc:${KC[j]}" data-a="stq" data-i="${i}" data-j="${j}"${st.ok?' disabled':''}><span class="k">${'ABCD'[j]}</span><span>${esc(t)}</span></button>`}).join('')}</div>${st.ok?`<p class="sta">✔ Točno!${st.first?' +25':' +5'}</p>`:st.bad&&st.bad.length?'<p class="stw">Nije točno – probaj opet!</p>':''}</div>`}).join('')}${storyDone(SR.c)?'<div class="seal">🏅 Pečat poglavlja je tvoj!</div>':''}`}
+    body=`<p class="stq0">❓ Provjeri što pamtiš. Točno iz prve = <b>+25 bodova</b>, obje točne = 🏅 <b>pečat poglavlja +20</b>.</p>${pg.q.map((q,i)=>{const o=SR.qo[i],st=SR.qs[i]||{};return `<div class="stq"><p><b>${i+1}.</b> ${esc(q[0])}</p><div class="sqo">${o.map((t,j)=>{let c='';if(st.ok&&t===q.o0)c=' ok';else if(st.bad&&st.bad.includes(j))c=' bad';return `<button class="opt sm${c}" style="--kc:${KC[j]}" data-a="stq" data-i="${i}" data-j="${j}"${st.ok?' disabled':''}><span class="k">${'ABCD'[j]}</span><span>${esc(t)}</span></button>`}).join('')}</div>${st.ok?`<p class="sta">✔ Točno!${st.first?' +25':' +5'}</p>`:st.bad&&st.bad.length?'<p class="sqw">Nije točno – probaj opet!</p>':''}</div>`}).join('')}${storyDone(SR.c)?'<div class="seal">🏅 Pečat poglavlja je tvoj!</div>':''}`}
   const sub=SR.c===0?'Priča o Hrvatskoj u ranom srednjem vijeku':STY.ch[SR.c-1].sub;
-  const nxt=last&&SR.launch?`<button class="btn" data-a="stlaunch">Kreni u igru! ›</button>`:last?(SR.c<5?`<button class="btn" data-a="stdone" data-n="1">Sljedeće poglavlje ›</button>`:`<button class="btn" data-a="stdone">U igru!</button>`):`<button class="btn" data-a="stnext">Dalje ›</button>`;
+  const nxt=last&&SR.launch?`<button class="btn" data-a="stlaunch">Kreni u igru! ›</button>`:last?`<button class="btn" data-a="stdone">${storyDone(SR.c)||SR.c===0?'Nastavi put ›':'Na kartu'}</button>`:`<button class="btn" data-a="stnext">Dalje ›</button>`;
   ov.innerHTML=`<div class="sheet story" role="dialog" aria-modal="true">
    <div class="sth"><div class="bc${SR.talk?' talking':''}">${charSvg('drziha','idle')}</div><div><p class="sub" style="margin:0">${esc(STY.narr)} pripovijeda</p><h2>${esc(chTitle(SR.c))}</h2><p class="sub" style="margin:2px 0 0">${esc(sub)}</p></div><button class="ib" data-a="stclose" aria-label="Zatvori">${IC.x}</button></div>
    <div class="stb">${body}</div>
@@ -1050,7 +1057,7 @@ function launchDone(){stopTalk();SR=null;setPrologSeen();const ov=document.getEl
 /* ---------- SAVJETI (postupno) ---------- */
 const TIPS={
  map:'Ovo je tvoja karta. Dodirni <b>Level 1</b> za početak. Leveli s lokotom otvore se kad na prethodnom dobiješ barem 1 ★.',
- story:'📜 Ovdje te čeka <b>priča</b> o Hrvatskoj. Pročitaj je kad god želiš – Držiha će ti je i ispričati.',
+ story:'📜 Na putu su <b>postaje s pričom</b>. Držiha ti priča poglavlje, a na kraju su pitanja – točni odgovori daju 🏅 pečat i otvaraju put dalje.',
  help:'Žuti gumb <b>❓ Pomoć</b> gore uvijek objašnjava sve: kako se igra, džokere i tko je tko.',
  intro:'Prije igre pročitaj <b>Zapamti</b>. <b>Igraj</b> je kviz, a <b>Kartice</b> su za vježbu naglas.',
  gate:'📜 Ovaj boss traži <b>pečat priče</b>: pročitaj poglavlje do kraja i točno odgovori na pitanja – dobiješ i puno bodova!',
@@ -1116,7 +1123,7 @@ function renderHelp(){
     <li><b>Bosovi:</b> svaki točan odgovor oduzme bosu jedan život. Ti imaš 3 srca, a svaki krivi odgovor odnese jedno.</li>
     <li><b>Greške:</b> krivo pitanje vraća se kasnije u istoj igri. Gumb „Ponovi greške” na karti skuplja sva kriva pitanja.</li>
     <li><b>Kartice:</b> pročitaj pitanje, odgovori naglas pa okreni karticu. Dobro za usmeni.</li>
-    ${STY?'<li><b>📜 Priča:</b> opat Držiha priča (i čita naglas) cijelu priču u 5 poglavlja. Na kraju poglavlja su pitanja: točno iz prve +25, obje točne = 🏅 pečat +20. <b>Bosovi traže pečat svojeg poglavlja</b> (dužd – 2., Ladislav – 4., Toma – 5., Koloman – svih pet). Gumb je na karti, a uz svaki level piše koje poglavlje mu pripada.</li>':''}
+    ${STY?'<li><b>📜 Priča:</b> priča o Hrvatskoj odmotava se na putu: 📜 postaje između levela. Držiha čita poglavlje, a na kraju su pitanja: točno iz prve +25, obje točne = 🏅 pečat +20 i otvara se sljedeća postaja. Gumb je na karti, a uz svaki level piše koje poglavlje mu pripada.</li>':''}
     <li><b>🏆 Ljestvica:</b> bodovi se skupljaju za točne odgovore, pobjede nad bosovima i pročitanu priču. Tko ima najviše bodova, vodi u obitelji!</li>
     <li><b>Objašnjenje 📖:</b> nakon odgovora piše kratko zašto je tako.</li>
     <li><b>☁️ Više uređaja:</b> napredak se sam sprema u oblak i isti je na svakom uređaju.</li>
@@ -1305,7 +1312,7 @@ document.addEventListener('click',e=>{
   const a=b.dataset.a;
   if(a==='install'){if(inst){const p=inst;inst=null;p.prompt();renderHome()}}
   else if(a==='sound'){S.sound=!S.sound;save();renderHome();if(S.sound)sfx('tap')}
-  else if(a==='lv'){sfx('tap');renderIntro(BYID[b.dataset.id])}
+  else if(a==='lv'){sfx('tap');const L=BYID[b.dataset.id];if(L.kind==='story')openStory(L.c,0);else renderIntro(L)}
   else if(a==='lk'){const i=+b.dataset.i;sfx('bad');b.classList.remove('shk');void b.offsetWidth;b.classList.add('shk');toast('Zaključano! Prvo prijeđi: '+lvLabel(STATIONS[i-1]))}
   else if(a==='name')showSplash('pick');
   else if(a==='newp')showSplash('new');
@@ -1316,7 +1323,7 @@ document.addEventListener('click',e=>{
   else if(a==='avp'){sfx('tap');showSplash('av')}
   else if(a==='setav'){S.av=b.dataset.v;save();sfx('win');hideSplash();const ov=document.getElementById('ov');ov.className='';ov.innerHTML='';R=null;renderHome();maybeProlog()}
   else if(a==='avdone'){showSplash('pick')}
-  else if(a==='pick'){clearTips();DB.cur=b.dataset.p;S=DB.players[DB.cur];S.world=ONLY;save();if(AV.length&&!S.av){showSplash('av');return}hideSplash();const ov=document.getElementById('ov');ov.className='';ov.innerHTML='';R=null;renderHome();sfx('win');maybeProlog()}
+  else if(a==='pick'){clearTips();DB.cur=b.dataset.p;S=DB.players[DB.cur];S.world=ONLY;save();if(STY&&prologSeen()&&!(S.story&&S.story[0])){S.story=S.story||{};S.story[0]=1;S.xp+=15;save()}if(AV.length&&!S.av){showSplash('av');return}hideSplash();const ov=document.getElementById('ov');ov.className='';ov.innerHTML='';R=null;renderHome();sfx('win');maybeProlog()}
   else if(a==='start'){hideSplash();sfx('tap')}
   else if(a==='close'||a==='home'||a==='quit'){closeOv();if(!DB.cur)showSplash('pick')}
   else if(a==='play')startRun('play',BYID[document.getElementById('ov').dataset.lv]);
