@@ -82,6 +82,19 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 
 .lvh{margin:-22px -22px 16px;padding:20px 22px;border-radius:28px 28px 0 0;background:var(--c);color:#fff}
 .lvh h2{color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.15)}
 .lvh .sub{color:rgba(255,255,255,.92);margin:0}
+.avg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.avb{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 8px 12px;border-radius:18px;background:#f6f3ff;border:3px solid transparent;box-shadow:0 4px 0 #d6d0ea;text-align:center}
+.avb.on{border-color:#7a5cff;background:#efe9ff}
+.avb .avc{width:76px;height:76px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#fff6d6,#ffd36b);overflow:hidden;display:block}
+.avb .avc svg,.av svg,.me svg,.phav svg{width:100%;height:100%;display:block}
+.avb b{font:800 16px/1.1 'Baloo 2',sans-serif}.avb small{font:600 12.5px/1.3 Nunito,sans-serif;color:var(--mut)}
+i.av{background:radial-gradient(circle at 50% 40%,#fff6d6,#ffd36b)!important;overflow:hidden;padding:0;display:block!important;position:relative}
+i.av svg{position:absolute;inset:0;width:100%!important;height:100%!important}
+.pbtn i.av{width:52px;height:52px}
+.me{position:absolute;top:-30px;width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#fff6d6,#ffd36b);border:3px solid #fff;box-shadow:0 4px 0 rgba(0,0,0,.2);overflow:hidden;z-index:3;pointer-events:none;animation:bob 1.6s ease-in-out infinite}
+.me.r{left:calc(50% + var(--s)/2 - 8px)}.me.l{right:calc(50% + var(--s)/2 - 8px)}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.phav{width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#fff6d6,#ffd36b);overflow:hidden;flex:none;box-shadow:0 3px 0 rgba(0,0,0,.18)}
 .ex{margin:8px 0 10px!important;font:700 16px/1.35 Nunito,sans-serif!important;color:var(--ink)}
 .mig{margin-top:10px;background:#fff6d6;border-radius:14px;padding:10px 12px;font:700 15px/1.35 Nunito,sans-serif}
 .jks{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
@@ -201,7 +214,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 
 .hud{flex-wrap:wrap;justify-content:flex-end;left:12px}
 .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#1b1a1f;color:#fff;padding:12px 18px;border-radius:16px;font:800 16px/1.2 'Baloo 2',sans-serif;z-index:60;box-shadow:0 6px 0 rgba(0,0,0,.25);animation:tpop .3s both;max-width:90vw;text-align:center}
 @keyframes tpop{0%{opacity:0;transform:translate(-50%,12px)}100%{opacity:1;transform:translate(-50%,0)}}
-.sp{position:fixed;inset:0;z-index:50;background:var(--bgw);display:grid;place-items:center;padding:20px}
+.sp{position:fixed;inset:0;z-index:50;background:var(--bgw);display:flex;padding:20px;overflow-y:auto}
+.sp>.spc{margin:auto}
 .spc{width:min(100%,460px);background:#fff;border-radius:32px;padding:28px 22px;text-align:center;box-shadow:0 12px 0 rgba(0,0,0,.18);animation:pop .5s both}
 .slogo svg{width:84px;height:100px}
 .spc h1{font:800 clamp(34px,8vw,46px)/1.05 'Baloo 2',sans-serif;margin:8px 0 4px;letter-spacing:-.02em}
@@ -701,6 +715,34 @@ function charSvg(ch,mood){
   return `<svg viewBox="0 0 120 120" aria-hidden="true">${b}</svg>`;
 }
 
+/* ---------- AVATARI ---------- */
+const AVS={pov:[
+ {id:'borna',name:'Knez Borna',t:'Knez Hrvatske, saveznik Franaka.',hat:'kapa',hc:'#2f855a',robe:'#2f855a',hair:'#3b2414',b:'brk'},
+ {id:'trpimir',name:'Knez Trpimir',t:'Osnivač dinastije Trpimirovića; doveo benediktince.',hat:'kapa',hc:'#c1121f',robe:'#1d4ed8',hair:'#5a3d2b',b:'brada'},
+ {id:'branimir',name:'Knez Branimir',t:'Prvi knez kojeg je priznao papa (879.).',hat:'kapa',hc:'#7a5cff',robe:'#7a5cff',hair:'#8a5a2b',b:'brk'},
+ {id:'tomislav',name:'Kralj Tomislav',t:'Prvi hrvatski kralj (925.).',hat:'kruna',robe:'#c1121f',hair:'#3b2414',b:'brada'},
+ {id:'kresimir',name:'Kralj Petar Krešimir IV.',t:'U njegovo vrijeme Hrvatska je najveća.',hat:'kruna',robe:'#0b6db5',hair:'#d9a441',b:''},
+ {id:'zvonimir',name:'Kralj Dmitar Zvonimir',t:'Okrunjen u Solinu 1075.',hat:'kruna',robe:'#13b5a0',hair:'#6b3e1f',b:'brada'},
+ {id:'jelenas',name:'Kraljica Jelena Slavna',t:'Majka Stjepana Držislava; sarkofag u Solinu.',hat:'krunica',robe:'#e63946',hair:'#3b2414',b:''},
+ {id:'jelenal',name:'Kraljica Jelena Lijepa',t:'Zvonimirova žena, sestra kralja Ladislava.',hat:'krunica',robe:'#ff7aa8',hair:'#e8b120',b:''}
+]};
+const AV=AVS[ONLY]||[];
+const avOf=P=>P&&P.av?AV.find(a=>a.id===P.av):null;
+function avSvg(a,mood){
+  let s=`<path d="M14 120 Q60 86 106 120z" fill="${a.robe}" ${OL}/><path d="M50 98 L60 112 L70 98" fill="#ffd166" ${OL}/>`;
+  if(a.hat==='krunica')s+=`<path d="M30 64 Q28 34 60 32 Q92 34 90 64 L94 104 Q78 96 76 80 L44 80 Q42 96 26 104z" fill="${a.hair}" ${OL}/>`;
+  s+=`<ellipse cx="60" cy="70" rx="26" ry="28" fill="#f4c7a1" ${OL}/>`;
+  if(a.hat!=='krunica')s+=`<path d="M35 62 Q34 44 60 42 Q86 44 85 62 Q76 52 60 52 Q44 52 35 62z" fill="${a.hair}"/>`;
+  if(a.b==='brada')s+=`<path d="M38 80 Q60 112 82 80 Q72 92 60 90 Q48 92 38 80z" fill="${a.hair}" ${OL}/>`;
+  if(a.b==='brk')s+=`<path d="M46 86 q7 -6 14 0 q7 -6 14 0 q-4 5 -7 3 q-4 -3 -7 0 q-3 -3 -7 0 q-3 2 -7 -3z" fill="${a.hair}"/>`;
+  if(a.hat==='kapa')s+=`<path d="M34 52 Q34 20 60 18 Q86 20 86 52z" fill="${a.hc}" ${OL}/><rect x="30" y="46" width="60" height="11" rx="5.5" fill="#fff" ${OL}/>`;
+  else if(a.hat==='kruna')s+=`<path d="M32 52 L34 24 L46 38 L60 16 L74 38 L86 24 L88 52z" fill="#ffc21a" ${OL}/><circle cx="60" cy="42" r="4.5" fill="#e63946"/><circle cx="45" cy="45" r="3" fill="#3a86ff"/><circle cx="75" cy="45" r="3" fill="#3a86ff"/>`;
+  else s+=`<path d="M42 44 L44 28 L52 36 L60 24 L68 36 L76 28 L78 44z" fill="#ffc21a" ${OL}/><circle cx="60" cy="38" r="3.5" fill="#13b5a0"/>`;
+  s+=face(60,70,12,mood||'idle',.9);
+  return `<svg viewBox="0 0 120 120" aria-hidden="true">${s}</svg>`;
+}
+function pIcon(P,k){const a=avOf(P);return a?`<i class="av">${avSvg(a)}</i>`:`<i style="background:${COLORS[k%COLORS.length]}">${esc((P.name||'?')[0].toUpperCase())}</i>`}
+
 /* ---------- SLIKE ---------- */
 function starSvg(on){return `<svg viewBox="0 0 100 92" class="${on?'on':''}"><path d="M50 10l12.6 27.4 29.9 3.3-22.3 20.2 6.2 29.4L50 75.3 23.6 90.3l6.2-29.4L7.5 40.7l29.9-3.3z" fill="${on?'#ffc21a':'#ece8f5'}" stroke="${on?'#d68f00':'#d6d0ea'}" stroke-width="5" stroke-linejoin="round"/></svg>`}
 const IC={
@@ -787,20 +829,20 @@ function renderHome(){
   const pts=STATIONS.map((L,i)=>[XS[i%4],52+i*gap]);
   let d=`M${pts[0][0]} ${pts[0][1]}`;for(let i=1;i<pts.length;i++){const [x0,y0]=pts[i-1],[x1,y1]=pts[i];d+=` C${x0} ${y0+gap*.55} ${x1} ${y1-gap*.55} ${x1} ${y1}`}
   const missN=worldItems(w).filter(i=>S.miss[i.id]).length;
-  let li=0;
+  let li=0;const me=avOf(S);let meI=STATIONS.findIndex((L,i)=>unlocked(i)&&!(S.stars[L.id]>0));if(meI<0)meI=STATIONS.length-1;
   const st=STATIONS.map((L,i)=>{
     const s=S.stars[L.id]||0,p=Math.round(mastery(L)*100),lk=!unlocked(i);let inner,cls='st'+(lk?' lock':''),size,extra='';
     if(L.kind){const fin=L.kind==='fin';size=narrow?(fin?100:86):(fin?116:96);cls+=' bs'+(fin?' fin':'');inner=charSvg(L.ch,s?'down':'idle');extra=`<span class="rib${fin?' fin':''}">${fin?'BOSS':'PODBOS'}</span>${s?'<span class="won">✓</span>':''}`;if(fin)li++}
     else{size=narrow?70:80;inner=S.letters[L.id]?`<span class="g">${letters[li]}</span>`:String(li+1);li++;extra=`<span class="ring" style="--p:${p}%"></span>`}
     if(lk){inner=L.kind?inner:LOCK;extra=L.kind?extra.replace('</span>','</span><span class="lockb">'+LOCK+'</span>'):''}
     const lab=L.kind?esc(L.name):`<b class="lvn">${lvLabel(L)}</b>${esc(L.name)}`;
-    return `<div class="stw${lk?' lk':''}" style="left:${pts[i][0]}%;top:${pts[i][1]-size/2}px"><button class="${cls}" style="--c:${L.col}" data-a="${lk?'lk':'lv'}" data-id="${L.id}" data-i="${i}" aria-label="${esc(lvLabel(L)+(lk?', zaključano':''))}">${extra}${inner}</button><div class="stl">${lab}<span class="stars">${[0,1,2].map(k=>k<s?'<b>★</b>':'★').join('')}</span></div></div>`;
+    return `<div class="stw${lk?' lk':''}" style="left:${pts[i][0]}%;top:${pts[i][1]-size/2}px"><button class="${cls}" style="--c:${L.col}" data-a="${lk?'lk':'lv'}" data-id="${L.id}" data-i="${i}" aria-label="${esc(lvLabel(L)+(lk?', zaključano':''))}">${extra}${inner}</button>${me&&i===meI?`<span class="me ${XS[i%4]>60?'l':'r'}" style="--s:${size}px">${avSvg(me,'laugh')}</span>`:''}<div class="stl">${lab}<span class="stars">${[0,1,2].map(k=>k<s?'<b>★</b>':'★').join('')}</span></div></div>`;
   }).join('');
   const xpIn=S.xp%250;
   document.getElementById('app').innerHTML=`
   <div class="top"><div class="logo">${shield()}Verina geografija</div>
    ${inst?'<button class="inst" data-a="install">Instaliraj</button>':''}<button class="ib" data-a="sound" aria-label="Zvuk">${S.sound?IC.son:IC.soff}</button></div>
-  <div class="scene">${SCN}<div class="hud"><button class="plr" data-a="name"><i>${esc(NM()[0].toUpperCase())}</i>${esc(NM())}</button><button class="ib hlp" data-a="help" aria-label="Pomoć">?</button><span>★ ${totalStars()}</span><span>XP ${S.xp} <i class="xpb"><b style="width:${xpIn/2.5}%"></b></i></span></div>${W.exam?`<div class="exam"><span class="${n<=1&&n>=0?'hot':''}">${W.exam} · ${dayLabel(n)}</span></div>`:''}</div>
+  <div class="scene">${SCN}<div class="hud"><button class="plr" data-a="name">${avOf(S)?`<i class="av">${avSvg(avOf(S))}</i>`:`<i>${esc(NM()[0].toUpperCase())}</i>`}${esc(NM())}</button><button class="ib hlp" data-a="help" aria-label="Pomoć">?</button><span>★ ${totalStars()}</span><span>XP ${S.xp} <i class="xpb"><b style="width:${xpIn/2.5}%"></b></i></span></div>${W.exam?`<div class="exam"><span class="${n<=1&&n>=0?'hot':''}">${W.exam} · ${dayLabel(n)}</span></div>`:''}</div>
   <div class="panel"><div class="wordh"><span>Skupi slova: ${W.word}</span><small>2 zvjezdice = novo slovo</small></div><div class="word">${slots}</div></div>
   ${missN?`<div class="miss"><button class="btn red" data-a="miss">Ponovi greške (${missN})</button></div>`:''}
   <div class="path" style="height:${H+40}px"><svg viewBox="0 0 100 ${H+40}" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" fill="none" stroke="rgba(0,0,0,.12)" stroke-width="16" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="${d}" fill="none" stroke="var(--pathc)" stroke-width="7" stroke-dasharray="3 15" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>${st}</div>
@@ -905,7 +947,7 @@ function head(){
   const pct=Math.round(R.i/R.steps.length*100),B=R.battle;
   const hearts=B?`<span class="hearts">${R.shield?'<b class="shd">🛡️</b>':''}${[0,1,2].map(k=>IC.heart(k<B.hearts)).join('')}</span>`:'';
   const bar=B?'<span class="spacer"></span>':`<div class="bar"><i style="width:${pct}%"></i></div>`;
-  return `<div class="ph"><button class="ib" data-a="quit" aria-label="Zatvori">${IC.x}</button>${bar}${hearts}<span class="cmb">${R.combo>1?IC.flame+'×'+R.combo:''}</span></div>`;
+  const me=avOf(S);return `<div class="ph"><button class="ib" data-a="quit" aria-label="Zatvori">${IC.x}</button>${me?`<span class="phav">${avSvg(me,R.ans?(R.ans.ok?'laugh':'hit'):'idle')}</span>`:''}${bar}${hearts}<span class="cmb">${R.combo>1?IC.flame+'×'+R.combo:''}</span></div>`;
 }
 function bossPanel(){
   const B=R.battle,L=R.L;
@@ -1038,7 +1080,10 @@ document.addEventListener('click',e=>{
   else if(a==='sync'){sfx('tap');showSplash('sync')}
   else if(a==='mkcode'){sfx('win');setFam(mkCode());showSplash('sync')}
   else if(a==='unsync'){cloudStop();showSplash('pick')}
-  else if(a==='pick'){DB.cur=b.dataset.p;S=DB.players[DB.cur];S.world=ONLY;save();hideSplash();const ov=document.getElementById('ov');ov.className='';ov.innerHTML='';R=null;renderHome();sfx('win')}
+  else if(a==='avp'){sfx('tap');showSplash('av')}
+  else if(a==='setav'){S.av=b.dataset.v;save();sfx('win');hideSplash();const ov=document.getElementById('ov');ov.className='';ov.innerHTML='';R=null;renderHome()}
+  else if(a==='avdone'){showSplash('pick')}
+  else if(a==='pick'){DB.cur=b.dataset.p;S=DB.players[DB.cur];S.world=ONLY;save();if(AV.length&&!S.av){showSplash('av');return}hideSplash();const ov=document.getElementById('ov');ov.className='';ov.innerHTML='';R=null;renderHome();sfx('win')}
   else if(a==='start'){hideSplash();sfx('tap')}
   else if(a==='close'||a==='home'||a==='quit')closeOv();
   else if(a==='play')startRun('play',BYID[document.getElementById('ov').dataset.lv]);
@@ -1068,8 +1113,10 @@ function showSplash(mode){
   if(mode==='pick'&&!DB.order.length&&!fam)mode='new';sp.dataset.m=mode;
   let body='';
   if(mode==='pick'){
-    body=`<p class="hi" style="margin-bottom:12px">Tko igra?</p><div class="plist">${DB.order.map((id,k)=>{const P=DB.players[id];return `<button class="pbtn${id===DB.cur?' on':''}" data-a="pick" data-p="${id}"><i style="background:${COLORS[k%COLORS.length]}">${esc((P.name||'?')[0].toUpperCase())}</i><span><b>${esc(P.name)}</b><small>Igrač ${k+1} · ★ ${pStars(P)} · ${P.xp||0} XP</small></span></button>`}).join('')}</div>
-    <button class="btn pur big" data-a="newp" style="margin-top:14px;font-size:20px">+ Novi igrač</button>${DB.cur?'<button class="lnk" data-a="editp">Promijeni ime igrača '+esc(NM())+'</button>':''}<button class="lnk" data-a="help">❓ Kako se igra</button>`;
+    body=`<p class="hi" style="margin-bottom:12px">Tko igra?</p><div class="plist">${DB.order.map((id,k)=>{const P=DB.players[id];return `<button class="pbtn${id===DB.cur?' on':''}" data-a="pick" data-p="${id}">${pIcon(P,k)}<span><b>${esc(P.name)}</b><small>${avOf(P)?esc(avOf(P).name)+' · ':''}Igrač ${k+1} · ★ ${pStars(P)} · ${P.xp||0} XP</small></span></button>`}).join('')}</div>
+    <button class="btn pur big" data-a="newp" style="margin-top:14px;font-size:20px">+ Novi igrač</button>${DB.cur&&AV.length?'<button class="lnk" data-a="avp">👑 '+(avOf(S)?'Promijeni vladara':'Odaberi vladara')+' za igrača '+esc(NM())+'</button>':''}${DB.cur?'<button class="lnk" data-a="editp">Promijeni ime igrača '+esc(NM())+'</button>':''}<button class="lnk" data-a="help">❓ Kako se igra</button>`;
+  }else if(mode==='av'){
+    body=`<p class="p1">Igrač ${PNUM()}: ${esc(NM())}</p><p class="hi" style="margin:0 0 10px">Odaberi svog vladara</p><p class="sinfo">On te prati kroz cijelu igru.</p><div class="avg">${AV.map(a=>`<button class="avb${S.av===a.id?' on':''}" data-a="setav" data-v="${a.id}"><span class="avc">${avSvg(a,'laugh')}</span><b>${esc(a.name)}</b><small>${esc(a.t)}</small></button>`).join('')}</div>${S.av?'<button class="lnk" data-a="avdone">Natrag</button>':''}`;
   }else if(mode==='sync'){
     const st={ok:'✅ Spojeno – napredak se sprema u oblak.',spajam:'⏳ Spajam se…',offline:'📴 Nema interneta. Napredak se čuva na uređaju i šalje kad se spojiš.',greska:'⚠️ Spajanje nije uspjelo. Provjeri kod i internet.'}[syncSt]||'';
     body=fam?`<p class="p1">Obiteljski kod</p><div class="fcode">${esc(fam)}</div><p class="sinfo">${st}</p><p class="sinfo">Na drugom uređaju (tablet, mobitel, Nonino računalo) otvori igru, dodirni <b>☁️ Igraj na više uređaja</b> i upiši ovaj kod.</p><button class="btn big" data-a="name">GOTOVO</button><button class="lnk" data-a="unsync">Odspoji ovaj uređaj</button>`
@@ -1085,7 +1132,7 @@ function hideSplash(){const sp=document.getElementById('sp');sp.className='';sp.
 document.addEventListener('submit',e=>{if(e.target.id!=='cf')return;e.preventDefault();const i=document.getElementById('fkod');const v=i.value.toUpperCase().replace(/[^A-Z0-9-]/g,'');if(!/^[A-Z0-9-]{8,20}$/.test(v)){i.classList.remove('shk');void i.offsetWidth;i.classList.add('shk');return}sfx('win');setFam(v);showSplash('sync')});
 document.addEventListener('submit',e=>{if(e.target.id!=='nf')return;e.preventDefault();const i=document.getElementById('pname');const v=i.value.trim().slice(0,16);if(!v){i.classList.remove('shk');void i.offsetWidth;i.classList.add('shk');return}
   if(e.target.dataset.m==='edit'){S.name=v;save()}
-  else{const id='p'+Date.now();DB.players[id]=Object.assign(blank(),{name:v});DB.order.push(id);DB.cur=id;S=DB.players[id];save()}
+  else{const id='p'+Date.now();DB.players[id]=Object.assign(blank(),{name:v});DB.order.push(id);DB.cur=id;S=DB.players[id];save();if(AV.length){showSplash('av');return}}
   hideSplash();const ov=document.getElementById('ov');ov.className='';ov.innerHTML='';R=null;renderHome();sfx('win')});
 decoLayer();renderHome();showSplash('pick');cloudStart();
 }
