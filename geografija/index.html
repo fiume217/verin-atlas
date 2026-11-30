@@ -82,6 +82,24 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 
 .lvh{margin:-22px -22px 16px;padding:20px 22px;border-radius:28px 28px 0 0;background:var(--c);color:#fff}
 .lvh h2{color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.15)}
 .lvh .sub{color:rgba(255,255,255,.92);margin:0}
+.ex{margin:8px 0 10px!important;font:700 16px/1.35 Nunito,sans-serif!important;color:var(--ink)}
+.mig{margin-top:10px;background:#fff6d6;border-radius:14px;padding:10px 12px;font:700 15px/1.35 Nunito,sans-serif}
+.jks{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
+.jks>span{font:800 15px/1 'Baloo 2',sans-serif;opacity:.8}
+.jk{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px;border-radius:99px;background:#fff;color:var(--ink);font:800 16px/1 'Baloo 2',sans-serif;box-shadow:0 4px 0 rgba(0,0,0,.18);border:2px solid #ffc21a}
+.jk i{font-style:normal;font-size:18px}
+.jk:disabled{opacity:.35;box-shadow:none;border-color:#d6d0ea}
+.shd{font-size:20px;margin-right:2px}
+.hlp{font:800 24px/1 'Baloo 2',sans-serif;width:40px;height:40px}
+.who{background:#eef6ff;border-radius:16px;padding:12px 14px;margin:10px 0;font:600 15px/1.4 Nunito,sans-serif}
+.who b{display:block;font:800 16px/1.2 'Baloo 2',sans-serif;margin-bottom:2px}
+.help h2{margin:0 0 4px}.help h3{font:800 20px/1.2 'Baloo 2',sans-serif;margin:18px 0 8px;color:#7a5cff}
+.help ol{margin:0;padding-left:22px;display:grid;gap:8px;font:600 16px/1.4 Nunito,sans-serif}
+.help p{font:600 16px/1.45 Nunito,sans-serif;margin:0}
+.jl{list-style:none;margin:0;padding:0;display:grid;gap:8px;font:600 16px/1.4 Nunito,sans-serif}
+.jl li{display:flex;gap:10px;align-items:flex-start}.jl i{font-style:normal;font-size:22px}
+.hb{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center;margin:8px 0;background:#f7f4ff;border-radius:16px;padding:8px 12px}
+.hb .bc svg{width:64px;height:64px;display:block}.hb p{font:600 15px/1.4 Nunito,sans-serif}.hb b{display:block;font:800 17px/1.2 'Baloo 2',sans-serif}
 .box{border-radius:18px;padding:14px 16px;margin:10px 0;display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start}
 .box svg{width:30px;height:30px}
 .box p{margin:0}
@@ -525,17 +543,19 @@ const LEVELS_ALL=[
  fun:'Upravo je ova riječ uklesana na Bašćanskoj ploči: „Zvonimir, kralj hrvatski”.'}
 ];
 const LEVELS=LEVELS_ALL.filter(L=>L.w===ONLY);
+const EXPL={"Što je dinastija?": "Primjer: Trpimirovići – vlast je prelazila s jednog člana iste obitelji na drugog.", "Tko je dužd?": "Riječ dolazi od latinskog „dux” – vođa. Venecija je bila hrvatski suparnik na Jadranu.", "Tko je nadbiskup?": "Nadbiskupija je veća od biskupije, pa je nadbiskup „iznad” biskupa. Primjer: splitski nadbiskup.", "Tko je biskup?": "Biskupija je crkveno područje. Primjer: Zagrebačka biskupija, koju je 1094. osnovao Ladislav.", "Što je glagoljica?": "Glagoljicom je pisana Bašćanska ploča. Riječ dolazi od „glagolati” – govoriti.", "Što je crkvenoslavenski jezik?": "Na njemu su glagoljaši služili misu, umjesto na latinskom.", "Što je pleter?": "Vrpce se isprepliću kao pletenica. Tipičan je ukras predromaničkih crkava.", "Što je predromanika?": "„Pred-” znači prije: predromanika dolazi prije romanike. Primjeri: Sv. Donat u Zadru, Sv. Križ u Ninu.", "Što je romanika?": "Dolazi poslije predromanike, od kraja 11. stoljeća. Crkve su veće i imaju zvonik.", "Tko je bio knez Donje Panonije sa središtem u Sisku?": "Pomoć za pamćenje: Ljudevit Posavski – Sisak je na rijeci Savi.", "Kojim je područjem vladao Borna, a kojim Ljudevit Posavski?": "Bili su susjedi i protivnici: Borna je bio saveznik Franaka, a Ljudevit je digao ustanak protiv njih.", "Koji se hrvatski knez borio protiv Ljudevita?": "Borna je bio na strani Franaka, a Ljudevit protiv njih – zato su ratovali.", "Tko je 839. porazio Veneciju?": "Mlečani su se s hrvatskim knezovima borili za prevlast na Jadranu.", "Tko je osnovao dinastiju Trpimirovića?": "Dinastija nosi njegovo ime: Trpimir → Trpimirovići.", "Gdje je bilo Trpimirovo središte?": "Klis je tvrđava iznad Splita.", "Koji je svećenički red Trpimir doveo u Hrvatsku?": "Benediktinci imaju pravilo „Moli i radi”. Kasnije su širili pismenost.", "Kako se Trpimir naziva u svojoj darovnici?": "U toj se rečenici prvi put spominje hrvatsko ime (852.).", "Tko je bio „najgori knez Slavena”?": "Tako su ga zvali Mlečani, jer ih je napadao na moru.", "Tko je Domagoja tako nazvao?": "Mlečani su stanovnici Venecije; Domagoj im je zadavao velike muke na Jadranu.", "Tko je prvi hrvatski knez kojeg je priznao papa?": "Papa Ivan VIII. blagoslovio ga je 879. To znači da je Hrvatska priznata kao samostalna država.", "Što je značio papin blagoslov Branimiru 879.?": "Kad papa blagoslovi vladara, i drugi ga priznaju. Tako je Hrvatska priznata kao samostalna država.", "Tko je prvi hrvatski kralj i tko ga je tako nazvao?": "Godine 925. – iste godine kad je bio Prvi crkveni sabor u Splitu.", "Protiv koga se uspješno borio kralj Tomislav?": "Mađari su napadali sa sjevera. Nakon pobjede Tomislav je pripojio Panonsku Hrvatsku do Drave.", "Tko je prvi nazvan „kralj Hrvatske i Dalmacije”?": "Dalmacija su dalmatinski gradovi. Držislav je prvi nosio naslov koji spominje i njih.", "U vrijeme kojeg je vladara Hrvatska bila prostorno najveća?": "Vladao je od Drave do Neretve, zajedno s dalmatinskim gradovima i otocima.", "Gdje je okrunjen Petar Krešimir IV.?": "Pamti par: Krešimir – Biograd, Zvonimir – Solin.", "Koji je najstariji hrvatski grad?": "Šibenik se prvi put spominje 1066., u vrijeme Petra Krešimira IV.", "Gdje se 1075. okrunio Dmitar Zvonimir?": "Zvonimir – Solin – 1075. Središte vlasti mu je bio Knin.", "Čiji je vazal postao kralj Zvonimir?": "Vazal obećaje vjernost svom gospodaru. Zvonimir je vjernost obećao papi Grguru VII.", "Koji je grad bio središte vlasti Dmitra Zvonimira?": "Knin je kasnije bio i sjedište Petra Snačića.", "Tko je bio posljednji Trpimirović?": "S njim nestaje dinastija Trpimirovića; poslije njega vlada Petar Snačić.", "Tko je posljednji hrvatski vladar koji nije bio stranac?": "Poginuo je 1097. u bitki na Gvozdu protiv Kolomana.", "Tko je prvi ugarsko-hrvatski kralj iz dinastije Arpadovića?": "Arpadovići su ugarska dinastija. Koloman postaje hrvatski kralj 1102. (Pacta conventa).", "Što je Venecija iskoristila nakon Držislavove smrti?": "Dok su se sinovi svađali, Venecija je zauzela dalmatinske gradove i otoke od Zadra do Dubrovnika.", "Tko je bila Jelena Slavna?": "Pokopana je u Solinu 976. Njezin je sarkofag pronašao don Frane Bulić.", "Tko je bila Jelena Lijepa?": "Zato je nakon Zvonimirove smrti njezin brat Ladislav tražio vlast u Hrvatskoj.", "Što je don Frane Bulić pronašao na Gospinu otoku u Solinu?": "Sarkofag je bio razbijen u mnogo komada; Bulić ih je složio i pročitao natpis.", "Što se dogodilo 819.–823.?": "Ljudevit Posavski digao je ustanak protiv Franaka, a Borna je bio na strani Franaka.", "Što se dogodilo 852.?": "U darovnici Trpimir sebe zove „knez Hrvata” – to je prvi spomen hrvatskog imena.", "Što se dogodilo 925.?": "925. pamti po dvoje: Tomislav postaje kralj i održava se Prvi crkveni sabor u Splitu.", "Što se dogodilo 928.?": "Tri godine nakon prvog sabora, opet u Splitu.", "Što se dogodilo 1075.?": "Solin, 1075. Zvonimir je postao papin vazal.", "Što se dogodilo 1097.?": "Nakon Gvozda, 1102. dolazi Pacta conventa i Koloman postaje hrvatski kralj.", "Kada je nastala Bašćanska ploča?": "Oko 1100. – između bitke na Gvozdu (1097.) i Pacta conventa (1102.).", "Koje je godine sklopljena Pacta conventa?": "Pet godina nakon bitke na Gvozdu (1097.).", "Na kojem se jeziku najprije širila pismenost?": "Latinski je bio jezik Crkve i pisara; glagoljica se širi kasnije.", "Tko je širio pismenost?": "U samostanima su redovnici učili pisati i prepisivali knjige.", "Čije je ime sačuvano na najviše kamenih ulomaka?": "Sedam ulomaka s Branimirovim imenom; jedan je natpis iz Šopota kod Benkovca.", "Što je glagoljaštvo?": "Glagoljaši su svećenici koji pišu glagoljicom i služe misu na crkvenoslavenskom.", "Koja su tri jezika u ranom srednjem vijeku?": "Latinski je jezik Crkve i isprava, crkvenoslavenski jezik mise, a hrvatskim se govorilo.", "Kojim je pismom pisana Bašćanska ploča?": "To je najpoznatiji glagoljski spomenik.", "Gdje se danas čuva Bašćanska ploča?": "Original je u Zagrebu, a u Jurandvoru na Krku je kopija.", "Što je Valunska ploča?": "Valun je mjesto na Cresu. Ploča ima dva pisma: latinicu i glagoljicu.", "Što je Supetarski ulomak?": "Mali ulomak s dva pisma: ćirilicom i glagoljicom.", "Koja je najveća predromanička crkva u Hrvatskoj?": "Sv. Donat je okrugao, građen po uzoru na kapelu Karla Velikog u Aachenu.", "Koja se crkva zove „najmanja katedrala na svijetu”?": "Sv. Križ u Ninu sasvim je malen, a bio je katedrala.", "Koja se crkva zove „Šuplja crkva”?": "Od nje su ostali samo ostaci zidova, pa je narod zove „šupljom”.", "Gdje je najstariji sačuvani starohrvatski zvonik?": "Sv. Spas je kod izvora rijeke Cetine.", "Koja su obilježja predromaničkih crkava?": "Pamti tri stvari: kamen, mali otvori, kupola.", "Venecija je nakon Držislavove smrti osvojila područje od Šibenika do Dubrovnika. Točno?": "Pazi na početak: od Zadra, ne od Šibenika.", "Tko je osnovao biskupiju u Zagrebu?": "Ladislav, 1094. – brat Jelene Lijepe.", "Imena kojih su vladara sačuvana na oltarnim pregradama?": "Imena su klesana u kamen u crkvama, pa ih znamo i danas.", "Dopuni: Tomislav je poveo vojsku i porazio ___.": "Mađari su napadali sa sjevera.", "Dopuni: Tomislav je pripojio ___ Hrvatsku do Drave i na istoku ___.": "Nakon pobjede nad Mađarima pripojio je Panonsku Hrvatsku do Drave.", "Toma Arhiđakon: zašto Hrvate naziva nestalnima?": "Tko luta, nema stalno mjesto – zato „nestalni”.", "Toma Arhiđakon: jesu li Hrvati tada prihvatili sjedilački život?": "Sjedilački život znači živjeti stalno na jednom mjestu. Tko luta, nije sjedilac.", "Toma Arhiđakon: čemu su se Hrvati najviše veselili?": "Toma je pisao u Splitu i nije volio Hrvate, pa ih opisuje vrlo ružno.", "Toma Arhiđakon: kako su Hrvati zvali svoje poglavare?": "Knez je naziv za poglavara prije kraljeva: Borna, Trpimir, Branimir.", "Porfirogenet: što je pronađeno u starohrvatskim grobovima?": "Pokojnicima su stavljali stvari koje će im trebati na „drugom svijetu”.", "Porfirogenet: što nam grobovi govore o starim Hrvatima?": "Pogani nisu bili kršćani; mislili su da pokojniku na drugom svijetu trebaju hrana i stvari.", "Darovnica: u kojoj se rečenici prvi put spominje hrvatsko ime?": "Traži riječ „Hrvata” – to je prvi spomen hrvatskog imena (852.).", "Darovnica: što je Trpimira potaknulo na gradnju samostana?": "Darivanjem crkve i samostana vladari su se nadali spasu duše.", "Darovnica: s kim se Trpimir posavjetovao?": "Župani su bili knezu najvažniji pomagači.", "Darovnica: kako Trpimir zove nadbiskupa Petra?": "Kum je bliska osoba – vidi se da su bili prijatelji.", "Tko piše pismo iz 879. i kome?": "879.: papa Ivan VIII. blagoslivlja kneza Branimira.", "Pismo pape: koja je posljedica Branimirova priklanjanja papi?": "Branimir je izabrao Rim. Tako je dobio papinu zaštitu, a Hrvatska priznanje.", "Pismo pape: što je za Hrvatsku značio papin blagoslov?": "Kad papa blagoslovi vladara, i drugi ga priznaju.", "Koga je papa Ivan VIII. blagoslovio na Uzašašće 879.?": "Uzašašće je kršćanski blagdan; tada je papa blagoslovio Branimira i njegov narod.", "Gdje je pronađen natpis kneza Branimira?": "„Dux Croatorum” na latinskom znači „knez Hrvata”.", "Bašćanska ploča: koji se vladar spominje i kako je nazvan?": "Na ploči glagoljicom piše „Zvonimir, kralj hrvatski”.", "Bašćanska ploča: što je vladar darovao i kome?": "Ledina je neobrađeno zemljište; darovana je crkvi Svete Lucije.", "Bašćanska ploča: koja se dva opata spominju?": "Dva D: Držiha je zapisao, a Dobrovit gradio.", "Zašto je darovanje uklesano u kamen?": "Kamen traje stoljećima, a pergamena se može izgubiti ili izgorjeti.", "Zemljovid str. 50: koje kneževine prikazuje i tko njima vlada?": "Borna – Hrvatska; Ljudevit – Donja Panonija (Sisak).", "Što je na zemljovidima str. 50 i 52 označeno žutom bojom?": "Žuto = Bizant. Bizant je držao dalmatinske gradove i otoke.", "Zemljovid str. 52: koji su gradovi hrvatski?": "Pamti: Nin, Knin, Biograd, Klis, Solin – tu su živjeli i krunili se hrvatski vladari.", "Zemljovid str. 52: gdje je bila bitka 887.?": "Neretvani su živjeli oko ušća Neretve i bili su vješti pomorci.", "Zemljovid str. 58: kojim je područjem vladao Petar Krešimir IV.?": "Od Drave do Neretve – zato je Hrvatska tada najveća.", "Zemljovid str. 60: što prikazuje crvena strelica?": "Strelica pokazuje put Kolomanove vojske: Zagreb → Gvozd → Biograd.", "Zemljovid str. 60: što je označeno znakom X?": "X na zemljovidu znači mjesto bitke.", "Zemljovid str. 60: tko vlada tamnoružičastim područjem i što je ondje osnovano 1094.?": "Ladislav je zauzeo Slavoniju i u Zagrebu osnovao biskupiju.", "Koji je grad bio sjedište Petra Snačića?": "Knin je prije bio i Zvonimirovo središte.", "Koji je knez podigao ustanak protiv Franaka?": "Ljudevit Posavski, sa središtem u Sisku. Borna je bio na strani Franaka.", "Kako se zvao hrvatski knez koji se protiv njega borio?": "Borna je bio saveznik Franaka, zato se borio protiv Ljudevita.", "Kako se zove jedina hrvatska dinastija?": "Nosi ime po osnivaču, knezu Trpimiru.", "Tko ju je osnovao?": "Dinastija nosi njegovo ime: Trpimir → Trpimirovići.", "Koji svećenički red je Trpimir doveo u Hrvatsku?": "Benediktinci imaju pravilo „Moli i radi”. Kasnije su širili pismenost.", "Tko ga je tako nazvao?": "Mlečani su stanovnici Venecije; Domagoj im je zadavao velike muke na Jadranu.", "Tko je bio prvi hrvatski knez koga je priznao papa?": "Papa Ivan VIII. blagoslovio ga je 879. To znači da je Hrvatska priznata kao samostalna država.", "Tko su bili Mlečani?": "Mleci je staro hrvatsko ime za Veneciju, zato Mlečani.", "Čime su se bavili Mlečani?": "Venecija je na otočićima u laguni, pa su najprije živjeli od mora, a obogatili se trgovinom.", "Kako se još naziva Venecija?": "Sveti Marko je zaštitnik Venecije.", "Tko su glagoljaši?": "Ime dolazi od glagoljice kojom su pisali.", "O čemu se raspravljalo na Prvom crkvenom saboru u Splitu?": "Glavno pitanje: tko će biti poglavar Crkve u Hrvatskoj.", "Koja su tri kandidata bila predložena za poglavara Crkve?": "Pamti gradove: Split, Zadar i Nin.", "Što je Ladislav osnovao 1094. u Zagrebu?": "Ladislav je bio brat Jelene Lijepe, Zvonimirove žene.", "Što se dogodilo na planini Gvozd?": "Nakon Gvozda, 1102. dolazi Pacta conventa i Koloman postaje hrvatski kralj.", "Koja dinastija dolazi na hrvatsko prijestolje 1102.?": "Prvi Arpadović na hrvatskom prijestolju je Koloman.", "Što je Pacta conventa?": "Hrvati zadržavaju svoja prava, a Koloman postaje kralj.", "Kako se zvao prvi ugarsko-hrvatski kralj iz te dinastije?": "Koloman je 1097. pobijedio na Gvozdu, a 1102. postao kralj.", "Koja se tri pisma koriste u Hrvatskoj u ranom srednjem vijeku?": "Ćirilicu koja se pisala u Bosni zovemo bosančica.", "Koja je najveća crkva u Hrvatskoj izgrađena u ranom srednjem vijeku?": "Sv. Donat je okrugao, građen po uzoru na kapelu Karla Velikog u Aachenu."};
+
 
 /* ---------- BOSOVI ---------- */
 const BOSSES={
- gb1:{w:'geo',after:'g2',from:['g1','g2'],ch:'krtica',name:'Gospodin Krtica',hp:6,taunt:'Kopam već tisuću godina. Znaš li ti išta o tlu?',hit:['Au, moja jazbina!','Joj, točno je!','Uf, zemlja mi je u očima!'],laugh:['Hi-hi, krivo!','To ni krtica ne bi rekla!'],win:'Uf! Vraćam se pod zemlju…'},
- gb2:{w:'geo',after:'g4',from:['g3','g4'],ch:'medvjed',name:'Medvjed iz Gorskog kotara',hp:6,taunt:'Grrr! U mojoj šumi rastu bukva i jela. A što ti znaš?',hit:['Grrr… točno!','Au, moja šapa!','Hmm, pametna si.'],laugh:['Grrr-ha-ha!','Krivo! Idem po med.'],win:'Dobro, dobro… idem na zimski san.'},
- gb3:{w:'geo',after:'g6',from:['g5','g6'],ch:'pracovjek',name:'Krapinski pračovjek',hp:6,taunt:'Uga! Ja sam ovdje bio prije svih popisa stanovništva!',hit:['Uga?!','Au, moja toljaga!','Uga-buga, točno!'],laugh:['Uga-ha-ha!','Krivo, i ja to znam!'],win:'Uga-buga… pametnija si od mene.'},
- g8:{ch:'bura',name:'Bura',hp:10,taunt:'Puhat ću dok ti ne odnesem sve odgovore!',hit:['Fiiiju… au!','Stišavam se!','Točno, brrr!'],laugh:['Huuu-ha-ha!','Odnijela sam ti odgovor!'],win:'Fiju… stišala sam se. Sretno na usmenom!'},
- pb1:{w:'pov',after:'p2',from:['p4','p2'],ch:'duzd',name:'Mletački dužd',hp:5,taunt:'Venecija vlada morem! Možeš li me pobijediti kao Mislav?',hit:['Mamma mia!','Au, moja kapa!','Točno, per Bacco!'],laugh:['Ha-ha, krivo!','More je moje!'],win:'Mamma mia! Sklapam mir.'},
- pb2:{w:'pov',after:'p1',from:['p3','p1'],ch:'koloman',name:'Kralj Koloman',hp:6,taunt:'Gvozd je moj! Znaš li tko je tko u ovoj priči?',hit:['Moja kruna!','Au, točno!','Hmm, Jelena bi bila ponosna.'],laugh:['Ha! Krivo!','Petar Snačić bi bolje znao!'],win:'Dobro, potpisujem… Pacta conventa!'},
- pb3:{w:'pov',after:'p6',from:['p7','p6'],ch:'toma',name:'Toma Arhiđakon',hp:7,taunt:'Pišem kroniku. Hoću li zapisati da si znala sve?',hit:['Zapisujem: točno!','Ups, prolio sam tintu!','Hmm, dobar odgovor.'],laugh:['Zapisujem: krivo!','Ha, to ide u kroniku!'],win:'Zapisujem: Vera je pobijedila!'},
- p8:{ch:'zmaj',name:'Kameni zmaj',hp:10,taunt:'Ja sam isklesan u kamenu. Pokušaj me razvezati!',hit:['Krrr, pukotina!','Moj pleter!','Au, točno!'],laugh:['Ha-ha, kamen ne zaboravlja!','Krivo, krrr!'],win:'Moj pleter se raspleo… Zvonimir bi bio ponosan.'}
+ gb1:{w:'geo',after:'g2',from:['g1','g2'],ch:'krtica',name:'Gospodin Krtica',hp:6,taunt:'Kopam već tisuću godina. Znaš li ti išta o tlu?',hit:['Au, moja jazbina!','Joj, točno je!','Uf, zemlja mi je u očima!'],laugh:['Hi-hi, krivo!','To ni krtica ne bi rekla!'],win:'Uf! Vraćam se pod zemlju…',who:'Izmišljeni lik. Krtica živi u tlu, pa zna sve o tlu i njegovim vrstama.'},
+ gb2:{w:'geo',after:'g4',from:['g3','g4'],ch:'medvjed',name:'Medvjed iz Gorskog kotara',hp:6,taunt:'Grrr! U mojoj šumi rastu bukva i jela. A što ti znaš?',hit:['Grrr… točno!','Au, moja šapa!','Hmm, pametna si.'],laugh:['Grrr-ha-ha!','Krivo! Idem po med.'],win:'Dobro, dobro… idem na zimski san.',who:'Smeđi medvjed živi u šumama Gorskog kotara, gdje rastu bukva i jela.'},
+ gb3:{w:'geo',after:'g6',from:['g5','g6'],ch:'pracovjek',name:'Krapinski pračovjek',hp:6,taunt:'Uga! Ja sam ovdje bio prije svih popisa stanovništva!',hit:['Uga?!','Au, moja toljaga!','Uga-buga, točno!'],laugh:['Uga-ha-ha!','Krivo, i ja to znam!'],win:'Uga-buga… pametnija si od mene.',who:'Krapinski pračovjek (neandertalac) živio je kod Krapine prije više od 100 000 godina.'},
+ g8:{ch:'bura',name:'Bura',hp:10,taunt:'Puhat ću dok ti ne odnesem sve odgovore!',hit:['Fiiiju… au!','Stišavam se!','Točno, brrr!'],laugh:['Huuu-ha-ha!','Odnijela sam ti odgovor!'],win:'Fiju… stišala sam se. Sretno na usmenom!',who:'Bura je jak, hladan vjetar koji puše s kopna prema moru. Završna borba ima pitanja iz svih tema.'},
+ pb1:{w:'pov',after:'p2',from:['p4','p2'],ch:'duzd',name:'Mletački dužd',hp:5,taunt:'Venecija vlada morem! Možeš li me pobijediti kao Mislav?',hit:['Mamma mia!','Au, moja kapa!','Točno, per Bacco!'],laugh:['Ha-ha, krivo!','More je moje!'],win:'Mamma mia! Sklapam mir.',who:'Dužd je bio gradski knez Venecije (Mletačke Republike). Mlečani su se s hrvatskim knezovima borili za Jadran: Mislav ih je porazio 839., a Domagoja su zvali „najgorim knezom Slavena”.'},
+ pb2:{w:'pov',after:'p1',from:['p3','p1'],ch:'ladislav',name:'Kralj Ladislav',hp:6,taunt:'Moja sestra Jelena bila je hrvatska kraljica. Sad ja dolazim po Slavoniju!',hit:['Moja kruna!','Au, točno!','Hmm, znaš ti povijest.'],laugh:['Ha! Krivo!','Slavonija je moja!'],win:'Dobro, vraćam se u Ugarsku… ali pazi, stiže Koloman!',who:'Ugarski kralj, brat Jelene Lijepe (Zvonimirove žene). Nakon Zvonimirove smrti zauzeo je Slavoniju i 1094. osnovao Zagrebačku biskupiju.'},
+ pb3:{w:'pov',after:'p6',from:['p7','p6'],ch:'toma',name:'Toma Arhiđakon',hp:7,taunt:'Pišem kroniku. Hoću li zapisati da si znala sve?',hit:['Zapisujem: točno!','Ups, prolio sam tintu!','Hmm, dobar odgovor.'],laugh:['Zapisujem: krivo!','Ha, to ide u kroniku!'],win:'Zapisujem: Vera je pobijedila!',who:'Splitski svećenik i pisac iz 13. stoljeća. U kronici „Salonitanska povijest” opisao je stare Hrvate kao nestalne ljude koji vole oružje i pljačku – zato je ljuti boss.'},
+ p8:{ch:'koloman',name:'Kralj Koloman',hp:10,taunt:'Pobijedio sam na Gvozdu! Znaš li ti cijelu priču do 1102.?',hit:['Moja kruna!','Au, točno!','Hmm, Jelena bi bila ponosna.','Uf, to je bilo jako!'],laugh:['Ha! Krivo!','Petar Snačić bi bolje znao!'],win:'Dobro, potpisujem Pacta conventa i poštujem hrvatska prava!',who:'Ugarski kralj iz dinastije Arpadovića. 1097. pobijedio je Petra Snačića na Gvozdu, a 1102. postao prvi ugarsko-hrvatski kralj (Pacta conventa). Tu završava doba hrvatskih narodnih vladara.'}
 };
 
 /* ---------- POMOĆNE ---------- */
@@ -546,7 +566,7 @@ function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);cons
 const COLORS=['#ff5d73','#ffa400','#13b5a0','#7a5cff','#ff7a3d','#3a86ff','#16a34a'];
 const KC=['#ff5d73','#3a86ff','#ffa400','#7a5cff'];
 const BYID={};const ITEMS={};
-LEVELS.forEach((L,i)=>{BYID[L.id]=L;L.col=COLORS[i%COLORS.length];L.items=(L.mc||[]).map((m,k)=>{const it={id:L.id+':'+k,L,q:m[0],a:m[1],d:m[2]};ITEMS[it.id]=it;return it});if(L.boss)Object.assign(L,BOSSES[L.id],{kind:'fin'})});
+LEVELS.forEach((L,i)=>{BYID[L.id]=L;L.col=COLORS[i%COLORS.length];L.items=(L.mc||[]).map((m,k)=>{const it={id:L.id+':'+k,L,q:m[0],a:m[1],d:m[2],x:(typeof EXPL!=='undefined'&&EXPL[m[0]])||''};ITEMS[it.id]=it;return it});if(L.boss)Object.assign(L,BOSSES[L.id],{kind:'fin'})});
 const lvOf=w=>LEVELS.filter(L=>L.w===w);
 const worldItems=w=>lvOf(w).flatMap(L=>L.items);
 const STATIONS=[];
@@ -674,6 +694,7 @@ function charSvg(ch,mood){
   else if(ch==='bura')b=`<path d="M6 40 q14 -8 28 0 M2 58 q16 -8 32 0 M8 76 q12 -6 24 0" stroke="#b5dcf5" stroke-width="5" fill="none" stroke-linecap="round"/><g fill="#f2f9ff" ${OL}><circle cx="44" cy="70" r="24"/><circle cx="66" cy="56" r="28"/><circle cx="90" cy="72" r="22"/><circle cx="66" cy="84" r="24"/></g><path d="M40 70 Q66 46 96 70 Q66 96 40 70z" fill="#f2f9ff"/><path d="M50 30 L56 18 L64 28 L72 14 L78 30z" fill="#ffc21a" ${OL}/><circle cx="46" cy="80" r="7" fill="#ffc2d1"/><circle cx="88" cy="80" r="7" fill="#ffc2d1"/>${face(66,66,14,mood)}`;
   else if(ch==='duzd')b=`<path d="M14 120 Q60 88 106 120z" fill="#c1121f" ${OL}/><path d="M50 98 L60 120 L70 98" fill="#ffd166"/><ellipse cx="60" cy="70" rx="27" ry="29" fill="#f2c29b" ${OL}/><path d="M36 82 Q60 116 84 82 Q72 92 60 90 Q48 92 36 82z" fill="#fff" ${OL}/><path d="M30 54 Q28 22 62 14 Q96 12 92 54z" fill="#e8b120" ${OL}/><path d="M74 16 Q96 4 94 30" fill="#e8b120" ${OL}/><rect x="28" y="48" width="66" height="10" rx="5" fill="#c1121f" ${OL}/><circle cx="61" cy="34" r="5" fill="#c1121f"/>${face(60,68,11,mood,.9)}`;
   else if(ch==='koloman')b=`<path d="M10 120 Q60 84 110 120z" fill="#6a1b9a" ${OL}/><path d="M42 96 h36 l-4 24 h-28z" fill="#ffd166" opacity=".9"/><ellipse cx="60" cy="72" rx="28" ry="30" fill="#f4c7a1" ${OL}/><path d="M30 52 L34 22 L46 38 L60 16 L74 38 L86 22 L90 52z" fill="#ffc21a" ${OL}/><circle cx="60" cy="40" r="5" fill="#e63946"/><circle cx="44" cy="45" r="3.5" fill="#3a86ff"/><circle cx="76" cy="45" r="3.5" fill="#3a86ff"/><path d="M44 86 q8 -7 16 0 q8 -7 16 0 q-4 6 -8 3 q-4 -3 -8 0 q-4 -3 -8 0 q-4 3 -8 -3z" fill="#6b3e1f"/>${face(60,68,12,mood,.9)}`;
+  else if(ch==='ladislav')b=`<path d="M10 120 Q60 84 110 120z" fill="#c1121f" ${OL}/><path d="M36 104 L84 104 M30 112 L90 112" stroke="#fff" stroke-width="4"/><path d="M30 64 Q28 40 60 38 Q92 40 90 64 L92 90 L80 74 L40 74 L28 90z" fill="#e8b120" ${OL}/><ellipse cx="60" cy="72" rx="26" ry="28" fill="#f4c7a1" ${OL}/><path d="M32 50 L34 26 L46 38 L60 20 L74 38 L86 26 L88 50z" fill="#ffc21a" ${OL}/><path d="M56 20 h8 M60 12 v14" stroke="#1b1a1f" stroke-width="3"/><circle cx="60" cy="42" r="4.5" fill="#13b5a0"/><circle cx="45" cy="45" r="3" fill="#e63946"/><circle cx="75" cy="45" r="3" fill="#e63946"/>${face(60,70,12,mood,.9)}`;
   else if(ch==='toma')b=`<path d="M16 120 Q16 40 60 28 Q104 40 104 120z" fill="#7b5534" ${OL}/><ellipse cx="60" cy="72" rx="26" ry="28" fill="#f2c29b" ${OL}/><path d="M34 60 Q36 40 60 38 Q84 40 86 60 Q74 50 60 50 Q46 50 34 60z" fill="#7b5534"/><rect x="14" y="88" width="40" height="30" rx="4" fill="#2b59c3" ${OL}/><rect x="18" y="92" width="32" height="22" rx="2" fill="#fff8e1"/><path d="M96 70 Q112 86 98 118 Q92 96 96 70z" fill="#fff" ${OL}/><line x1="97" y1="78" x2="98" y2="116" stroke="#1b1a1f" stroke-width="2"/>${face(60,68,11,mood,.9)}`;
   else if(ch==='zmaj')b=`<path d="M30 40 L22 10 L44 30z M90 40 L98 10 L76 30z" fill="#efe6cf" ${OL}/><path d="M24 120 Q22 60 60 34 Q98 60 96 120z" fill="#7fa57a" ${OL}/><ellipse cx="60" cy="88" rx="28" ry="18" fill="#a9c79f" ${OL}/><circle cx="50" cy="86" r="3.4" fill="#1b1a1f"/><circle cx="70" cy="86" r="3.4" fill="#1b1a1f"/><path d="M38 100 l5 8 l5 -8 l5 8 l5 -8 l5 8 l5 -8 l5 8 l4 -8" fill="#fff" ${OL}/><g fill="none" stroke="#3e5a3b" stroke-width="3"><path d="M30 116 q8 -10 16 0 q8 10 16 0 q8 -10 16 0 q8 10 16 0"/><path d="M30 116 q8 10 16 0 q8 -10 16 0 q8 10 16 0 q8 -10 16 0"/></g><circle cx="20" cy="70" r="6" fill="#d9d9d9" opacity=".8"/><circle cx="12" cy="60" r="4" fill="#d9d9d9" opacity=".6"/>${face(60,60,14,mood)}`;
   return `<svg viewBox="0 0 120 120" aria-hidden="true">${b}</svg>`;
@@ -778,7 +799,7 @@ function renderHome(){
   document.getElementById('app').innerHTML=`
   <div class="top"><div class="logo">${shield()}Verina geografija</div>
    ${inst?'<button class="inst" data-a="install">Instaliraj</button>':''}<button class="ib" data-a="sound" aria-label="Zvuk">${S.sound?IC.son:IC.soff}</button></div>
-  <div class="scene">${SCN}<div class="hud"><button class="plr" data-a="name"><i>${esc(NM()[0].toUpperCase())}</i>${esc(NM())}</button><span>★ ${totalStars()}</span><span>XP ${S.xp} <i class="xpb"><b style="width:${xpIn/2.5}%"></b></i></span></div><div class="exam"><span class="${n<=1&&n>=0?'hot':''}">${W.exam} · ${dayLabel(n)}</span></div></div>
+  <div class="scene">${SCN}<div class="hud"><button class="plr" data-a="name"><i>${esc(NM()[0].toUpperCase())}</i>${esc(NM())}</button><button class="ib hlp" data-a="help" aria-label="Pomoć">?</button><span>★ ${totalStars()}</span><span>XP ${S.xp} <i class="xpb"><b style="width:${xpIn/2.5}%"></b></i></span></div><div class="exam"><span class="${n<=1&&n>=0?'hot':''}">${W.exam} · ${dayLabel(n)}</span></div></div>
   <div class="panel"><div class="wordh"><span>Skupi slova: ${W.word}</span><small>2 zvjezdice = novo slovo</small></div><div class="word">${slots}</div></div>
   ${missN?`<div class="miss"><button class="btn red" data-a="miss">Ponovi greške (${missN})</button></div>`:''}
   <div class="path" style="height:${H+40}px"><svg viewBox="0 0 100 ${H+40}" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" fill="none" stroke="rgba(0,0,0,.12)" stroke-width="16" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="${d}" fill="none" stroke="var(--pathc)" stroke-width="7" stroke-dasharray="3 15" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>${st}</div>
@@ -794,6 +815,7 @@ function renderIntro(L){
     ov.innerHTML=`<div class="sheet" role="dialog" aria-modal="true">
      <div class="bintro"><div class="bc">${charSvg(L.ch,'laugh')}</div><div><p class="sub" style="margin:0 0 4px">${L.kind==='mini'?'Podbos':'Završni boss'}</p><h2>${esc(L.name)}</h2></div></div>
      <div class="bubble">${esc(L.taunt)}</div>
+     ${L.who?`<div class="who"><b>Tko je to?</b>${esc(L.who)}</div>`:''}
      <p class="mast">Pitanja iz: ${esc(from)}. Pobijedi ga s ${L.hp} točnih odgovora, a imaš 3 srca.</p>
      ${L.kind==='fin'?box('zap','Zapamti',L.zap):''}
      <div class="row"><button class="btn red" data-a="play">Bori se!</button><button class="btn sec" data-a="close">Natrag na kartu</button></div></div>`;
@@ -806,6 +828,38 @@ function renderIntro(L){
    <p class="mast">Riješeno iz prve: ${done} od ${n}</p>
    <div class="row"><button class="btn" data-a="play">Igraj</button><button class="btn pur" data-a="cards">${L.w==='geo'?'Kartice za usmeni':'Kartice'}</button></div>
    <div class="row"><button class="btn sec" data-a="close">Natrag na kartu</button></div></div>`;
+}
+
+/* ---------- POMOĆ ---------- */
+function renderHelp(){
+  const ov=document.getElementById('ov');ov.className='ov dim';
+  const bs=STATIONS.filter(L=>L.kind);
+  ov.innerHTML=`<div class="sheet help" role="dialog" aria-modal="true">
+   <h2>Pomoć</h2>
+   <h3>Kako se igra</h3>
+   <ol>
+    <li><b>Igrač:</b> gore lijevo je ime. Dodirni ga za promjenu igrača ili za novog igrača (npr. nona, tata).</li>
+    <li><b>Leveli:</b> idu redom, Level 1 je najlakši. Sljedeći se otvori kad dobiješ barem 1 zvjezdicu.</li>
+    <li><b>Zvjezdice:</b> broje se odgovori točni iz prve. Pola i više = 1 ★, tri četvrtine = 2 ★, gotovo sve = 3 ★.</li>
+    <li><b>Slova:</b> 2 zvjezdice na levelu otkriju jedno glagoljsko slovo tajne riječi.</li>
+    <li><b>Bosovi:</b> svaki točan odgovor oduzme bosu jedan život. Ti imaš 3 srca, a svaki krivi odgovor odnese jedno.</li>
+    <li><b>Greške:</b> krivo pitanje vraća se kasnije u istoj igri. Gumb „Ponovi greške” na karti skuplja sva kriva pitanja.</li>
+    <li><b>Kartice:</b> pročitaj pitanje, odgovori naglas pa okreni karticu. Dobro za usmeni.</li>
+    <li><b>Objašnjenje 📖:</b> nakon odgovora piše kratko zašto je tako.</li>
+    <li><b>☁️ Više uređaja:</b> na ekranu „Tko igra?” upiši obiteljski kod pa je napredak isti na svakom uređaju.</li>
+   </ol>
+   <h3>Džokeri (svaki jednom u igri)</h3>
+   <ul class="jl">
+    <li><i>✂️</i><span><b>50:50</b> makne dva kriva odgovora.</span></li>
+    <li><i>💡</i><span><b>Mig</b> pokaže „Zapamti” iz te teme.</span></li>
+    <li><i>🛡️</i><span><b>Štit</b> (samo kod bosa): sljedeći krivi odgovor ne odnosi srce.</span></li>
+   </ul>
+   <h3>Tko je tko</h3>
+   ${bs.map(L=>`<div class="hb"><div class="bc">${charSvg(L.ch,'idle')}</div><p><b>${esc(L.name)}</b>${esc(L.who||'')}</p></div>`).join('')}
+   <h3>Za pomagače</h3>
+   <p>Sjednite uz Veru i neka ona čita pitanje naglas. Nakon odgovora zajedno pročitajte objašnjenje 📖. Kod kartica neka prvo kaže odgovor, pa tek onda okreni. Pitanja su iz Verinih bilješki i učiteljičine pripreme.</p>
+   <div class="row"><button class="btn" data-a="hclose">Zatvori</button></div></div>`;
+  ov.scrollTop=0;
 }
 
 /* ---------- IGRA ---------- */
@@ -841,14 +895,14 @@ function startRun(mode,L){
     if(L.lenta)steps.push({k:'lenta',items:L.lenta,order:shuf(L.lenta.map((_,i)=>i)),next:0,bad:new Set(),wrong:-1});
   }
   if(!steps.length){closeOv();return}
-  R={mode,L,w,steps,i:0,total:0,first:0,combo:0,best:0,xp:0,ans:null,battle,pool,won:false,lost:false};
+  R={mode,L,w,steps,i:0,total:0,first:0,combo:0,best:0,xp:0,ans:null,battle,pool,won:false,lost:false,jk:{h:1,m:1,s:battle?1:0},shield:false};
   document.getElementById('ov').className='ov';
   renderPlay();
 }
 function popText(t,col){const e=document.createElement('div');e.className='pop';e.textContent=t;if(col)e.style.color=col;document.body.appendChild(e);setTimeout(()=>e.remove(),950)}
 function head(){
   const pct=Math.round(R.i/R.steps.length*100),B=R.battle;
-  const hearts=B?`<span class="hearts">${[0,1,2].map(k=>IC.heart(k<B.hearts)).join('')}</span>`:'';
+  const hearts=B?`<span class="hearts">${R.shield?'<b class="shd">🛡️</b>':''}${[0,1,2].map(k=>IC.heart(k<B.hearts)).join('')}</span>`:'';
   const bar=B?'<span class="spacer"></span>':`<div class="bar"><i style="width:${pct}%"></i></div>`;
   return `<div class="ph"><button class="ib" data-a="quit" aria-label="Zatvori">${IC.x}</button>${bar}${hearts}<span class="cmb">${R.combo>1?IC.flame+'×'+R.combo:''}</span></div>`;
 }
@@ -861,10 +915,10 @@ function renderPlay(){
   const ov=document.getElementById('ov');const s=R.steps[R.i];let body='';
   const col=R.L&&R.L.col||'#7a5cff';
   if(s.k==='mc'){
-    body=`<div class="qc" style="--c:${col}"><div class="qh">${kindLabel('mc')}${s.retry?' · još jednom':''}</div><div class="qb"><p class="q">${esc(s.it.q)}</p></div></div>
-    <div class="opts">${s.opts.map((o,j)=>{let c='';if(R.ans){if(o===s.it.a)c=' ok';else if(j===R.ans.pick)c=' bad';else c=' fade'}return `<button class="opt${c}" style="--kc:${KC[j]}" data-a="opt" data-j="${j}"${R.ans?' disabled':''}><span class="k">${'ABCD'[j]}</span><span>${esc(o)}</span></button>`}).join('')}</div>`;
+    body=`<div class="qc" style="--c:${col}"><div class="qh">${kindLabel('mc')}${s.retry?' · još jednom':''}</div><div class="qb"><p class="q">${esc(s.it.q)}</p>${s.mig&&s.it.L.zap?`<div class="mig">💡 ${esc(s.it.L.zap)}</div>`:''}</div></div>
+    <div class="opts">${s.opts.map((o,j)=>{let c='';const cut=!R.ans&&s.cut&&s.cut.includes(j);if(R.ans){if(o===s.it.a)c=' ok';else if(j===R.ans.pick)c=' bad';else c=' fade'}else if(cut)c=' fade';return `<button class="opt${c}" style="--kc:${KC[j]}" data-a="opt" data-j="${j}"${R.ans||cut?' disabled':''}><span class="k">${'ABCD'[j]}</span><span>${esc(o)}</span></button>`}).join('')}</div>${R.ans?'':jokerBar(s)}`;
   }else if(s.k==='card'){
-    body=`<div class="qc card" style="--c:${col}"><div class="qh">${kindLabel('card')}</div><div class="qb"><p class="q">${esc(s.it.q)}</p>${s.flip?`<div class="ans" style="margin-top:14px">${esc(s.it.a)}</div>`:''}</div></div>
+    body=`<div class="qc card" style="--c:${col}"><div class="qh">${kindLabel('card')}</div><div class="qb"><p class="q">${esc(s.it.q)}</p>${s.flip?`<div class="ans" style="margin-top:14px">${esc(s.it.a)}</div>${s.it.x?`<p class="ex">📖 ${esc(s.it.x)}</p>`:''}`:''}</div></div>
     <div class="row">${s.flip?`<button class="btn" data-a="know">Znala sam</button><button class="btn sec" data-a="again">Još jednom</button>`:`<button class="btn pur" data-a="flip">Okreni karticu</button>`}</div>`;
   }else if(s.k==='pairs'){
     const tile=(side,i,txt)=>{const m=s.done.indexOf(i);let c='';if(m>=0)c=' m'+(m%5);else if(side==='l'&&s.sel===i)c=' sel';if(s.flash&&s.flash[side]===i)c+=' bad';return `<button class="tile${c}" data-a="p${side}" data-i="${i}"${m>=0?' disabled':''}>${esc(txt)}</button>`};
@@ -879,12 +933,21 @@ function renderPlay(){
   if(R.ans){
     const praise=['Točno!','Bravo!','Tako je!','Odlično!','Super!','Wow!'];
     const nxt=R.won?'Pobjeda!':R.lost?'Dalje':'Dalje';
-    fb=R.ans.ok?`<div class="fb ok"><h3>${R.battle?'Pogodak! '+pick(praise):pick(praise)}</h3><button class="btn" data-a="next">${nxt}</button></div>`
-      :`<div class="fb bad"><h3>Nije točno</h3><p>Točno je: ${esc(s.it.a)}</p><button class="btn" data-a="next">${nxt}</button></div>`;
+    const ex=s.it.x?`<p class="ex">📖 ${esc(s.it.x)}</p>`:'';
+    fb=R.ans.ok?`<div class="fb ok"><h3>${R.battle?'Pogodak! '+pick(praise):pick(praise)}</h3>${ex}<button class="btn" data-a="next">${nxt}</button></div>`
+      :`<div class="fb bad"><h3>Nije točno</h3><p>Točno je: ${esc(s.it.a)}</p>${ex}<button class="btn" data-a="next">${nxt}</button></div>`;
   }
   ov.innerHTML=`<div class="pw">${head()}${R.battle?bossPanel():''}${body}<div class="spacer"></div>${fb}</div>`;
   if(R.battle)R.battle.anim='';
 }
+function jokerBar(s){const J=R.jk,B=R.battle;
+  const b=(k,ic,t,show)=>show?`<button class="jk" data-a="jk" data-k="${k}"${J[k]?'':' disabled'}><i>${ic}</i>${t}</button>`:'';
+  return `<div class="jks"><span>Džokeri:</span>${b('h','✂️','50:50',1)}${b('m','💡','Mig',1)}${b('s','🛡️',R.shield?'Štit je gore':'Štit',B)}</div>`}
+function useJoker(k){const s=R.steps[R.i],J=R.jk;if(!J[k]||R.ans||s.k!=='mc')return;J[k]=0;sfx('tap');
+  if(k==='h'){const wr=s.opts.map((o,j)=>j).filter(j=>s.opts[j]!==s.it.a);s.cut=shuf(wr).slice(0,2);popText('✂️ 50:50')}
+  else if(k==='m'){s.mig=true}
+  else if(k==='s'){R.shield=true;popText('🛡️ Štit!')}
+  renderPlay()}
 function scoreFirst(ok,id){R.total++;if(ok){R.first++;if(id){S.ok[id]=1;delete S.miss[id]}}else if(id){S.miss[id]=1;delete S.ok[id]}}
 function answerMC(j){
   const s=R.steps[R.i];if(R.ans)return;const ok=s.opts[j]===s.it.a;R.ans={pick:j,ok};const B=R.battle;
@@ -893,7 +956,7 @@ function answerMC(j){
     if(B){B.hp--;B.mood=B.hp?'hit':'down';B.anim='m-hit';B.say=B.hp?pick(R.L.hit):R.L.win;sfx('hit');popText('-1','#ffd84d');if(!B.hp)R.won=true}
     else{sfx('ok',R.combo-1);popText('+'+(s.retry?4:10))}}
   else{R.combo=0;
-    if(B){B.hearts--;B.mood='laugh';B.anim='m-laugh';B.say=pick(R.L.laugh);sfx('laugh');if(!B.hearts)R.lost=true}
+    if(B){if(R.shield){R.shield=false;B.mood='idle';B.say='Štit je odbio udarac! Srce je ostalo.';sfx('tap')}else{B.hearts--;B.mood='laugh';B.anim='m-laugh';B.say=pick(R.L.laugh);sfx('laugh');if(!B.hearts)R.lost=true}}
     else{sfx('bad');const at=Math.min(R.i+3,R.steps.length);R.steps.splice(at,0,{k:'mc',it:s.it,opts:shuf(s.opts),retry:true})}}
   save();renderPlay();
 }
@@ -982,6 +1045,9 @@ document.addEventListener('click',e=>{
   else if(a==='miss'){R=null;startRun('miss',null)}
   else if(a==='again-run'){const L=R.L,m=R.mode;startRun(m,L)}
   else if(a==='opt')answerMC(+b.dataset.j);
+  else if(a==='jk')useJoker(b.dataset.k);
+  else if(a==='help'){sfx('tap');if(document.getElementById('sp').classList.contains('sp'))hideSplash();renderHelp()}
+  else if(a==='hclose'){closeOv();if(!DB.cur)showSplash('pick')}
   else if(a==='next')nextStep();
   else if(a==='flip'){R.steps[R.i].flip=true;sfx('tap');renderPlay()}
   else if(a==='know')cardAns(true);
@@ -1002,7 +1068,7 @@ function showSplash(mode){
   let body='';
   if(mode==='pick'){
     body=`<p class="hi" style="margin-bottom:12px">Tko igra?</p><div class="plist">${DB.order.map((id,k)=>{const P=DB.players[id];return `<button class="pbtn${id===DB.cur?' on':''}" data-a="pick" data-p="${id}"><i style="background:${COLORS[k%COLORS.length]}">${esc((P.name||'?')[0].toUpperCase())}</i><span><b>${esc(P.name)}</b><small>Igrač ${k+1} · ★ ${pStars(P)} · ${P.xp||0} XP</small></span></button>`}).join('')}</div>
-    <button class="btn pur big" data-a="newp" style="margin-top:14px;font-size:20px">+ Novi igrač</button>${DB.cur?'<button class="lnk" data-a="editp">Promijeni ime igrača '+esc(NM())+'</button>':''}<button class="lnk cl" data-a="sync">${fam?'☁️ Sinkronizacija: '+({ok:'uključena',spajam:'spajam se…',offline:'bez interneta',greska:'greška'}[syncSt]||''):'☁️ Igraj na više uređaja'}</button>`;
+    <button class="btn pur big" data-a="newp" style="margin-top:14px;font-size:20px">+ Novi igrač</button>${DB.cur?'<button class="lnk" data-a="editp">Promijeni ime igrača '+esc(NM())+'</button>':''}<button class="lnk" data-a="help">❓ Kako se igra</button><button class="lnk cl" data-a="sync">${fam?'☁️ Sinkronizacija: '+({ok:'uključena',spajam:'spajam se…',offline:'bez interneta',greska:'greška'}[syncSt]||''):'☁️ Igraj na više uređaja'}</button>`;
   }else if(mode==='sync'){
     const st={ok:'✅ Spojeno – napredak se sprema u oblak.',spajam:'⏳ Spajam se…',offline:'📴 Nema interneta. Napredak se čuva na uređaju i šalje kad se spojiš.',greska:'⚠️ Spajanje nije uspjelo. Provjeri kod i internet.'}[syncSt]||'';
     body=fam?`<p class="p1">Obiteljski kod</p><div class="fcode">${esc(fam)}</div><p class="sinfo">${st}</p><p class="sinfo">Na drugom uređaju (tablet, mobitel, Nonino računalo) otvori igru, dodirni <b>☁️ Igraj na više uređaja</b> i upiši ovaj kod.</p><button class="btn big" data-a="name">GOTOVO</button><button class="lnk" data-a="unsync">Odspoji ovaj uređaj</button>`
