@@ -122,6 +122,17 @@ i.av svg{position:absolute;inset:0;width:100%!important;height:100%!important}
 .phav{width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#fff6d6,#ffd36b);overflow:hidden;flex:none;box-shadow:0 3px 0 rgba(0,0,0,.18)}
 .stbig{width:150px;height:150px;margin:0 auto;border-radius:50%;background:radial-gradient(circle at 50% 40%,#fff6d6,#ffd36b);overflow:hidden;box-shadow:0 6px 0 rgba(0,0,0,.12)}.stbig svg{width:100%;height:100%;display:block}
 .exitb{min-height:46px;padding:8px 14px;border-radius:16px;background:#fff;color:var(--ink);font:800 16px/1 'Baloo 2',sans-serif;box-shadow:0 4px 0 rgba(0,0,0,.18);white-space:nowrap}
+.boardb{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:linear-gradient(135deg,#fff3c4,#ffd36b);border:3px solid #e8a90c;border-radius:22px;padding:10px 14px;margin:0 0 14px;box-shadow:0 6px 0 rgba(0,0,0,.14);color:var(--ink)}
+.boardb .tr{font-size:36px;line-height:1}.boardb b{display:block;font:800 20px/1.1 'Baloo 2',sans-serif}.boardb small{font:700 14px/1.3 Nunito,sans-serif;color:#6b5420}.boardb>span:nth-child(2){flex:1}.boardb .go{font:800 30px/1 'Baloo 2',sans-serif;color:#b8862b}
+.bh{display:flex;align-items:center;justify-content:space-between;gap:10px}.bh h2{margin:0}
+.btabs{display:flex;gap:6px;margin:12px 0;flex-wrap:wrap}.btab{flex:1;min-height:44px;border-radius:14px;background:#f1edfb;font:800 15px/1 'Baloo 2',sans-serif;color:var(--ink);padding:6px 8px}.btab.on{background:#7a5cff;color:#fff}.btab:disabled{opacity:.4}
+.brows{display:grid;gap:8px}
+.brow{display:grid;grid-template-columns:34px 46px minmax(0,1fr) auto;gap:10px;align-items:center;background:#f8f6ff;border-radius:16px;padding:8px 12px}
+.brow.top{background:#fff6d6}.brow.mine{outline:3px solid #7a5cff}
+.brow .rk{font:800 22px/1 'Baloo 2',sans-serif;text-align:center}
+.brow i{font-style:normal;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;font:800 20px/1 'Baloo 2',sans-serif}
+.brow .nm b{display:block;font:800 18px/1.1 'Baloo 2',sans-serif}.brow .nm small{font:700 13px/1.3 Nunito,sans-serif;color:var(--mut)}
+.brow .pts{text-align:right;font:800 24px/1 'Baloo 2',sans-serif;color:#7a5cff}.brow .pts small{display:block;font:700 11px/1.2 Nunito,sans-serif;color:var(--mut)}
 .tipc{position:fixed;left:50%;top:14px;transform:translateX(-50%);width:min(94vw,560px);z-index:60;display:grid;grid-template-columns:58px minmax(0,1fr);gap:12px;align-items:start;background:#fffaf0;border:3px solid #e0b96a;border-radius:22px;padding:12px 14px;box-shadow:0 10px 0 rgba(0,0,0,.18),0 0 0 100vmax rgba(20,16,30,.12);animation:tpop .35s both}
 .tipc.bot{top:auto;bottom:14px}
 .tipc .ti{width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#fff6d6,#ffd36b);overflow:hidden;display:grid;place-items:center;font-size:30px}.tipc .ti svg{width:100%;height:100%;display:block}
@@ -603,7 +614,7 @@ const BOSSES={
  g8:{ch:'bura',name:'Bura',hp:10,taunt:'Puhat ću dok ti ne odnesem sve odgovore!',hit:['Fiiiju… au!','Stišavam se!','Točno, brrr!'],laugh:['Huuu-ha-ha!','Odnijela sam ti odgovor!'],win:'Fiju… stišala sam se. Sretno na usmenom!',who:'Bura je jak, hladan vjetar koji puše s kopna prema moru. Završna borba ima pitanja iz svih tema.'},
  pb1:{w:'pov',after:'p2',from:['p4','p2'],ch:'duzd',name:'Mletački dužd',hp:5,taunt:'Venecija vlada morem! Možeš li me pobijediti kao Mislav?',hit:['Mamma mia!','Au, moja kapa!','Točno, per Bacco!'],laugh:['Ha-ha, krivo!','More je moje!'],win:'Mamma mia! Sklapam mir.',who:'Dužd je bio gradski knez Venecije (Mletačke Republike). Mlečani su se s hrvatskim knezovima borili za Jadran: Mislav ih je porazio 839., a Domagoja su zvali „najgorim knezom Slavena”.'},
  pb2:{w:'pov',after:'p1',from:['p3','p1'],ch:'ladislav',name:'Kralj Ladislav',hp:6,taunt:'Moja sestra Jelena bila je hrvatska kraljica. Sad ja dolazim po Slavoniju!',hit:['Moja kruna!','Au, točno!','Hmm, znaš ti povijest.'],laugh:['Ha! Krivo!','Slavonija je moja!'],win:'Dobro, vraćam se u Ugarsku… ali pazi, stiže Koloman!',who:'Ugarski kralj, brat Jelene Lijepe (Zvonimirove žene). Nakon Zvonimirove smrti zauzeo je Slavoniju i 1094. osnovao Zagrebačku biskupiju.'},
- pb3:{w:'pov',after:'p6',from:['p7','p6'],ch:'toma',name:'Toma Arhiđakon',hp:7,taunt:'Pišem kroniku. Hoću li zapisati da si znala sve?',hit:['Zapisujem: točno!','Ups, prolio sam tintu!','Hmm, dobar odgovor.'],laugh:['Zapisujem: krivo!','Ha, to ide u kroniku!'],win:'Zapisujem: Vera je pobijedila!',who:'Splitski svećenik i pisac iz 13. stoljeća. U kronici „Salonitanska povijest” opisao je stare Hrvate kao nestalne ljude koji vole oružje i pljačku – zato je ljuti boss.'},
+ pb3:{w:'pov',after:'p6',from:['p7','p6'],ch:'toma',name:'Toma Arhiđakon',hp:7,taunt:'Pišem kroniku. Hoću li zapisati da znaš sve?',hit:['Zapisujem: točno!','Ups, prolio sam tintu!','Hmm, dobar odgovor.'],laugh:['Zapisujem: krivo!','Ha, to ide u kroniku!'],win:'Zapisujem: pobjeda je tvoja!',who:'Splitski svećenik i pisac iz 13. stoljeća. U kronici „Salonitanska povijest” opisao je stare Hrvate kao nestalne ljude koji vole oružje i pljačku – zato je ljuti boss.'},
  p8:{ch:'koloman',name:'Kralj Koloman',hp:10,taunt:'Pobijedio sam na Gvozdu! Znaš li ti cijelu priču do 1102.?',hit:['Moja kruna!','Au, točno!','Hmm, Jelena bi bila ponosna.','Uf, to je bilo jako!'],laugh:['Ha! Krivo!','Petar Snačić bi bolje znao!'],win:'Dobro, potpisujem Pacta conventa i poštujem hrvatska prava!',who:'Ugarski kralj iz dinastije Arpadovića. 1097. pobijedio je Petra Snačića na Gvozdu, a 1102. postao prvi ugarsko-hrvatski kralj (Pacta conventa). Tu završava doba hrvatskih narodnih vladara.'}
 };
 
@@ -635,7 +646,7 @@ const FBC={apiKey:"AIzaSyBz7B7e0RScUkrhwSPMvi3NowpdvsLM5XY",authDomain:"verin-at
 const FAM='verinObitelj';
 const DEF_FAM='VERA-W27B3H'; // obiteljski kod: svi uređaji se spajaju sami
 let fam='';try{fam=localStorage.getItem(FAM)||'';if(!fam&&localStorage.getItem(FAM+'Off')!=='1')fam=DEF_FAM}catch(e){}
-let fref=null,fsub=null,syncSt=fam?'spajam':'off',dirty={},pushT=null,firstSnap=true;
+let OTHER=null,fref=null,fsub=null,syncSt=fam?'spajam':'off',dirty={},pushT=null,firstSnap=true;
 function stab(o){if(Array.isArray(o))return '['+o.map(stab).join(',')+']';if(o&&typeof o==='object')return '{'+Object.keys(o).sort().map(k=>JSON.stringify(k)+':'+stab(o[k])).join(',')+'}';return JSON.stringify(o)}
 function loadJs(u){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
 function mergeP(loc,rem){
@@ -688,7 +699,7 @@ async function cloudStart(){
     await firebase.auth().signInAnonymously();
     if(fsub)fsub();
     fref=firebase.firestore().collection('obitelji').doc(fam);firstSnap=true;
-    fsub=fref.onSnapshot(sn=>{syncSt='ok';const d=sn.exists?sn.data():null;
+    fsub=fref.onSnapshot(sn=>{syncSt='ok';const d=sn.exists?sn.data():null;OTHER=d&&d[ONLY==='pov'?'geo':'pov']||null;
       if(!d){Object.keys(DB.players).forEach(id=>dirty[id]=1);dirty._o=1;fref.set({ts:Date.now()},{merge:true}).then(()=>pushSoon(100)).catch(()=>{syncSt='greska';syncUI()})}
       else onRemote(d[ONLY]);syncUI()},
       e=>{syncSt='greska';syncUI()});
@@ -878,13 +889,14 @@ function renderHome(){
   document.getElementById('app').innerHTML=`
   <div class="top"><div class="logo">${shield()}Verina povijest</div>
    ${inst?'<button class="inst" data-a="install">Instaliraj</button>':''}<button class="ib" data-a="sound" aria-label="Zvuk">${S.sound?IC.son:IC.soff}</button><button class="exitb" data-a="exit" aria-label="Izlaz – natrag na Verine učilice">⏏ Izlaz</button></div>
-  <div class="scene">${SCN}<div class="hud"><button class="plr" data-a="name">${avOf(S)?`<i class="av">${avSvg(avOf(S))}</i>`:`<i>${esc(NM()[0].toUpperCase())}</i>`}${esc(NM())}</button><button class="hlp2${S.tips&&S.tips.help?'':' pulse'}" data-a="help" aria-label="Pomoć – kako se igra">❓ Pomoć</button><span>★ ${totalStars()}</span><span>XP ${S.xp} <i class="xpb"><b style="width:${xpIn/2.5}%"></b></i></span></div>${W.exam?`<div class="exam"><span class="${n<=1&&n>=0?'hot':''}">${W.exam} · ${dayLabel(n)}</span></div>`:''}</div>
+  <div class="scene">${SCN}<div class="hud"><button class="plr" data-a="name">${avOf(S)?`<i class="av">${avSvg(avOf(S))}</i>`:`<i>${esc(NM()[0].toUpperCase())}</i>`}${esc(NM())}</button><button class="hlp2${S.tips&&S.tips.help?'':' pulse'}" data-a="help" aria-label="Pomoć – kako se igra">❓ Pomoć</button><span>★ ${totalStars()}</span><span title="Bodovi">🏅 ${S.xp} <i class="xpb"><b style="width:${xpIn/2.5}%"></b></i></span></div>${W.exam?`<div class="exam"><span class="${n<=1&&n>=0?'hot':''}">${W.exam} · ${dayLabel(n)}</span></div>`:''}</div>
   ${STY?`<button class="storyb" data-a="story"><span class="bc">${charSvg('drziha','idle')}</span><span><b>📜 Priča o Hrvatskoj</b><small>${readN()?'Pročitano '+readN()+' od 6':'Opat Držiha ti priča kako je sve počelo'}</small></span><span class="go">›</span></button>`:''}
+  ${DB.cur?(()=>{const m=myRank();return `<button class="boardb" data-a="board"><span class="tr">🏆</span><span><b>Obiteljska ljestvica</b><small>${m.pos===1?'Ti vodiš! 👑':'Ti si '+m.pos+'. od '+m.n+(m.lead?' · vodi '+esc(m.lead.name):'')}</small></span><span class="go">›</span></button>`})():''}
   <div class="panel"><div class="wordh"><span>Skupi slova: ${W.word}</span><small>2 zvjezdice = novo slovo</small></div><div class="word">${slots}</div></div>
   ${missN?`<div class="miss"><button class="btn red" data-a="miss">Ponovi greške (${missN})</button></div>`:''}
   <div class="path" style="height:${H+40}px"><svg viewBox="0 0 100 ${H+40}" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" fill="none" stroke="rgba(0,0,0,.12)" stroke-width="16" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="${d}" fill="none" stroke="var(--pathc)" stroke-width="7" stroke-dasharray="3 15" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>${st}</div>
   <p class="foot">Pitanja i odgovori su iz Verinih bilješki i pripreme za ispit. Zanimljivosti nisu za ispit. Napredak se pamti na ovom uređaju.</p>`;
-  if(DB.cur){tip('map');if(STY)tip('story');tip('help');if(missN)tip('miss')}
+  if(DB.cur){tip('map');if(STY)tip('story');tip('help');tip('board');if(missN)tip('miss')}
 }
 
 /* ---------- UVOD ---------- */
@@ -981,6 +993,7 @@ const TIPS={
  lenta:'<b>Lenta vremena:</b> dodiruj događaje redom – od najstarijeg prema najnovijem.',
  cards:'<b>Kartice:</b> pročitaj pitanje i odgovori naglas, pa okreni karticu i iskreno odaberi.',
  stars:'Zvjezdice dobivaš za točne odgovore iz prve. <b>2 ★</b> na levelu otkriju jedno glagoljsko slovo tajne riječi!',
+ board:'🏆 Na <b>ljestvici</b> vidiš tko u obitelji ima najviše bodova. Uhvati ih!',
  miss:'Gumb <b>Ponovi greške</b> skuplja sva pitanja koja nisu išla iz prve. Odlična vježba!'
 };
 let TQ=[],TT=null;
@@ -994,6 +1007,30 @@ function showTip(){
 }
 function tipOk(){const e=document.querySelector('.tipc');const k=TQ.shift();if(k){S.tips=S.tips||{};S.tips[k]=1;save()}if(e)e.remove();if(TQ.length)TT=setTimeout(showTip,350)}
 function clearTips(){TQ=[];const e=document.querySelector('.tipc');if(e)e.remove()}
+
+/* ---------- LJESTVICA ---------- */
+const WN={pov:'Povijest',geo:'Geografija'};
+function rowsOf(w,src){const P=(src&&src.players)||{},O=(src&&src.order)||Object.keys(P);
+  return O.filter(id=>P[id]).map(id=>{const p=P[id];return{id,name:p.name||'?',av:p.av,xp:p.xp||0,st:Object.values(p.stars||{}).reduce((a,b)=>a+(b||0),0),lt:Object.keys(p.letters||{}).length}})}
+function boardRows(tab){
+  const mine=rowsOf(ONLY,DB),oth=OTHER?rowsOf(ONLY==='pov'?'geo':'pov',OTHER):[];
+  let r=tab==='all'?(()=>{const m={};mine.concat(oth).forEach(x=>{const k=x.name.trim().toLowerCase();if(!m[k])m[k]={name:x.name,xp:0,st:0,lt:0,av:null,id:null};m[k].xp+=x.xp;m[k].st+=x.st;m[k].lt+=x.lt;if(x.av)m[k].av=x.av});mine.forEach(x=>{const k=x.name.trim().toLowerCase();m[k].id=x.id;if(x.av)m[k].av=x.av});return Object.values(m)})():tab===ONLY?mine:oth;
+  return r.sort((a,b)=>b.xp-a.xp||b.st-a.st||a.name.localeCompare(b.name,'hr'))}
+function myRank(){const r=boardRows(ONLY);const i=r.findIndex(x=>x.id===DB.cur);return{pos:i+1,n:r.length,lead:r[0]}}
+let BTAB=null;
+function renderBoard(tab){
+  BTAB=tab||BTAB||ONLY;const ov=document.getElementById('ov');ov.className='ov dim';
+  const other=ONLY==='pov'?'geo':'pov',rows=boardRows(BTAB),md=['🥇','🥈','🥉'];
+  const tb=(k,t,dis)=>`<button class="btab${BTAB===k?' on':''}" data-a="btab" data-t="${k}"${dis?' disabled':''}>${t}</button>`;
+  const icon=x=>{const a=x.av?AV.find(v=>v.id===x.av):null;return a?`<i class="av">${avSvg(a)}</i>`:`<i style="background:${COLORS[Math.abs([...x.name].reduce((s,c)=>s+c.charCodeAt(0),0))%COLORS.length]}">${esc((x.name||'?')[0].toUpperCase())}</i>`};
+  ov.innerHTML=`<div class="sheet board" role="dialog" aria-modal="true">
+   <div class="bh"><h2>🏆 Obiteljska ljestvica</h2><button class="ib" data-a="close" aria-label="Zatvori">${IC.x}</button></div>
+   <div class="btabs">${tb(ONLY,WN[ONLY])}${tb(other,WN[other],!OTHER)}${tb('all','Ukupno',!OTHER)}</div>
+   <div class="brows">${rows.map((x,i)=>`<div class="brow${x.id&&x.id===DB.cur?' mine':''}${i<3&&x.xp?' top':''}"><span class="rk">${x.xp&&i<3?md[i]:i+1}</span>${icon(x)}<span class="nm"><b>${esc(x.name)}</b><small>★ ${x.st} · ${x.lt} slova</small></span><span class="pts">${x.xp}<small>bodova</small></span></div>`).join('')||'<p class="sub">Još nema igrača.</p>'}</div>
+   <p class="sub" style="margin:12px 0 0">Bodovi: za svaki točan odgovor (najviše kad je iz prve – 10), za pobjedu nad bosom (podbos 40, završni 80) i za prvo čitanje poglavlja priče (15).</p>
+   <div class="row"><button class="btn" data-a="close">Natrag na kartu</button></div></div>`;
+  ov.scrollTop=0;
+}
 
 /* ---------- POMOĆ ---------- */
 function renderHelp(){
@@ -1011,6 +1048,7 @@ function renderHelp(){
     <li><b>Greške:</b> krivo pitanje vraća se kasnije u istoj igri. Gumb „Ponovi greške” na karti skuplja sva kriva pitanja.</li>
     <li><b>Kartice:</b> pročitaj pitanje, odgovori naglas pa okreni karticu. Dobro za usmeni.</li>
     ${STY?'<li><b>📜 Priča:</b> opat Držiha priča (i čita naglas) cijelu priču u 5 poglavlja. Gumb je na karti, a uz svaki level piše koje poglavlje mu pripada.</li>':''}
+    <li><b>🏆 Ljestvica:</b> bodovi se skupljaju za točne odgovore, pobjede nad bosovima i pročitanu priču. Tko ima najviše bodova, vodi u obitelji!</li>
     <li><b>Objašnjenje 📖:</b> nakon odgovora piše kratko zašto je tako.</li>
     <li><b>☁️ Više uređaja:</b> napredak se sam sprema u oblak i isti je na svakom uređaju.</li>
    </ol>
@@ -1085,7 +1123,7 @@ function renderPlay(){
     <div class="opts">${s.opts.map((o,j)=>{let c='';const cut=!R.ans&&s.cut&&s.cut.includes(j);if(R.ans){if(o===s.it.a)c=' ok';else if(j===R.ans.pick)c=' bad';else c=' fade'}else if(cut)c=' fade';return `<button class="opt${c}" style="--kc:${KC[j]}" data-a="opt" data-j="${j}"${R.ans||cut?' disabled':''}><span class="k">${'ABCD'[j]}</span><span>${esc(o)}</span></button>`}).join('')}</div>${R.ans?'':jokerBar(s)}`;
   }else if(s.k==='card'){
     body=`<div class="qc card" style="--c:${col}"><div class="qh">${kindLabel('card')}</div><div class="qb"><p class="q">${esc(s.it.q)}</p>${s.flip?`<div class="ans" style="margin-top:14px">${esc(s.it.a)}</div>${s.it.x?`<p class="ex">📖 ${esc(s.it.x)}</p>`:''}`:''}</div></div>
-    <div class="row">${s.flip?`<button class="btn" data-a="know">Znala sam</button><button class="btn sec" data-a="again">Još jednom</button>`:`<button class="btn pur" data-a="flip">Okreni karticu</button>`}</div>`;
+    <div class="row">${s.flip?`<button class="btn" data-a="know">Znam ✓</button><button class="btn sec" data-a="again">Još jednom</button>`:`<button class="btn pur" data-a="flip">Okreni karticu</button>`}</div>`;
   }else if(s.k==='pairs'){
     const tile=(side,i,txt)=>{const m=s.done.indexOf(i);let c='';if(m>=0)c=' m'+(m%5);else if(side==='l'&&s.sel===i)c=' sel';if(s.flash&&s.flash[side]===i)c+=' bad';return `<button class="tile${c}" data-a="p${side}" data-i="${i}"${m>=0?' disabled':''}>${esc(txt)}</button>`};
     body=`<div class="qc" style="--c:${col}"><div class="qh">${kindLabel('pairs')}</div><div class="qb"><p class="q">Dodirni lijevo, pa ono što mu pripada desno.</p></div></div>
@@ -1164,7 +1202,7 @@ function finish(){
   if(B){
     stars=R.won?B.hearts:0;
     if(R.won){if(stars>(S.stars[L.id]||0))S.stars[L.id]=stars;if(L.kind==='fin'&&!S.letters[L.id]){S.letters[L.id]=1;newLetter=true}R.xp+=L.kind==='fin'?80:40}
-    title=R.won?`Pobijedila si, ${NM()}!`:`${L.name} je ovaj put jači`;
+    title=R.won?`Pobjeda, ${NM()}!`:`${L.name} je ovaj put jači`;
     top=`<div class="endc ${R.won?'win':''}">${charSvg(L.ch,R.won?'down':'laugh')}</div>${R.won?`<div class="bigstars">${[0,1,2].map(k=>starSvg(k<stars)).join('')}</div>`:''}<div class="bubble" style="margin:8px 0">${esc(R.won?L.win:pick(L.laugh)+' Pokušaj ponovno!')}</div>`;
   }else{
     const pct=R.total?R.first/R.total:0;stars=pct>=.9?3:pct>=.75?2:pct>=.5?1:0;
@@ -1178,7 +1216,8 @@ function finish(){
   const funBox=L&&L.fun&&!(B&&!R.won)?box('fun','Za znatiželjne (nije za ispit)',L.fun):'';
   document.getElementById('ov').innerHTML=`<div class="pw"><div class="sheet end" style="margin:auto 0">
    ${top}<h2>${esc(title)}</h2>
-   <div class="stat">${B?`<span>Srca: ${B.hearts} od 3</span>`:`<span>Točno iz prve: ${R.first} od ${R.total}</span>`}<span>+${R.xp} XP</span>${R.best>2?`<span>Najduži niz: ${R.best}</span>`:''}</div>
+   <div class="stat">${B?`<span>Srca: ${B.hearts} od 3</span>`:`<span>Točno iz prve: ${R.first} od ${R.total}</span>`}<span>+${R.xp} bodova</span>${R.best>2?`<span>Najduži niz: ${R.best}</span>`:''}</div>
+   ${(()=>{const m=myRank();return m.n>1?`<button class="lnk" data-a="board" style="margin-top:8px">🏆 Na ljestvici si ${m.pos}. od ${m.n}${m.pos===1?' – vodiš!':''}</button>`:''})()}
    ${newLetter?`<div class="letter"><span class="g">${lt}</span><span class="l">${WORLDS[w].word[idx]}</span></div><p class="sub" style="margin-top:8px">Novo slovo za riječ ${WORLDS[w].word}</p>`:''}
    ${funBox}
    <div class="row">${B&&!R.won?'<button class="btn red" data-a="again-run">Pokušaj ponovno</button>':''}${missLeft?`<button class="btn red" data-a="miss">Ponovi greške (${missLeft})</button>`:''}${L&&R.mode!=='miss'&&!(B&&!R.won)?`<button class="btn sec" data-a="again-run">Igraj ponovno</button>`:''}<button class="btn sec" data-a="home">Natrag na kartu</button></div>
@@ -1210,7 +1249,7 @@ document.addEventListener('click',e=>{
   else if(a==='avdone'){showSplash('pick')}
   else if(a==='pick'){clearTips();DB.cur=b.dataset.p;S=DB.players[DB.cur];S.world=ONLY;save();if(AV.length&&!S.av){showSplash('av');return}hideSplash();const ov=document.getElementById('ov');ov.className='';ov.innerHTML='';R=null;renderHome();sfx('win');maybeProlog()}
   else if(a==='start'){hideSplash();sfx('tap')}
-  else if(a==='close'||a==='home'||a==='quit')closeOv();
+  else if(a==='close'||a==='home'||a==='quit'){closeOv();if(!DB.cur)showSplash('pick')}
   else if(a==='play')startRun('play',BYID[document.getElementById('ov').dataset.lv]);
   else if(a==='cards')startRun('cards',BYID[document.getElementById('ov').dataset.lv]);
   else if(a==='miss'){R=null;startRun('miss',null)}
@@ -1218,6 +1257,8 @@ document.addEventListener('click',e=>{
   else if(a==='opt')answerMC(+b.dataset.j);
   else if(a==='jk')useJoker(b.dataset.k);
   else if(a==='tipok'){tipOk()}
+  else if(a==='board'){sfx('tap');if(document.getElementById('sp').classList.contains('sp'))hideSplash();renderBoard(BTAB||ONLY)}
+  else if(a==='btab'){sfx('tap');renderBoard(b.dataset.t)}
   else if(a==='exit'){stopTalk();clearTips();save();location.href='../'}
   else if(a==='startstory'){hideSplash();openStory(0,0);SR.launch=true;renderStory()}
   else if(a==='skipstory'){setPrologSeen();showSplash('pick')}
@@ -1254,7 +1295,7 @@ function showSplash(mode){
   let body='';
   if(mode==='pick'){
     body=`<p class="hi" style="margin-bottom:12px">Tko igra?</p><div class="plist">${DB.order.map((id,k)=>{const P=DB.players[id];return `<button class="pbtn${id===DB.cur?' on':''}" data-a="pick" data-p="${id}">${pIcon(P,k)}<span><b>${esc(P.name)}</b><small>${avOf(P)?esc(avOf(P).name)+' · ':''}Igrač ${k+1} · ★ ${pStars(P)} · ${P.xp||0} XP</small></span></button>`}).join('')}</div>
-    <button class="btn pur big" data-a="newp" style="margin-top:14px;font-size:20px">+ Novi igrač</button>${DB.cur&&AV.length?'<button class="lnk" data-a="avp">👑 '+(avOf(S)?'Promijeni vladara':'Odaberi vladara')+' za igrača '+esc(NM())+'</button>':''}${DB.cur?'<button class="lnk" data-a="editp">Promijeni ime igrača '+esc(NM())+'</button>':''}<button class="lnk" data-a="help">❓ Kako se igra</button><button class="lnk" data-a="exit">⏏ Izlaz na Verine učilice</button>`;
+    <button class="btn pur big" data-a="newp" style="margin-top:14px;font-size:20px">+ Novi igrač</button>${DB.cur&&AV.length?'<button class="lnk" data-a="avp">👑 '+(avOf(S)?'Promijeni vladara':'Odaberi vladara')+' za igrača '+esc(NM())+'</button>':''}${DB.cur?'<button class="lnk" data-a="editp">Promijeni ime igrača '+esc(NM())+'</button>':''}<button class="lnk" data-a="board">🏆 Obiteljska ljestvica</button><button class="lnk" data-a="help">❓ Kako se igra</button><button class="lnk" data-a="exit">⏏ Izlaz na Verine učilice</button>`;
   }else if(mode==='start'){
     body=`<div class="stbig">${charSvg('drziha','laugh')}</div><p class="hi" style="margin:6px 0 4px">Dobro došli!</p><p class="sinfo">Prije igre opat Držiha će vam ispričati kako je sve počelo – priču o Hrvatskoj u ranom srednjem vijeku.</p><button class="btn big" data-a="startstory">▶ Započni priču</button><button class="lnk" data-a="skipstory">Preskoči priču</button>`;
   }else if(mode==='av'){
