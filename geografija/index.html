@@ -847,7 +847,7 @@ function renderHelp(){
     <li><b>Greške:</b> krivo pitanje vraća se kasnije u istoj igri. Gumb „Ponovi greške” na karti skuplja sva kriva pitanja.</li>
     <li><b>Kartice:</b> pročitaj pitanje, odgovori naglas pa okreni karticu. Dobro za usmeni.</li>
     <li><b>Objašnjenje 📖:</b> nakon odgovora piše kratko zašto je tako.</li>
-    <li><b>☁️ Više uređaja:</b> na ekranu „Tko igra?” upiši obiteljski kod pa je napredak isti na svakom uređaju.</li>
+    <li><b>☁️ Više uređaja:</b> napredak se sam sprema u oblak i isti je na svakom uređaju.</li>
    </ol>
    <h3>Džokeri (svaki jednom u igri)</h3>
    <ul class="jl">
@@ -1069,14 +1069,14 @@ function showSplash(mode){
   let body='';
   if(mode==='pick'){
     body=`<p class="hi" style="margin-bottom:12px">Tko igra?</p><div class="plist">${DB.order.map((id,k)=>{const P=DB.players[id];return `<button class="pbtn${id===DB.cur?' on':''}" data-a="pick" data-p="${id}"><i style="background:${COLORS[k%COLORS.length]}">${esc((P.name||'?')[0].toUpperCase())}</i><span><b>${esc(P.name)}</b><small>Igrač ${k+1} · ★ ${pStars(P)} · ${P.xp||0} XP</small></span></button>`}).join('')}</div>
-    <button class="btn pur big" data-a="newp" style="margin-top:14px;font-size:20px">+ Novi igrač</button>${DB.cur?'<button class="lnk" data-a="editp">Promijeni ime igrača '+esc(NM())+'</button>':''}<button class="lnk" data-a="help">❓ Kako se igra</button><button class="lnk cl" data-a="sync">${fam?'☁️ Sinkronizacija: '+({ok:'uključena',spajam:'spajam se…',offline:'bez interneta',greska:'greška'}[syncSt]||''):'☁️ Igraj na više uređaja'}</button>`;
+    <button class="btn pur big" data-a="newp" style="margin-top:14px;font-size:20px">+ Novi igrač</button>${DB.cur?'<button class="lnk" data-a="editp">Promijeni ime igrača '+esc(NM())+'</button>':''}<button class="lnk" data-a="help">❓ Kako se igra</button>`;
   }else if(mode==='sync'){
     const st={ok:'✅ Spojeno – napredak se sprema u oblak.',spajam:'⏳ Spajam se…',offline:'📴 Nema interneta. Napredak se čuva na uređaju i šalje kad se spojiš.',greska:'⚠️ Spajanje nije uspjelo. Provjeri kod i internet.'}[syncSt]||'';
     body=fam?`<p class="p1">Obiteljski kod</p><div class="fcode">${esc(fam)}</div><p class="sinfo">${st}</p><p class="sinfo">Na drugom uređaju (tablet, mobitel, Nonino računalo) otvori igru, dodirni <b>☁️ Igraj na više uređaja</b> i upiši ovaj kod.</p><button class="btn big" data-a="name">GOTOVO</button><button class="lnk" data-a="unsync">Odspoji ovaj uređaj</button>`
     :`<p class="p1">Igraj na više uređaja</p><p class="sinfo">Napredak svih igrača bit će isti na svakom uređaju koji ima isti obiteljski kod.</p><form id="cf"><label for="fkod">Već imaš kod? Upiši ga:</label><input id="fkod" maxlength="20" autocomplete="off" autocapitalize="characters" placeholder="VERA-XXXXXX"><button class="btn big" type="submit">SPOJI</button></form><button class="btn pur" data-a="mkcode" style="margin-top:10px">Prvi put? Napravi novi kod</button><button class="lnk" data-a="name">Natrag</button>`;
   }else{
     const edit=mode==='edit';
-    body=`<p class="p1">${edit?'Igrač '+PNUM():'Igrač '+(DB.order.length+1)}</p><form id="nf" data-m="${mode}"><label for="pname">${edit?'Novo ime':'Kako se zoveš?'}</label><input id="pname" maxlength="16" autocomplete="off" placeholder="Upiši ime" value="${edit?esc(S.name):''}"><button class="btn big" type="submit">${edit?'SPREMI':'IGRAJ'}</button></form>${DB.order.length?'<button class="lnk" data-a="name">Natrag na igrače</button>':'<button class="lnk cl" data-a="sync">☁️ Već igraš na drugom uređaju? Spoji se</button>'}`;
+    body=`<p class="p1">${edit?'Igrač '+PNUM():'Igrač '+(DB.order.length+1)}</p><form id="nf" data-m="${mode}"><label for="pname">${edit?'Novo ime':'Kako se zoveš?'}</label><input id="pname" maxlength="16" autocomplete="off" placeholder="Upiši ime" value="${edit?esc(S.name):''}"><button class="btn big" type="submit">${edit?'SPREMI':'IGRAJ'}</button></form>${DB.order.length?'<button class="lnk" data-a="name">Natrag na igrače</button>':''}`;
   }
   sp.innerHTML=`<div class="spc"><div class="slogo">${shield()}</div><h1>Verina geografija</h1>${body}</div>`;
   if(mode==='new'||mode==='edit')setTimeout(()=>{const i=document.getElementById('pname');if(i)i.focus()},50);
