@@ -630,7 +630,7 @@ function push(){
   dirty={};
   fref.update(u).catch(e=>{if(e&&e.code==='not-found')fref.set({ts:Date.now()},{merge:true}).then(()=>{Object.keys(DB.players).forEach(id=>dirty[id]=1);dirty._o=1;pushSoon(100)});else{syncSt='greska';syncUI()}});
 }
-function syncUI(){const sp=document.getElementById('sp');if(sp.classList.contains('sp')&&sp.dataset.m==='sync')showSplash('sync')}
+function syncUI(){const sp=document.getElementById('sp');if(sp.classList.contains('sp')&&(sp.dataset.m==='sync'||sp.dataset.m==='pick'))showSplash(sp.dataset.m)}
 async function cloudStart(){
   if(!fam)return;syncSt='spajam';syncUI();
   try{
