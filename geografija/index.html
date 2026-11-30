@@ -178,6 +178,9 @@ i.av svg{position:absolute;inset:0;width:100%!important;height:100%!important}
 .gbc{width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#fff6d6,#ffd36b);overflow:hidden;display:block}.gbc svg{width:100%;height:100%;display:block}
 .gbc.talking svg{animation:talkb .5s ease-in-out infinite}
 .guide b{display:block;font:800 17px/1.1 'Baloo 2',sans-serif}.guide small{display:block;font:600 14px/1.3 Nunito,sans-serif;color:var(--mut);margin:2px 0 6px}
+.cans{width:100%;margin-top:10px;padding:12px 14px;border-radius:14px;border:3px solid #d6d0ea;font:600 18px/1.4 Nunito,sans-serif;resize:vertical;min-height:84px;background:#fff;color:var(--ink)}.cans:focus{outline:none;border-color:#7a5cff}
+.mine{margin-top:12px;background:#f3f0ff;border-radius:14px;padding:10px 12px}.mine small,.anl{display:block;font:800 13px/1.2 'Baloo 2',sans-serif;color:var(--mut);margin-bottom:2px}.mine p{margin:0;font:600 17px/1.4 Nunito,sans-serif;white-space:pre-wrap}
+.kwh{margin:8px 0 0!important;font:800 15px/1.3 Nunito,sans-serif!important}.kwh.good{color:var(--ok)}.kwh.mid{color:#b8860b}.kwh.low{color:var(--mut)}
 .cardhint{margin:10px 0 0;font:600 15px/1.4 Nunito,sans-serif;color:var(--mut)}
 .pbtn .pxp{flex:none;text-align:right;display:grid;justify-items:end}.pbtn .pxp .md{font-size:24px;line-height:1}.pbtn .pxp b{font:800 20px/1 'Baloo 2',sans-serif;color:#7a5cff}.pbtn .pxp small{font:700 11px/1.2 Nunito,sans-serif;color:var(--mut)}
 .plist .pbtn.gold{background:linear-gradient(135deg,#fff3c4,#ffd36b);border-color:#e8a90c;box-shadow:0 4px 0 #c98a00}
@@ -1283,7 +1286,7 @@ function renderPlay(){
     body=`<div class="qc" style="--c:${col}"><div class="qh">${kindLabel('mc')}${s.retry?' · još jednom':''}</div><div class="qb"><p class="q">${esc(s.it.q)}</p>${s.mig&&s.it.L.zap?`<div class="mig">💡 ${esc(s.it.L.zap)}</div>`:''}</div></div>
     <div class="opts">${s.opts.map((o,j)=>{let c='';const cut=!R.ans&&s.cut&&s.cut.includes(j);if(R.ans){if(o===s.it.a)c=' ok';else if(j===R.ans.pick)c=' bad';else c=' fade'}else if(cut)c=' fade';return `<button class="opt${c}" style="--kc:${KC[j]}" data-a="opt" data-j="${j}"${R.ans||cut?' disabled':''}><span class="k">${'ABCD'[j]}</span><span>${esc(o)}</span></button>`}).join('')}</div>${R.ans?'':jokerBar(s)}`;
   }else if(s.k==='card'){
-    body=`<div class="qc card" style="--c:${col}"><div class="qh">${s.inplay?'✍️ Odgovori sam – bez ponuđenih odgovora':kindLabel('card')}</div><div class="qb"><p class="q">${esc(s.it.q)}</p>${s.flip?'':`<p class="cardhint">${s.inplay?'Smisli odgovor i reci ga naglas (ili napiši na papir). Onda provjeri.':'Odgovori naglas, pa okreni karticu.'}</p>`}${s.flip?`<div class="ans" style="margin-top:14px">${esc(s.it.a)}</div>${s.it.x?`<p class="ex">📖 ${esc(s.it.x)}</p>`:''}`:''}</div></div>
+    body=`<div class="qc card" style="--c:${col}"><div class="qh">${s.inplay?'✍️ Odgovori sam – bez ponuđenih odgovora':kindLabel('card')}</div><div class="qb"><p class="q">${esc(s.it.q)}</p>${s.flip?'':`<p class="cardhint">Napiši svoj odgovor (ili ga reci naglas), pa provjeri.</p><textarea id="cans" class="cans" rows="3" placeholder="Ovdje napiši odgovor…" autocomplete="off" autocapitalize="sentences">${esc(s.typed||'')}</textarea>`}${s.flip?`${s.typed&&s.typed.trim()?`<div class="mine"><small>Tvoj odgovor</small><p>${esc(s.typed)}</p>${kwHint(s.it.a,s.typed)}</div>`:''}<div class="ans" style="margin-top:12px"><small class="anl">Točan odgovor</small>${esc(s.it.a)}</div>${s.it.x?`<p class="ex">📖 ${esc(s.it.x)}</p>`:''}`:''}</div></div>
     <div class="row">${s.flip?`<button class="btn" data-a="know">✓ Bilo je točno</button><button class="btn sec" data-a="again">✗ Nije bilo točno</button>`:`<button class="btn pur big" data-a="flip">👀 Pokaži odgovor</button>`}</div>`;
   }else if(s.k==='pairs'){
     const tile=(side,i,txt)=>{const m=s.done.indexOf(i);let c='';if(m>=0)c=' m'+(m%5);else if(side==='l'&&s.sel===i)c=' sel';if(s.flash&&s.flash[side]===i)c+=' bad';return `<button class="tile${c}" data-a="p${side}" data-i="${i}"${m>=0?' disabled':''}>${esc(txt)}</button>`};
@@ -1347,6 +1350,10 @@ function lentaTap(i){
   else{s.bad.add(s.next);s.wrong=i;R.combo=0;sfx('bad')}
   renderPlay();
 }
+function normW(t){return String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/[^a-z0-9 ]+/g,' ').split(/\s+/).filter(Boolean)}
+const STOPW=new Set(['koji','koja','koje','kojeg','kojim','sto','tko','gdje','kada','svoje','svoj','prvi','prva','nije','bila','bilo','biti','samo','jer','iste','njegov','njezin','godine','vrijeme','ovdje','onda','mjesto'].map(w=>w));
+function kwHint(ans,typed){const kw=[...new Set(normW(ans).filter(w=>w.length>=4&&!STOPW.has(w)))];if(!kw.length)return '';const tw=normW(typed);const hit=kw.filter(k=>tw.some(t=>t.slice(0,5)===k.slice(0,5)||(k.length<6&&t===k)));
+  const r=hit.length/kw.length;return `<p class="kwh ${r>=.6?'good':r>=.3?'mid':'low'}">${r>=.6?'👍 Odlično – ':r>=.3?'🙂 Dobro – ':'🤔 '}imaš ${hit.length} od ${kw.length} ključnih riječi.</p>`}
 function cardAns(known){
   const s=R.steps[R.i];
   if(!s.retry){scoreFirst(known,s.it.id);R.xp+=known?(s.inplay?10:3):0;if(known)popText('+'+(s.inplay?10:3))}else if(known){R.xp+=1;delete S.miss[s.it.id]}
@@ -1441,7 +1448,7 @@ document.addEventListener('click',e=>{
   else if(a==='help'){sfx('tap');S.tips=S.tips||{};if(!S.tips.help){S.tips.help=1;save()}clearTips();if(document.getElementById('sp').classList.contains('sp'))hideSplash();renderHelp()}
   else if(a==='hclose'){closeOv();if(!DB.cur)showSplash('pick')}
   else if(a==='next')nextStep();
-  else if(a==='flip'){R.steps[R.i].flip=true;sfx('tap');renderPlay()}
+  else if(a==='flip'){const ta=document.getElementById('cans');if(ta)R.steps[R.i].typed=ta.value;R.steps[R.i].flip=true;sfx('tap');renderPlay()}
   else if(a==='know')cardAns(true);
   else if(a==='again')cardAns(false);
   else if(a==='pl')pairTap('l',+b.dataset.i);
