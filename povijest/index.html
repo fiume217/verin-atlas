@@ -169,6 +169,11 @@ i.av svg{position:absolute;inset:0;width:100%!important;height:100%!important}
 .gw .stl .stars{font-size:13px;letter-spacing:0}
 .gw.lk .stl{opacity:.7}
 .me2{position:absolute;top:0;left:calc(50% - 46px);width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#fff6d6,#ffd36b);border:2px solid #fff;box-shadow:0 3px 0 rgba(0,0,0,.2);overflow:hidden;z-index:3;pointer-events:none;animation:bob 1.6s ease-in-out infinite}.me2 svg{width:100%;height:100%;display:block}
+.gw .st .qm{font:800 30px/1 'Baloo 2',sans-serif;color:rgba(255,255,255,.85)}
+.gw .st.bs.lock svg{filter:brightness(0);opacity:.28}
+.gw .st.bs.lock{background:#cfccd9}
+.gw.lk .rib{background:#8d8a9c;box-shadow:none}
+.gw .st.lock{opacity:.85}
 .tipc{position:fixed;left:50%;top:14px;transform:translateX(-50%);width:min(94vw,560px);z-index:60;display:grid;grid-template-columns:58px minmax(0,1fr);gap:12px;align-items:start;background:#fffaf0;border:3px solid #e0b96a;border-radius:22px;padding:12px 14px;box-shadow:0 10px 0 rgba(0,0,0,.18),0 0 0 100vmax rgba(20,16,30,.12);animation:tpop .35s both}
 .tipc.bot{top:auto;bottom:14px}
 .tipc .ti{width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#fff6d6,#ffd36b);overflow:hidden;display:grid;place-items:center;font-size:30px}.tipc .ti svg{width:100%;height:100%;display:block}
@@ -954,7 +959,7 @@ function mastery(L){if(L.kind==='story')return storyDone(L.c)?1:0;if(L.kind)retu
 const XS=[50,76,50,24];
 const done=L=>L.kind==='story'?storyDone(L.c):(S.stars[L.id]||0)>=1;
 function unlocked(i){const L=STATIONS[i];return i===0||done(STATIONS[i-1])||(S.stars[L.id]||0)>0||(L.kind==='story'&&!!(S.story&&S.story[L.c]))}
-function lvLabel(L){if(L.kind==='story')return L.c?L.c+'. poglavlje priče':'Uvod priče';return L.kind?L.name:'Level '+(lvOf(ONLY).indexOf(L)+1)}
+function lvLabel(L){if(L.kind==='story')return L.c?L.c+'. poglavlje priče':'Uvod priče';return L.name;return L.kind?L.name:'Level '+(lvOf(ONLY).indexOf(L)+1)}
 const NM=()=>S.name||'Igrač';
 const PNUM=()=>Math.max(1,DB.order.indexOf(DB.cur)+1);
 const LOCK='<svg viewBox="0 0 24 24" width="34" height="34"><rect x="5" y="10" width="14" height="11" rx="3" fill="#fff"/><path d="M8 10V7.5a4 4 0 018 0V10" stroke="#fff" stroke-width="2.6" fill="none"/><circle cx="12" cy="15.5" r="1.8" fill="#8d8a99"/></svg>';
@@ -974,10 +979,10 @@ function renderHome(){
     const s=S.stars[L.id]||0,p=Math.round(mastery(L)*100),lk=!unlocked(i);let inner,cls='st'+(lk?' lock':''),size,extra='';
     if(L.kind==='story'){size=narrow?72:80;cls+=' sty';const dn=storyDone(L.c);inner=`<span class="scr">📜</span>`;extra=dn?'<span class="won">🏅</span>':''}
     else if(L.kind){const fin=L.kind==='fin';size=narrow?(fin?100:86):(fin?116:96);cls+=' bs'+(fin?' fin':'');inner=charSvg(L.ch,s?'down':'idle');extra=`<span class="rib${fin?' fin':''}">${fin?'BOSS':'PODBOS'}</span>${s?'<span class="won">✓</span>':''}${!s&&storyNeed(L).length?'<span class="sgate" title="Treba pečat priče">📜</span>':''}`;if(fin)li++}
-    else{size=narrow?70:80;inner=S.letters[L.id]?`<span class="g">${letters[li]}</span>`:String(li+1);li++;extra=`<span class="ring" style="--p:${p}%"></span>`}
-    if(lk&&L.kind==='story'){inner=LOCK;extra=''}else if(lk){inner=L.kind?inner:LOCK;extra=L.kind?extra.replace('</span>','</span><span class="lockb">'+LOCK+'</span>'):''}
-    const lab=L.kind==='story'?`<b class="lvn sty">${L.c?'Priča '+L.c:'Uvod'}</b>`:L.kind?`<b class="lvn bo">${esc(L.name)}</b>`:`<b class="lvn">Level ${lvOf(ONLY).indexOf(L)+1}</b><span class="nm">${esc(L.name)}</span>`;
-    return `<div class="gw${lk?' lk':''}" style="left:${cell[i][0]*CW}%;top:${cell[i][1]*RH}px;width:${CW}%"><button class="${cls}" style="--c:${L.col}" data-a="${lk?'lk':'lv'}" data-id="${L.id}" data-i="${i}" aria-label="${esc(lvLabel(L)+(lk?', zaključano':''))}">${extra}${inner}</button>${me&&i===meI?`<span class="me2">${avSvg(me,'laugh')}</span>`:''}<div class="stl">${lab}${L.kind==='story'?`<span class="stars">${storyDone(L.c)?'<b>pečat ✓</b>':''}</span>`:`<span class="stars">${[0,1,2].map(k=>k<s?'<b>★</b>':'★').join('')}</span>`}</div></div>`;
+    else{size=narrow?70:80;inner=S.letters[L.id]?'<span class="g">🧩</span>':(s?'★':'▶');li++;extra=`<span class="ring" style="--p:${p}%"></span>`}
+    if(lk&&L.kind==='story'){inner='<span class="qm">?</span>';extra=''}else if(lk&&L.kind){extra=`<span class="rib${L.kind==='fin'?' fin':''}">${L.kind==='fin'?'BOSS':'PODBOS'}</span>`}else if(lk){inner='<span class="qm">?</span>';extra=''}
+    const lab=L.kind==='story'?`<b class="lvn sty">📜 ${L.c?'Priča '+L.c:'Uvod'}</b>`:L.kind?`<b class="lvn bo">${esc(L.name)}</b>`:`<span class="nm">${esc(L.name)}</span>`;
+    return `<div class="gw${lk?' lk':''}" style="left:${cell[i][0]*CW}%;top:${cell[i][1]*RH}px;width:${CW}%"><button class="${cls}" style="--c:${L.col}" data-a="${lk?'lk':'lv'}" data-id="${L.id}" data-i="${i}" aria-label="${esc(lvLabel(L)+(lk?', zaključano':''))}">${extra}${inner}</button>${me&&i===meI?`<span class="me2">${avSvg(me,'laugh')}</span>`:''}${lk?'':`<div class="stl">${lab}${L.kind==='story'?`<span class="stars">${storyDone(L.c)?'<b>pečat ✓</b>':''}</span>`:`<span class="stars">${[0,1,2].map(k=>k<s?'<b>★</b>':'★').join('')}</span>`}</div>`}</div>`;
   }).join('');
   const xpIn=S.xp%250;
   document.getElementById('app').innerHTML=`
@@ -1013,7 +1018,7 @@ function renderIntro(L){tip(L.kind?'boss':'intro');if(storyNeed(L).length)tip('g
   }
   const n=L.items.length,done=L.items.filter(i=>S.ok[i.id]).length;
   ov.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" style="--c:${L.col}">
-   <div class="lvh"><p class="sub" style="font:800 18px/1 'Baloo 2',sans-serif;margin:0 0 4px">${lvLabel(L)}</p><h2>${esc(L.name)}</h2><p class="sub">${WORLDS[L.w].name} · ${n} pitanja${L.lenta?' · lenta vremena':''}${L.pairs?' · poveži parove':''}</p></div>
+   <div class="lvh"><h2>${esc(L.name)}</h2><p class="sub">${WORLDS[L.w].name} · ${n} pitanja${L.lenta?' · lenta vremena':''}${L.pairs?' · poveži parove':''}</p></div>
    ${storyBtns(L)}${box('why','Zašto ti ovo treba',L.hook)}${box('zap','Zapamti',L.zap)}
    <p class="mast">Riješeno iz prve: ${done} od ${n}</p>
    <div class="row"><button class="btn" data-a="play">Igraj</button><button class="btn pur" data-a="cards">${L.w==='geo'?'Kartice za usmeni':'Kartice'}</button></div>
@@ -1084,7 +1089,7 @@ function launchDone(){stopTalk();SR=null;setPrologSeen();const ov=document.getEl
 
 /* ---------- SAVJETI (postupno) ---------- */
 const TIPS={
- map:'Ovo je tvoja karta. Dodirni <b>Level 1</b> za početak. Leveli s lokotom otvore se kad na prethodnom dobiješ barem 1 ★.',
+ map:'Ovo je tvoja karta. Kreni od prve postaje. Skrivene postaje (?) otvaraju se jedna po jedna – kad prijeđeš prethodnu (barem 1 ★).',
  story:'📜 Na putu su <b>postaje s pričom</b>. Držiha ti priča poglavlje, a na kraju su pitanja – točni odgovori daju 🏅 pečat i otvaraju put dalje.',
  help:'Žuti gumb <b>❓ Pomoć</b> gore uvijek objašnjava sve: kako se igra, džokere i tko je tko.',
  intro:'Prije igre pročitaj <b>Zapamti</b>. <b>Igraj</b> je kviz, a <b>Kartice</b> su za vježbu naglas.',
@@ -1341,7 +1346,7 @@ document.addEventListener('click',e=>{
   if(a==='install'){if(inst){const p=inst;inst=null;p.prompt();renderHome()}}
   else if(a==='sound'){S.sound=!S.sound;save();renderHome();if(S.sound)sfx('tap')}
   else if(a==='lv'){sfx('tap');const L=BYID[b.dataset.id];if(L.kind==='story')openStory(L.c,0);else renderIntro(L)}
-  else if(a==='lk'){const i=+b.dataset.i;sfx('bad');b.classList.remove('shk');void b.offsetWidth;b.classList.add('shk');toast('Zaključano! Prvo prijeđi: '+lvLabel(STATIONS[i-1]))}
+  else if(a==='lk'){const i=+b.dataset.i;sfx('bad');b.classList.remove('shk');void b.offsetWidth;b.classList.add('shk');toast('Još je skriveno! Prvo prijeđi prethodnu postaju.')}
   else if(a==='name')showSplash('pick');
   else if(a==='newp')showSplash('new');
   else if(a==='editp')showSplash('edit');
