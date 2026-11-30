@@ -692,6 +692,8 @@ lvOf(ONLY).forEach(L=>{STATIONS.push(L);if(_SP&&_SP.after[L.id]!=null)stStation(
 const KEY='verinGeografija1';
 const blank=()=>({world:ONLY,name:'',stars:{},letters:{},ok:{},miss:{},xp:0,sound:true});
 let DB={cur:null,players:{},order:[]};
+const EPOCH='2026-11-30-reset'; // novi početak za sve: stari napredak na uređaju se briše jednom
+try{if(localStorage.getItem('verinEpoch_'+KEY)!==EPOCH){localStorage.removeItem(KEY);localStorage.removeItem('verinProlog');localStorage.setItem('verinEpoch_'+KEY,EPOCH)}}catch(e){}
 try{const raw=JSON.parse(localStorage.getItem(KEY)||'null');if(raw&&raw.players)DB=raw;else if(raw){const id='p'+Date.now();DB={cur:id,players:{[id]:Object.assign(blank(),raw)},order:[id]}}}catch(e){}
 if(DB.cur&&!DB.players[DB.cur])DB.cur=null;
 let S=DB.cur?DB.players[DB.cur]:blank();
@@ -701,8 +703,8 @@ function save(){try{if(DB.cur){S.t=Date.now();DB.players[DB.cur]=S;localStorage.
 /* ---- Oblak: sinkronizacija preko Firebasea ---- */
 const FBC={apiKey:"AIzaSyBz7B7e0RScUkrhwSPMvi3NowpdvsLM5XY",authDomain:"verin-atlas.firebaseapp.com",projectId:"verin-atlas",storageBucket:"verin-atlas.firebasestorage.app",messagingSenderId:"776359473099",appId:"1:776359473099:web:4e82665a996c673b0b904e"};
 const FAM='verinObitelj';
-const DEF_FAM='VERA-W27B3H'; // obiteljski kod: svi uređaji se spajaju sami
-let fam='';try{fam=localStorage.getItem(FAM)||'';if(!fam&&localStorage.getItem(FAM+'Off')!=='1')fam=DEF_FAM}catch(e){}
+const DEF_FAM='VERA-W27B3H-2'; // obiteljski kod (od reseta 30. 11.): svi uređaji se spajaju sami
+let fam='';try{fam=localStorage.getItem(FAM)||'';if(fam==='VERA-W27B3H'){fam=DEF_FAM;localStorage.setItem(FAM,fam)}if(!fam&&localStorage.getItem(FAM+'Off')!=='1')fam=DEF_FAM}catch(e){}
 let OTHER=null,fref=null,fsub=null,syncSt=fam?'spajam':'off',dirty={},pushT=null,firstSnap=true;
 function stab(o){if(Array.isArray(o))return '['+o.map(stab).join(',')+']';if(o&&typeof o==='object')return '{'+Object.keys(o).sort().map(k=>JSON.stringify(k)+':'+stab(o[k])).join(',')+'}';return JSON.stringify(o)}
 function loadJs(u){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
