@@ -184,6 +184,7 @@ i.av svg{position:absolute;inset:0;width:100%!important;height:100%!important}
 .plist .pbtn.silver{background:linear-gradient(135deg,#f4f6fa,#d9dee8);box-shadow:0 4px 0 #a9b0bf}
 .plist .pbtn.bronze{background:linear-gradient(135deg,#fbe9dc,#e9b48c);box-shadow:0 4px 0 #b97a4a}
 .plist .pbtn.gold.on,.plist .pbtn.silver.on,.plist .pbtn.bronze.on{border-color:#7a5cff}
+.avgh{font:800 18px/1.2 'Baloo 2',sans-serif;margin:16px 0 8px;text-align:left;color:#7a5cff}
 .gbtn{min-height:42px;padding:6px 14px;border-radius:99px;background:#2b2b33;color:#fff;font:800 15px/1 'Baloo 2',sans-serif;box-shadow:0 3px 0 rgba(0,0,0,.25)}.gbtn.on{background:#b8862b}
 .tipc{position:fixed;left:50%;top:14px;transform:translateX(-50%);width:min(94vw,560px);z-index:60;display:grid;grid-template-columns:58px minmax(0,1fr);gap:12px;align-items:start;background:#fffaf0;border:3px solid #e0b96a;border-radius:22px;padding:12px 14px;box-shadow:0 10px 0 rgba(0,0,0,.18),0 0 0 100vmax rgba(20,16,30,.12);animation:tpop .35s both}
 .tipc.bot{top:auto;bottom:14px}
@@ -824,18 +825,35 @@ function charSvg(ch,mood){
 
 /* ---------- AVATARI ---------- */
 const AVS={pov:[
- {id:'borna',name:'Knez Borna',t:'Knez Hrvatske, saveznik Franaka.',hat:'kapa',hc:'#2f855a',robe:'#2f855a',hair:'#3b2414',b:'brk'},
- {id:'trpimir',name:'Knez Trpimir',t:'Osnivač dinastije Trpimirovića; doveo benediktince.',hat:'kapa',hc:'#c1121f',robe:'#1d4ed8',hair:'#5a3d2b',b:'brada'},
- {id:'branimir',name:'Knez Branimir',t:'Prvi knez kojeg je priznao papa (879.).',hat:'kapa',hc:'#7a5cff',robe:'#7a5cff',hair:'#8a5a2b',b:'brk'},
- {id:'tomislav',name:'Kralj Tomislav',t:'Prvi hrvatski kralj (925.).',hat:'kruna',robe:'#c1121f',hair:'#3b2414',b:'brada'},
- {id:'kresimir',name:'Kralj Petar Krešimir IV.',t:'U njegovo vrijeme Hrvatska je najveća.',hat:'kruna',robe:'#0b6db5',hair:'#d9a441',b:''},
- {id:'zvonimir',name:'Kralj Dmitar Zvonimir',t:'Okrunjen u Solinu 1075.',hat:'kruna',robe:'#13b5a0',hair:'#6b3e1f',b:'brada'},
- {id:'jelenas',name:'Kraljica Jelena Slavna',t:'Majka Stjepana Držislava; sarkofag u Solinu.',hat:'krunica',robe:'#e63946',hair:'#3b2414',b:''},
- {id:'jelenal',name:'Kraljica Jelena Lijepa',t:'Zvonimirova žena, sestra kralja Ladislava.',hat:'krunica',robe:'#ff7aa8',hair:'#e8b120',b:''}
+ {g:'Knezovi',id:'ljudevit',name:'Knez Ljudevit Posavski',t:'Knez Donje Panonije (Sisak); 819. digao ustanak protiv Franaka.',hat:'kapa',hc:'#e07a00',robe:'#8a5a2b',hair:'#3b2414',b:'brada'},
+ {g:'Knezovi',id:'borna',name:'Knez Borna',t:'Knez Hrvatske, saveznik Franaka.',hat:'kapa',hc:'#2f855a',robe:'#2f855a',hair:'#3b2414',b:'brk'},
+ {g:'Knezovi',id:'mislav',name:'Knez Mislav',t:'839. porazio Veneciju.',hat:'kapa',hc:'#0b6db5',robe:'#13b5a0',hair:'#6b3e1f',b:'brk'},
+ {g:'Knezovi',id:'trpimir',name:'Knez Trpimir',t:'Osnivač dinastije Trpimirovića; doveo benediktince.',hat:'kapa',hc:'#c1121f',robe:'#1d4ed8',hair:'#5a3d2b',b:'brada'},
+ {g:'Knezovi',id:'domagoj',name:'Knez Domagoj',t:'„Najgori knez Slavena” – tako su ga zvali Mlečani.',hat:'kapa',hc:'#1b1a1f',robe:'#6a1b9a',hair:'#1b1a1f',b:'brada'},
+ {g:'Knezovi',id:'branimir',name:'Knez Branimir',t:'Prvi knez kojeg je priznao papa (879.).',hat:'kapa',hc:'#7a5cff',robe:'#7a5cff',hair:'#8a5a2b',b:'brk'},
+ {g:'Kraljevi i kraljice',id:'tomislav',name:'Kralj Tomislav',t:'Prvi hrvatski kralj (925.).',hat:'kruna',robe:'#c1121f',hair:'#3b2414',b:'brada'},
+ {g:'Kraljevi i kraljice',id:'jelenas',name:'Kraljica Jelena Slavna',t:'Majka Stjepana Držislava; sarkofag u Solinu.',hat:'krunica',robe:'#e63946',hair:'#3b2414',b:''},
+ {g:'Kraljevi i kraljice',id:'drzislav',name:'Kralj Stjepan I. Držislav',t:'Prvi „kralj Hrvatske i Dalmacije”.',hat:'kruna',robe:'#2f855a',hair:'#8a5a2b',b:'brk'},
+ {g:'Kraljevi i kraljice',id:'kresimir',name:'Kralj Petar Krešimir IV.',t:'U njegovo vrijeme Hrvatska je najveća.',hat:'kruna',robe:'#0b6db5',hair:'#d9a441',b:''},
+ {g:'Kraljevi i kraljice',id:'zvonimir',name:'Kralj Dmitar Zvonimir',t:'Okrunjen u Solinu 1075.',hat:'kruna',robe:'#13b5a0',hair:'#6b3e1f',b:'brada'},
+ {g:'Kraljevi i kraljice',id:'jelenal',name:'Kraljica Jelena Lijepa',t:'Zvonimirova žena, sestra kralja Ladislava.',hat:'krunica',robe:'#ff7aa8',hair:'#e8b120',b:''},
+ {g:'Kraljevi i kraljice',id:'stjepan2',name:'Kralj Stjepan II.',t:'Posljednji Trpimirović.',hat:'kruna',robe:'#7d8894',hair:'#c9c9c9',b:'brada'},
+ {g:'Kraljevi i kraljice',id:'snacic',name:'Kralj Petar Snačić',t:'Posljednji hrvatski vladar koji nije bio stranac; poginuo na Gvozdu 1097.',hat:'kruna',robe:'#1b1a1f',hair:'#3b2414',b:'brada'},
+ {g:'Crkva, pismo i kamen',id:'ivan8',name:'Papa Ivan VIII.',t:'879. blagoslovio Branimira – priznanje samostalne Hrvatske.',hat:'tiara',robe:'#f6f1e3',hair:'#d9d9d9',b:''},
+ {g:'Crkva, pismo i kamen',id:'ivan10',name:'Papa Ivan X.',t:'925. u pismu nazvao Tomislava kraljem.',hat:'tiara',robe:'#f6f1e3',hair:'#8a5a2b',b:'brk'},
+ {g:'Crkva, pismo i kamen',id:'grgur',name:'Biskup Grgur Ninski',t:'Na saboru u Splitu bio je za misu na narodnom jeziku.',hat:'mitra',robe:'#2f855a',hair:'#d9d9d9',b:'brada'},
+ {g:'Crkva, pismo i kamen',id:'drziha',name:'Opat Držiha',t:'Zapisao je Bašćansku ploču (oko 1100.).',ch:'drziha'},
+ {g:'Crkva, pismo i kamen',id:'toma',name:'Toma Arhiđakon',t:'Splitski pisac iz 13. st.; Hrvate opisao kao nestalne.',ch:'toma'},
+ {g:'Crkva, pismo i kamen',id:'bulic',name:'Don Frane Bulić',t:'Pronašao i složio sarkofag Jelene Slavne.',hat:'none',robe:'#1b1a1f',hair:'#d9d9d9',b:'brk',naocale:1,col:1},
+ {g:'Negativci 😈',id:'frank',name:'Franački grof',t:'Franci su bili gospodari Hrvata – nasilni i grubi.',ch:'frank'},
+ {g:'Negativci 😈',id:'duzd',name:'Mletački dužd',t:'Gradski knez Venecije, suparnika na Jadranu.',ch:'duzd'},
+ {g:'Negativci 😈',id:'ladislav',name:'Kralj Ladislav',t:'Ugarski kralj; zauzeo Slavoniju, 1094. osnovao Zagrebačku biskupiju.',ch:'ladislav'},
+ {g:'Negativci 😈',id:'koloman',name:'Kralj Koloman',t:'1102. prvi ugarsko-hrvatski kralj (Pacta conventa).',ch:'koloman'}
 ]};
 const AV=AVS[ONLY]||[];
 const avOf=P=>P&&P.av?AV.find(a=>a.id===P.av):null;
 function avSvg(a,mood){
+  if(a.ch)return charSvg(a.ch,mood==='laugh'?'idle':mood);
   let s=`<path d="M14 120 Q60 86 106 120z" fill="${a.robe}" ${OL}/><path d="M50 98 L60 112 L70 98" fill="#ffd166" ${OL}/>`;
   if(a.hat==='krunica')s+=`<path d="M30 64 Q28 34 60 32 Q92 34 90 64 L94 104 Q78 96 76 80 L44 80 Q42 96 26 104z" fill="${a.hair}" ${OL}/>`;
   s+=`<ellipse cx="60" cy="70" rx="26" ry="28" fill="#f4c7a1" ${OL}/>`;
@@ -844,8 +862,13 @@ function avSvg(a,mood){
   if(a.b==='brk')s+=`<path d="M46 86 q7 -6 14 0 q7 -6 14 0 q-4 5 -7 3 q-4 -3 -7 0 q-3 -3 -7 0 q-3 2 -7 -3z" fill="${a.hair}"/>`;
   if(a.hat==='kapa')s+=`<path d="M34 52 Q34 20 60 18 Q86 20 86 52z" fill="${a.hc}" ${OL}/><rect x="30" y="46" width="60" height="11" rx="5.5" fill="#fff" ${OL}/>`;
   else if(a.hat==='kruna')s+=`<path d="M32 52 L34 24 L46 38 L60 16 L74 38 L86 24 L88 52z" fill="#ffc21a" ${OL}/><circle cx="60" cy="42" r="4.5" fill="#e63946"/><circle cx="45" cy="45" r="3" fill="#3a86ff"/><circle cx="75" cy="45" r="3" fill="#3a86ff"/>`;
+  else if(a.hat==='tiara')s+=`<path d="M38 50 Q38 14 60 10 Q82 14 82 50z" fill="#fff" ${OL}/><path d="M39 40 H81 M40 28 H80" stroke="#ffc21a" stroke-width="5"/><circle cx="60" cy="9" r="4" fill="#ffc21a" ${OL}/>`;
+  else if(a.hat==='mitra')s+=`<path d="M38 52 L42 22 L60 8 L78 22 L82 52z" fill="#fff" ${OL}/><path d="M60 10 V52 M46 30 H74" stroke="#ffc21a" stroke-width="4"/>`;
+  else if(a.hat==='none'){if(a.col)s+=`<rect x="54" y="98" width="12" height="8" rx="2" fill="#fff" ${OL}/>`}
+  else if(a.hat==='sesir')s+=`<ellipse cx="60" cy="48" rx="38" ry="8" fill="#1b1a1f"/><path d="M40 48 Q40 24 60 22 Q80 24 80 48z" fill="#1b1a1f"/>`;
   else s+=`<path d="M42 44 L44 28 L52 36 L60 24 L68 36 L76 28 L78 44z" fill="#ffc21a" ${OL}/><circle cx="60" cy="38" r="3.5" fill="#13b5a0"/>`;
   s+=face(60,70,12,mood||'idle',.9);
+  if(a.naocale)s+=`<g fill="none" stroke="#1b1a1f" stroke-width="2.5"><circle cx="48" cy="66" r="8"/><circle cx="72" cy="66" r="8"/><path d="M56 66 H64"/></g>`;
   return `<svg viewBox="0 0 120 120" aria-hidden="true">${s}</svg>`;
 }
 function pIcon(P,k){const a=avOf(P);return a?`<i class="av">${avSvg(a)}</i>`:`<i style="background:${COLORS[k%COLORS.length]}">${esc((P.name||'?')[0].toUpperCase())}</i>`}
@@ -1432,11 +1455,11 @@ function showSplash(mode){
   let body='';
   if(mode==='pick'){
     body=`<p class="hi" style="margin-bottom:12px">Tko igra?</p><div class="plist">${DB.order.map((id,k)=>[id,k]).sort((x,y)=>(DB.players[y[0]].xp||0)-(DB.players[x[0]].xp||0)||x[1]-y[1]).map(([id,k],r)=>{const P=DB.players[id],xp=P.xp||0,md=xp?['gold','silver','bronze'][r]||'':'';return `<button class="pbtn${id===DB.cur?' on':''}${md?' '+md:''}" data-a="pick" data-p="${id}">${pIcon(P,k)}<span><b>${esc(P.name)}</b><small>${avOf(P)?esc(avOf(P).name)+' · ':''}★ ${pStars(P)}</small></span><span class="pxp">${md?`<span class="md">${{gold:'🥇',silver:'🥈',bronze:'🥉'}[md]}</span>`:''}<b>${xp}</b><small>bodova</small></span></button>`}).join('')}</div>
-    <button class="btn pur big" data-a="newp" style="margin-top:14px;font-size:20px">+ Novi igrač</button>${DB.cur&&AV.length?'<button class="lnk" data-a="avp">👑 '+(avOf(S)?'Promijeni vladara':'Odaberi vladara')+' za igrača '+esc(NM())+'</button>':''}${DB.cur?'<button class="lnk" data-a="editp">Promijeni ime igrača '+esc(NM())+'</button>':''}<button class="lnk" data-a="board">🏆 Obiteljska ljestvica</button><button class="lnk" data-a="help">❓ Kako se igra</button><button class="lnk" data-a="exit">⏏ Izlaz na Verine učilice</button>`;
+    <button class="btn pur big" data-a="newp" style="margin-top:14px;font-size:20px">+ Novi igrač</button>${DB.cur&&AV.length?'<button class="lnk" data-a="avp">👑 '+(avOf(S)?'Promijeni lik':'Odaberi lik')+' za igrača '+esc(NM())+'</button>':''}${DB.cur?'<button class="lnk" data-a="editp">Promijeni ime igrača '+esc(NM())+'</button>':''}<button class="lnk" data-a="board">🏆 Obiteljska ljestvica</button><button class="lnk" data-a="help">❓ Kako se igra</button><button class="lnk" data-a="exit">⏏ Izlaz na Verine učilice</button>`;
   }else if(mode==='start'){
     body=`<div class="stbig">${charSvg('drziha','laugh')}</div><p class="hi" style="margin:6px 0 4px">Dobro došli!</p><p class="sinfo">Prije igre opat Držiha će vam ispričati kako je sve počelo – priču o Hrvatskoj u ranom srednjem vijeku.</p><button class="btn big" data-a="startstory">▶ Započni priču</button><button class="lnk" data-a="skipstory">Preskoči priču</button>`;
   }else if(mode==='av'){
-    body=`<p class="p1">Igrač ${PNUM()}: ${esc(NM())}</p><p class="hi" style="margin:0 0 10px">Odaberi svog vladara</p><p class="sinfo">On te prati kroz cijelu igru.</p><div class="avg">${AV.map(a=>`<button class="avb${S.av===a.id?' on':''}" data-a="setav" data-v="${a.id}"><span class="avc">${avSvg(a,'laugh')}</span><b>${esc(a.name)}</b><small>${esc(a.t)}</small></button>`).join('')}</div>${S.av?'<button class="lnk" data-a="avdone">Natrag</button>':''}`;
+    body=`<p class="p1">Igrač ${PNUM()}: ${esc(NM())}</p><p class="hi" style="margin:0 0 10px">Odaberi svoj lik</p><p class="sinfo">Knez, kralj, papa… ili negativac! On te prati kroz cijelu igru.</p>${[...new Set(AV.map(a=>a.g))].map(g=>`<h3 class="avgh">${g}</h3><div class="avg">${AV.filter(a=>a.g===g).map(a=>`<button class="avb${S.av===a.id?' on':''}" data-a="setav" data-v="${a.id}"><span class="avc">${avSvg(a,'laugh')}</span><b>${esc(a.name)}</b><small>${esc(a.t)}</small></button>`).join('')}</div>`).join('')}${S.av?'<button class="lnk" data-a="avdone">Natrag</button>':''}`;
   }else if(mode==='sync'){
     const st={ok:'✅ Spojeno – napredak se sprema u oblak.',spajam:'⏳ Spajam se…',offline:'📴 Nema interneta. Napredak se čuva na uređaju i šalje kad se spojiš.',greska:'⚠️ Spajanje nije uspjelo. Provjeri kod i internet.'}[syncSt]||'';
     body=fam?`<p class="p1">Obiteljski kod</p><div class="fcode">${esc(fam)}</div><p class="sinfo">${st}</p><p class="sinfo">Na drugom uređaju (tablet, mobitel, Nonino računalo) otvori igru, dodirni <b>☁️ Igraj na više uređaja</b> i upiši ovaj kod.</p><button class="btn big" data-a="name">GOTOVO</button><button class="lnk" data-a="unsync">Odspoji ovaj uređaj</button>`
