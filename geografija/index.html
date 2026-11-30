@@ -1105,7 +1105,7 @@ function playPloca(){stopTalk();auUrl('ploca').then(u=>{AU=AU||new Audio();AU.sr
 function autoTalk(){if(hasVoice()&&S.voice!==false&&auKey())talk()}
 function prologSeen(){try{return localStorage.getItem('verinProlog')==='1'}catch(e){return true}}
 function setPrologSeen(){try{localStorage.setItem('verinProlog','1')}catch(e){}}
-function maybeProlog(){if(STY&&!prologSeen()&&!(S.story&&S.story[0]))setTimeout(()=>openStory(0,0),250)}
+function maybeProlog(){if(STY&&!(S.story&&S.story[0]))setTimeout(()=>openStory(0,0),250)}
 function launchDone(){stopTalk();SR=null;setPrologSeen();const ov=document.getElementById('ov');ov.className='';ov.innerHTML='';showSplash('pick')}
 
 /* ---------- SAVJETI (postupno) ---------- */
@@ -1380,7 +1380,7 @@ document.addEventListener('click',e=>{
   else if(a==='avp'){sfx('tap');showSplash('av')}
   else if(a==='setav'){S.av=b.dataset.v;save();sfx('win');hideSplash();const ov=document.getElementById('ov');ov.className='';ov.innerHTML='';R=null;renderHome();maybeProlog()}
   else if(a==='avdone'){showSplash('pick')}
-  else if(a==='pick'){clearTips();DB.cur=b.dataset.p;S=DB.players[DB.cur];S.world=ONLY;save();if(STY&&prologSeen()&&!(S.story&&S.story[0])){S.story=S.story||{};S.story[0]=1;S.xp+=15;save()}if(AV.length&&!S.av){showSplash('av');return}hideSplash();const ov=document.getElementById('ov');ov.className='';ov.innerHTML='';R=null;renderHome();sfx('win');maybeProlog()}
+  else if(a==='pick'){clearTips();DB.cur=b.dataset.p;S=DB.players[DB.cur];S.world=ONLY;save();if(AV.length&&!S.av){showSplash('av');return}hideSplash();const ov=document.getElementById('ov');ov.className='';ov.innerHTML='';R=null;renderHome();sfx('win');maybeProlog()}
   else if(a==='start'){hideSplash();sfx('tap')}
   else if(a==='close'||a==='home'||a==='quit'){closeOv();if(!DB.cur)showSplash('pick')}
   else if(a==='play')startRun('play',BYID[document.getElementById('ov').dataset.lv]);
@@ -1454,7 +1454,7 @@ document.addEventListener('submit',e=>{if(e.target.id!=='nf')return;e.preventDef
   if(e.target.dataset.m==='edit'){S.name=v;save()}
   else{const id='p'+Date.now();DB.players[id]=Object.assign(blank(),{name:v});DB.order.push(id);DB.cur=id;S=DB.players[id];save();if(AV.length){showSplash('av');return}}
   hideSplash();const ov=document.getElementById('ov');ov.className='';ov.innerHTML='';R=null;renderHome();sfx('win')});
-decoLayer();renderHome();showSplash(STY&&!prologSeen()?'start':'pick');cloudStart();
+decoLayer();renderHome();showSplash('pick');cloudStart();
 }
 </script>
 </body>
