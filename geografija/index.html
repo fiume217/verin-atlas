@@ -1117,8 +1117,9 @@ function hasVoice(){return !!STY&&!!STY.audio}
 function stopTalk(){if(AU){AU.pause();AU.onended=null}if(SR)SR.talk=false;if(GK){GK='';guideUI()}}
 let GK='';
 const GUIDE=k=>hasVoice()&&['g-p4','g-p2','g-p3','g-p1','g-p7','g-p6','g-p5','g-pb1','g-pb2','g-pb3','g-p8'].includes(k)||(hasVoice()&&k.startsWith('t-'));
-function guideSay(k,force){if(!GUIDE(k))return;if(!force&&S.voice===false)return;stopTalk();GK=k;guideUI();
-  auUrl(k).then(u=>{if(GK!==k)return;AU=AU||new Audio();AU.src=u;AU.onended=()=>{if(GK===k){GK='';guideUI()}};return AU.play()}).catch(()=>{if(GK===k){GK='';guideUI()}})}
+function drzTalking(){return !!(GK&&!GK.startsWith('t-'))||!!(SR&&SR.talk)||!!(AU&&!AU.paused&&!AU.ended&&AU.src&&!AU.src.startsWith('data:')&&!GK.startsWith('t-'))}
+function guideSay(k,force){if(!GUIDE(k))return;if(!force&&S.voice===false)return;stopTalk();GK=k;guideUI();if(!k.startsWith('t-')){const te=document.querySelector('.tipc');if(te){te.remove();clearTimeout(TT);TT=setTimeout(showTip,800)}}
+  auUrl(k).then(u=>{if(GK!==k)return;AU=AU||new Audio();AU.src=u;AU.onended=()=>{if(GK===k){GK='';guideUI();if(TQ.length&&!document.querySelector('.tipc')){clearTimeout(TT);TT=setTimeout(showTip,600)}}};return AU.play()}).catch(()=>{if(GK===k){GK='';guideUI()}})}
 function guideUI(){document.querySelectorAll('.gbtn').forEach(b=>{const on=b.dataset.gk===GK;b.classList.toggle('on',on);b.textContent=on?'⏸ Zaustavi':'▶ Poslušaj Držihu'});document.querySelectorAll('.gbc').forEach(e=>e.classList.toggle('talking',!!GK&&e.dataset.gk===GK))}
 function guideBar(k,txt){if(!GUIDE(k))return '';return `<div class="guide"><span class="gbc" data-gk="${k}">${charSvg('drziha','laugh')}</span><div><b>Opat Držiha</b><small>${txt}</small><button class="gbtn" data-a="gsay" data-gk="${k}">▶ Poslušaj Držihu</button></div></div>`}
 function talk(){const k=auKey();if(!k||!hasVoice())return;stopTalk();SR.talk=true;AUK=k;renderStory();
@@ -1153,7 +1154,7 @@ let TQ=[],TT=null;
 function tip(k){if(!DB.cur||!TIPS[k]||(S.tips&&S.tips[k])||TQ.includes(k))return;TQ.push(k);clearTimeout(TT);TT=setTimeout(showTip,500)}
 function showTip(){
   if(document.querySelector('.tipc')||!TQ.length)return;
-  if(document.getElementById('sp').classList.contains('sp')||SR){TT=setTimeout(showTip,1000);return}
+  if(document.getElementById('sp').classList.contains('sp')||SR||drzTalking()){clearTimeout(TT);TT=setTimeout(showTip,800);return}
   const k=TQ[0],e=document.createElement('div');e.className='tipc'+(R?' bot':'');e.setAttribute('role','status');
   e.innerHTML=`<span class="ti">${STY?charSvg('drziha','laugh'):'💡'}</span><div><p>${TIPS[k]}</p><button class="btn sm" data-a="tipok">U redu ✓</button></div>`;
   document.body.appendChild(e);sfx('tap');
