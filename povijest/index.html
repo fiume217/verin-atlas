@@ -149,7 +149,7 @@ i.av svg{position:absolute;inset:0;width:100%!important;height:100%!important}
 .scene{height:clamp(118px,28vw,180px)!important}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .duob{display:flex;align-items:center;gap:10px;text-align:left;background:#fff;border-radius:18px;padding:8px 12px;min-height:64px;box-shadow:0 5px 0 rgba(0,0,0,.14);color:var(--ink)}
-.duob .ic{font-size:30px;line-height:1}.duob b{display:block;font:800 18px/1.1 'Baloo 2',sans-serif}.duob small{font:700 12.5px/1.2 Nunito,sans-serif;color:var(--mut)}
+.duob .ic{font-size:30px;line-height:1}.duob b{display:block;font:800 20px/1.1 'Baloo 2',sans-serif}.duob small{font:700 14.5px/1.2 Nunito,sans-serif;color:var(--mut)}
 .pzb .pzt{width:68px;flex:none}.pzb .pzt .puz{border-radius:6px}
 .miss{margin-top:10px!important}.btn.sm{min-height:44px}
 .grid{position:relative;margin-top:16px}
@@ -161,12 +161,12 @@ i.av svg{position:absolute;inset:0;width:100%!important;height:100%!important}
 .gw .st.lock{box-shadow:0 5px 0 #7d7a8c}
 .gw .st .ring{inset:-6px}
 .gw .st .g{font-size:28px}
-.gw .rib{font-size:9px;padding:3px 6px;bottom:-8px}
+.gw .rib{font-size:11px;padding:3px 7px;bottom:-9px}
 .gw .won{width:22px;height:22px;font-size:13px;top:-5px;right:-5px}
-.gw .stl{padding:3px 6px;border-radius:10px;font-size:12px;max-width:96%;box-shadow:0 2px 0 rgba(0,0,0,.12)}
-.gw .stl .lvn{font-size:11px}.gw .stl .lvn.bo{color:var(--ink);font-size:11.5px;line-height:1.1}
-.gw .stl .nm{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:11.5px;line-height:1.12}
-.gw .stl .stars{font-size:10px;letter-spacing:0}
+.gw .stl{padding:4px 6px;border-radius:10px;font-size:14px;max-width:98%;box-shadow:0 2px 0 rgba(0,0,0,.12)}
+.gw .stl .lvn{font-size:13.5px}.gw .stl .lvn.bo{color:var(--ink);font-size:14px;line-height:1.1}
+.gw .stl .nm{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;line-height:1.12;font-weight:800}
+.gw .stl .stars{font-size:13px;letter-spacing:0}
 .gw.lk .stl{opacity:.7}
 .me2{position:absolute;top:0;left:calc(50% - 46px);width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#fff6d6,#ffd36b);border:2px solid #fff;box-shadow:0 3px 0 rgba(0,0,0,.2);overflow:hidden;z-index:3;pointer-events:none;animation:bob 1.6s ease-in-out infinite}.me2 svg{width:100%;height:100%;display:block}
 .tipc{position:fixed;left:50%;top:14px;transform:translateX(-50%);width:min(94vw,560px);z-index:60;display:grid;grid-template-columns:58px minmax(0,1fr);gap:12px;align-items:start;background:#fffaf0;border:3px solid #e0b96a;border-radius:22px;padding:12px 14px;box-shadow:0 10px 0 rgba(0,0,0,.18),0 0 0 100vmax rgba(20,16,30,.12);animation:tpop .35s both}
@@ -964,7 +964,7 @@ function renderHome(){
   SCN=SCN||(w==='geo'?geoScene():povScene());
   const n=daysTo(W.date),letters=gl(W.word);
   const slots=Ls.map((L,i)=>`<div class="slot${S.letters[L.id]?' on':''}"><span class="g">${letters[i]}</span><span class="l">${W.word[i]}</span></div>`).join('');
-  const narrow=window.innerWidth<=420,cols=window.innerWidth>=700?6:4,CW=100/cols,RH=narrow?112:126,rows=Math.ceil(STATIONS.length/cols),H=rows*RH;
+  const narrow=window.innerWidth<=420,cols=window.innerWidth>=700?6:4,CW=100/cols,RH=narrow?132:140,rows=Math.ceil(STATIONS.length/cols),H=rows*RH;
   const cell=STATIONS.map((L,i)=>{const r=Math.floor(i/cols),c0=i%cols,c=r%2?cols-1-c0:c0;return[c,r]});
   const pts=cell.map(([c,r])=>[(c+.5)*CW,r*RH+34]);
   let d=`M${pts[0][0]} ${pts[0][1]}`;for(let i=1;i<pts.length;i++)d+=` L${pts[i][0]} ${pts[i][1]}`;
