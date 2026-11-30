@@ -133,6 +133,12 @@ i.av svg{position:absolute;inset:0;width:100%!important;height:100%!important}
 .brow i{font-style:normal;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;font:800 20px/1 'Baloo 2',sans-serif}
 .brow .nm b{display:block;font:800 18px/1.1 'Baloo 2',sans-serif}.brow .nm small{font:700 13px/1.3 Nunito,sans-serif;color:var(--mut)}
 .brow .pts{text-align:right;font:800 24px/1 'Baloo 2',sans-serif;color:#7a5cff}.brow .pts small{display:block;font:700 11px/1.2 Nunito,sans-serif;color:var(--mut)}
+.puz{width:100%;height:auto;display:block;border-radius:14px;overflow:visible}
+.panel.pz .wordh{margin-bottom:8px}.panel.pz.full{background:linear-gradient(180deg,#fffaf0,#fff3dc)}
+.pzcap{margin:8px 2px 0;font:700 15px/1.4 Nunito,sans-serif;color:#5a4a2a;text-align:center;font-style:italic}
+.pzend{max-width:420px;margin:12px auto 0}
+.pfresh{animation:pfresh 1.6s ease-out both}
+@keyframes pfresh{0%{opacity:0;transform:translateY(-14px)}60%{opacity:1}100%{opacity:1;transform:none}}
 .tipc{position:fixed;left:50%;top:14px;transform:translateX(-50%);width:min(94vw,560px);z-index:60;display:grid;grid-template-columns:58px minmax(0,1fr);gap:12px;align-items:start;background:#fffaf0;border:3px solid #e0b96a;border-radius:22px;padding:12px 14px;box-shadow:0 10px 0 rgba(0,0,0,.18),0 0 0 100vmax rgba(20,16,30,.12);animation:tpop .35s both}
 .tipc.bot{top:auto;bottom:14px}
 .tipc .ti{width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#fff6d6,#ffd36b);overflow:hidden;display:grid;place-items:center;font-size:30px}.tipc .ti svg{width:100%;height:100%;display:block}
@@ -790,6 +796,51 @@ function avSvg(a,mood){
 }
 function pIcon(P,k){const a=avOf(P);return a?`<i class="av">${avSvg(a)}</i>`:`<i style="background:${COLORS[k%COLORS.length]}">${esc((P.name||'?')[0].toUpperCase())}</i>`}
 
+/* ---------- SLAGALICA (ploča / razglednica) ---------- */
+const PZ={pov:{t:'Složi Bašćansku ploču',piece:'komad ploče',done:'Bašćanska ploča je opet cijela!',cap:'„Ja, opat Držiha, pisah ovo o ledini koju dade Zvonimir, kralj hrvatski…”'},
+          geo:{t:'Složi razglednicu Hrvatske',piece:'komad razglednice',done:'Razglednica Hrvatske je složena!',cap:'Ravnice, šume, planine, more i otoci – sve na jednoj razglednici.'}};
+function prand(s){let x=Math.sin(s*9301+49297)*233280;return x-Math.floor(x)}
+const PW=400,PH=210,PC=4,PR=2;
+function corner(i,j){const x=i*PW/PC+((i>0&&i<PC)?(prand(i*7+j*13)-.5)*22:0),y=j*PH/PR+((j>0&&j<PR)?(prand(i*11+j*5+3)-.5)*18:0);return[x,y]}
+function edge(id,P,Q,outer){const pts=[];const n=6;for(let k=1;k<n;k++){const t=k/n;let x=P[0]+(Q[0]-P[0])*t,y=P[1]+(Q[1]-P[1])*t;if(!outer){const dx=Q[0]-P[0],dy=Q[1]-P[1],l=Math.hypot(dx,dy),o=(prand(id*31+k)-.5)*12;x+=-dy/l*o;y+=dx/l*o}pts.push([x,y])}return pts}
+function piecePoly(k){const c=k%PC,r=Math.floor(k/PC);
+  const A=corner(c,r),B=corner(c+1,r),C=corner(c+1,r+1),D=corner(c,r+1);
+  const top=edge(100+r*10+c,A,B,r===0),right=edge(200+(c+1)*10+r,B,C,c+1===PC),bot=edge(100+(r+1)*10+c,D,C,r+1===PR).reverse(),left=edge(200+c*10+r,A,D,c===0).reverse();
+  return [A,...top,B,...right,C,...bot,D,...left].map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}
+const GX={A:0x2C00,B:0x2C01,V:0x2C02,G:0x2C03,D:0x2C04,E:0x2C05,Ž:0x2C06,Z:0x2C08,I:0x2C0B,J:0x2C0C,K:0x2C0D,L:0x2C0E,M:0x2C0F,N:0x2C10,O:0x2C11,P:0x2C12,R:0x2C13,S:0x2C14,T:0x2C15,U:0x2C16,H:0x2C18,C:0x2C1B,Č:0x2C1C,Š:0x2C1D,Ъ:0x2C1E};
+const glx=s=>[...s].map(c=>GX[c]?String.fromCodePoint(GX[c]):c).join('');
+function artPov(){
+  const L=['AZЪ OPATЪ DRЪŽIHA PISAHЪ','SE O LEDINU JUŽE DA','ZVЪNIMIRЪ KRALЪ','HRЪVATЪSKЪ VЪ DNI SVOJE'];
+  let s=`<rect x="0" y="0" width="${PW}" height="${PH}" fill="url(#stn)"/>`;
+  for(let i=0;i<60;i++)s+=`<circle cx="${(prand(i)*PW).toFixed(0)}" cy="${(prand(i+99)*PH).toFixed(0)}" r="${(1+prand(i+7)*2.5).toFixed(1)}" fill="#a89c80" opacity=".35"/>`;
+  s+=`<rect x="8" y="8" width="${PW-16}" height="${PH-16}" fill="none" stroke="#8f8368" stroke-width="2" opacity=".6"/>`;
+  s+=L.map((t,i)=>`<text x="${PW/2}" y="${42+i*34}" text-anchor="middle" font-family="'Noto Sans Glagolitic',serif" font-size="${i===2?26:21}" fill="${i===2?'#5a3d14':'#6b5f45'}" textLength="${[340,300,280,350][i]}" lengthAdjust="spacingAndGlyphs">${glx(t)}</text>`).join('');
+  s+=`<g fill="none" stroke="#8f8368" stroke-width="3" opacity=".75"><path d="M14 ${PH-24} q12 -12 24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0"/><path d="M14 ${PH-24} q12 12 24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0"/></g>`;
+  return s}
+function artGeo(){
+  let s=`<rect width="${PW}" height="${PH}" fill="url(#sky)"/><circle cx="330" cy="40" r="20" fill="#ffd84d"/><circle cx="330" cy="40" r="28" fill="#ffd84d" opacity=".3"/>`;
+  s+=`<path d="M0 120 Q40 112 80 118 T160 116 L160 210 L0 210Z" fill="#f2c94c"/>`;
+  for(let i=0;i<6;i++)s+=`<path d="M0 ${132+i*13} Q80 ${126+i*13} 160 ${130+i*13}" stroke="#d9a62b" stroke-width="3" fill="none"/>`;
+  [[22,128],[46,134],[70,127],[104,136],[130,130]].forEach(([x,y])=>{s+=`<line x1="${x}" y1="${y}" x2="${x}" y2="${y+16}" stroke="#3f7d32" stroke-width="2"/><circle cx="${x}" cy="${y}" r="6" fill="#ffb000"/><circle cx="${x}" cy="${y}" r="2.6" fill="#7a4a0a"/>`});
+  s+=`<path d="M150 118 Q200 92 250 118 L250 210 L150 210Z" fill="#2f7d45"/>`;
+  [[165,112],[180,100],[196,96],[212,100],[228,108],[242,116],[172,128],[205,122],[236,130]].forEach(([x,y],i)=>{s+=i%2?`<path d="M${x} ${y-16} L${x+9} ${y+6} L${x-9} ${y+6}Z" fill="#1e5e33"/>`:`<circle cx="${x}" cy="${y-6}" r="10" fill="#3f9a55"/>`});
+  s+=`<path d="M60 210 Q90 170 140 160 T210 150" stroke="#4aa8e0" stroke-width="7" fill="none"/>`;
+  s+=`<path d="M240 125 L285 62 L312 96 L340 54 L400 118 L400 150 L240 150Z" fill="#9aa5b1"/><path d="M285 62 L296 78 L276 80Z M340 54 L352 70 L330 72Z" fill="#fff"/>`;
+  s+=`<g fill="#fff" opacity=".9"><ellipse cx="270" cy="50" rx="18" ry="8"/><ellipse cx="288" cy="46" rx="12" ry="7"/></g><path d="M250 40 q12 -6 24 0 M246 52 q10 -5 20 0" stroke="#cfe6f5" stroke-width="3" fill="none"/>`;
+  s+=`<path d="M240 150 L400 140 L400 210 L240 210Z" fill="#1f86c9"/><path d="M250 168 q15 -6 30 0 t30 0 t30 0 t30 0 t30 0" stroke="#7fc4ef" stroke-width="3" fill="none"/><path d="M250 190 q15 -6 30 0 t30 0 t30 0 t30 0 t30 0" stroke="#7fc4ef" stroke-width="3" fill="none"/>`;
+  s+=`<path d="M318 172 Q345 150 372 172Z" fill="#3f9a55"/><rect x="350" y="150" width="6" height="18" fill="#fff"/><rect x="350" y="156" width="6" height="4" fill="#e63946"/><rect x="349" y="146" width="8" height="5" fill="#e63946"/>`;
+  s+=`<rect x="104" y="96" width="34" height="24" fill="#f6e7c8"/><path d="M100 98 L121 82 L142 98Z" fill="#c8553d"/><rect x="128" y="70" width="9" height="30" fill="#f6e7c8"/><path d="M126 72 L132.5 58 L139 72Z" fill="#c8553d"/><rect x="112" y="106" width="6" height="8" fill="#7a5c3a"/>`;
+  return s}
+function puzzleSvg(w,got,opts){opts=opts||{};const n=PC*PR,uid='pz'+w+(opts.id||'');
+  let d=`<defs><linearGradient id="stn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e4dac2"/><stop offset="1" stop-color="#cbbf9f"/></linearGradient><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd3ff"/><stop offset="1" stop-color="#dff3ff"/></linearGradient>`;
+  for(let k=0;k<n;k++)d+=`<clipPath id="${uid}c${k}"><polygon points="${piecePoly(k)}"/></clipPath>`;d+='</defs>';
+  const art=w==='pov'?artPov():artGeo();let g='';
+  for(let k=0;k<n;k++){const P=piecePoly(k);
+    if(got[k])g+=`<g clip-path="url(#${uid}c${k})" class="${opts.fresh===k?'pfresh':''}">${art}</g><polygon points="${P}" fill="none" stroke="${w==='pov'?'#7a6e55':'#ffffff'}" stroke-width="${opts.whole?0:1.6}" opacity=".8"/>`;
+    else{const c=k%PC,r=Math.floor(k/PC);g+=`<polygon points="${P}" fill="rgba(40,32,60,.10)" stroke="rgba(40,32,60,.35)" stroke-width="1.5" stroke-dasharray="5 4"/><text x="${c*100+50}" y="${r*105+60}" text-anchor="middle" font-family="'Baloo 2',sans-serif" font-weight="800" font-size="22" fill="rgba(40,32,60,.38)">${k===n-1?'👑':k+1}</text>`}}
+  return `<svg class="puz" viewBox="0 0 ${PW} ${PH}" role="img" aria-label="${PZ[w].t}">${d}${g}</svg>`}
+function pzGot(P){const Ls=lvOf(ONLY);const got=Ls.map(L=>!!(P.letters&&P.letters[L.id]));return got}
+
 /* ---------- SLIKE ---------- */
 function starSvg(on){return `<svg viewBox="0 0 100 92" class="${on?'on':''}"><path d="M50 10l12.6 27.4 29.9 3.3-22.3 20.2 6.2 29.4L50 75.3 23.6 90.3l6.2-29.4L7.5 40.7l29.9-3.3z" fill="${on?'#ffc21a':'#ece8f5'}" stroke="${on?'#d68f00':'#d6d0ea'}" stroke-width="5" stroke-linejoin="round"/></svg>`}
 const IC={
@@ -892,7 +943,7 @@ function renderHome(){
   <div class="scene">${SCN}<div class="hud"><button class="plr" data-a="name">${avOf(S)?`<i class="av">${avSvg(avOf(S))}</i>`:`<i>${esc(NM()[0].toUpperCase())}</i>`}${esc(NM())}</button><button class="hlp2${S.tips&&S.tips.help?'':' pulse'}" data-a="help" aria-label="Pomoć – kako se igra">❓ Pomoć</button><span>★ ${totalStars()}</span><span title="Bodovi">🏅 ${S.xp} <i class="xpb"><b style="width:${xpIn/2.5}%"></b></i></span></div>${W.exam?`<div class="exam"><span class="${n<=1&&n>=0?'hot':''}">${W.exam} · ${dayLabel(n)}</span></div>`:''}</div>
   ${STY?`<button class="storyb" data-a="story"><span class="bc">${charSvg('drziha','idle')}</span><span><b>📜 Priča o Hrvatskoj</b><small>${readN()?'Pročitano '+readN()+' od 6':'Opat Držiha ti priča kako je sve počelo'}</small></span><span class="go">›</span></button>`:''}
   ${DB.cur?(()=>{const m=myRank();return `<button class="boardb" data-a="board"><span class="tr">🏆</span><span><b>Obiteljska ljestvica</b><small>${m.pos===1?'Ti vodiš! 👑':'Ti si '+m.pos+'. od '+m.n+(m.lead?' · vodi '+esc(m.lead.name):'')}</small></span><span class="go">›</span></button>`})():''}
-  <div class="panel"><div class="wordh"><span>Skupi slova: ${W.word}</span><small>2 zvjezdice = novo slovo</small></div><div class="word">${slots}</div></div>
+  ${(()=>{const got=pzGot(S),k=got.filter(Boolean).length,all=k===got.length;return `<div class="panel pz${all?' full':''}"><div class="wordh"><span>${all?'🏅 '+PZ[ONLY].done:PZ[ONLY].t}</span><small>${all?'':k+' / '+got.length+' · 2 ★ na levelu = novi komad'}</small></div>${puzzleSvg(ONLY,got,{id:'map',whole:all})}${all?`<p class="pzcap">${PZ[ONLY].cap}</p>${ONLY==='pov'&&hasVoice()?'<button class="voice" data-a="plocaplay">▶ Neka Držiha pročita ploču</button>':''}`:''}</div>`})()}
   ${missN?`<div class="miss"><button class="btn red" data-a="miss">Ponovi greške (${missN})</button></div>`:''}
   <div class="path" style="height:${H+40}px"><svg viewBox="0 0 100 ${H+40}" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" fill="none" stroke="rgba(0,0,0,.12)" stroke-width="16" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="${d}" fill="none" stroke="var(--pathc)" stroke-width="7" stroke-dasharray="3 15" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>${st}</div>
   <p class="foot">Pitanja i odgovori su iz Verinih bilješki i pripreme za ispit. Zanimljivosti nisu za ispit. Napredak se pamti na ovom uređaju.</p>`;
@@ -973,6 +1024,7 @@ function stopTalk(){if(AU){AU.pause();AU.onended=null}if(SR)SR.talk=false}
 function talk(){const k=auKey();if(!k||!hasVoice())return;stopTalk();SR.talk=true;AUK=k;renderStory();
   auUrl(k).then(u=>{if(!SR||AUK!==k||!SR.talk)return;AU=AU||new Audio();AU.src=u;AU.onended=()=>{if(SR&&AUK===k){SR.talk=false;renderStory()}};return AU.play()}).catch(()=>{if(SR&&AUK===k){SR.talk=false;renderStory()}});
   const P=storyPages(SR.c);if(SR.p+1<P.length&&P[SR.p+1].k!=='q')auUrl(SR.c+'-'+(SR.p+1)).catch(()=>{})}
+function playPloca(){stopTalk();auUrl('ploca').then(u=>{AU=AU||new Audio();AU.src=u;AU.onended=null;return AU.play()}).catch(()=>{})}
 function autoTalk(){if(hasVoice()&&S.voice!==false&&auKey())talk()}
 function prologSeen(){try{return localStorage.getItem('verinProlog')==='1'}catch(e){return true}}
 function setPrologSeen(){try{localStorage.setItem('verinProlog','1')}catch(e){}}
@@ -992,7 +1044,7 @@ const TIPS={
  pairs:'<b>Poveži parove:</b> dodirni pojam lijevo, pa ono što mu pripada desno.',
  lenta:'<b>Lenta vremena:</b> dodiruj događaje redom – od najstarijeg prema najnovijem.',
  cards:'<b>Kartice:</b> pročitaj pitanje i odgovori naglas, pa okreni karticu i iskreno odaberi.',
- stars:'Zvjezdice dobivaš za točne odgovore iz prve. <b>2 ★</b> na levelu otkriju jedno glagoljsko slovo tajne riječi!',
+ stars:'Zvjezdice dobivaš za točne odgovore iz prve. <b>2 ★</b> na levelu donesu novi komad slagalice na karti – složi je cijelu!',
  board:'🏆 Na <b>ljestvici</b> vidiš tko u obitelji ima najviše bodova. Uhvati ih!',
  miss:'Gumb <b>Ponovi greške</b> skuplja sva pitanja koja nisu išla iz prve. Odlična vježba!'
 };
@@ -1026,7 +1078,7 @@ function renderBoard(tab){
   ov.innerHTML=`<div class="sheet board" role="dialog" aria-modal="true">
    <div class="bh"><h2>🏆 Obiteljska ljestvica</h2><button class="ib" data-a="close" aria-label="Zatvori">${IC.x}</button></div>
    <div class="btabs">${tb(ONLY,WN[ONLY])}${tb(other,WN[other],!OTHER)}${tb('all','Ukupno',!OTHER)}</div>
-   <div class="brows">${rows.map((x,i)=>`<div class="brow${x.id&&x.id===DB.cur?' mine':''}${i<3&&x.xp?' top':''}"><span class="rk">${x.xp&&i<3?md[i]:i+1}</span>${icon(x)}<span class="nm"><b>${esc(x.name)}</b><small>★ ${x.st} · ${x.lt} slova</small></span><span class="pts">${x.xp}<small>bodova</small></span></div>`).join('')||'<p class="sub">Još nema igrača.</p>'}</div>
+   <div class="brows">${rows.map((x,i)=>`<div class="brow${x.id&&x.id===DB.cur?' mine':''}${i<3&&x.xp?' top':''}"><span class="rk">${x.xp&&i<3?md[i]:i+1}</span>${icon(x)}<span class="nm"><b>${esc(x.name)}</b><small>★ ${x.st} · ${x.lt}/8 komada</small></span><span class="pts">${x.xp}<small>bodova</small></span></div>`).join('')||'<p class="sub">Još nema igrača.</p>'}</div>
    <p class="sub" style="margin:12px 0 0">Bodovi: za svaki točan odgovor (najviše kad je iz prve – 10), za pobjedu nad bosom (podbos 40, završni 80) i za prvo čitanje poglavlja priče (15).</p>
    <div class="row"><button class="btn" data-a="close">Natrag na kartu</button></div></div>`;
   ov.scrollTop=0;
@@ -1043,7 +1095,7 @@ function renderHelp(){
     <li><b>Igrač:</b> gore lijevo je ime. Dodirni ga za promjenu igrača ili za novog igrača (npr. nona, tata).</li>
     <li><b>Leveli:</b> idu redom, Level 1 je najlakši. Sljedeći se otvori kad dobiješ barem 1 zvjezdicu.</li>
     <li><b>Zvjezdice:</b> broje se odgovori točni iz prve. Pola i više = 1 ★, tri četvrtine = 2 ★, gotovo sve = 3 ★.</li>
-    <li><b>Slova:</b> 2 zvjezdice na levelu otkriju jedno glagoljsko slovo tajne riječi.</li>
+    <li><b>Slova:</b> 2 zvjezdice na levelu donesu novi komad slagalice (u povijesti Bašćanska ploča, u geografiji razglednica Hrvatske). Završni boss donosi zadnji komad.</li>
     <li><b>Bosovi:</b> svaki točan odgovor oduzme bosu jedan život. Ti imaš 3 srca, a svaki krivi odgovor odnese jedno.</li>
     <li><b>Greške:</b> krivo pitanje vraća se kasnije u istoj igri. Gumb „Ponovi greške” na karti skuplja sva kriva pitanja.</li>
     <li><b>Kartice:</b> pročitaj pitanje, odgovori naglas pa okreni karticu. Dobro za usmeni.</li>
@@ -1218,12 +1270,12 @@ function finish(){
    ${top}<h2>${esc(title)}</h2>
    <div class="stat">${B?`<span>Srca: ${B.hearts} od 3</span>`:`<span>Točno iz prve: ${R.first} od ${R.total}</span>`}<span>+${R.xp} bodova</span>${R.best>2?`<span>Najduži niz: ${R.best}</span>`:''}</div>
    ${(()=>{const m=myRank();return m.n>1?`<button class="lnk" data-a="board" style="margin-top:8px">🏆 Na ljestvici si ${m.pos}. od ${m.n}${m.pos===1?' – vodiš!':''}</button>`:''})()}
-   ${newLetter?`<div class="letter"><span class="g">${lt}</span><span class="l">${WORLDS[w].word[idx]}</span></div><p class="sub" style="margin-top:8px">Novo slovo za riječ ${WORLDS[w].word}</p>`:''}
+   ${newLetter?(()=>{const got=pzGot(S),k=got.filter(Boolean).length,all=k===got.length;return `<div class="pzend">${puzzleSvg(ONLY,got,{id:'end',fresh:idx,whole:all})}</div><p class="sub" style="margin-top:8px">${all?'🏅 <b>'+PZ[ONLY].done+'</b>':'Novi '+PZ[ONLY].piece+'! Imaš '+k+' od '+got.length+'.'}</p>${all&&ONLY==='pov'&&hasVoice()?'<button class="voice" data-a="plocaplay">▶ Neka Držiha pročita ploču</button>':''}`})():''}
    ${funBox}
    <div class="row">${B&&!R.won?'<button class="btn red" data-a="again-run">Pokušaj ponovno</button>':''}${missLeft?`<button class="btn red" data-a="miss">Ponovi greške (${missLeft})</button>`:''}${L&&R.mode!=='miss'&&!(B&&!R.won)?`<button class="btn sec" data-a="again-run">Igraj ponovno</button>`:''}<button class="btn sec" data-a="home">Natrag na kartu</button></div>
   </div></div>`;
   if(B&&R.won){sfx('fan');confetti()}else if(!B&&R.mode==='play'&&stars>0){sfx('win');confetti()}
-  if(newLetter)setTimeout(()=>sfx('bell'),800);
+  if(newLetter){setTimeout(()=>sfx('bell'),800);if(ONLY==='pov'&&pzGot(S).every(Boolean)&&hasVoice())setTimeout(playPloca,1400)}
   if(!B&&R.mode==='play')tip('stars');
 }
 function closeOv(){if(typeof stopTalk==='function')stopTalk();const ov=document.getElementById('ov');ov.className='';ov.innerHTML='';R=null;renderHome()}
@@ -1257,6 +1309,7 @@ document.addEventListener('click',e=>{
   else if(a==='opt')answerMC(+b.dataset.j);
   else if(a==='jk')useJoker(b.dataset.k);
   else if(a==='tipok'){tipOk()}
+  else if(a==='plocaplay'){playPloca()}
   else if(a==='board'){sfx('tap');if(document.getElementById('sp').classList.contains('sp'))hideSplash();renderBoard(BTAB||ONLY)}
   else if(a==='btab'){sfx('tap');renderBoard(b.dataset.t)}
   else if(a==='exit'){stopTalk();clearTips();save();location.href='../'}
