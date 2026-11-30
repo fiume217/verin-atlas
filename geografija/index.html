@@ -348,21 +348,21 @@ const LEVELS_ALL=[
  zap:'Ako zapneš, sjeti se mnemotehnika: 45 – 25 – 25 – 5, Kad Ema Šapće…, 2/3 – 1/3 – 2 %.',
  fun:'Ovim slovima, glagoljicom, ispisana je riječ HRVATSKA. Glagoljicom je pisana i Bašćanska ploča.'},
 
-{id:'p1',w:'pov',name:'Kronologija',
- hook:'Godine su kao takt u glazbi: kad uhvatiš ritam, sve sjedne na svoje mjesto.',
- zap:'925 / 928 = dva sabora u Splitu · 1097 / 1102 = Gvozd pa Pacta conventa · 1100 je točno između njih.',
- fun:'Od Trpimirove darovnice (852.) do Bašćanske ploče (oko 1100.) prošlo je oko 250 godina, otprilike koliko danas postoje Sjedinjene Američke Države.',
- lenta:[['Ustanak Ljudevita Posavskog','819.–823.'],['Trpimirova darovnica','852.'],['Tomislav okrunjen; Prvi crkveni sabor u Splitu','925.'],['Drugi crkveni sabor u Splitu','928.'],['Zvonimir okrunjen u Solinu','1075.'],['Bitka na Gvozdu','1097.'],['Bašćanska ploča','oko 1100.'],['Pacta conventa','1102.']],
- pairs:[[['819.–823.','Ustanak Ljudevita Posavskog'],['852.','Trpimirova darovnica'],['925.','Tomislav kralj; Prvi sabor u Splitu'],['928.','Drugi sabor u Splitu']],[['1075.','Zvonimir okrunjen u Solinu'],['1097.','Bitka na Gvozdu'],['oko 1100.','Bašćanska ploča'],['1102.','Pacta conventa']]],
+{id:'p4',w:'pov',name:'Pojmovi',
+ hook:'Pleter je kao glazbeni motiv: ista traka se ponavlja i uvija, a nastaje nešto lijepo.',
+ zap:'Biskup vodi biskupiju, nadbiskup nadbiskupiju. Predromanika dolazi prije, romanika poslije (od kraja 11. st.).',
+ fun:'Riječ „glagoljica” dolazi od staroslavenskog „glagolati” – govoriti. Tvoje ime glagoljicom: '+gl('VERA').join('')+'.',
+ pairs:[[['Dinastija','Vladarska obitelj'],['Dužd','Gradski knez u Veneciji'],['Nadbiskup','Poglavar nadbiskupije']],[['Biskup','Svećenik na čelu biskupije'],['Glagoljica','Slavensko pismo Konstantina-Ćirila'],['Crkvenoslavenski jezik','Jezik bogoslužja']],[['Pleter','Ukras u obliku pletenice'],['Predromanika','Umjetnost ranog srednjeg vijeka'],['Romanika','Stil nakon predromanike']]],
  mc:[
- ['Što se dogodilo 819.–823.?','Ustanak Ljudevita Posavskog protiv Franaka.','k'],
- ['Što se dogodilo 852.?','Trpimirova darovnica: prvi spomen hrvatskog imena.','k'],
- ['Što se dogodilo 925.?','Tomislav okrunjen za kralja i Prvi crkveni sabor u Splitu.','k'],
- ['Što se dogodilo 928.?','Drugi crkveni sabor u Splitu.','k'],
- ['Što se dogodilo 1075.?','Zvonimir se u Solinu okrunio za kralja.','k'],
- ['Što se dogodilo 1097.?','Bitka na Gvozdu: Koloman pobijedio, Petar Snačić poginuo.','k'],
- ['Kada je nastala Bašćanska ploča?','Oko 1100.',['Oko 852.','Oko 925.','Oko 1200.']],
- ['Koje je godine sklopljena Pacta conventa?','1102.',['1097.','1075.','1100.']]
+ ['Što je dinastija?','Vladarska obitelj u kojoj se vlast prenosi na članove iste obitelji.','p'],
+ ['Tko je dužd?','Gradski knez u Veneciji; birale su ga moćne mletačke obitelji.','p'],
+ ['Tko je nadbiskup?','Poglavar nadbiskupije.','p'],
+ ['Tko je biskup?','Svećenik na čelu biskupije.','p'],
+ ['Što je glagoljica?','Slavensko pismo; sastavio ga je Konstantin-Ćiril u 9. stoljeću.','p'],
+ ['Što je crkvenoslavenski jezik?','Jezik bogoslužja koji su osmislili Konstantin-Ćiril i Metod.','p'],
+ ['Što je pleter?','Ukras u obliku pletenice od nekoliko vrpci; klesao se na kamenom crkvenom namještaju.','p'],
+ ['Što je predromanika?','Umjetnost ranog srednjeg vijeka (9.–12. st.): kamene crkve, mali otvori, kupola.','p'],
+ ['Što je romanika?','Stil nakon predromanike: veće kamene crkve, debeli zidovi, mali prozori, polukružni lukovi, zvonik.','p']
 ]},
 {id:'p2',w:'pov',name:'Knezovi 9. stoljeća',
  hook:'Gotovo svaki hrvatski grad ima ulicu ili trg nazvan po ovim knezovima i kraljevima. Sad ćeš znati tko su.',
@@ -406,21 +406,81 @@ const LEVELS_ALL=[
  ['Tko je bila Jelena Lijepa?','Supruga Dmitra Zvonimira, sestra ugarskog kralja Ladislava.',['Supruga Mihajla II. Krešimira, majka Držislava.','Kći kneza Trpimira.','Supruga Petra Snačića.']],
  ['Što je don Frane Bulić pronašao na Gospinu otoku u Solinu?','Sarkofag i nadgrobni natpis Jelene Slavne.',['Bašćansku ploču.','Trpimirovu darovnicu.','Krunu kralja Tomislava.']]
 ]},
-{id:'p4',w:'pov',name:'Pojmovi',
- hook:'Pleter je kao glazbeni motiv: ista traka se ponavlja i uvija, a nastaje nešto lijepo.',
- zap:'Biskup vodi biskupiju, nadbiskup nadbiskupiju. Predromanika dolazi prije, romanika poslije (od kraja 11. st.).',
- fun:'Riječ „glagoljica” dolazi od staroslavenskog „glagolati” – govoriti. Tvoje ime glagoljicom: '+gl('VERA').join('')+'.',
- pairs:[[['Dinastija','Vladarska obitelj'],['Dužd','Gradski knez u Veneciji'],['Nadbiskup','Poglavar nadbiskupije']],[['Biskup','Svećenik na čelu biskupije'],['Glagoljica','Slavensko pismo Konstantina-Ćirila'],['Crkvenoslavenski jezik','Jezik bogoslužja']],[['Pleter','Ukras u obliku pletenice'],['Predromanika','Umjetnost ranog srednjeg vijeka'],['Romanika','Stil nakon predromanike']]],
+{id:'p1',w:'pov',name:'Kronologija',
+ hook:'Godine su kao takt u glazbi: kad uhvatiš ritam, sve sjedne na svoje mjesto.',
+ zap:'925 / 928 = dva sabora u Splitu · 1097 / 1102 = Gvozd pa Pacta conventa · 1100 je točno između njih.',
+ fun:'Od Trpimirove darovnice (852.) do Bašćanske ploče (oko 1100.) prošlo je oko 250 godina, otprilike koliko danas postoje Sjedinjene Američke Države.',
+ lenta:[['Ustanak Ljudevita Posavskog','819.–823.'],['Trpimirova darovnica','852.'],['Tomislav okrunjen; Prvi crkveni sabor u Splitu','925.'],['Drugi crkveni sabor u Splitu','928.'],['Zvonimir okrunjen u Solinu','1075.'],['Bitka na Gvozdu','1097.'],['Bašćanska ploča','oko 1100.'],['Pacta conventa','1102.']],
+ pairs:[[['819.–823.','Ustanak Ljudevita Posavskog'],['852.','Trpimirova darovnica'],['925.','Tomislav kralj; Prvi sabor u Splitu'],['928.','Drugi sabor u Splitu']],[['1075.','Zvonimir okrunjen u Solinu'],['1097.','Bitka na Gvozdu'],['oko 1100.','Bašćanska ploča'],['1102.','Pacta conventa']]],
  mc:[
- ['Što je dinastija?','Vladarska obitelj u kojoj se vlast prenosi na članove iste obitelji.','p'],
- ['Tko je dužd?','Gradski knez u Veneciji; birale su ga moćne mletačke obitelji.','p'],
- ['Tko je nadbiskup?','Poglavar nadbiskupije.','p'],
- ['Tko je biskup?','Svećenik na čelu biskupije.','p'],
- ['Što je glagoljica?','Slavensko pismo; sastavio ga je Konstantin-Ćiril u 9. stoljeću.','p'],
- ['Što je crkvenoslavenski jezik?','Jezik bogoslužja koji su osmislili Konstantin-Ćiril i Metod.','p'],
- ['Što je pleter?','Ukras u obliku pletenice od nekoliko vrpci; klesao se na kamenom crkvenom namještaju.','p'],
- ['Što je predromanika?','Umjetnost ranog srednjeg vijeka (9.–12. st.): kamene crkve, mali otvori, kupola.','p'],
- ['Što je romanika?','Stil nakon predromanike: veće kamene crkve, debeli zidovi, mali prozori, polukružni lukovi, zvonik.','p']
+ ['Što se dogodilo 819.–823.?','Ustanak Ljudevita Posavskog protiv Franaka.','k'],
+ ['Što se dogodilo 852.?','Trpimirova darovnica: prvi spomen hrvatskog imena.','k'],
+ ['Što se dogodilo 925.?','Tomislav okrunjen za kralja i Prvi crkveni sabor u Splitu.','k'],
+ ['Što se dogodilo 928.?','Drugi crkveni sabor u Splitu.','k'],
+ ['Što se dogodilo 1075.?','Zvonimir se u Solinu okrunio za kralja.','k'],
+ ['Što se dogodilo 1097.?','Bitka na Gvozdu: Koloman pobijedio, Petar Snačić poginuo.','k'],
+ ['Kada je nastala Bašćanska ploča?','Oko 1100.',['Oko 852.','Oko 925.','Oko 1200.']],
+ ['Koje je godine sklopljena Pacta conventa?','1102.',['1097.','1075.','1100.']]
+]},
+{id:'p7',w:'pov',name:'Kultura: natpisi i crkve',
+ hook:'Bašćanska ploča nastala je u Jurandvoru na Krku, sat vožnje od Rijeke. Ondje je danas njezina kopija, a original je u Zagrebu.',
+ zap:'Najveća → Sv. Donat (Zadar) · Šuplja crkva → Sv. Petar i Mojsije (Solin) · Najmanja katedrala → Sv. Križ (Nin).',
+ fun:'Sv. Donat je okrugao jer je građen po uzoru na kapelu Karla Velikog u Aachenu, a u temeljima mu je rimsko kamenje.',
+ pairs:[[['Sv. Križ','Nin'],['Sv. Trojica','Split'],['Sv. Marija','Trogir'],['Sv. Petar','Priko kod Omiša'],['Sv. Donat','Zadar']],[['Ulomak s imenom Trpimira','Rižinice kraj Solina'],['Natpis kneza Branimira','Šopot kod Benkovca'],['Bašćanska ploča','Jurandvor na Krku'],['Valunska ploča','Valun na Cresu']]],
+ mc:[
+ ['Na kojem se jeziku najprije širila pismenost?','Na latinskom jeziku (i latinici).',['Na crkvenoslavenskom jeziku.','Na hrvatskom jeziku.','Na grčkom jeziku.']],
+ ['Tko je širio pismenost?','Benediktinski samostani.',['Mletački trgovci.','Franački vojnici.','Bizantski carevi.']],
+ ['Čije je ime sačuvano na najviše kamenih ulomaka?','Kneza Branimira (sedam ulomaka).',['Kralja Tomislava.','Kneza Trpimira.','Kralja Zvonimira.']],
+ ['Što je glagoljaštvo?','Pismenost na glagoljici; donijeli su je učenici Konstantina i Metoda, vrhunac u 11. stoljeću.',['Pismenost na latinici koju su širili benediktinci.','Umjetnost klesanja pletera.','Mletački način trgovine.']],
+ ['Koja su tri jezika u ranom srednjem vijeku?','Latinski, hrvatski i crkvenoslavenski.',['Latinski, grčki i njemački.','Hrvatski, mađarski i talijanski.','Crkvenoslavenski, arapski i latinski.']],
+ ['Kojim je pismom pisana Bašćanska ploča?','Glagoljicom.',['Latinicom.','Ćirilicom.','Grčkim alfabetom.']],
+ ['Gdje se danas čuva Bašćanska ploča?','U HAZU u Zagrebu.',['U crkvi u Jurandvoru.','U muzeju u Splitu.','U Vatikanu.']],
+ ['Što je Valunska ploča?','Nadgrobna ploča s Cresa (11. st.) pisana latinicom i glagoljicom.',['Najduži glagoljski natpis, s Krka.','Natpis kneza Branimira iz Šopota.','Sarkofag kraljice Jelene.']],
+ ['Što je Supetarski ulomak?','Natpis iz Istre: ćirilicom „Amen”, glagoljicom ime „Jakov”.',['Natpis s imenom kneza Trpimira.','Nadgrobni natpis kraljice Jelene.','Ploča iz Valuna na Cresu.']],
+ ['Koja je najveća predromanička crkva u Hrvatskoj?','Sv. Donat u Zadru.',['Sv. Križ u Ninu.','Sv. Trojica u Splitu.','Sv. Spas na vrelu Cetine.']],
+ ['Koja se crkva zove „najmanja katedrala na svijetu”?','Sv. Križ u Ninu.',['Sv. Donat u Zadru.','Sv. Petar u Priku.','Sv. Marija u Trogiru.']],
+ ['Koja se crkva zove „Šuplja crkva”?','Sv. Petar i Mojsije u Solinu.',['Sv. Trojica u Splitu.','Sv. Križ u Ninu.','Sv. Spas na vrelu Cetine.']],
+ ['Gdje je najstariji sačuvani starohrvatski zvonik?','Sv. Spas na vrelu Cetine.',['Sv. Donat u Zadru.','Sv. Petar i Mojsije u Solinu.','Sv. Križ u Ninu.']],
+ ['Koja su obilježja predromaničkih crkava?','Građene su od kamena, imaju male otvore za svjetlo i svod u obliku kupole.',['Velike drvene crkve s visokim tornjevima.','Crkve od opeke s velikim prozorima.','Mramorne crkve sa šiljastim lukovima.']],
+ ['Venecija je nakon Držislavove smrti osvojila područje od Šibenika do Dubrovnika. Točno?','Netočno: od Zadra do Dubrovnika.',['Točno.','Netočno: od Splita do Kotora.','Netočno: samo Krk i Cres.']],
+ ['Tko je osnovao biskupiju u Zagrebu?','Ladislav (1094.).',['Koloman.','Zvonimir.','Tomislav.']],
+ ['Imena kojih su vladara sačuvana na oltarnim pregradama?','Trpimir, Zvonimir, Muncimir, Stjepan Držislav, Branimir.',['Tomislav, Borna, Ljudevit.','Tomislav, Trpimir, Borna.','Ljudevit, Branimir, Zvonimir.']],
+ ['Dopuni: Tomislav je poveo vojsku i porazio ___.','Mađare.',['Franke.','Mlečane.','Normane.']],
+ ['Dopuni: Tomislav je pripojio ___ Hrvatsku do Drave i na istoku ___.','Panonsku Hrvatsku i Bosnu.',['Primorsku Hrvatsku i Srbiju.','Istru i Slavoniju.','Dalmaciju i Zahumlje.']]
+]},
+{id:'p6',w:'pov',name:'Izvori i zemljovidi',
+ hook:'Povjesničari su detektivi: iz teksta starog više od tisuću godina zaključuju kako su ljudi živjeli. Kod izvora pitaj: tko piše, kome, kada i zašto?',
+ zap:'Kod izvora i zemljovida odgovor traži u samom tekstu ili slici: naslov, legenda, boje, strelice.',
+ fun:'Trpimirova darovnica sačuvana je samo kao prijepis iz 16. stoljeća. Original nije sačuvan.',
+ mc:[
+ ['Toma Arhiđakon: zašto Hrvate naziva nestalnima?','Jer su lutali po brdima i šumama i nisu živjeli stalno na jednom mjestu.',['Jer su često mijenjali vladare.','Jer su živjeli u gradovima na obali.','Jer su bili trgovci kao Mlečani.']],
+ ['Toma Arhiđakon: jesu li Hrvati tada prihvatili sjedilački život?','Ne. Ako „trče” i lutaju, još se sele i nisu se trajno naselili.',['Da, već su živjeli u gradovima.','Da, bavili su se samo poljoprivredom.','Ne, jer su živjeli na brodovima.']],
+ ['Toma Arhiđakon: čemu su se Hrvati najviše veselili?','Oružju, provalama i pljačkama.',['Glazbi i plesu.','Trgovini i moru.','Molitvi i postu.']],
+ ['Toma Arhiđakon: kako su Hrvati zvali svoje poglavare?','Knezovi.',['Duždevi.','Biskupi.','Carevi.']],
+ ['Porfirogenet: što je pronađeno u starohrvatskim grobovima?','Predmeti pokojnika, novac te posude s jelom i pićem.',['Samo kosti i križevi.','Knjige pisane glagoljicom.','Krune i mačevi kraljeva.']],
+ ['Porfirogenet: što nam grobovi govore o starim Hrvatima?','Bili su pogani i vjerovali su da čovjek na drugom svijetu živi kao na ovome.',['Već su bili kršćani.','Bili su vrlo bogati trgovci.','Nisu vjerovali ni u što.']],
+ ['Darovnica: u kojoj se rečenici prvi put spominje hrvatsko ime?','„Zato ja, Trpimir, potpomognut milošću Božjom knez Hrvata…”',['„…posavjetovao sam se sa svima svojim županima…”','„…prepustio nam je Petar, nadbiskup salonitanske crkve…”','„…jedanaest srebrnih libra.”']],
+ ['Darovnica: što je Trpimira potaknulo na gradnju samostana?','Briga za spas duše: htio je da ga molitve redovnika oslobode grijeha.',['Želja za bogatstvom.','Naredba franačkog cara.','Obrana od Bizanta.']],
+ ['Darovnica: s kim se Trpimir posavjetovao?','Sa svojim županima.',['S papom.','S duždom.','S franačkim kraljem.']],
+ ['Darovnica: kako Trpimir zove nadbiskupa Petra?','„Dragi kum”.',['„Moj gospodar”.','„Sveti otac”.','„Najgori knez”.']],
+ ['Tko piše pismo iz 879. i kome?','Papa Ivan VIII. knezu Branimiru.',['Papa Ivan X. kralju Tomislavu.','Papa Grgur VII. kralju Zvonimiru.','Dužd Venecije knezu Domagoju.']],
+ ['Pismo pape: koja je posljedica Branimirova priklanjanja papi?','Papa mu daje blagoslov i potporu; Hrvatska se veže uz Rim, a ne uz Franačku ili Bizant.',['Franci su ga napali.','Bizant mu je poslao krunu.','Postao je vazal Venecije.']],
+ ['Pismo pape: što je za Hrvatsku značio papin blagoslov?','Priznanje samostalnosti hrvatske države.',['Hrvatska je postala dio Franačke.','Branimir je postao kralj.','Venecija je dobila Dalmaciju.']],
+ ['Koga je papa Ivan VIII. blagoslovio na Uzašašće 879.?','Branimira.',['Trpimira.','Bornu.','Domagoja.']],
+ ['Gdje je pronađen natpis kneza Branimira?','U Šopotu kod Benkovca; zove ga knezom Hrvata („dux Croatorum”).',['U Rižinicama kod Solina.','U Jurandvoru na Krku.','U Valunu na Cresu.']],
+ ['Bašćanska ploča: koji se vladar spominje i kako je nazvan?','Zvonimir, „kralj hrvatski”.',['Tomislav, „kralj Hrvata”.','Branimir, „knez Hrvata”.','Trpimir, „milošću Božjom knez”.']],
+ ['Bašćanska ploča: što je vladar darovao i kome?','Ledinu (zemljište) Svetoj Luciji, benediktincima.',['Krunu papi Grguru VII.','Srebro splitskom nadbiskupu.','Otok Krk Veneciji.']],
+ ['Bašćanska ploča: koja se dva opata spominju?','Držiha (zapisao darovanje) i Dobrovit (zidao crkvu s devetero braće).',['Ivan i Formin.','Grgur i Petar.','Godečaj i Gastika.']],
+ ['Zašto je darovanje uklesano u kamen?','Da se sačuva dokaz o darovanju zemljišta.',['Da bude ukras oltara bez značenja.','Jer tada nije bilo pergamene.','Da ga pročitaju Mlečani.']],
+ ['Zemljovid str. 50: koje kneževine prikazuje i tko njima vlada?','Donja Panonija – Ljudevit; Hrvatska – Borna.',['Hrvatska – Tomislav; Bosna – Branimir.','Dalmacija – Trpimir; Panonija – Mislav.','Slavonija – Ladislav; Hrvatska – Zvonimir.']],
+ ['Što je na zemljovidima str. 50 i 52 označeno žutom bojom?','Područja pod vlašću Bizanta: dalmatinski gradovi i otoci.',['Područje Franačke.','Neretvanska kneževina.','Područje pod vlašću Ladislava.']],
+ ['Zemljovid str. 52: koji su gradovi hrvatski?','Nin, Knin, Biograd, Klis, Solin.',['Zadar, Trogir, Split, Dubrovnik.','Krk, Cres, Rab, Lošinj.','Sisak, Zagreb, Osijek.']],
+ ['Zemljovid str. 52: gdje je bila bitka 887.?','Kod Makarske: Neretvani su porazili Mlečane.',['Na Gvozdu: Koloman je pobijedio.','Kod Siska: Franci su porazili Ljudevita.','Kod Biograda: Normani su porazili Hrvate.']],
+ ['Zemljovid str. 58: kojim je područjem vladao Petar Krešimir IV.?','Od Drave do Neretve, s dalmatinskim gradovima i otocima.',['Samo Donjom Panonijom.','Od Istre do Krka.','Samo dalmatinskim gradovima.']],
+ ['Zemljovid str. 60: što prikazuje crvena strelica?','Kolomanov prodor: Zagreb – Gvozd (1097.) – Biograd (1102.).',['Ustanak Ljudevita Posavskog.','Napad Franaka na Sisak.','Put Bašćanske ploče do Zagreba.']],
+ ['Zemljovid str. 60: što je označeno znakom X?','Bitka na Gvozdu 1097.',['Krunidba Zvonimira 1075.','Osnivanje Zagrebačke biskupije 1094.','Pacta conventa 1102.']],
+ ['Zemljovid str. 60: tko vlada tamnoružičastim područjem i što je ondje osnovano 1094.?','Ladislav (Slavonija); Zagrebačka biskupija.',['Koloman; Hrvatski sabor.','Petar Snačić; samostan u Kninu.','Venecija; luka u Zadru.']],
+ ['Koji je grad bio sjedište Petra Snačića?','Knin.',['Biograd.','Solin.','Zagreb.']]
 ]},
 {id:'p5',w:'pov',name:'Kratko odgovori',
  hook:'Kratko i jasno, kao servis u odbojci: jedan potez, pravo u polje.',
@@ -459,66 +519,6 @@ const LEVELS_ALL=[
  ['Koja je najveća crkva u Hrvatskoj izgrađena u ranom srednjem vijeku?','Crkva sv. Donata u Zadru.',['Crkva sv. Križa u Ninu.','Crkva sv. Spasa na vrelu Cetine.','Crkva sv. Trojice u Splitu.']],
  ['Što je pleter?','Ukras u obliku pletenice koji se klesao na kamenom crkvenom namještaju.',['Crkvena pjesmarica.','Kamena ploča s natpisom.','Kruna hrvatskih kraljeva.']]
 ]},
-{id:'p6',w:'pov',name:'Izvori i zemljovidi',
- hook:'Povjesničari su detektivi: iz teksta starog više od tisuću godina zaključuju kako su ljudi živjeli. Kod izvora pitaj: tko piše, kome, kada i zašto?',
- zap:'Kod izvora i zemljovida odgovor traži u samom tekstu ili slici: naslov, legenda, boje, strelice.',
- fun:'Trpimirova darovnica sačuvana je samo kao prijepis iz 16. stoljeća. Original nije sačuvan.',
- mc:[
- ['Toma Arhiđakon: zašto Hrvate naziva nestalnima?','Jer su lutali po brdima i šumama i nisu živjeli stalno na jednom mjestu.',['Jer su često mijenjali vladare.','Jer su živjeli u gradovima na obali.','Jer su bili trgovci kao Mlečani.']],
- ['Toma Arhiđakon: jesu li Hrvati tada prihvatili sjedilački život?','Ne. Ako „trče” i lutaju, još se sele i nisu se trajno naselili.',['Da, već su živjeli u gradovima.','Da, bavili su se samo poljoprivredom.','Ne, jer su živjeli na brodovima.']],
- ['Toma Arhiđakon: čemu su se Hrvati najviše veselili?','Oružju, provalama i pljačkama.',['Glazbi i plesu.','Trgovini i moru.','Molitvi i postu.']],
- ['Toma Arhiđakon: kako su Hrvati zvali svoje poglavare?','Knezovi.',['Duždevi.','Biskupi.','Carevi.']],
- ['Porfirogenet: što je pronađeno u starohrvatskim grobovima?','Predmeti pokojnika, novac te posude s jelom i pićem.',['Samo kosti i križevi.','Knjige pisane glagoljicom.','Krune i mačevi kraljeva.']],
- ['Porfirogenet: što nam grobovi govore o starim Hrvatima?','Bili su pogani i vjerovali su da čovjek na drugom svijetu živi kao na ovome.',['Već su bili kršćani.','Bili su vrlo bogati trgovci.','Nisu vjerovali ni u što.']],
- ['Darovnica: u kojoj se rečenici prvi put spominje hrvatsko ime?','„Zato ja, Trpimir, potpomognut milošću Božjom knez Hrvata…”',['„…posavjetovao sam se sa svima svojim županima…”','„…prepustio nam je Petar, nadbiskup salonitanske crkve…”','„…jedanaest srebrnih libra.”']],
- ['Darovnica: što je Trpimira potaknulo na gradnju samostana?','Briga za spas duše: htio je da ga molitve redovnika oslobode grijeha.',['Želja za bogatstvom.','Naredba franačkog cara.','Obrana od Bizanta.']],
- ['Darovnica: s kim se Trpimir posavjetovao?','Sa svojim županima.',['S papom.','S duždom.','S franačkim kraljem.']],
- ['Darovnica: kako Trpimir zove nadbiskupa Petra?','„Dragi kum”.',['„Moj gospodar”.','„Sveti otac”.','„Najgori knez”.']],
- ['Tko piše pismo iz 879. i kome?','Papa Ivan VIII. knezu Branimiru.',['Papa Ivan X. kralju Tomislavu.','Papa Grgur VII. kralju Zvonimiru.','Dužd Venecije knezu Domagoju.']],
- ['Pismo pape: koja je posljedica Branimirova priklanjanja papi?','Papa mu daje blagoslov i potporu; Hrvatska se veže uz Rim, a ne uz Franačku ili Bizant.',['Franci su ga napali.','Bizant mu je poslao krunu.','Postao je vazal Venecije.']],
- ['Pismo pape: što je za Hrvatsku značio papin blagoslov?','Priznanje samostalnosti hrvatske države.',['Hrvatska je postala dio Franačke.','Branimir je postao kralj.','Venecija je dobila Dalmaciju.']],
- ['Koga je papa Ivan VIII. blagoslovio na Uzašašće 879.?','Branimira.',['Trpimira.','Bornu.','Domagoja.']],
- ['Gdje je pronađen natpis kneza Branimira?','U Šopotu kod Benkovca; zove ga knezom Hrvata („dux Croatorum”).',['U Rižinicama kod Solina.','U Jurandvoru na Krku.','U Valunu na Cresu.']],
- ['Bašćanska ploča: koji se vladar spominje i kako je nazvan?','Zvonimir, „kralj hrvatski”.',['Tomislav, „kralj Hrvata”.','Branimir, „knez Hrvata”.','Trpimir, „milošću Božjom knez”.']],
- ['Bašćanska ploča: što je vladar darovao i kome?','Ledinu (zemljište) Svetoj Luciji, benediktincima.',['Krunu papi Grguru VII.','Srebro splitskom nadbiskupu.','Otok Krk Veneciji.']],
- ['Bašćanska ploča: koja se dva opata spominju?','Držiha (zapisao darovanje) i Dobrovit (zidao crkvu s devetero braće).',['Ivan i Formin.','Grgur i Petar.','Godečaj i Gastika.']],
- ['Zašto je darovanje uklesano u kamen?','Da se sačuva dokaz o darovanju zemljišta.',['Da bude ukras oltara bez značenja.','Jer tada nije bilo pergamene.','Da ga pročitaju Mlečani.']],
- ['Zemljovid str. 50: koje kneževine prikazuje i tko njima vlada?','Donja Panonija – Ljudevit; Hrvatska – Borna.',['Hrvatska – Tomislav; Bosna – Branimir.','Dalmacija – Trpimir; Panonija – Mislav.','Slavonija – Ladislav; Hrvatska – Zvonimir.']],
- ['Što je na zemljovidima str. 50 i 52 označeno žutom bojom?','Područja pod vlašću Bizanta: dalmatinski gradovi i otoci.',['Područje Franačke.','Neretvanska kneževina.','Područje pod vlašću Ladislava.']],
- ['Zemljovid str. 52: koji su gradovi hrvatski?','Nin, Knin, Biograd, Klis, Solin.',['Zadar, Trogir, Split, Dubrovnik.','Krk, Cres, Rab, Lošinj.','Sisak, Zagreb, Osijek.']],
- ['Zemljovid str. 52: gdje je bila bitka 887.?','Kod Makarske: Neretvani su porazili Mlečane.',['Na Gvozdu: Koloman je pobijedio.','Kod Siska: Franci su porazili Ljudevita.','Kod Biograda: Normani su porazili Hrvate.']],
- ['Zemljovid str. 58: kojim je područjem vladao Petar Krešimir IV.?','Od Drave do Neretve, s dalmatinskim gradovima i otocima.',['Samo Donjom Panonijom.','Od Istre do Krka.','Samo dalmatinskim gradovima.']],
- ['Zemljovid str. 60: što prikazuje crvena strelica?','Kolomanov prodor: Zagreb – Gvozd (1097.) – Biograd (1102.).',['Ustanak Ljudevita Posavskog.','Napad Franaka na Sisak.','Put Bašćanske ploče do Zagreba.']],
- ['Zemljovid str. 60: što je označeno znakom X?','Bitka na Gvozdu 1097.',['Krunidba Zvonimira 1075.','Osnivanje Zagrebačke biskupije 1094.','Pacta conventa 1102.']],
- ['Zemljovid str. 60: tko vlada tamnoružičastim područjem i što je ondje osnovano 1094.?','Ladislav (Slavonija); Zagrebačka biskupija.',['Koloman; Hrvatski sabor.','Petar Snačić; samostan u Kninu.','Venecija; luka u Zadru.']],
- ['Koji je grad bio sjedište Petra Snačića?','Knin.',['Biograd.','Solin.','Zagreb.']]
-]},
-{id:'p7',w:'pov',name:'Kultura: natpisi i crkve',
- hook:'Bašćanska ploča nastala je u Jurandvoru na Krku, sat vožnje od Rijeke. Ondje je danas njezina kopija, a original je u Zagrebu.',
- zap:'Najveća → Sv. Donat (Zadar) · Šuplja crkva → Sv. Petar i Mojsije (Solin) · Najmanja katedrala → Sv. Križ (Nin).',
- fun:'Sv. Donat je okrugao jer je građen po uzoru na kapelu Karla Velikog u Aachenu, a u temeljima mu je rimsko kamenje.',
- pairs:[[['Sv. Križ','Nin'],['Sv. Trojica','Split'],['Sv. Marija','Trogir'],['Sv. Petar','Priko kod Omiša'],['Sv. Donat','Zadar']],[['Ulomak s imenom Trpimira','Rižinice kraj Solina'],['Natpis kneza Branimira','Šopot kod Benkovca'],['Bašćanska ploča','Jurandvor na Krku'],['Valunska ploča','Valun na Cresu']]],
- mc:[
- ['Na kojem se jeziku najprije širila pismenost?','Na latinskom jeziku (i latinici).',['Na crkvenoslavenskom jeziku.','Na hrvatskom jeziku.','Na grčkom jeziku.']],
- ['Tko je širio pismenost?','Benediktinski samostani.',['Mletački trgovci.','Franački vojnici.','Bizantski carevi.']],
- ['Čije je ime sačuvano na najviše kamenih ulomaka?','Kneza Branimira (sedam ulomaka).',['Kralja Tomislava.','Kneza Trpimira.','Kralja Zvonimira.']],
- ['Što je glagoljaštvo?','Pismenost na glagoljici; donijeli su je učenici Konstantina i Metoda, vrhunac u 11. stoljeću.',['Pismenost na latinici koju su širili benediktinci.','Umjetnost klesanja pletera.','Mletački način trgovine.']],
- ['Koja su tri jezika u ranom srednjem vijeku?','Latinski, hrvatski i crkvenoslavenski.',['Latinski, grčki i njemački.','Hrvatski, mađarski i talijanski.','Crkvenoslavenski, arapski i latinski.']],
- ['Kojim je pismom pisana Bašćanska ploča?','Glagoljicom.',['Latinicom.','Ćirilicom.','Grčkim alfabetom.']],
- ['Gdje se danas čuva Bašćanska ploča?','U HAZU u Zagrebu.',['U crkvi u Jurandvoru.','U muzeju u Splitu.','U Vatikanu.']],
- ['Što je Valunska ploča?','Nadgrobna ploča s Cresa (11. st.) pisana latinicom i glagoljicom.',['Najduži glagoljski natpis, s Krka.','Natpis kneza Branimira iz Šopota.','Sarkofag kraljice Jelene.']],
- ['Što je Supetarski ulomak?','Natpis iz Istre: ćirilicom „Amen”, glagoljicom ime „Jakov”.',['Natpis s imenom kneza Trpimira.','Nadgrobni natpis kraljice Jelene.','Ploča iz Valuna na Cresu.']],
- ['Koja je najveća predromanička crkva u Hrvatskoj?','Sv. Donat u Zadru.',['Sv. Križ u Ninu.','Sv. Trojica u Splitu.','Sv. Spas na vrelu Cetine.']],
- ['Koja se crkva zove „najmanja katedrala na svijetu”?','Sv. Križ u Ninu.',['Sv. Donat u Zadru.','Sv. Petar u Priku.','Sv. Marija u Trogiru.']],
- ['Koja se crkva zove „Šuplja crkva”?','Sv. Petar i Mojsije u Solinu.',['Sv. Trojica u Splitu.','Sv. Križ u Ninu.','Sv. Spas na vrelu Cetine.']],
- ['Gdje je najstariji sačuvani starohrvatski zvonik?','Sv. Spas na vrelu Cetine.',['Sv. Donat u Zadru.','Sv. Petar i Mojsije u Solinu.','Sv. Križ u Ninu.']],
- ['Koja su obilježja predromaničkih crkava?','Građene su od kamena, imaju male otvore za svjetlo i svod u obliku kupole.',['Velike drvene crkve s visokim tornjevima.','Crkve od opeke s velikim prozorima.','Mramorne crkve sa šiljastim lukovima.']],
- ['Venecija je nakon Držislavove smrti osvojila područje od Šibenika do Dubrovnika. Točno?','Netočno: od Zadra do Dubrovnika.',['Točno.','Netočno: od Splita do Kotora.','Netočno: samo Krk i Cres.']],
- ['Tko je osnovao biskupiju u Zagrebu?','Ladislav (1094.).',['Koloman.','Zvonimir.','Tomislav.']],
- ['Imena kojih su vladara sačuvana na oltarnim pregradama?','Trpimir, Zvonimir, Muncimir, Stjepan Držislav, Branimir.',['Tomislav, Borna, Ljudevit.','Tomislav, Trpimir, Borna.','Ljudevit, Branimir, Zvonimir.']],
- ['Dopuni: Tomislav je poveo vojsku i porazio ___.','Mađare.',['Franke.','Mlečane.','Normane.']],
- ['Dopuni: Tomislav je pripojio ___ Hrvatsku do Drave i na istoku ___.','Panonsku Hrvatsku i Bosnu.',['Primorsku Hrvatsku i Srbiju.','Istru i Slavoniju.','Dalmaciju i Zahumlje.']]
-]},
 {id:'p8',w:'pov',boss:1,name:'Završna borba',
  hook:'Pisani ispit za pravo: 15 pitanja iz svih tema i tri srca. Svaka greška košta jedno srce.',
  zap:'Prvo riješi ono što sigurno znaš. Kod izvora i zemljovida odgovor traži u samom tekstu ili slici.',
@@ -532,9 +532,9 @@ const BOSSES={
  gb2:{w:'geo',after:'g4',from:['g3','g4'],ch:'medvjed',name:'Medvjed iz Gorskog kotara',hp:6,taunt:'Grrr! U mojoj šumi rastu bukva i jela. A što ti znaš?',hit:['Grrr… točno!','Au, moja šapa!','Hmm, pametna si.'],laugh:['Grrr-ha-ha!','Krivo! Idem po med.'],win:'Dobro, dobro… idem na zimski san.'},
  gb3:{w:'geo',after:'g6',from:['g5','g6'],ch:'pracovjek',name:'Krapinski pračovjek',hp:6,taunt:'Uga! Ja sam ovdje bio prije svih popisa stanovništva!',hit:['Uga?!','Au, moja toljaga!','Uga-buga, točno!'],laugh:['Uga-ha-ha!','Krivo, i ja to znam!'],win:'Uga-buga… pametnija si od mene.'},
  g8:{ch:'bura',name:'Bura',hp:10,taunt:'Puhat ću dok ti ne odnesem sve odgovore!',hit:['Fiiiju… au!','Stišavam se!','Točno, brrr!'],laugh:['Huuu-ha-ha!','Odnijela sam ti odgovor!'],win:'Fiju… stišala sam se. Sretno na usmenom!'},
- pb1:{w:'pov',after:'p2',from:['p1','p2'],ch:'duzd',name:'Mletački dužd',hp:6,taunt:'Venecija vlada morem! Možeš li me pobijediti kao Mislav?',hit:['Mamma mia!','Au, moja kapa!','Točno, per Bacco!'],laugh:['Ha-ha, krivo!','More je moje!'],win:'Mamma mia! Sklapam mir.'},
- pb2:{w:'pov',after:'p4',from:['p3','p4'],ch:'koloman',name:'Kralj Koloman',hp:6,taunt:'Gvozd je moj! Znaš li tko je tko u ovoj priči?',hit:['Moja kruna!','Au, točno!','Hmm, Jelena bi bila ponosna.'],laugh:['Ha! Krivo!','Petar Snačić bi bolje znao!'],win:'Dobro, potpisujem… Pacta conventa!'},
- pb3:{w:'pov',after:'p6',from:['p5','p6'],ch:'toma',name:'Toma Arhiđakon',hp:6,taunt:'Pišem kroniku. Hoću li zapisati da si znala sve?',hit:['Zapisujem: točno!','Ups, prolio sam tintu!','Hmm, dobar odgovor.'],laugh:['Zapisujem: krivo!','Ha, to ide u kroniku!'],win:'Zapisujem: Vera je pobijedila!'},
+ pb1:{w:'pov',after:'p2',from:['p4','p2'],ch:'duzd',name:'Mletački dužd',hp:5,taunt:'Venecija vlada morem! Možeš li me pobijediti kao Mislav?',hit:['Mamma mia!','Au, moja kapa!','Točno, per Bacco!'],laugh:['Ha-ha, krivo!','More je moje!'],win:'Mamma mia! Sklapam mir.'},
+ pb2:{w:'pov',after:'p1',from:['p3','p1'],ch:'koloman',name:'Kralj Koloman',hp:6,taunt:'Gvozd je moj! Znaš li tko je tko u ovoj priči?',hit:['Moja kruna!','Au, točno!','Hmm, Jelena bi bila ponosna.'],laugh:['Ha! Krivo!','Petar Snačić bi bolje znao!'],win:'Dobro, potpisujem… Pacta conventa!'},
+ pb3:{w:'pov',after:'p6',from:['p7','p6'],ch:'toma',name:'Toma Arhiđakon',hp:7,taunt:'Pišem kroniku. Hoću li zapisati da si znala sve?',hit:['Zapisujem: točno!','Ups, prolio sam tintu!','Hmm, dobar odgovor.'],laugh:['Zapisujem: krivo!','Ha, to ide u kroniku!'],win:'Zapisujem: Vera je pobijedila!'},
  p8:{ch:'zmaj',name:'Kameni zmaj',hp:10,taunt:'Ja sam isklesan u kamenu. Pokušaj me razvezati!',hit:['Krrr, pukotina!','Moj pleter!','Au, točno!'],laugh:['Ha-ha, kamen ne zaboravlja!','Krivo, krrr!'],win:'Moj pleter se raspleo… Zvonimir bi bio ponosan.'}
 };
 
@@ -821,6 +821,8 @@ function optionsFor(it){
   return shuf([it.a].concat(ds));
 }
 function pickItems(list,n){const a=shuf(list.filter(i=>!S.ok[i.id])),b=shuf(list.filter(i=>S.ok[i.id]));return shuf(a.concat(b).slice(0,n))}
+function diff(it){let s=Array.isArray(it.d)?2:1;if(it.a.length>70)s++;if(/Dopuni|Točno\?|tri |posljedic|značio|emljovid|Darovnica:|Arhiđakon:|Porfirogenet:|ploča:|Pismo pape:/.test(it.q))s++;return s}
+const byDiff=a=>a.sort((x,y)=>diff(x)-diff(y));
 function mcStep(it){return {k:'mc',it,opts:optionsFor(it)}}
 function startRun(mode,L){
   const steps=[];const w=ONLY;let battle=null,pool=null;
@@ -828,12 +830,15 @@ function startRun(mode,L){
   else if(mode==='miss'){pickItems(worldItems(w).filter(i=>S.miss[i.id]),15).forEach(it=>steps.push(mcStep(it)))}
   else if(L.kind){
     pool=L.kind==='mini'?L.from.flatMap(id=>BYID[id].items):worldItems(w);
-    pickItems(pool,pool.length).forEach(it=>steps.push(mcStep(it)));
+    byDiff(pickItems(pool,pool.length)).forEach(it=>steps.push(mcStep(it)));
     battle={hp:L.hp,max:L.hp,hearts:3,mood:'idle',say:L.taunt,anim:''};
   }else{
-    if(L.lenta)steps.push({k:'lenta',items:L.lenta,order:shuf(L.lenta.map((_,i)=>i)),next:0,bad:new Set(),wrong:-1});
+    // od lakšeg prema težem: lakša pitanja, parovi, teža pitanja, lenta vremena
+    const mcs=byDiff(pickItems(L.items,14)),h=Math.ceil(mcs.length/2);
+    mcs.slice(0,h).forEach(it=>steps.push(mcStep(it)));
     if(L.pairs)shuf(L.pairs).slice(0,2).forEach(p=>steps.push({k:'pairs',items:p,lo:shuf(p.map((_,i)=>i)),ro:shuf(p.map((_,i)=>i)),sel:-1,done:[],bad:new Set(),flash:null}));
-    pickItems(L.items,14).forEach(it=>steps.push(mcStep(it)));
+    mcs.slice(h).forEach(it=>steps.push(mcStep(it)));
+    if(L.lenta)steps.push({k:'lenta',items:L.lenta,order:shuf(L.lenta.map((_,i)=>i)),next:0,bad:new Set(),wrong:-1});
   }
   if(!steps.length){closeOv();return}
   R={mode,L,w,steps,i:0,total:0,first:0,combo:0,best:0,xp:0,ans:null,battle,pool,won:false,lost:false};
@@ -894,7 +899,7 @@ function answerMC(j){
 }
 function nextStep(){
   R.ans=null;R.i++;
-  if(R.battle&&!R.won&&!R.lost&&R.i>=R.steps.length)pickItems(R.pool,R.pool.length).forEach(it=>R.steps.push(mcStep(it)));
+  if(R.battle&&!R.won&&!R.lost&&R.i>=R.steps.length)byDiff(pickItems(R.pool,R.pool.length)).forEach(it=>R.steps.push(mcStep(it)));
   if(R.won||R.lost||R.i>=R.steps.length)finish();else{if(R.battle){R.battle.mood='idle'}renderPlay();document.getElementById('ov').scrollTop=0}
 }
 function pairTap(side,i){
