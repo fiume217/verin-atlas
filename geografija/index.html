@@ -184,6 +184,7 @@ i.av svg{position:absolute;inset:0;width:100%!important;height:100%!important}
 .pinn{display:block;margin-top:-4px;font:600 14px/1.35 Nunito,sans-serif;color:var(--mut)}
 #nf input#npin{font-size:24px}
 .lockn{margin:14px 4px 0;text-align:center;font:600 15px/1.4 Nunito,sans-serif;color:var(--mut);border-radius:12px;padding:8px}
+.mzb{font-size:20px}.mzb.off{opacity:.4;filter:grayscale(1)}
 .resn{margin:10px 0 0;text-align:center;font:700 15px/1.4 Nunito,sans-serif;color:var(--mut)}.resn .lnk{display:inline;margin-left:4px}
 .paus{position:absolute;bottom:-4px;right:-6px;width:26px;height:26px;border-radius:50%;background:#ffc21a;color:#3a2a00;display:grid;place-items:center;font:800 13px/1 Nunito;box-shadow:0 3px 0 #b8860b;z-index:2}
 .verd{margin-top:12px;padding:10px 14px;border-radius:14px;font:800 20px/1.2 'Baloo 2',sans-serif}.verd small{display:block;font:700 14px/1.3 Nunito,sans-serif;margin-top:2px;opacity:.85}.verd.ok{background:#dff7e6;color:#127a3a}.verd.bad{background:#ffe6ea;color:#b3123a}
@@ -1049,7 +1050,7 @@ function renderHome(){
   const xpIn=S.xp%250;
   document.getElementById('app').innerHTML=`
   <div class="top"><div class="logo">${shield()}Verina geografija</div>
-   ${inst?'<button class="inst" data-a="install">Instaliraj</button>':''}<button class="ib" data-a="sound" aria-label="Zvuk">${S.sound?IC.son:IC.soff}</button><button class="exitb" data-a="exit" aria-label="Izlaz – natrag na izbor igrača">⏏ Izlaz</button></div>
+   ${inst?'<button class="inst" data-a="install">Instaliraj</button>':''}<button class="ib" data-a="sound" aria-label="Zvuk">${S.sound?IC.son:IC.soff}</button><button class="ib mzb${MZ.on?'':' off'}" data-a="music" aria-label="Glazba">🎵</button><button class="exitb" data-a="exit" aria-label="Izlaz – natrag na izbor igrača">⏏ Izlaz</button></div>
   <div class="scene">${SCN}<div class="hud"><button class="plr" data-a="name">${avOf(S)?`<i class="av">${avSvg(avOf(S))}</i>`:`<i>${esc(NM()[0].toUpperCase())}</i>`}${esc(NM())}</button><button class="hlp2${S.tips&&S.tips.help?'':' pulse'}" data-a="help" aria-label="Pomoć – kako se igra">❓ Pomoć</button><span>★ ${totalStars()}</span><span title="Bodovi">🏅 ${S.xp} <i class="xpb"><b style="width:${xpIn/2.5}%"></b></i></span></div>${W.exam?`<div class="exam"><span class="${n<=1&&n>=0?'hot':''}">${W.exam} · ${dayLabel(n)}</span></div>`:''}</div>
   <div class="duo">${DB.cur?(()=>{const m=myRank();return `<button class="duob" data-a="board"><span class="ic">🏆</span><span><b>${m.pos===1?'Vodiš!':m.pos+'. od '+m.n}</b><small>${m.pos===1?'Obiteljska ljestvica':'vodi '+esc(m.lead?m.lead.name:'')}</small></span></button>`})():''}${(()=>{const got=pzGot(S),k=got.filter(Boolean).length;return `<button class="duob pzb" data-a="puzzle"><span class="pzt">${puzzleSvg(ONLY,got,{id:'thumb',whole:k===got.length})}</span><span><b>${k} / ${got.length}</b><small>${ONLY==='pov'?'ploča':'razglednica'}</small></span></button>`})()}</div>
   ${missN?`<div class="miss"><button class="btn red sm" data-a="miss">Ponovi greške (${missN})</button></div>`:''}
@@ -1140,6 +1141,34 @@ function auUrl(k){if(AUC[k])return Promise.resolve(AUC[k]);return fetch('audio/'
 const SIL='data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YSADAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==';let AUOK=false;
 function unlockAudio(){if(AUOK)return;AUOK=true;try{AU=AU||new Audio();AU.src=SIL;const p=AU.play();if(p&&p.catch)p.then(()=>{if(AU.src===SIL)AU.pause()}).catch(()=>{AUOK=false})}catch(e){AUOK=false}}
 document.addEventListener('pointerdown',unlockAudio,true);document.addEventListener('keydown',unlockAudio,true);
+/* ---------- GLAZBA (srednjovjekovni ples, sintetizirano u pregledniku) ---------- */
+const MZ={on:(()=>{try{return localStorage.getItem('verinGlazba')!=='0'}catch(e){return true}})(),g:null,next:0,ti:0,ni:0,tune:0,pass:0,timer:null,buf:{},drone:null};
+const NF=n=>{const m={C:0,D:2,E:4,F:5,G:7,A:9,B:11}[n[0]],o=+n.slice(-1);return 440*Math.pow(2,(m+(o+1)*12-69)/12)};
+const TUNES=[
+ {eighth:.21,mel:'D4 2 F4 1 A4 2 G4 1 F4 2 E4 1 D4 3 A4 2 C5 1 D5 2 C5 1 A4 2 G4 1 A4 3 D5 2 C5 1 A4 2 G4 1 F4 1 G4 1 A4 1 G4 2 F4 1 E4 2 F4 1 G4 2 E4 1 D4 6 A4 1 B4 1 C5 1 D5 2 A4 1 C5 2 A4 1 G4 3 F4 1 G4 1 A4 1 C5 2 A4 1 G4 2 F4 1 E4 3 D5 2 E5 1 D5 2 C5 1 A4 2 G4 1 F4 2 E4 1 F4 1 E4 1 D4 1 E4 2 C4 1 D4 6',
+  bass:'D3 D3 C3 A2 D3 F3 C3 D3 A2 C3 F3 C3 D3 A2 C3 D3'},
+ {eighth:.26,mel:'A4 4 G4 2 F4 2 G4 2 A4 2 D4 4 E4 2 F4 6 G4 2 A4 2 C5 2 B4 2 A4 2 G4 2 A4 6 - 6 D5 4 C5 2 A4 2 C5 2 D5 2 E5 4 D5 2 C5 4 A4 2 G4 2 F4 2 E4 2 F4 2 G4 2 A4 2 E4 4 C4 2 D4 6',
+  bass:'D3 F3 D3 F3 C3 G3 A2 A2 D3 F3 C3 A2 C3 F3 C3 D3'}
+].map(t=>{const a=t.mel.split(' '),m=[];for(let i=0;i<a.length;i+=2)m.push([a[i],+a[i+1]]);return{e:t.eighth,mel:m,bass:t.bass.split(' ')}});
+function pluckBuf(f){const k=Math.round(f);if(MZ.buf[k])return MZ.buf[k];const sr=AC.sampleRate,len=Math.floor(sr*1.6),b=AC.createBuffer(1,len,sr),d=b.getChannelData(0),p=Math.max(2,Math.round(sr/f));const ring=new Float32Array(p);for(let i=0;i<p;i++)ring[i]=Math.random()*2-1;let idx=0;for(let i=0;i<len;i++){const nx=(idx+1)%p,v=(ring[idx]+ring[nx])*.4985;d[i]=ring[idx];ring[idx]=v;idx=nx}return MZ.buf[k]=b}
+function lute(f,t,v){const s=AC.createBufferSource(),g=AC.createGain(),lp=AC.createBiquadFilter();s.buffer=pluckBuf(f);lp.type='lowpass';lp.frequency.value=2600;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+1.5);s.connect(lp).connect(g).connect(MZ.g);s.start(t);s.stop(t+1.6)}
+function recorder(f,t,d,v){const o=AC.createOscillator(),o2=AC.createOscillator(),g=AC.createGain(),vib=AC.createOscillator(),vg=AC.createGain();o.type='sine';o2.type='triangle';o.frequency.value=f;o2.frequency.value=f*2;vib.frequency.value=5.2;vg.gain.value=f*.006;vib.connect(vg);vg.connect(o.frequency);vg.connect(o2.frequency);const g2=AC.createGain();g2.gain.value=.12;o2.connect(g2).connect(g);o.connect(g);g.connect(MZ.g);const e=t+d*.92;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.05);g.gain.setValueAtTime(v*.85,Math.max(t+.06,e-.06));g.gain.linearRampToValueAtTime(0,e);[o,o2,vib].forEach(x=>{x.start(t);x.stop(e+.02)})}
+function drum(t,v,lo){const o=AC.createOscillator(),g=AC.createGain();o.frequency.setValueAtTime(lo?110:170,t);o.frequency.exponentialRampToValueAtTime(lo?55:90,t+.18);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+.25);o.connect(g).connect(MZ.g);o.start(t);o.stop(t+.3)}
+function droneOn(){if(MZ.drone)return;const g=AC.createGain(),lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=520;g.gain.value=0;g.gain.linearRampToValueAtTime(.05,AC.currentTime+3);const os=[NF('D3'),NF('A3'),NF('D3')*1.003].map(f=>{const o=AC.createOscillator();o.type='sawtooth';o.frequency.value=f;o.connect(lp);o.start();return o});lp.connect(g).connect(MZ.g);MZ.drone={g,os}}
+function droneOff(){if(!MZ.drone)return;const d=MZ.drone;MZ.drone=null;try{d.g.gain.cancelScheduledValues(AC.currentTime);d.g.gain.setTargetAtTime(0,AC.currentTime,.3);d.os.forEach(o=>o.stop(AC.currentTime+1.5))}catch(e){}}
+function muTalking(){return !!(AU&&!AU.paused&&!AU.ended&&AU.src&&!AU.src.startsWith('data:'))}
+function muTick(){if(!MZ.on||!AC)return;const T=TUNES[MZ.tune],now=AC.currentTime;MZ.g.gain.setTargetAtTime(muTalking()?.035:.16,now,.25);
+  if(MZ.next<now)MZ.next=now+.1;
+  while(MZ.next<now+.6){const [n,len]=T.mel[MZ.ni],t=MZ.next,dur=len*T.e,ep=MZ.ti;const bar=Math.floor(ep/6),inBar=ep%6;
+    // bas i bubanj po osminama koje ova nota pokriva
+    for(let k=0;k<len;k++){const pos=(ep+k)%6,b=Math.floor((ep+k)/6)%T.bass.length,tt=t+k*T.e;if(pos===0){lute(NF(T.bass[b]),tt,.22);drum(tt,.22,1)}else if(pos===3){lute(NF(T.bass[b])*1.5,tt,.14);drum(tt,.12)}else if(MZ.tune===0&&pos===5)drum(tt,.05)}
+    if(n!=='-'){const f=NF(n),mode=MZ.pass%3;if(mode!==1)recorder(f,t,dur,.11);if(mode!==0)lute(f*(mode===1?1:2),t,mode===1?.3:.12)}
+    MZ.next+=dur;MZ.ti+=len;MZ.ni++;
+    if(MZ.ni>=T.mel.length){MZ.ni=0;MZ.ti=0;MZ.pass++;if(MZ.pass%2===0){MZ.tune=(MZ.tune+1)%TUNES.length;MZ.next+=T.e*4}}}}
+function musicStart(){if(!MZ.on)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();if(!MZ.g){MZ.g=AC.createGain();MZ.g.gain.value=0;MZ.g.connect(AC.destination)}droneOn();if(!MZ.timer){MZ.next=AC.currentTime+.3;MZ.timer=setInterval(muTick,150);muTick()}}catch(e){}}
+function musicStop(){if(MZ.timer){clearInterval(MZ.timer);MZ.timer=null}droneOff();if(MZ.g&&AC)MZ.g.gain.setTargetAtTime(0,AC.currentTime,.2)}
+document.addEventListener('pointerdown',()=>{if(MZ.on&&!MZ.timer)musicStart()},true);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)musicStop();else if(MZ.on&&AC)musicStart()});
 function hasVoice(){return !!STY&&!!STY.audio}
 function stopTalk(){if(AU){AU.pause();AU.onended=null}if(SR)SR.talk=false;if(GK){GK='';guideUI()}}
 let GK='';
@@ -1474,6 +1503,7 @@ document.addEventListener('click',e=>{
   if(!b){const ov=document.getElementById('ov');if(e.target===ov&&ov.classList.contains('dim'))closeOv();return}
   const a=b.dataset.a;
   if(a==='install'){if(inst){const p=inst;inst=null;p.prompt();renderHome()}}
+  else if(a==='music'){MZ.on=!MZ.on;try{localStorage.setItem('verinGlazba',MZ.on?'1':'0')}catch(e){}if(MZ.on)musicStart();else musicStop();renderHome();toast(MZ.on?'🎵 Glazba uključena':'🎵 Glazba isključena')}
   else if(a==='sound'){S.sound=!S.sound;save();renderHome();if(S.sound)sfx('tap')}
   else if(a==='lv'){sfx('tap');const L=BYID[b.dataset.id];if(L.kind==='story')openStory(L.c,0);else renderIntro(L)}
   else if(a==='lk'){const i=+b.dataset.i;sfx('bad');b.classList.remove('shk');void b.offsetWidth;b.classList.add('shk');toast('Još je skriveno! Prvo prijeđi prethodnu postaju.')}
