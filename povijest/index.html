@@ -1549,7 +1549,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElement
 let rw=window.innerWidth;window.addEventListener('resize',()=>{if(Math.abs(window.innerWidth-rw)>40){rw=window.innerWidth;if(!document.getElementById('ov').innerHTML)renderHome()}});
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();inst=e;if(!document.getElementById('ov').innerHTML)renderHome()});
 window.addEventListener('appinstalled',()=>{inst=null;renderHome()});
-if('serviceWorker' in navigator)window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});
+if('serviceWorker' in navigator){const hadSW=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadSW&&!rl&&!(R&&!R.fin)){rl=true;location.reload()}});
+  window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{reg.update();document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update()})}).catch(()=>{})})}
 function pStars(P){return Object.keys(P.stars||{}).filter(k=>BYID[k]).reduce((a,k)=>a+P.stars[k],0)}
 function showSplash(mode){
   const sp=document.getElementById('sp');sp.className='sp';
