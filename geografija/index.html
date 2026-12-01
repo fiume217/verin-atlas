@@ -192,6 +192,8 @@ i.av svg{position:absolute;inset:0;width:100%!important;height:100%!important}
 .nent{background:#fff;border-radius:14px;padding:10px 12px;margin:8px 0;border-left:5px solid #e0b44a}.nent small{display:block;font:700 12px/1.2 Nunito,sans-serif;color:var(--mut)}.nent b{display:block;font:800 16px/1.3 'Baloo 2',sans-serif;margin:2px 0}.nent p{margin:0;font:600 16px/1.45 Nunito,sans-serif}
 .notec details{background:#fff;border-radius:14px;margin:8px 0;padding:4px 12px}.notec summary{font:800 17px/1.3 'Baloo 2',sans-serif;padding:8px 0;cursor:pointer}.notec h4{margin:10px 0 4px;font:800 15px/1.2 'Baloo 2',sans-serif;color:#b8862b}.notec .np{font:600 14px/1.45 Nunito,sans-serif;color:var(--mut);margin:6px 0}
 .nrow{padding:7px 0;border-top:1px solid #f0ead8}.nrow b{display:block;font:800 15px/1.3 Nunito,sans-serif}.nrow span{display:block;font:600 15px/1.45 Nunito,sans-serif}
+.mapb{display:block;position:relative;width:100%;padding:0;margin:0 0 10px;border:0;background:none;border-radius:12px;overflow:hidden;box-shadow:0 2px 6px rgba(0,0,0,.15)}.mapb img{display:block;width:100%;height:auto}.mapb span{position:absolute;right:6px;bottom:6px;background:rgba(255,255,255,.9);border-radius:8px;padding:2px 8px;font:800 12px/1.4 Nunito,sans-serif;color:var(--ink)}.mapb.inote{margin:8px 0}
+.mapov{align-items:center}.mapov .notec{max-width:1000px;padding:10px}.mapscroll{overflow:auto;-webkit-overflow-scrolling:touch;border-radius:12px;max-height:70vh}.mapscroll img{display:block;width:max(100%,900px);height:auto}
 .resn{margin:10px 0 0;text-align:center;font:700 15px/1.4 Nunito,sans-serif;color:var(--mut)}.resn .lnk{display:inline;margin-left:4px}
 .paus{position:absolute;bottom:-4px;right:-6px;width:26px;height:26px;border-radius:50%;background:#ffc21a;color:#3a2a00;display:grid;place-items:center;font:800 13px/1 Nunito;box-shadow:0 3px 0 #b8860b;z-index:2}
 .verd{margin-top:12px;padding:10px 14px;border-radius:14px;font:800 20px/1.2 'Baloo 2',sans-serif}.verd small{display:block;font:700 14px/1.3 Nunito,sans-serif;margin-top:2px;opacity:.85}.verd.ok{background:#dff7e6;color:#127a3a}.verd.bad{background:#ffe6ea;color:#b3123a}
@@ -1382,17 +1384,21 @@ const NOTE=(typeof NOTES!=='undefined'&&NOTES[ONLY])||null;
 const NIDX=NOTE?NOTE.flatMap((sc,si)=>sc.e.filter(e=>e.t).map(e=>({sc:sc.t,si,t:e.t,x:e.x,w:normW(e.t+' '+e.x)}))):[];
 function noteHits(it){const kq=kwOf(it.q),ka=kwOf(it.a);const sc=n=>{let v=0;ka.forEach(k=>{if(kwHit(k,n.w))v+=2});kq.forEach(k=>{if(kwHit(k,n.w))v+=1});return v};
   return NIDX.map(n=>({n,v:sc(n)})).filter(o=>o.v>=2).sort((a,b)=>b.v-a.v).slice(0,2).map(o=>o.n)}
+function mapOf(q){if(ONLY!=='pov')return '';const m=String(q).match(/str\. (50|52|58|60)/);return m?'z'+m[1]:''}
+function mapImg(k,cls){return k?`<button class="mapb ${cls||''}" data-a="mapbig" data-m="${k}" aria-label="Povećaj zemljovid"><img src="maps/${k}.svg" alt="Zemljovid" loading="lazy"><span>🔍 povećaj</span></button>`:''}
+function openMap(k){closeNote();const e=document.createElement('div');e.id='noteov';e.className='noteov mapov';e.innerHTML=`<div class="notec big"><div class="mapscroll"><img src="maps/${k}.svg" alt="Zemljovid"></div><p class="hn">👆 Pomiči prstom. Pojednostavljeni crtež prema zemljovidu u udžbeniku – za točan izgled otvori udžbenik na toj stranici.</p><div class="row"><button class="btn" data-a="noteback">Zatvori</button></div></div>`;document.body.appendChild(e)}
 function closeNote(){const e=document.getElementById('noteov');if(e)e.remove()}
 function openAsk(){const s=R&&R.steps[R.i];if(!s||!s.it||R.ans)return;const hs=noteHits(s.it);s.peek=1;sfx('tap');closeNote();
   const e=document.createElement('div');e.id='noteov';e.className='noteov';
   e.innerHTML=`<div class="notec" role="dialog" aria-modal="true"><div class="nh">${STY?`<div class="bc">${charSvg('drziha','laugh')}</div>`:''}<div><b>Opat Držiha</b><p>${hs.length?'Evo, pogledaj što piše u tvojim bilješkama:':'Ovo ne nalazim u bilješkama – otvori sve bilješke i potraži.'}</p></div></div>
+   ${mapImg(mapOf(s.it.q),'inote')}
    ${hs.map(n=>`<div class="nent"><small>📚 ${esc(n.sc)}</small><b>${esc(n.t)}</b><p>${esc(n.x)}</p></div>`).join('')}
    <p class="hn">Ako sad odgovoriš točno, dobiješ +4 (umjesto +10).</p>
    <div class="row"><button class="btn" data-a="noteback">Natrag na pitanje</button><button class="lnk" data-a="notesall">📚 Sve bilješke</button></div></div>`;
   document.body.appendChild(e)}
 function openNotes(si){closeNote();if(!NOTE)return;const e=document.createElement('div');e.id='noteov';e.className='noteov';
   e.innerHTML=`<div class="notec big" role="dialog" aria-modal="true"><div class="nh">${STY?`<div class="bc">${charSvg('drziha','idle')}</div>`:''}<div><b>📚 Bilješke za ispit</b><p>Iz tvoje pripreme. Dodirni temu da je otvoriš.</p></div></div>
-   ${NOTE.map((sc,i)=>`<details${i===si?' open':''}><summary>${esc(sc.t)}</summary>${sc.e.map(x=>x.h?`<h4>${esc(x.h)}</h4>`:x.p?`<p class="np">${esc(x.p)}</p>`:`<div class="nrow"><b>${esc(x.t)}</b><span>${esc(x.x)}</span></div>`).join('')}</details>`).join('')}
+   ${NOTE.map((sc,i)=>`<details${i===si?' open':''}><summary>${esc(sc.t)}</summary>${sc.e.map(x=>x.h?`<h4>${esc(x.h)}</h4>${mapImg(mapOf(x.h),'inote')}`:x.p?`<p class="np">${esc(x.p)}</p>`:`<div class="nrow"><b>${esc(x.t)}</b><span>${esc(x.x)}</span></div>`).join('')}</details>`).join('')}
    <div class="row"><button class="btn" data-a="noteback">Zatvori</button></div></div>`;
   document.body.appendChild(e)}
 function popText(t,col){const e=document.createElement('div');e.className='pop';e.textContent=t;if(col)e.style.color=col;document.body.appendChild(e);setTimeout(()=>e.remove(),950)}
@@ -1411,10 +1417,10 @@ function renderPlay(){
   const ov=document.getElementById('ov');const s=R.steps[R.i];let body='';
   const col=R.L&&R.L.col||'#7a5cff';
   if(s.k==='mc'){
-    body=`<div class="qc" style="--c:${col}"><div class="qh">${kindLabel('mc')}${s.retry?' · još jednom':''}</div><div class="qb"><p class="q">${esc(s.it.q)}</p>${s.mig&&s.it.L.zap?`<div class="mig">💡 ${esc(s.it.L.zap)}</div>`:''}</div></div>
+    body=`<div class="qc" style="--c:${col}"><div class="qh">${kindLabel('mc')}${s.retry?' · još jednom':''}</div><div class="qb">${mapImg(mapOf(s.it.q))}<p class="q">${esc(s.it.q)}</p>${s.mig&&s.it.L.zap?`<div class="mig">💡 ${esc(s.it.L.zap)}</div>`:''}</div></div>
     <div class="opts">${s.opts.map((o,j)=>{let c='';const cut=!R.ans&&s.cut&&s.cut.includes(j);if(R.ans){if(o===s.it.a)c=' ok';else if(j===R.ans.pick)c=' bad';else c=' fade'}else if(cut)c=' fade';return `<button class="opt${c}" style="--kc:${KC[j]}" data-a="opt" data-j="${j}"${R.ans||cut?' disabled':''}><span class="k">${'ABCD'[j]}</span><span>${esc(o)}</span></button>`}).join('')}</div>${R.ans?'':jokerBar(s)}`;
   }else if(s.k==='card'){
-    body=`<div class="qc card" style="--c:${col}"><div class="qh">${s.inplay?'✍️ Odgovori sam – bez ponuđenih odgovora':kindLabel('card')}</div><div class="qb"><p class="q">${esc(s.it.q)}</p>${s.flip?'':`<p class="cardhint">Napiši svoj odgovor svojim riječima, pa dodirni Provjeri.</p><textarea id="cans" class="cans" rows="3" placeholder="Ovdje napiši odgovor…" autocomplete="off" autocapitalize="sentences">${esc(s.typed||'')}</textarea>`}${s.flip?`<div class="verd ${s.g.ok?'ok':'bad'}">${s.g.ok?'✓ '+pick(['Točno!','Bravo!','Tako je!','Odlično!']):s.g.empty?'Evo točnog odgovora':'✗ Nije baš – pogledaj točan odgovor'}${s.g.n&&!s.g.empty?`<small>Pogođeno ključnih riječi: ${s.g.hit} od ${s.g.n}</small>`:''}</div>${s.typed&&s.typed.trim()?`<div class="mine"><small>Tvoj odgovor</small><p>${esc(s.typed)}</p></div>`:''}<div class="ans" style="margin-top:12px"><small class="anl">Točan odgovor</small>${esc(s.it.a)}</div>${s.it.x?`<p class="ex">📖 ${esc(s.it.x)}</p>`:''}${!s.g.ok&&s.inplay?'<p class="hn">Ovo pitanje vratit će se malo kasnije s ponuđenim odgovorima.</p>':''}`:''}</div></div>
+    body=`<div class="qc card" style="--c:${col}"><div class="qh">${s.inplay?'✍️ Odgovori sam – bez ponuđenih odgovora':kindLabel('card')}</div><div class="qb">${mapImg(mapOf(s.it.q))}<p class="q">${esc(s.it.q)}</p>${s.flip?'':`<p class="cardhint">Napiši svoj odgovor svojim riječima, pa dodirni Provjeri.</p><textarea id="cans" class="cans" rows="3" placeholder="Ovdje napiši odgovor…" autocomplete="off" autocapitalize="sentences">${esc(s.typed||'')}</textarea>`}${s.flip?`<div class="verd ${s.g.ok?'ok':'bad'}">${s.g.ok?'✓ '+pick(['Točno!','Bravo!','Tako je!','Odlično!']):s.g.empty?'Evo točnog odgovora':'✗ Nije baš – pogledaj točan odgovor'}${s.g.n&&!s.g.empty?`<small>Pogođeno ključnih riječi: ${s.g.hit} od ${s.g.n}</small>`:''}</div>${s.typed&&s.typed.trim()?`<div class="mine"><small>Tvoj odgovor</small><p>${esc(s.typed)}</p></div>`:''}<div class="ans" style="margin-top:12px"><small class="anl">Točan odgovor</small>${esc(s.it.a)}</div>${s.it.x?`<p class="ex">📖 ${esc(s.it.x)}</p>`:''}${!s.g.ok&&s.inplay?'<p class="hn">Ovo pitanje vratit će se malo kasnije s ponuđenim odgovorima.</p>':''}`:''}</div></div>
     <div class="row">${s.flip?`<button class="btn big" data-a="cnext">Dalje</button>`:`<button class="btn pur big" data-a="flip">✓ Provjeri</button><button class="lnk" data-a="flip" data-skip="1">Ne znam – pokaži odgovor</button>`}</div>${s.flip?'':askBtn(s)}`;
   }else if(s.k==='pairs'){
     const tile=(side,i,txt)=>{const m=s.done.indexOf(i);let c='';if(m>=0)c=' m'+(m%5);else if(side==='l'&&s.sel===i)c=' sel';if(s.flash&&s.flash[side]===i)c+=' bad';return `<button class="tile${c}" data-a="p${side}" data-i="${i}"${m>=0?' disabled':''}>${esc(txt)}</button>`};
@@ -1562,6 +1568,7 @@ document.addEventListener('click',e=>{
   else if(a==='askd')openAsk();
   else if(a==='noteback'){closeNote();sfx('tap')}
   else if(a==='notesall'){openNotes();sfx('tap')}
+  else if(a==='mapbig'){openMap(b.dataset.m);sfx('tap')}
   else if(a==='tipok'){tipOk()}
   else if(a==='gsay'){const k=b.dataset.gk;if(GK===k){stopTalk();S.voice=false;save()}else{S.voice=true;save();guideSay(k,true)}}
   else if(a==='stq'){ansStQ(+b.dataset.i,+b.dataset.j)}
