@@ -1147,10 +1147,10 @@ const MZ={on:(()=>{try{return localStorage.getItem('verinGlazba')!=='0'}catch(e)
 const MTRACKS=['glazba-1','glazba-2'];
 function muUrl(k){if(MZ.urls[k])return Promise.resolve(MZ.urls[k]);return fetch('audio/'+k+'.mp3').then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>MZ.urls[k]=URL.createObjectURL(b))}
 function muTalking(){return !!(AU&&!AU.paused&&!AU.ended&&AU.src&&!AU.src.startsWith('data:'))}
-function muDuck(){if(!MZ.g||!AC)return;MZ.g.gain.setTargetAtTime(muTalking()?.07:.32,AC.currentTime,.3)}
+function muDuck(){if(!MZ.g||!AC)return;MZ.g.gain.setTargetAtTime(muTalking()?.012:.15,AC.currentTime,muTalking()?.15:.6)}
 function muPlay(){const k=MTRACKS[MZ.i%MTRACKS.length];muUrl(k).then(u=>{if(!MZ.on)return;MZ.el.src=u;const p=MZ.el.play();if(p&&p.catch)p.catch(()=>{})}).catch(()=>{})}
 function musicStart(){if(!MZ.on||typeof STY==='undefined'||!STY)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();
-  if(!MZ.el){MZ.el=new Audio();MZ.el.preload='auto';MZ.el.onended=()=>{MZ.i++;muPlay()};try{const src=AC.createMediaElementSource(MZ.el);MZ.g=AC.createGain();MZ.g.gain.value=0;src.connect(MZ.g).connect(AC.destination)}catch(e){MZ.el.volume=.3}}
+  if(!MZ.el){MZ.el=new Audio();MZ.el.preload='auto';MZ.el.onended=()=>{MZ.i++;muPlay()};try{const src=AC.createMediaElementSource(MZ.el);MZ.g=AC.createGain();MZ.g.gain.value=0;src.connect(MZ.g).connect(AC.destination)}catch(e){MZ.el.volume=.15}}
   if(MZ.el.src&&MZ.el.paused){const p=MZ.el.play();if(p&&p.catch)p.catch(()=>{})}else if(!MZ.el.src)muPlay();
   if(!MZ.timer)MZ.timer=setInterval(muDuck,250);muDuck()}catch(e){}}
 function musicStop(){if(MZ.timer){clearInterval(MZ.timer);MZ.timer=null}if(MZ.el)MZ.el.pause()}
