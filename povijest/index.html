@@ -1104,7 +1104,7 @@ function renderIntro(L){if(L.kind)tip('boss');else if(!hasVoice())tip('intro');i
   }
   const n=L.items.length,done=L.items.filter(i=>S.ok[i.id]).length;
   ov.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" style="--c:${L.col}">
-   <div class="lvh"><h2>${esc(L.name)}</h2><p class="sub">${WORLDS[L.w].name} · ${n} pitanja${L.lenta?' · lenta vremena':''}${L.lentas?' · složi priču':''}${CULT&&L.id!==CULT&&!L.kind?' · 🏛️ + 2 iz kulture':''}${MAPL&&L.id!==MAPL&&!L.kind?' · 🗺️ + 1 zemljovid':''}${L.pairs?' · poveži parove':''}</p></div>
+   <div class="lvh"><h2>${esc(L.name)}</h2><p class="sub">${WORLDS[L.w].name} · ${n} pitanja${L.lenta?' · lenta vremena':''}${L.lentas?' · složi priču':''}${CULT&&L.id!==CULT&&!L.kind&&!L.lentas?' · 🏛️ + 2 iz kulture':''}${MAPL&&L.id!==MAPL&&!L.kind&&!L.lentas?' · 🗺️ + 1 zemljovid':''}${L.pairs?' · poveži parove':''}</p></div>
    ${guideBar('g-'+L.id,'Reći ću ti zašto ti ovo treba i što da zapamtiš.')}${box('why','Zašto ti ovo treba',L.hook)}${box('zap','Zapamti',L.zap)}
    <p class="mast">Riješeno iz prve: ${done} od ${n}</p>
    <div class="row">${runOf(L)?`<button class="btn big" data-a="play">▶ Nastavi</button>`:'<button class="btn big" data-a="play">▶ Igraj</button>'}</div>${runOf(L)?resumeNote(L):''}${NOTE?'<button class="lnk" data-a="notesall" style="display:block;margin:10px auto 0">📚 Ne sjećaš se? Pročitaj bilješke</button>':''}
@@ -1355,19 +1355,19 @@ function startRun(mode,L){stopTalk();
     battle={hp:L.hp,max:L.hp,hearts:3,mood:'idle',say:L.taunt,anim:''};
   }else{
     // od lakšeg prema težem: lakša pitanja, parovi, teža pitanja, lenta vremena
-    const li=Math.max(0,lvOf(ONLY).indexOf(L)),nq=Math.min(L.items.length,6+li),np=li<2?1:2; // postupno: 1. postaja 6 pitanja, svaka sljedeća jedno više
+    const li=Math.max(0,lvOf(ONLY).indexOf(L)),nq=Math.min(L.items.length,L.lentas?8:6+li),np=li<2?1:2; // postupno: 1. postaja 6 pitanja, svaka sljedeća jedno više
     const mcs=byDiff(pickItems(L.items,nq)),h=Math.ceil(mcs.length/2);
     mcs.slice(0,h).forEach(it=>steps.push(mcStep(it)));
     if(L.pairs)shuf(L.pairs).slice(0,np).forEach(p=>steps.push({k:'pairs',items:p,lo:shuf(p.map((_,i)=>i)),ro:shuf(p.map((_,i)=>i)),sel:-1,done:[],bad:new Set(),flash:null}));
     mcs.slice(h).forEach(it=>steps.push(mcStep(it)));
-    {const nc=li<2?1:li<4?2:3,rest=shuf(L.items.filter(i=>!mcs.includes(i))),pool=rest.length>=nc?rest:shuf(L.items);pool.slice(0,nc).forEach(it=>steps.push({k:'card',it,inplay:true}))}
+    {const nc=L.lentas?2:li<2?1:li<4?2:3,rest=shuf(L.items.filter(i=>!mcs.includes(i))),pool=rest.length>=nc?rest:shuf(L.items);pool.slice(0,nc).forEach(it=>steps.push({k:'card',it,inplay:true}))}
     if(L.lenta)steps.push({k:'lenta',items:L.lenta,order:shuf(L.lenta.map((_,i)=>i)),next:0,bad:new Set(),wrong:-1});
     // kultura kroz cijelu igru: u svakoj postaji dva pitanja iz kulture (prvo ona koja još nisu točno odgovorena)
-    if(CULT&&L.id!==CULT&&BYID[CULT]){const cs=pickItems(BYID[CULT].items.filter(it=>!/^(Dopuni: Tomislav|Venecija je nakon|Tko je osnovao biskupiju)/.test(it.q)),2);cs.forEach((it,j)=>{const st=mcStep(it);st.cult=1;steps.splice(j?steps.length:Math.max(1,Math.floor(steps.length/3)),0,st)})}
+    if(CULT&&L.id!==CULT&&!L.lentas&&BYID[CULT]){const cs=pickItems(BYID[CULT].items.filter(it=>!/^(Dopuni: Tomislav|Venecija je nakon|Tko je osnovao biskupiju)/.test(it.q)),2);cs.forEach((it,j)=>{const st=mcStep(it);st.cult=1;steps.splice(j?steps.length:Math.max(1,Math.floor(steps.length/3)),0,st)})}
     // zemljovidi kroz cijelu igru: jedno pitanje o zemljovidu u svakoj postaji
-    if(MAPL&&L.id!==MAPL&&BYID[MAPL]){const ms=pickItems(BYID[MAPL].items.filter(it=>/^(Zemljovid|Što je na zemljovidima)/.test(it.q)),1);ms.forEach(it=>{const st=mcStep(it);st.map=1;steps.splice(Math.max(1,Math.floor(steps.length*2/3)),0,st)})}
+    if(MAPL&&L.id!==MAPL&&!L.lentas&&BYID[MAPL]){const ms=pickItems(BYID[MAPL].items.filter(it=>/^(Zemljovid|Što je na zemljovidima)/.test(it.q)),1);ms.forEach(it=>{const st=mcStep(it);st.map=1;steps.splice(Math.max(1,Math.floor(steps.length*2/3)),0,st)})}
     if(!L.lentas&&BYID.p9&&BYID.p9.lentas&&li%2===1){const x=pick(BYID.p9.lentas);steps.push({k:'lenta',story:x.t,items:x.items,order:shuf(x.items.map((_,i)=>i)),next:0,bad:new Set(),wrong:-1})}
-    if(L.lentas)shuf(L.lentas).slice(0,2).forEach((x,j)=>steps.splice(j?steps.length:Math.ceil(steps.length/2),0,{k:'lenta',story:x.t,items:x.items,order:shuf(x.items.map((_,i)=>i)),next:0,bad:new Set(),wrong:-1}));
+    if(L.lentas)shuf(L.lentas).slice(0,1).forEach((x,j)=>steps.splice(j?steps.length:Math.ceil(steps.length/2),0,{k:'lenta',story:x.t,items:x.items,order:shuf(x.items.map((_,i)=>i)),next:0,bad:new Set(),wrong:-1}));
   }
   if(!steps.length){closeOv();return}
   R={mode,L,w,steps,i:0,total:0,first:0,combo:0,best:0,xp:0,ans:null,battle,pool,won:false,lost:false,jk:{h:1,m:1,s:battle?1:0},shield:false};
