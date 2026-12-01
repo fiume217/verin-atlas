@@ -1177,7 +1177,9 @@ function musicStart(){if(!MZ.on||typeof STY==='undefined'||!STY)return;try{AC=AC
 function musicMode(m){if(!MTR[m]||MZ.mode===m)return;MZ.mode=m;MZ.i=0;if(!MZ.on||!MZ.el)return;
   const go=()=>{muPlay()};if(MZ.g&&AC){MZ.g.gain.setTargetAtTime(0,AC.currentTime,.12);setTimeout(go,450)}else go()}
 function musicStop(){if(MZ.timer){clearInterval(MZ.timer);MZ.timer=null}if(MZ.el)MZ.el.pause()}
-document.addEventListener('pointerdown',()=>{if(MZ.on&&(!MZ.el||MZ.el.paused))musicStart()},true);
+['pointerdown','touchstart','keydown','click'].forEach(t=>document.addEventListener(t,()=>{if(MZ.on&&(!MZ.el||MZ.el.paused))musicStart()},{capture:true,passive:true}));
+// glazbu unaprijed učitaj i pokušaj odmah krenuti (preglednici često traže prvi dodir – tada krene na prvi dodir)
+if(MZ.on&&typeof STY!=='undefined'&&STY){muUrl('glazba-1').then(()=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const go=()=>{if(AC.state==='running'&&(!MZ.el||MZ.el.paused))musicStart()};if(AC.state==='suspended'){const p=AC.resume();if(p&&p.then)p.then(go).catch(()=>{})}else go()}catch(e){}}).catch(()=>{})}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)musicStop();else if(MZ.on&&MZ.el)musicStart()});
 function hasVoice(){return !!STY&&!!STY.audio}
 function stopTalk(){if(AU){AU.pause();AU.onended=null}if(SR)SR.talk=false;if(GK){GK='';guideUI()}}
