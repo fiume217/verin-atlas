@@ -704,6 +704,7 @@ const KC=['#ff5d73','#3a86ff','#ffa400','#7a5cff'];
 const BYID={};const ITEMS={};
 LEVELS.forEach((L,i)=>{BYID[L.id]=L;L.col=COLORS[i%COLORS.length];L.items=(L.mc||[]).map((m,k)=>{const it={id:L.id+':'+k,L,q:m[0],a:m[1],d:m[2],x:(typeof EXPL!=='undefined'&&EXPL[m[0]])||''};ITEMS[it.id]=it;return it});if(L.boss)Object.assign(L,BOSSES[L.id],{kind:'fin'})});
 const lvOf=w=>LEVELS.filter(L=>L.w===w);
+const CULT=ONLY==='pov'?'p7':null; // postaja s kulturom koja se provlači kroz sve ostale
 const pzLv=w=>lvOf(w).filter(L=>!L.lentas); // postaje koje nose komad slagalice
 const worldItems=w=>lvOf(w).flatMap(L=>L.items);
 const STATIONS=[];
@@ -1091,7 +1092,7 @@ function renderIntro(L){if(L.kind)tip('boss');else if(!hasVoice())tip('intro');i
   }
   const n=L.items.length,done=L.items.filter(i=>S.ok[i.id]).length;
   ov.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" style="--c:${L.col}">
-   <div class="lvh"><h2>${esc(L.name)}</h2><p class="sub">${WORLDS[L.w].name} · ${n} pitanja${L.lenta?' · lenta vremena':''}${L.lentas?' · složi priču':''}${L.pairs?' · poveži parove':''}</p></div>
+   <div class="lvh"><h2>${esc(L.name)}</h2><p class="sub">${WORLDS[L.w].name} · ${n} pitanja${L.lenta?' · lenta vremena':''}${L.lentas?' · složi priču':''}${CULT&&L.id!==CULT&&!L.kind?' · 🏛️ + 2 iz kulture':''}${L.pairs?' · poveži parove':''}</p></div>
    ${guideBar('g-'+L.id,'Reći ću ti zašto ti ovo treba i što da zapamtiš.')}${box('why','Zašto ti ovo treba',L.hook)}${box('zap','Zapamti',L.zap)}
    <p class="mast">Riješeno iz prve: ${done} od ${n}</p>
    <div class="row">${runOf(L)?`<button class="btn big" data-a="play">▶ Nastavi</button>`:'<button class="btn big" data-a="play">▶ Igraj</button>'}</div>${runOf(L)?resumeNote(L):''}
@@ -1265,6 +1266,7 @@ function renderHelp(){
     ${li('🅰️','Kviz','– dodirni točan odgovor.')}
     ${li('🔗','Poveži parove','– dodirni lijevo, pa ono što mu pripada desno.')}
     ${li('🕰️','Lenta vremena','– slaži događaje od najstarijeg.')}
+    ${CULT?li('🏛️','Kultura','se provlači kroz cijelu igru: u svakoj postaji su i dva bonus pitanja o natpisima, pismima i crkvama.'):''}
     ${STY?li('📜','Složi priču','– na postaji „Sastavi svojim riječima” slažeš rečenice redom. To je kostur za sastav na ispitu.'):''}
     ${li('✍️','Odgovori sam','– kao na ispitu: upiši odgovor svojim riječima i dodirni „Provjeri”. Igra traži ključne riječi iz točnog odgovora. Ako ih ima dovoljno, točno je.')}
     ${li('📖','Objašnjenje','nakon svakog odgovora kaže zašto je tako.')}
@@ -1342,6 +1344,8 @@ function startRun(mode,L){stopTalk();
     mcs.slice(h).forEach(it=>steps.push(mcStep(it)));
     {const nc=li<2?1:li<4?2:3,rest=shuf(L.items.filter(i=>!mcs.includes(i))),pool=rest.length>=nc?rest:shuf(L.items);pool.slice(0,nc).forEach(it=>steps.push({k:'card',it,inplay:true}))}
     if(L.lenta)steps.push({k:'lenta',items:L.lenta,order:shuf(L.lenta.map((_,i)=>i)),next:0,bad:new Set(),wrong:-1});
+    // kultura kroz cijelu igru: u svakoj postaji dva pitanja iz kulture (prvo ona koja još nisu točno odgovorena)
+    if(CULT&&L.id!==CULT&&BYID[CULT]){const cs=pickItems(BYID[CULT].items.filter(it=>!/^(Dopuni: Tomislav|Venecija je nakon|Tko je osnovao biskupiju)/.test(it.q)),2);cs.forEach((it,j)=>{const st=mcStep(it);st.cult=1;steps.splice(j?steps.length:Math.max(1,Math.floor(steps.length/3)),0,st)})}
     if(L.lentas)shuf(L.lentas).slice(0,2).forEach((x,j)=>steps.splice(j?steps.length:Math.ceil(steps.length/2),0,{k:'lenta',story:x.t,items:x.items,order:shuf(x.items.map((_,i)=>i)),next:0,bad:new Set(),wrong:-1}));
   }
   if(!steps.length){closeOv();return}
@@ -1371,7 +1375,7 @@ function bossPanel(){
   const B=R.battle,L=R.L;
   return `<div class="bossp"><div class="bc ${B.anim}">${charSvg(L.ch,B.mood)}${B.anim==='m-hit'?'<span class="flash"></span>':''}</div><div><b>${esc(L.name)}</b><div class="hp"><i style="width:${B.hp/B.max*100}%"></i></div><div class="bubble">${esc(B.say)}</div></div></div>`;
 }
-function kindLabel(k){const s=R&&R.steps[R.i];if(k==='lenta'&&s&&s.story)return 'Sastav: složi rečenice redom';return {mc:R.battle?'Borba':'Kviz',pairs:'Poveži parove',lenta:'Lenta vremena: dodiruj od najstarijeg',card:'Kartica: odgovori naglas, pa okreni'}[k]}
+function kindLabel(k){const s=R&&R.steps[R.i];if(k==='mc'&&s&&s.cult)return '🏛️ Kultura – bonus pitanje';if(k==='lenta'&&s&&s.story)return 'Sastav: složi rečenice redom';return {mc:R.battle?'Borba':'Kviz',pairs:'Poveži parove',lenta:'Lenta vremena: dodiruj od najstarijeg',card:'Kartica: odgovori naglas, pa okreni'}[k]}
 function renderPlay(){
   const ov=document.getElementById('ov');const s=R.steps[R.i];let body='';
   const col=R.L&&R.L.col||'#7a5cff';
