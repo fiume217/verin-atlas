@@ -1,7 +1,7 @@
 {
- "name": "Verina povijest",
- "short_name": "Povijest",
- "description": "Kviz-igra za pisani ispit iz povijesti: Hrvatska u ranom srednjem vijeku.",
+ "name": "Tajna Bašćanske ploče",
+ "short_name": "Tajna ploče",
+ "description": "Kviz-igra iz povijesti: Hrvatska u ranom srednjem vijeku.",
  "lang": "hr",
  "start_url": "./",
  "scope": "./",

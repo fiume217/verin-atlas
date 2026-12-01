@@ -32,7 +32,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 
 .deco i{position:absolute;display:block;border-radius:50%;animation:drift linear infinite}
 .app{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:0 16px 56px}
 .top{display:flex;align-items:center;gap:10px;padding:14px 0 12px;color:var(--fg)}
-.logo{display:flex;align-items:center;gap:10px;font:800 27px/1 'Baloo 2',system-ui,sans-serif;letter-spacing:-.02em;margin-right:auto;text-shadow:0 2px 0 rgba(0,0,0,.12)}
+.logo{display:flex;align-items:center;gap:10px;font:800 27px/1 'Baloo 2',system-ui,sans-serif;letter-spacing:-.02em;margin-right:auto;text-shadow:0 2px 0 rgba(0,0,0,.12)}@media (max-width:440px){body.pov .logo{font-size:21px;line-height:1.05}}
 .logo svg{width:32px;height:38px;flex:none}
 .ib{width:46px;height:46px;border-radius:16px;background:#fff;color:var(--ink);display:grid;place-items:center;box-shadow:0 4px 0 rgba(0,0,0,.18)}
 .ib svg{width:22px;height:22px}
@@ -196,6 +196,7 @@ i.av svg{position:absolute;inset:0;width:100%!important;height:100%!important}
 .mapov{align-items:center}.mapov .notec{max-width:1000px;padding:10px}.mapscroll{overflow:auto;-webkit-overflow-scrolling:touch;border-radius:12px;max-height:70vh}.mapscroll img{display:block;width:max(100%,900px);height:auto}
 .qc.vq{position:relative;border:3px solid var(--ink)}.qc.vq::before{content:'';position:absolute;top:-14px;left:46px;border:12px solid transparent;border-top:0;border-bottom:14px solid var(--ink)}.qc.vq .q{font-style:italic}
 .bubble.mebub{margin-top:8px;display:flex;gap:8px;align-items:center;background:#eef6ff;border-color:#3a86ff}.mebub .mi{width:32px;height:32px;flex:0 0 32px}.mebub .mi i{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;overflow:hidden;color:#fff;font-style:normal;font-weight:800;position:relative}.mebub .mi svg{width:100%;height:100%}.bubble.mebub small{display:block;font:700 12px/1 Nunito,sans-serif;color:var(--mut)}
+.ssub{margin:-6px 0 12px;text-align:center;font:700 15px/1.3 Nunito,sans-serif;color:var(--mut)}
 .resn{margin:10px 0 0;text-align:center;font:700 15px/1.4 Nunito,sans-serif;color:var(--mut)}.resn .lnk{display:inline;margin-left:4px}
 .paus{position:absolute;bottom:-4px;right:-6px;width:26px;height:26px;border-radius:50%;background:#ffc21a;color:#3a2a00;display:grid;place-items:center;font:800 13px/1 Nunito;box-shadow:0 3px 0 #b8860b;z-index:2}
 .verd{margin-top:12px;padding:10px 14px;border-radius:14px;font:800 20px/1.2 'Baloo 2',sans-serif}.verd small{display:block;font:700 14px/1.3 Nunito,sans-serif;margin-top:2px;opacity:.85}.verd.ok{background:#dff7e6;color:#127a3a}.verd.bad{background:#ffe6ea;color:#b3123a}
@@ -1323,6 +1324,7 @@ function renderHelp(){
    <h3>Za pomagače</h3>
    <p>Sjednite uz Veru i neka ona čita pitanje naglas. Kod „Odgovori sam” neka sama upiše odgovor svojim riječima. Igra provjerava ključne riječi, pa je dovoljno da napiše bit, ne cijelu rečenicu. Nakon odgovora zajedno pročitajte 📖 objašnjenje. Pitanja su iz Verinih bilješki i učiteljičine pripreme.</p>
    ${STY?'<p class="hn" style="margin-top:14px">🗣️ Glasovi: ElevenLabs. 🎵 Glazba: Kevin MacLeod (incompetech.com) – „Suonatore di Liuto”, „Minstrel Guild”, „Crusade” i „Five Armies”, licenca CC BY 4.0.</p>':''}
+   <p class="hn" style="text-align:center">Verzija 1.0 · 1. 12. 2026.</p>
    <div class="row"><button class="btn sec" data-a="tipreset">💡 Ponovi savjete u igri</button><button class="btn" data-a="hclose">Zatvori</button></div></div>`;
   ov.scrollTop=0;
 }
@@ -1641,7 +1643,7 @@ function showSplash(mode){
     const edit=mode==='edit';
     body=`<p class="p1">${edit?'Igrač '+PNUM():'Igrač '+(DB.order.length+1)}</p><form id="nf" data-m="${mode}"><label for="pname">${edit?'Ime':'Kako se zoveš?'}</label><input id="pname" maxlength="16" autocomplete="off" placeholder="Upiši ime" value="${edit?esc(S.name):''}"><label for="npin">${edit?'Novi PIN (ako ga želiš promijeniti)':'Smisli PIN od 4 broja'}</label><input id="npin" type="tel" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="npr. 1234" style="letter-spacing:8px"><small class="pinn">PIN čuva tvoj profil – nitko drugi ne može igrati umjesto tebe. Zapamti ga!</small><button class="btn big" type="submit">${edit?'SPREMI':'IGRAJ'}</button></form>${DB.order.length?'<button class="lnk" data-a="name">Natrag na igrače</button>':''}`;
   }
-  sp.innerHTML=`<div class="spc"><div class="slogo">${shield()}</div><h1>Verina geografija</h1>${body}</div>`;
+  sp.innerHTML=`<div class="spc"><div class="slogo">${shield()}</div><h1>Verina geografija</h1>${ONLY==='pov'?'<p class="ssub">Hrvatska u ranom srednjem vijeku</p>':''}${body}</div>`;
   if(mode==='pin')setTimeout(()=>{const i=document.getElementById('pin');if(i)i.focus()},50);
   if(mode==='new'||mode==='edit')setTimeout(()=>{const i=document.getElementById('pname');if(i)i.focus()},50);
 }
