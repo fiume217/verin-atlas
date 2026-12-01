@@ -1322,7 +1322,7 @@ function renderHelp(){
    ${bs.map(L=>`<div class="hb"><div class="bc">${charSvg(L.ch,'idle')}</div><p><b>${esc(L.name)}</b>${esc(L.who||'')}</p></div>`).join('')}
    <h3>Za pomagače</h3>
    <p>Sjednite uz Veru i neka ona čita pitanje naglas. Kod „Odgovori sam” neka sama upiše odgovor svojim riječima. Igra provjerava ključne riječi, pa je dovoljno da napiše bit, ne cijelu rečenicu. Nakon odgovora zajedno pročitajte 📖 objašnjenje. Pitanja su iz Verinih bilješki i učiteljičine pripreme.</p>
-   ${STY?'<p class="hn" style="margin-top:14px">🎵 Glazba: Kevin MacLeod (incompetech.com) – „Suonatore di Liuto”, „Minstrel Guild”, „Crusade” i „Five Armies”, licenca CC BY 4.0.</p>':''}
+   ${STY?'<p class="hn" style="margin-top:14px">🗣️ Glasovi: ElevenLabs. 🎵 Glazba: Kevin MacLeod (incompetech.com) – „Suonatore di Liuto”, „Minstrel Guild”, „Crusade” i „Five Armies”, licenca CC BY 4.0.</p>':''}
    <div class="row"><button class="btn sec" data-a="tipreset">💡 Ponovi savjete u igri</button><button class="btn" data-a="hclose">Zatvori</button></div></div>`;
   ov.scrollTop=0;
 }
@@ -1418,6 +1418,7 @@ const ASK={_:['Ha! Ovo sigurno ne znaš:','Hajde, odgovori ako smiješ:','Kladim
  pb2:['Per Bacco! Odgovori mi ovo:','Venecija vlada morem i pitanjima!','Mamma mia, ovo je teško:'],
  pb3:['Moja sestra Jelena bi to znala. A ti?','Slavonija je moja, a ovo pitanje tvoja muka:','Ha! Ugarska pita:'],
  p8:['Pobijedio sam na Gvozdu – pobijedit ću i tebe!','Ovo ni Petar Snačić nije znao:','Do 1102. nitko me nije zaustavio! Odgovori:']};
+function bv(k){if(!R||!R.L||!hasVoice()||S.voice===false||ONLY!=='pov')return;const key='b-'+R.L.id+'-'+k;stopTalk();auUrl(key).then(u=>{if(!R)return;AU=AU||new Audio();AU.onended=null;AU.src=u;const p=AU.play();if(p&&p.catch)p.catch(()=>{})}).catch(()=>{})}
 function bossPanel(){
   const B=R.battle,L=R.L;
   return `<div class="bossp"><div class="bc ${B.anim}">${charSvg(L.ch,B.mood)}${B.anim==='m-hit'?'<span class="flash"></span>':''}</div><div><b>${esc(L.name)}</b><div class="hp"><i style="width:${B.hp/B.max*100}%"></i></div><div class="bubble">${esc(B.say)}</div>${R.ans&&R.steps[R.i].k==='mc'?`<div class="bubble mebub"><span class="mi">${pIcon(S,0)}</span><span><small>${esc(NM())}:</small> „${esc(R.steps[R.i].opts[R.ans.pick])}”</span></div>`:''}</div></div>`;
@@ -1427,7 +1428,7 @@ function renderPlay(){
   const ov=document.getElementById('ov');const s=R.steps[R.i];let body='';
   const col=R.L&&R.L.col||'#7a5cff';
   if(s.k==='mc'){
-    const VB=R.battle;if(VB&&!R.ans){if(!s.tt)s.tt=s.retry?'Ha-ha! Opet isto pitanje – i opet ćeš pogriješiti!':pick((ASK[R.L.id]||[]).concat(ASK._));VB.say=s.tt}
+    const VB=R.battle;if(VB&&!R.ans){if(!s.tt){const sp=ASK[R.L.id]||[],all=sp.concat(ASK._),ix=rnd(all.length);if(s.retry){s.tt='Ha-ha! Opet isto pitanje – i opet ćeš pogriješiti!';s.tk='r'}else if(R.i===0&&!VB.intro){VB.intro=1;s.tt=R.L.taunt;s.tk='t'}else{s.tt=all[ix];s.tk=ix<sp.length?'a'+ix:'g'+(ix-sp.length)}setTimeout(()=>bv(s.tk),350)}VB.say=s.tt}
     body=`<div class="qc${VB?' vq':''}" style="--c:${col}"><div class="qh">${VB?'⚔️ '+esc(R.L.name)+' pita:':kindLabel('mc')}${s.retry?' · još jednom':''}</div><div class="qb">${mapImg(mapOf(s.it.q))}<p class="q">${VB?'„'+esc(s.it.q)+'”':esc(s.it.q)}</p>${s.mig&&s.it.L.zap?`<div class="mig">💡 ${esc(s.it.L.zap)}</div>`:''}</div></div>
     <div class="opts">${s.opts.map((o,j)=>{let c='';const cut=!R.ans&&s.cut&&s.cut.includes(j);if(R.ans){if(o===s.it.a)c=' ok';else if(j===R.ans.pick)c=' bad';else c=' fade'}else if(cut)c=' fade';return `<button class="opt${c}" style="--kc:${KC[j]}" data-a="opt" data-j="${j}"${R.ans||cut?' disabled':''}><span class="k">${'ABCD'[j]}</span><span>${esc(o)}</span></button>`}).join('')}</div>${R.ans?'':jokerBar(s)}`;
   }else if(s.k==='card'){
@@ -1468,10 +1469,10 @@ function answerMC(j){
   const s=R.steps[R.i];if(R.ans)return;const ok=s.opts[j]===s.it.a;R.ans={pick:j,ok};const B=R.battle;
   if(!s.retry){if(s.peek&&ok)R.total++;else scoreFirst(ok,s.it.id)}else if(ok&&R.mode==='miss')delete S.miss[s.it.id];
   if(ok){R.combo++;R.best=Math.max(R.best,R.combo);R.xp+=s.retry||s.peek?4:10;
-    if(B){B.hp--;B.mood=B.hp?'hit':'down';B.anim='m-hit';B.say=B.hp?pick(R.L.hit):R.L.win;sfx('hit');popText('-1','#ffd84d');if(!B.hp)R.won=true}
+    if(B){B.hp--;B.mood=B.hp?'hit':'down';B.anim='m-hit';const hi=rnd(R.L.hit.length);B.say=B.hp?R.L.hit[hi]:R.L.win;bv(B.hp?'h'+hi:'w');sfx('hit');popText('-1','#ffd84d');if(!B.hp)R.won=true}
     else{sfx('ok',R.combo-1);popText('+'+(s.retry||s.peek?4:10))}}
   else{R.combo=0;
-    if(B){if(R.shield){R.shield=false;B.mood='idle';B.say='Štit je odbio udarac! Srce je ostalo.';sfx('tap')}else{B.hearts--;B.mood='laugh';B.anim='m-laugh';B.say=pick(R.L.laugh);sfx('laugh');if(!B.hearts)R.lost=true}}
+    if(B){if(R.shield){R.shield=false;B.mood='idle';B.say='Štit je odbio udarac! Srce je ostalo.';sfx('tap')}else{B.hearts--;B.mood='laugh';B.anim='m-laugh';const lj=rnd(R.L.laugh.length);B.say=R.L.laugh[lj];bv('l'+lj);sfx('laugh');if(!B.hearts)R.lost=true}}
     else{sfx('bad');const at=Math.min(R.i+3,R.steps.length);R.steps.splice(at,0,{k:'mc',it:s.it,opts:shuf(s.opts),retry:true})}}
   save();renderPlay();
 }
