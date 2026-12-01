@@ -22,7 +22,7 @@
 :root{color-scheme:light;--ink:#1b1a1f;--mut:#5d5a66;--gold:#ffc21a;--gold2:#d68f00;--red:#e63946;--ok:#16a34a;--okbg:#dcfce7;--bad:#ef4444;--badbg:#fee2e2;--line:#e5e1f0}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%}
+html{min-height:100%}body{min-height:100vh}html:has(body.pov){background:#d94c4c}html:has(body.geo){background:#08467f}
 body{margin:0;font:16px/1.5 Nunito,system-ui,sans-serif;color:var(--ink);background:var(--bgw);background-attachment:fixed;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 body.geo{--bgw:linear-gradient(180deg,#5cc8ff 0%,#2a9be6 30%,#0b6db5 62%,#08467f 100%);--fg:#fff;--chip:rgba(255,255,255,.2);--pathc:rgba(255,255,255,.85)}
 body.pov{--bgw:linear-gradient(180deg,#ffe7a3 0%,#ffc56e 30%,#ff8f5a 62%,#d94c4c 100%);--fg:#3a1d12;--chip:rgba(255,255,255,.45);--pathc:rgba(255,255,255,.9)}
