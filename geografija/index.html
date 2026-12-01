@@ -1161,15 +1161,17 @@ function unlockAudio(){if(AUOK)return;AUOK=true;try{AU=AU||new Audio();AU.src=SI
 document.addEventListener('pointerdown',unlockAudio,true);document.addEventListener('keydown',unlockAudio,true);
 /* ---------- GLAZBA: Kevin MacLeod (incompetech.com), CC BY 4.0 ---------- */
 const MZ={on:(()=>{try{return localStorage.getItem('verinGlazba')!=='0'}catch(e){return true}})(),el:null,g:null,i:0,timer:null,urls:{}};
-const MTRACKS=['glazba-1','glazba-2'];
+const MTR={calm:['glazba-1','glazba-2'],boss:['borba-1'],fin:['borba-2']};MZ.mode='calm';
 function muUrl(k){if(MZ.urls[k])return Promise.resolve(MZ.urls[k]);return fetch('audio/'+k+'.mp3').then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>MZ.urls[k]=URL.createObjectURL(b))}
 function muTalking(){return !!(AU&&!AU.paused&&!AU.ended&&AU.src&&!AU.src.startsWith('data:'))}
-function muDuck(){if(!MZ.g||!AC)return;MZ.g.gain.setTargetAtTime(muTalking()?.012:.15,AC.currentTime,muTalking()?.15:.6)}
-function muPlay(){const k=MTRACKS[MZ.i%MTRACKS.length];muUrl(k).then(u=>{if(!MZ.on)return;MZ.el.src=u;const p=MZ.el.play();if(p&&p.catch)p.catch(()=>{})}).catch(()=>{})}
+function muDuck(){if(!MZ.g||!AC)return;MZ.g.gain.setTargetAtTime(muTalking()?.012:(MZ.mode==='calm'?.15:.2),AC.currentTime,muTalking()?.15:.6)}
+function muPlay(){const L=MTR[MZ.mode]||MTR.calm,k=L[MZ.i%L.length];muUrl(k).then(u=>{if(!MZ.on)return;MZ.el.src=u;const p=MZ.el.play();if(p&&p.catch)p.catch(()=>{})}).catch(()=>{})}
 function musicStart(){if(!MZ.on||typeof STY==='undefined'||!STY)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();
   if(!MZ.el){MZ.el=new Audio();MZ.el.preload='auto';MZ.el.onended=()=>{MZ.i++;muPlay()};try{const src=AC.createMediaElementSource(MZ.el);MZ.g=AC.createGain();MZ.g.gain.value=0;src.connect(MZ.g).connect(AC.destination)}catch(e){MZ.el.volume=.15}}
   if(MZ.el.src&&MZ.el.paused){const p=MZ.el.play();if(p&&p.catch)p.catch(()=>{})}else if(!MZ.el.src)muPlay();
   if(!MZ.timer)MZ.timer=setInterval(muDuck,250);muDuck()}catch(e){}}
+function musicMode(m){if(!MTR[m]||MZ.mode===m)return;MZ.mode=m;MZ.i=0;if(!MZ.on||!MZ.el)return;
+  const go=()=>{muPlay()};if(MZ.g&&AC){MZ.g.gain.setTargetAtTime(0,AC.currentTime,.12);setTimeout(go,450)}else go()}
 function musicStop(){if(MZ.timer){clearInterval(MZ.timer);MZ.timer=null}if(MZ.el)MZ.el.pause()}
 document.addEventListener('pointerdown',()=>{if(MZ.on&&(!MZ.el||MZ.el.paused))musicStart()},true);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)musicStop();else if(MZ.on&&MZ.el)musicStart()});
@@ -1318,7 +1320,7 @@ function renderHelp(){
    ${bs.map(L=>`<div class="hb"><div class="bc">${charSvg(L.ch,'idle')}</div><p><b>${esc(L.name)}</b>${esc(L.who||'')}</p></div>`).join('')}
    <h3>Za pomagače</h3>
    <p>Sjednite uz Veru i neka ona čita pitanje naglas. Kod „Odgovori sam” neka sama upiše odgovor svojim riječima. Igra provjerava ključne riječi, pa je dovoljno da napiše bit, ne cijelu rečenicu. Nakon odgovora zajedno pročitajte 📖 objašnjenje. Pitanja su iz Verinih bilješki i učiteljičine pripreme.</p>
-   ${STY?'<p class="hn" style="margin-top:14px">🎵 Glazba: Kevin MacLeod (incompetech.com) – „Suonatore di Liuto” i „Minstrel Guild”, licenca CC BY 4.0.</p>':''}
+   ${STY?'<p class="hn" style="margin-top:14px">🎵 Glazba: Kevin MacLeod (incompetech.com) – „Suonatore di Liuto”, „Minstrel Guild”, „Crusade” i „Five Armies”, licenca CC BY 4.0.</p>':''}
    <div class="row"><button class="btn sec" data-a="tipreset">💡 Ponovi savjete u igri</button><button class="btn" data-a="hclose">Zatvori</button></div></div>`;
   ov.scrollTop=0;
 }
@@ -1365,6 +1367,7 @@ function startRun(mode,L){stopTalk();
   }
   if(!steps.length){closeOv();return}
   R={mode,L,w,steps,i:0,total:0,first:0,combo:0,best:0,xp:0,ans:null,battle,pool,won:false,lost:false,jk:{h:1,m:1,s:battle?1:0},shield:false};
+  musicMode(battle?(L.kind==='fin'?'fin':'boss'):'calm');
   document.getElementById('ov').className='ov';
   renderPlay();
 }
@@ -1377,7 +1380,7 @@ function runOf(L){const r=S.run&&S.run[L.id];if(!r||!r.steps||r.i>=r.steps.lengt
 function resumeRun(L){const r=runOf(L);if(!r){startRun('play',L);return}stopTalk();
   const steps=r.steps.map(s=>{const o=Object.assign({},s);if(s.it)o.it=ITEMS[s.it];if(Array.isArray(s.bad))o.bad=new Set(s.bad);o.flash=null;if(o.k==='pairs')o.sel=-1;return o});
   const pool=L.kind?(L.kind==='mini'?L.from.flatMap(id=>BYID[id].items):worldItems(ONLY)):null;
-  R={mode:r.mode||'play',L,w:ONLY,steps,i:r.i,total:r.total||0,first:r.first||0,combo:r.combo||0,best:r.best||0,xp:r.xp||0,ans:null,battle:r.battle,pool,won:false,lost:false,jk:r.jk||{h:1,m:1,s:L.kind?1:0},shield:!!r.shield};
+  R={mode:r.mode||'play',L,w:ONLY,steps,i:r.i,total:r.total||0,first:r.first||0,combo:r.combo||0,best:r.best||0,xp:r.xp||0,ans:null,battle:r.battle,pool,won:false,lost:false,jk:r.jk||{h:1,m:1,s:L.kind?1:0},shield:!!r.shield};musicMode(r.battle?(L.kind==='fin'?'fin':'boss'):'calm');
   document.getElementById('ov').className='ov';renderPlay();popText('▶ Nastavljaš')}
 /* ---- Bilješke za ispit (iz Verine pripreme) i „Pitaj Držihu” ---- */
 const NOTE=(typeof NOTES!=='undefined'&&NOTES[ONLY])||null;
@@ -1533,7 +1536,7 @@ function finish(){
   if(newLetter){setTimeout(()=>sfx('bell'),800);if(ONLY==='pov'&&pzGot(S).every(Boolean)&&hasVoice())setTimeout(playPloca,1400)}
   if(!B&&R.mode==='play')tip('stars');
 }
-function closeOv(){if(typeof stopTalk==='function')stopTalk();const ov=document.getElementById('ov');ov.className='';ov.innerHTML='';R=null;renderHome()}
+function closeOv(){if(typeof stopTalk==='function')stopTalk();musicMode('calm');const ov=document.getElementById('ov');ov.className='';ov.innerHTML='';R=null;renderHome()}
 
 /* ---------- DOGAĐAJI ---------- */
 let inst=null;
@@ -1576,7 +1579,7 @@ document.addEventListener('click',e=>{
   else if(a==='puzzle'){sfx('tap');renderPuzzle()}
   else if(a==='board'){sfx('tap');if(document.getElementById('sp').classList.contains('sp')){hideSplash();PICKRET=true}renderBoard(BTAB||ONLY)}
   else if(a==='btab'){sfx('tap');renderBoard(b.dataset.t)}
-  else if(a==='exit'){stopTalk();clearTips();save();const ov=document.getElementById('ov');ov.className='';ov.innerHTML='';R=null;showSplash('pick')}
+  else if(a==='exit'){stopTalk();clearTips();save();musicMode('calm');const ov=document.getElementById('ov');ov.className='';ov.innerHTML='';R=null;showSplash('pick')}
   else if(a==='startstory'){hideSplash();openStory(0,0);SR.launch=true;renderStory()}
   else if(a==='skipstory'){setPrologSeen();showSplash('pick')}
   else if(a==='stlaunch'){launchDone()}
