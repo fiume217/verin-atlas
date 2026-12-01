@@ -1172,12 +1172,12 @@ function playPloca(){stopTalk();auUrl('ploca').then(u=>{AU=AU||new Audio();AU.sr
 function autoTalk(){if(hasVoice()&&S.voice!==false&&auKey())talk()}
 function prologSeen(){try{return localStorage.getItem('verinProlog')==='1'}catch(e){return true}}
 function setPrologSeen(){try{localStorage.setItem('verinProlog','1')}catch(e){}}
-function maybeProlog(){if(STY&&!(S.story&&S.story[0]))setTimeout(()=>openStory(0,0),250)}
+function maybeProlog(){} // Uvod se otvara tek kad igrač dodirne postaju „Uvod”
 function launchDone(){stopTalk();SR=null;setPrologSeen();const ov=document.getElementById('ov');ov.className='';ov.innerHTML='';showSplash('pick')}
 
 /* ---------- SAVJETI (postupno) ---------- */
 const TIPS={
- map:'Ovo je tvoja karta. Kreni od prve postaje. Skrivene postaje (?) otvaraju se jedna po jedna – kad prijeđeš prethodnu (barem 1 ★).',
+ map:'Ovo je tvoja karta. Kreni od prve postaje'+(STY?' – 📜 <b>Uvoda</b>':'')+'. Skrivene postaje (?) otvaraju se jedna po jedna – kad prijeđeš prethodnu (barem 1 ★).',
  story:'📜 Na putu su <b>postaje s pričom</b>. Držiha ti priča poglavlje, a na kraju su pitanja – točni odgovori daju 🏅 pečat i otvaraju put dalje.',
  help:'Žuti gumb <b>❓ Pomoć</b> gore uvijek objašnjava sve: kako se igra, bodove, džokere i tko je tko.',
  intro:'Prije igre pročitaj <b>Zapamti</b>, pa dodirni <b>▶ Igraj</b>.',
@@ -1242,7 +1242,7 @@ function renderHelp(){
     ${li('👤','Svoj profil','– svatko napravi svoj profil (+ Novi igrač) i smisli PIN od 4 broja. Na svom uređaju ulaziš bez PIN-a, a na tuđem te igra pita PIN.')}
     ${li('👑','Lik, ime i PIN','mijenjaš ispod svog imena na „Tko igra?”: 👑 Lik mijenja lik, a ✏️ Ime mijenja ime i PIN.')}
     ${li('🔒','Lokot','pokraj igrača znači da ovaj uređaj još ne zna njegov PIN.')}
-    ${STY?li('📜','Uvod','Prvi put opat Držiha ispriča kako je sve počelo.'):''}
+    ${STY?li('📜','Uvod','je prva postaja na karti: dodirni je i opat Držiha ispriča kako je sve počelo.'):''}
     ${li('⏏','Izlaz','gore desno vraća na „Tko igra?”. Sve se samo sprema.')}
    </ul>
    <h3>2. Karta</h3>
