@@ -402,6 +402,7 @@ const WORLDS={
   pov:{name:'Povijest',tab:'ispit u srijedu',exam:'',date:new Date(2026,11,2),word:'ZVONIMIR'}
 };
 const ONLY='geo';
+const VERZIJA='Vježbalište 1.0 · 5. 12. 2026.';
 
 /* ---------- SADRŽAJ: iz Verinih bilješki i pripreme za ispit ---------- */
 const LEVELS_ALL=[
@@ -1064,7 +1065,7 @@ function renderHome(){
   <div class="duo">${DB.cur?(()=>{const m=myRank();return `<button class="duob" data-a="board"><span class="ic">🏆</span><span><b>${m.pos===1?'Vodiš!':m.pos+'. od '+m.n}</b><small>${m.pos===1?'Obiteljska ljestvica':'vodi '+esc(m.lead?m.lead.name:'')}</small></span></button>`})():''}${(()=>{const got=pzGot(S),k=got.filter(Boolean).length;return `<button class="duob pzb" data-a="puzzle"><span class="pzt">${puzzleSvg(ONLY,got,{id:'thumb',whole:k===got.length})}</span><span><b>${k} / ${got.length}</b><small>${ONLY==='pov'?'ploča':'razglednica'}</small></span></button>`})()}</div>
   ${missN?`<div class="miss"><button class="btn red sm" data-a="miss">Ponovi greške (${missN})</button></div>`:''}
   <div class="grid" style="height:${H}px"><svg viewBox="0 0 100 ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" fill="none" stroke="rgba(0,0,0,.12)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="${d}" fill="none" stroke="var(--pathc)" stroke-width="5" stroke-dasharray="2 10" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>${st}</div>
-  <p class="foot">Vježbalište: ovdje gradim modul od nule.</p>`;
+  <p class="foot">Vježbalište: ovdje gradim modul od nule.<br><small>${VERZIJA}</small></p>`;
   if(DB.cur){tip('map');if(STY)tip('story');tip('help');tip('board');if(missN)tip('miss')}
 }
 
@@ -1317,7 +1318,7 @@ function renderHelp(){
    <h3>Za pomagače</h3>
    <p>Sjednite uz Veru i neka ona čita pitanje naglas. Kod „Odgovori sam” neka sama upiše odgovor svojim riječima. Igra provjerava ključne riječi, pa je dovoljno da napiše bit, ne cijelu rečenicu. Nakon odgovora zajedno pročitajte 📖 objašnjenje. Pitanja su iz Verinih bilješki i učiteljičine pripreme.</p>
    ${STY?'<p class="hn" style="margin-top:14px">🗣️ Glasovi: ElevenLabs. 🎵 Glazba: Kevin MacLeod (incompetech.com) – „Suonatore di Liuto”, „Minstrel Guild”, „Crusade” i „Five Armies”, licenca CC BY 4.0.</p>':''}
-   <p class="hn" style="text-align:center">Verzija 1.1 · 4. 12. 2026.</p>
+   <p class="hn" style="text-align:center">${VERZIJA}</p>
    <div class="row"><button class="btn sec" data-a="tipreset">💡 Ponovi savjete u igri</button><button class="btn" data-a="hclose">Zatvori</button></div></div>`;
   ov.scrollTop=0;
 }
