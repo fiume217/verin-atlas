@@ -1557,7 +1557,9 @@ function grade(ans,typed,q){const kw=kwOf(ans),tw=normW(typed||'');
   const ok=hit>=need;
   return{ok,part:!ok&&hit>=Math.ceil(need*.5),hit,n:kw.length,need,miss}}
 function ptsOf(s){const K=s&&s.it&&keyOf(s.it.q);return K&&K.pts&&K.pts.length?K.pts:null}
-function cardKnown(s){const p=ptsOf(s);if(!p)return !!(s.g&&s.g.ok);return (s.tick||[]).length===p.length}
+function cardKnown(s){const p=ptsOf(s);if(!p)return !!(s.g&&s.g.ok);const t=s.tick||[];
+  if(!t.length)return !!(s.g&&s.g.ok);  // nije dirala kvačice: vrijedi ocjena aplikacije
+  return t.length===p.length}           // dirala je: njezina procjena odlučuje
 function selfCheck(s){const p=ptsOf(s);if(!p)return '';const t=s.tick||[];
   return `<div class="selfc"><small class="anl">Označi što je tvoj odgovor imao</small>${p.map((x,i)=>`<button class="tickb${t.includes(i)?' on':''}" data-a="tick" data-i="${i}"><i>${t.includes(i)?'✓':''}</i><span>${esc(x)}</span></button>`).join('')}<p class="hn">${t.length===p.length?'Sve je bilo u tvojem odgovoru. Bravo!':'Reci odgovor još jednom naglas, s onim što fali.'}</p></div>`}
 function cardAns(known){
