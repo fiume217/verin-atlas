@@ -2,11 +2,11 @@
 <html lang="hr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Verine učilice</title>
 <meta name="theme-color" content="#ff5d73">
-<meta name="description" content="Kviz-igra za učenje povijesti: Hrvatska u ranom srednjem vijeku.">
+<meta name="description" content="Kviz-igre za učenje: povijest (Hrvatska u ranom srednjem vijeku) i geografija (tlo, stanovništvo i naseljenost Hrvatske).">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Učilice"><meta name="mobile-web-app-capable" content="yes">
-<meta property="og:title" content="Verine učilice"><meta property="og:description" content="Kviz-igra za povijest – knezovi, kraljevi i bosovi. Otvori i igraj!"><meta property="og:image" content="https://fiume217.github.io/verin-atlas/povijest/icon-512.png">
+<meta property="og:title" content="Verine učilice"><meta property="og:description" content="Dvije učilice: povijest i geografija. Odaberi i igraj!"><meta property="og:image" content="https://fiume217.github.io/verin-atlas/povijest/icon-512.png">
 <link rel="stylesheet" href="povijest/fonts.css">
 <style>
 *{box-sizing:border-box}html,body{min-height:100%;margin:0}
@@ -28,7 +28,7 @@ a.t b{font:800 clamp(30px,7vw,46px)/1 'Baloo 2',sans-serif}
 <h1>Verine učilice</h1>
 <div class="inst" id="inst"></div>
 <a class="t p" href="povijest/"><img src="povijest/icon-512.png" alt=""><b>Tajna Bašćanske ploče</b></a>
-<!-- geografija privremeno skrivena dok se ne sredi -->
+<a class="t g" href="geografija/"><img src="geografija/icon-512.png" alt=""><b>Verina geografija</b></a>
 <script>
 (function(){
   const box=document.getElementById('inst'),ua=navigator.userAgent;
@@ -38,7 +38,6 @@ a.t b{font:800 clamp(30px,7vw,46px)/1 'Baloo 2',sans-serif}
   const inApp=/Viber|FBAN|FBAV|Instagram|WhatsApp|Line\//i.test(ua);
   let deferred=null;
   function show(html){box.innerHTML=html;box.classList.add('on')}
-  if(standalone){location.replace('povijest/');return}
   if(inApp){show(ios?'<p>📲 Za instalaciju otvori ovu stranicu u <b>Safariju</b>: dodirni ⋯ ili ikonu kompasa dolje desno pa „Otvori u Safariju”.</p><small>Igrati možeš i ovdje, odmah.</small>':'<p>📲 Za instalaciju otvori ovu stranicu u <b>Chromeu</b>: dodirni ⋮ gore desno pa „Otvori u pregledniku”.</p><small>Igrati možeš i ovdje, odmah.</small>');return}
   if(ios){show('<p>📲 Stavi igru na početni zaslon:</p><ol><li>Dodirni <span class="sh">⬆︎</span> <b>Dijeli</b> (dolje ili gore u Safariju)</li><li>Odaberi <b>„Dodaj na početni zaslon”</b></li><li>Dodirni <b>Dodaj</b></li></ol>');return}
   window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;show('<p>📲 Instaliraj Verine učilice na mobitel – dobit ćeš ikonu kao prava igrica.</p><button class="ib" id="ib">📲 Instaliraj</button>');

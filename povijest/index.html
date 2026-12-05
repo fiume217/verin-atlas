@@ -202,7 +202,10 @@ i.av svg{position:absolute;inset:0;width:100%!important;height:100%!important}
 .jfb{margin-top:12px;border-radius:16px;padding:12px 14px;background:#fff}.jfb.ok{border:3px solid var(--ok)}.jfb.bad{border:3px solid #e63946}.jfb b{font:800 18px/1.2 'Baloo 2',sans-serif}.jfb p{margin:4px 0 8px;font:600 15px/1.4 Nunito,sans-serif}
 .resn{margin:10px 0 0;text-align:center;font:700 15px/1.4 Nunito,sans-serif;color:var(--mut)}.resn .lnk{display:inline;margin-left:4px}
 .paus{position:absolute;bottom:-4px;right:-6px;width:26px;height:26px;border-radius:50%;background:#ffc21a;color:#3a2a00;display:grid;place-items:center;font:800 13px/1 Nunito;box-shadow:0 3px 0 #b8860b;z-index:2}
-.verd{margin-top:12px;padding:10px 14px;border-radius:14px;font:800 20px/1.2 'Baloo 2',sans-serif}.verd small{display:block;font:700 14px/1.3 Nunito,sans-serif;margin-top:2px;opacity:.85}.verd.ok{background:#dff7e6;color:#127a3a}.verd.bad{background:#ffe6ea;color:#b3123a}
+.verd{margin-top:12px;padding:10px 14px;border-radius:14px;font:800 20px/1.2 'Baloo 2',sans-serif}.verd small{display:block;font:700 14px/1.3 Nunito,sans-serif;margin-top:2px;opacity:.85}.verd.ok{background:#dff7e6;color:#127a3a}
+.micb{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;margin-top:10px;border-radius:16px;background:#efe9ff;border:3px solid #7a5cff;font:800 18px/1.1 'Baloo 2',sans-serif;color:var(--ink);box-shadow:0 4px 0 #4b33b8}
+.micb i{font-style:normal;font-size:22px}
+.micb.on{background:#ffe6ea;border-color:var(--red);box-shadow:0 4px 0 #9b1c26;animation:hpulse 1.4s ease-in-out infinite}.verd.bad{background:#ffe6ea;color:#b3123a}
 .cans{width:100%;margin-top:10px;padding:12px 14px;border-radius:14px;border:3px solid #d6d0ea;font:600 18px/1.4 Nunito,sans-serif;resize:vertical;min-height:84px;background:#fff;color:var(--ink)}.cans:focus{outline:none;border-color:#7a5cff}
 .mine{margin-top:12px;background:#f3f0ff;border-radius:14px;padding:10px 12px}.mine small,.anl{display:block;font:800 13px/1.2 'Baloo 2',sans-serif;color:var(--mut);margin-bottom:2px}.mine p{margin:0;font:600 17px/1.4 Nunito,sans-serif;white-space:pre-wrap}
 .kwh{margin:8px 0 0!important;font:800 15px/1.3 Nunito,sans-serif!important}.kwh.good{color:var(--ok)}.kwh.mid{color:#b8860b}.kwh.low{color:var(--mut)}
@@ -394,6 +397,7 @@ const WORLDS={
   pov:{name:'Povijest',tab:'ispit u srijedu',exam:'',date:new Date(2026,11,2),word:'ZVONIMIR'}
 };
 const ONLY='pov';
+const VERZIJA='Verzija 1.1 · 5. 12. 2026.';
 
 /* ---------- SADRŽAJ: iz Verinih bilješki i pripreme za ispit ---------- */
 const LEVELS_ALL=[
@@ -1080,7 +1084,7 @@ function renderHome(){
   <div class="duo">${DB.cur?(()=>{const m=myRank();return `<button class="duob" data-a="board"><span class="ic">🏆</span><span><b>${m.pos===1?'Vodiš!':m.pos+'. od '+m.n}</b><small>${m.pos===1?'Obiteljska ljestvica':'vodi '+esc(m.lead?m.lead.name:'')}</small></span></button>`})():''}${(()=>{const got=pzGot(S),k=got.filter(Boolean).length;return `<button class="duob pzb" data-a="puzzle"><span class="pzt">${puzzleSvg(ONLY,got,{id:'thumb',whole:k===got.length})}</span><span><b>${k} / ${got.length}</b><small>${ONLY==='pov'?'ploča':'razglednica'}</small></span></button>`})()}</div>
   ${missN?`<div class="miss"><button class="btn red sm" data-a="miss">Ponovi greške (${missN})</button></div>`:''}
   <div class="grid" style="height:${H}px"><svg viewBox="0 0 100 ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" fill="none" stroke="rgba(0,0,0,.12)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="${d}" fill="none" stroke="var(--pathc)" stroke-width="5" stroke-dasharray="2 10" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>${st}</div>
-  <p class="foot">Pitanja i odgovori su iz Verinih bilješki i pripreme za ispit.</p>`;
+  <p class="foot">Pitanja i odgovori su iz Verinih bilješki i pripreme za ispit.<br><small>${VERZIJA}</small></p>`;
   if(DB.cur){tip('map');if(STY)tip('story');tip('help');tip('board');if(missN)tip('miss')}
 }
 
@@ -1332,7 +1336,7 @@ function renderHelp(){
    <h3>Za pomagače</h3>
    <p>Sjednite uz Veru i neka ona čita pitanje naglas. Kod „Odgovori sam” neka sama upiše odgovor svojim riječima. Igra provjerava ključne riječi, pa je dovoljno da napiše bit, ne cijelu rečenicu. Nakon odgovora zajedno pročitajte 📖 objašnjenje. Pitanja su iz Verinih bilješki i učiteljičine pripreme.</p>
    ${STY?'<p class="hn" style="margin-top:14px">🗣️ Glasovi: ElevenLabs. 🎵 Glazba: Kevin MacLeod (incompetech.com) – „Suonatore di Liuto”, „Minstrel Guild”, „Crusade” i „Five Armies”, licenca CC BY 4.0.</p>':''}
-   <p class="hn" style="text-align:center">Verzija 1.0 · 1. 12. 2026.</p>
+   <p class="hn" style="text-align:center">${VERZIJA}</p>
    <div class="row"><button class="btn sec" data-a="tipreset">💡 Ponovi savjete u igri</button><button class="btn" data-a="hclose">Zatvori</button></div></div>`;
   ov.scrollTop=0;
 }
@@ -1443,7 +1447,7 @@ function renderPlay(){
     body=`<div class="qc${VB?' vq':''}" style="--c:${col}"><div class="qh">${VB?'⚔️ '+esc(R.L.name)+' pita:':kindLabel('mc')}${s.retry?' · još jednom':''}</div><div class="qb">${mapImg(mapOf(s.it.q))}<p class="q">${VB?'„'+esc(s.it.q)+'”':esc(s.it.q)}</p>${s.mig&&s.it.L.zap?`<div class="mig">💡 ${esc(s.it.L.zap)}</div>`:''}</div></div>
     <div class="opts">${s.opts.map((o,j)=>{let c='';const cut=!R.ans&&s.cut&&s.cut.includes(j);if(R.ans){if(o===s.it.a)c=' ok';else if(j===R.ans.pick)c=' bad';else c=' fade'}else if(cut)c=' fade';return `<button class="opt${c}" style="--kc:${KC[j]}" data-a="opt" data-j="${j}"${R.ans||cut?' disabled':''}><span class="k">${'ABCD'[j]}</span><span>${esc(o)}</span></button>`}).join('')}</div>${R.ans?'':jokerBar(s)}`;
   }else if(s.k==='card'){
-    body=`<div class="qc card" style="--c:${col}"><div class="qh">${s.inplay?'✍️ Odgovori sam – bez ponuđenih odgovora':kindLabel('card')}</div><div class="qb">${mapImg(mapOf(s.it.q))}<p class="q">${esc(s.it.q)}</p>${s.flip?'':`<p class="cardhint">Napiši svoj odgovor svojim riječima, pa dodirni Provjeri.</p><textarea id="cans" class="cans" rows="3" placeholder="Ovdje napiši odgovor…" autocomplete="off" autocapitalize="sentences">${esc(s.typed||'')}</textarea>`}${s.flip?`<div class="verd ${s.g.ok?'ok':'bad'}">${s.g.ok?'✓ '+pick(['Točno!','Bravo!','Tako je!','Odlično!']):s.g.empty?'Evo točnog odgovora':'✗ Nije baš – pogledaj točan odgovor'}${s.g.n&&!s.g.empty?`<small>Pogođeno ključnih riječi: ${s.g.hit} od ${s.g.n}</small>`:''}</div>${s.typed&&s.typed.trim()?`<div class="mine"><small>Tvoj odgovor</small><p>${esc(s.typed)}</p></div>`:''}<div class="ans" style="margin-top:12px"><small class="anl">Točan odgovor</small>${esc(s.it.a)}</div>${s.it.x?`<p class="ex">📖 ${esc(s.it.x)}</p>`:''}${!s.g.ok&&s.inplay?'<p class="hn">Ovo pitanje vratit će se malo kasnije s ponuđenim odgovorima.</p>':''}`:''}</div></div>
+    body=`<div class="qc card" style="--c:${col}"><div class="qh">${s.inplay?'✍️ Odgovori sam – bez ponuđenih odgovora':kindLabel('card')}</div><div class="qb">${mapImg(mapOf(s.it.q))}<p class="q">${esc(s.it.q)}</p>${s.flip?'':`<p class="cardhint">Reci odgovor naglas: dodirni mikrofon i govori, ili napiši rukom. Pa dodirni Provjeri.</p><textarea id="cans" class="cans" rows="3" placeholder="Ovdje napiši odgovor…" autocomplete="off" autocapitalize="sentences">${esc(s.typed||'')}</textarea>${micBtn()}`}${s.flip?`<div class="verd ${s.g.ok?'ok':'bad'}">${s.g.ok?'✓ '+pick(['Točno!','Bravo!','Tako je!','Odlično!']):s.g.empty?'Evo točnog odgovora':'✗ Nije baš – pogledaj točan odgovor'}${s.g.n&&!s.g.empty?`<small>Pogođeno ključnih riječi: ${s.g.hit} od ${s.g.n}</small>`:''}</div>${s.typed&&s.typed.trim()?`<div class="mine"><small>Tvoj odgovor</small><p>${esc(s.typed)}</p></div>`:''}<div class="ans" style="margin-top:12px"><small class="anl">Točan odgovor</small>${esc(s.it.a)}</div>${s.it.x?`<p class="ex">📖 ${esc(s.it.x)}</p>`:''}${!s.g.ok&&s.inplay?'<p class="hn">Ovo pitanje vratit će se malo kasnije s ponuđenim odgovorima.</p>':''}`:''}</div></div>
     <div class="row">${s.flip?`<button class="btn big" data-a="cnext">Dalje</button>`:`<button class="btn pur big" data-a="flip">✓ Provjeri</button><button class="lnk" data-a="flip" data-skip="1">Ne znam – pokaži odgovor</button>`}</div>${s.flip?'':askBtn(s)}`;
   }else if(s.k==='pairs'){
     const tile=(side,i,txt)=>{const m=s.done.indexOf(i);let c='';if(m>=0)c=' m'+(m%5);else if(side==='l'&&s.sel===i)c=' sel';if(s.flash&&s.flash[side]===i)c+=' bad';return `<button class="tile${c}" data-a="p${side}" data-i="${i}"${m>=0?' disabled':''}>${esc(txt)}</button>`};
@@ -1492,7 +1496,7 @@ function answerMC(j){
     else{sfx('bad');const at=Math.min(R.i+3,R.steps.length);R.steps.splice(at,0,{k:'mc',it:s.it,opts:shuf(s.opts),retry:true})}}
   save();renderPlay();
 }
-function nextStep(){closeNote();
+function nextStep(){closeNote();micStop();
   R.ans=null;R.i++;
   if(R.battle&&!R.won&&!R.lost&&R.i>=R.steps.length)byDiff(pickItems(R.pool,R.pool.length)).forEach(it=>R.steps.push(mcStep(it)));
   if(R.won||R.lost||R.i>=R.steps.length)finish();else{if(R.battle){R.battle.mood='idle'}save();renderPlay();document.getElementById('ov').scrollTop=0}
@@ -1526,6 +1530,27 @@ function normW(t){return String(t).toLowerCase().normalize('NFD').replace(/[\u03
 const STOPW=new Set(['koji','koja','koje','kojeg','kojim','sto','tko','gdje','kada','svoje','svoj','prvi','prva','nije','bila','bilo','biti','samo','jer','iste','njegov','njezin','godine','vrijeme','ovdje','onda','mjesto'].map(w=>w));
 function kwOf(ans){return [...new Set(normW(ans).filter(w=>(w.length>=4||/^\d{2,}$/.test(w))&&!STOPW.has(w)))]}
 function kwHit(k,tw){return tw.some(t=>/^\d+$/.test(k)?t===k:k.length<=5?t.startsWith(k.slice(0,4)):t.slice(0,5)===k.slice(0,5))}
+/* ---- diktiranje: odgovor se izgovori, aplikacija ga upiše ---- */
+const SRC=window.SpeechRecognition||window.webkitSpeechRecognition;let REC=null,RECon=false;
+function micBtn(){return SRC?`<button class="micb" data-a="mic"><i>🎤</i>Reci odgovor</button>`:''}
+function micStop(){RECon=false;try{REC&&REC.stop()}catch(e){}REC=null}
+function micUI(msg){const b=document.querySelector('.micb');if(!b)return;
+  b.classList.toggle('on',RECon);b.innerHTML=`<i>${RECon?'⏹':'🎤'}</i>${msg||(RECon?'Slušam… dodirni kad završiš':'Reci odgovor')}`}
+function micToggle(){
+  if(!SRC)return;
+  const ta=document.getElementById('cans');if(!ta)return;
+  if(RECon){micStop();micUI();return}
+  try{REC=new SRC()}catch(e){return}
+  REC.lang='hr-HR';REC.interimResults=true;REC.continuous=true;REC.maxAlternatives=1;
+  const base=(ta.value||'').trim();
+  REC.onresult=e=>{let t='';for(let i=0;i<e.results.length;i++)t+=e.results[i][0].transcript+' ';
+    const el=document.getElementById('cans');if(!el)return;
+    el.value=(base?base+' ':'')+t.trim();
+    const st=R&&R.steps[R.i];if(st)st.typed=el.value};
+  REC.onerror=e=>{RECon=false;micUI(e&&e.error==='not-allowed'?'Mikrofon nije dopušten – piši rukom':'Diktiranje ne radi – piši rukom')};
+  REC.onend=()=>{if(RECon){RECon=false;micUI()}};
+  try{REC.start();RECon=true;micUI()}catch(e){RECon=false;micUI('Diktiranje ne radi – piši rukom')}
+}
 function grade(ans,typed){const kw=kwOf(ans),tw=normW(typed||'');if(!tw.length)return{ok:false,hit:0,n:kw.length,empty:true};
   if(!kw.length){const a=normW(ans).join(' '),t=tw.join(' ');return{ok:!!a&&(t.includes(a)||a.includes(t)),hit:0,n:0}}
   const hit=kw.filter(k=>kwHit(k,tw)).length,need=kw.length<=2?1:Math.ceil(kw.length*.4);return{ok:hit>=need,hit,n:kw.length}}
@@ -1634,7 +1659,8 @@ document.addEventListener('click',e=>{
   else if(a==='help'){sfx('tap');S.tips=S.tips||{};if(!S.tips.help){S.tips.help=1;save()}clearTips();if(document.getElementById('sp').classList.contains('sp')){hideSplash();PICKRET=true}renderHelp()}
   else if(a==='hclose'){closeOv();if(!DB.cur)showSplash('pick')}
   else if(a==='next')nextStep();
-  else if(a==='flip'){const st=R.steps[R.i],ta=document.getElementById('cans');if(ta)st.typed=b.dataset.skip?'':ta.value;if(!b.dataset.skip&&!(st.typed||'').trim()){ta.classList.remove('shk');void ta.offsetWidth;ta.classList.add('shk');ta.focus();return}st.g=grade(st.it.a,st.typed);st.flip=true;sfx(st.g.ok?'ok':st.g.empty?'tap':'bad',0);renderPlay();document.getElementById('ov').scrollTop=0}
+  else if(a==='flip'){const st=R.steps[R.i],ta=document.getElementById('cans');if(ta)st.typed=b.dataset.skip?'':ta.value;if(!b.dataset.skip&&!(st.typed||'').trim()){ta.classList.remove('shk');void ta.offsetWidth;ta.classList.add('shk');ta.focus();return}micStop();st.g=grade(st.it.a,st.typed);st.flip=true;sfx(st.g.ok?'ok':st.g.empty?'tap':'bad',0);renderPlay();document.getElementById('ov').scrollTop=0}
+  else if(a==='mic'){micToggle()}
   else if(a==='cnext'){const st=R.steps[R.i];if(st&&st.g)cardAns(st.g.ok)}
   else if(a==='know')cardAns(true);
   else if(a==='again')cardAns(false);
