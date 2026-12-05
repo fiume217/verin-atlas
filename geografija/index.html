@@ -403,7 +403,7 @@ const WORLDS={
   pov:{name:'Povijest',tab:'ispit u srijedu',exam:'',date:new Date(2026,11,2),word:'ZVONIMIR'}
 };
 const ONLY='geo';
-const VERZIJA='Verzija 1.8 · 5. 12. 2026.';
+const VERZIJA='Verzija 1.9 · 5. 12. 2026.';
 
 /* ---------- SADRŽAJ: iz Verinih bilješki i pripreme za ispit ---------- */
 const LEVELS_ALL=[
@@ -1554,6 +1554,25 @@ const MIC_HELP='Mikrofon je blokiran na ovom uređaju. Otvori postavke tableta p
 const SRC=window.SpeechRecognition||window.webkitSpeechRecognition;let REC=null,RECon=false,MICDENY=false;
 try{navigator.permissions&&navigator.permissions.query({name:'microphone'}).then(p=>{
   const set=()=>{MICDENY=(p.state==='denied');micUI()};set();p.onchange=set}).catch(()=>{})}catch(e){}
+
+function micState(){return MICDENY?'denied':'ok'}
+function openMic(){closeNote();sfx&&sfx('tap');
+  const den=MICDENY;
+  const e=document.createElement('div');e.id='noteov';e.className='noteov';
+  e.innerHTML=`<div class="notec" role="dialog" aria-modal="true">
+   <div class="nh"><div><b>🎤 Odgovaranje glasom</b><p>${den?'Mikrofon je zasad blokiran na ovom uređaju.':'Umjesto tipkanja možeš reći odgovor naglas.'}</p></div></div>
+   ${den?`<div class="nent"><b>Kako ga uključiti</b><p>1. Otvori Postavke na uređaju.<br>2. Aplikacije, pa nađi ovu igru (ili Chrome).<br>3. Dozvole, pa Mikrofon, pa Dopusti.<br>4. Vrati se ovamo i dodirni Pokušaj ponovno.</p></div>
+   <p class="hn">Ne mora odmah: možeš diktirati i preko tipkovnice, ili jednostavno pisati rukom.</p>`:`<p class="hn">Uređaj će te pitati smiješ li koristiti mikrofon. Odaberi Dopusti.</p>`}
+   <div class="row"><button class="btn" data-a="micallow">${den?'Pokušaj ponovno':'Uključi mikrofon'}</button><button class="lnk" data-a="mickbd">⌨️ Diktiraj preko tipkovnice</button></div>
+   <div class="row"><button class="lnk" data-a="noteback">Pisat ću rukom</button></div></div>`;
+  document.body.appendChild(e)}
+async function micAllow(){
+  try{const st=await navigator.mediaDevices.getUserMedia({audio:true});
+    st.getTracks().forEach(t=>t.stop());MICDENY=false;closeNote();micUI();micToggle()}
+  catch(err){MICDENY=true;openMic()}}
+function micKbd(){closeNote();const ta=document.getElementById('cans');if(ta){ta.focus();
+  const b=document.querySelector('.micb');if(b){MICDENY=true;micUI();const h=b.parentNode.querySelector('.michelp');
+    if(h)h.textContent='Na tipkovnici dodirni ikonu mikrofona i reci odgovor.'}}}
 function micBtn(){return SRC?`<button class="micb" data-a="mic"><i>🎤</i>Reci odgovor</button>`:''}
 function micStop(){RECon=false;try{REC&&REC.stop()}catch(e){}REC=null}
 function micUI(msg){const b=document.querySelector('.micb');if(!b)return;
@@ -1566,6 +1585,7 @@ function micToggle(){
   if(!SRC)return;
   const ta=document.getElementById('cans');if(!ta)return;
   if(RECon){micStop();micUI();return}
+  if(MICDENY){openMic();return}
   try{REC=new SRC()}catch(e){return}
   REC.lang='hr-HR';REC.interimResults=true;REC.continuous=true;REC.maxAlternatives=1;
   const base=(ta.value||'').trim();
@@ -1573,8 +1593,8 @@ function micToggle(){
     const el=document.getElementById('cans');if(!el)return;
     el.value=(base?base+' ':'')+t.trim();
     const st=R&&R.steps[R.i];if(st)st.typed=el.value};
-  REC.onerror=e=>{RECon=false;if(e&&e.error==='not-allowed')MICDENY=true;
-    micUI(MICDENY?'Pokušaj ponovno':'Diktiranje ne radi – piši rukom')};
+  REC.onerror=e=>{RECon=false;if(e&&e.error==='not-allowed'){MICDENY=true;micUI();openMic();return}
+    micUI('Diktiranje ne radi – piši rukom')};
   REC.onend=()=>{if(RECon){RECon=false;micUI()}};
   try{REC.start();RECon=true;micUI()}catch(e){RECon=false;micUI('Diktiranje ne radi – piši rukom')}
 }
@@ -1708,6 +1728,8 @@ document.addEventListener('click',e=>{
   else if(a==='flip'){const st=R.steps[R.i],ta=document.getElementById('cans');if(ta)st.typed=b.dataset.skip?'':ta.value;if(!b.dataset.skip&&!(st.typed||'').trim()){ta.classList.remove('shk');void ta.offsetWidth;ta.classList.add('shk');ta.focus();return}micStop();st.g=grade(st.it.a,st.typed,st.it.q);st.flip=true;sfx(st.g.ok?'ok':st.g.empty?'tap':'bad',0);renderPlay();document.getElementById('ov').scrollTop=0}
   else if(a==='cnext'){const st=R.steps[R.i];if(st&&st.g)cardAns(cardKnown(st))}
   else if(a==='mic'){micToggle()}
+  else if(a==='micallow'){micAllow()}
+  else if(a==='mickbd'){micKbd()}
   else if(a==='tick'){const st=R.steps[R.i];if(!st||!st.flip)return;st.tick=st.tick||[];const i=+b.dataset.i,k=st.tick.indexOf(i);if(k<0)st.tick.push(i);else st.tick.splice(k,1);sfx('tap');renderPlay()}
   else if(a==='know')cardAns(true);
   else if(a==='again')cardAns(false);
