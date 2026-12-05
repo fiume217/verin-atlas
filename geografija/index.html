@@ -406,7 +406,7 @@ const WORLDS={
   pov:{name:'Povijest',tab:'ispit u srijedu',exam:'',date:new Date(2026,11,2),word:'ZVONIMIR'}
 };
 const ONLY='geo';
-const VERZIJA='Verzija 2.3 · 5. 12. 2026.';
+const VERZIJA='Verzija 2.4 · 5. 12. 2026.';
 
 /* ---------- SADRŽAJ: iz Verinih bilješki i pripreme za ispit ---------- */
 const LEVELS_ALL=[
@@ -1554,7 +1554,7 @@ function kwHit(k,tw){return tw.some(t=>/^\d+$/.test(k)?t===k:k.length<=5?t.start
 
 /* ---- diktiranje: Vera govori, aplikacija upisuje ---- */
 const MIC_HELP='Mikrofon je blokiran na ovom uređaju. Otvori postavke tableta pa Aplikacije, nađi ovu aplikaciju (ili Chrome), dodirni Dozvole pa Mikrofon i odaberi Dopusti. Zatim se vrati ovamo i dodirni gumb. Dok to ne riješiš, odgovor napiši rukom.';
-const SRC=window.SpeechRecognition||window.webkitSpeechRecognition;let REC=null,RECon=false,MICDENY=false,MICWANT=false,MICT0=0;
+const SRC=window.SpeechRecognition||window.webkitSpeechRecognition;let REC=null,RECon=false,MICDENY=false,MICWANT=false,MICT0=0,MICRUNS=0;
 try{navigator.permissions&&navigator.permissions.query({name:'microphone'}).then(p=>{
   const set=()=>{MICDENY=(p.state==='denied');micUI()};set();p.onchange=set}).catch(()=>{})}catch(e){}
 
@@ -1580,7 +1580,7 @@ function micBtn(){return SRC?`<button class="micb" data-a="mic"><i>🎤</i>Reci 
 function micStop(){MICWANT=false;RECon=false;micDetach()}
 function micUI(msg){const b=document.querySelector('.micb');if(!b)return;
   b.classList.toggle('on',RECon);
-  b.innerHTML=`<i>${RECon?'⏹':'🎤'}</i>${msg||(RECon?'Slušam… govori, pa dodirni kad završiš':MICDENY?'Pokušaj ponovno':'Reci odgovor')}`;
+  b.innerHTML=`<i>${RECon?'⏹':'🎤'}</i>${msg||(RECon?'Slušam… govori, pa dodirni kad završiš':MICDENY?'Pokušaj ponovno':(((document.getElementById('cans')||{}).value||'').trim()?'Reci dalje':'Reci odgovor'))}`;
   let h=b.parentNode.querySelector('.michelp');
   if(MICDENY&&!h){h=document.createElement('p');h.className='hn michelp';h.textContent=MIC_HELP;b.parentNode.insertBefore(h,b.nextSibling)}
   if(!MICDENY&&h)h.remove()}
@@ -1612,11 +1612,11 @@ function micRun(){
   const ta=document.getElementById('cans');if(!ta)return false;
   micDetach();                 // nikad dva prepoznavanja odjednom
   try{REC=new SRC()}catch(e){return false}
-  const mine=REC;let seen=0;   // koliko potvrdjenih dijelova ove sesije je vec spremljeno
+  const mine=REC;let seen=0,spoke=false;   // koliko je dijelova spremljeno i je li bilo govora
   mine.lang='hr-HR';mine.interimResults=true;mine.continuous=true;mine.maxAlternatives=1;
   mine.onresult=e=>{
     if(REC!==mine)return;
-    let interim='';
+    let interim='';spoke=true;
     for(let i=0;i<e.results.length;i++){
       const r=e.results[i];
       if(r.isFinal){if(i>=seen){micMerge(r[0].transcript);seen=i+1}}
@@ -1629,9 +1629,11 @@ function micRun(){
     MICWANT=false;RECon=false;micUI('Diktiranje ne radi – piši rukom')};
   mine.onend=()=>{
     if(REC!==mine)return;
-    if(MICWANT&&Date.now()-MICT0<MIC_MAX&&document.getElementById('cans')){setTimeout(()=>{if(MICWANT&&REC===mine)micRun()},250);return}
+    // nastavi samo ako je govorila; tisina znaci da je zavrsila, pa se mikrofon smiri
+    if(MICWANT&&spoke&&MICRUNS<40&&Date.now()-MICT0<MIC_MAX&&document.getElementById('cans')){
+      setTimeout(()=>{if(MICWANT&&REC===mine)micRun()},120);return}
     MICWANT=false;RECon=false;micUI()};
-  try{mine.start();return true}catch(e){return false}
+  MICRUNS++;try{mine.start();return true}catch(e){return false}
 }
 function micToggle(){
   if(!SRC)return;
@@ -1639,7 +1641,7 @@ function micToggle(){
   if(RECon){micStop();micUI();return}
   if(MICDENY){openMic();return}
   MICTEXT=(ta.value||'').trim();MICLAST='';   // vec napisano ostaje, dalje se samo nadovezuje
-  MICWANT=true;MICT0=Date.now();
+  MICWANT=true;MICT0=Date.now();MICRUNS=0;
   if(micRun()){RECon=true;micUI()}else{MICWANT=false;RECon=false;micUI('Diktiranje ne radi – piši rukom')}
 }
 function keyOf(q){return (typeof KEYG!=='undefined'&&q&&KEYG[q])||null}
