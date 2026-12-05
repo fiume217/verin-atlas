@@ -205,6 +205,7 @@ i.av svg{position:absolute;inset:0;width:100%!important;height:100%!important}
 .verd{margin-top:12px;padding:10px 14px;border-radius:14px;font:800 20px/1.2 'Baloo 2',sans-serif}.verd small{display:block;font:700 14px/1.3 Nunito,sans-serif;margin-top:2px;opacity:.85}.verd.ok{background:#dff7e6;color:#127a3a}
 .micb{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;margin-top:10px;border-radius:16px;background:#efe9ff;border:3px solid #7a5cff;font:800 18px/1.1 'Baloo 2',sans-serif;color:var(--ink);box-shadow:0 4px 0 #4b33b8}
 .micb i{font-style:normal;font-size:22px}
+.michelp{margin-top:8px}
 .micb.on{background:#ffe6ea;border-color:var(--red);box-shadow:0 4px 0 #9b1c26;animation:hpulse 1.4s ease-in-out infinite}.verd.bad{background:#ffe6ea;color:#b3123a}
 .cans{width:100%;margin-top:10px;padding:12px 14px;border-radius:14px;border:3px solid #d6d0ea;font:600 18px/1.4 Nunito,sans-serif;resize:vertical;min-height:84px;background:#fff;color:var(--ink)}.cans:focus{outline:none;border-color:#7a5cff}
 .mine{margin-top:12px;background:#f3f0ff;border-radius:14px;padding:10px 12px}.mine small,.anl{display:block;font:800 13px/1.2 'Baloo 2',sans-serif;color:var(--mut);margin-bottom:2px}.mine p{margin:0;font:600 17px/1.4 Nunito,sans-serif;white-space:pre-wrap}
@@ -397,7 +398,7 @@ const WORLDS={
   pov:{name:'Povijest',tab:'ispit u srijedu',exam:'',date:new Date(2026,11,2),word:'ZVONIMIR'}
 };
 const ONLY='pov';
-const VERZIJA='Verzija 1.1 · 5. 12. 2026.';
+const VERZIJA='Verzija 1.2 · 5. 12. 2026.';
 
 /* ---------- SADRŽAJ: iz Verinih bilješki i pripreme za ispit ---------- */
 const LEVELS_ALL=[
@@ -1531,11 +1532,18 @@ const STOPW=new Set(['koji','koja','koje','kojeg','kojim','sto','tko','gdje','ka
 function kwOf(ans){return [...new Set(normW(ans).filter(w=>(w.length>=4||/^\d{2,}$/.test(w))&&!STOPW.has(w)))]}
 function kwHit(k,tw){return tw.some(t=>/^\d+$/.test(k)?t===k:k.length<=5?t.startsWith(k.slice(0,4)):t.slice(0,5)===k.slice(0,5))}
 /* ---- diktiranje: odgovor se izgovori, aplikacija ga upiše ---- */
-const SRC=window.SpeechRecognition||window.webkitSpeechRecognition;let REC=null,RECon=false;
+const MIC_HELP='Mikrofon je blokiran na ovom uređaju. Otvori postavke tableta pa Aplikacije, nađi ovu aplikaciju (ili Chrome), dodirni Dozvole pa Mikrofon i odaberi Dopusti. Zatim se vrati ovamo i dodirni gumb. Dok to ne riješiš, odgovor napiši rukom.';
+const SRC=window.SpeechRecognition||window.webkitSpeechRecognition;let REC=null,RECon=false,MICDENY=false;
+try{navigator.permissions&&navigator.permissions.query({name:'microphone'}).then(p=>{
+  const set=()=>{MICDENY=(p.state==='denied');micUI()};set();p.onchange=set}).catch(()=>{})}catch(e){}
 function micBtn(){return SRC?`<button class="micb" data-a="mic"><i>🎤</i>Reci odgovor</button>`:''}
 function micStop(){RECon=false;try{REC&&REC.stop()}catch(e){}REC=null}
 function micUI(msg){const b=document.querySelector('.micb');if(!b)return;
-  b.classList.toggle('on',RECon);b.innerHTML=`<i>${RECon?'⏹':'🎤'}</i>${msg||(RECon?'Slušam… dodirni kad završiš':'Reci odgovor')}`}
+  b.classList.toggle('on',RECon);
+  b.innerHTML=`<i>${RECon?'⏹':'🎤'}</i>${msg||(RECon?'Slušam… dodirni kad završiš':MICDENY?'Pokušaj ponovno':'Reci odgovor')}`;
+  let h=b.parentNode.querySelector('.michelp');
+  if(MICDENY&&!h){h=document.createElement('p');h.className='hn michelp';h.textContent=MIC_HELP;b.parentNode.insertBefore(h,b.nextSibling)}
+  if(!MICDENY&&h)h.remove()}
 function micToggle(){
   if(!SRC)return;
   const ta=document.getElementById('cans');if(!ta)return;
@@ -1547,7 +1555,8 @@ function micToggle(){
     const el=document.getElementById('cans');if(!el)return;
     el.value=(base?base+' ':'')+t.trim();
     const st=R&&R.steps[R.i];if(st)st.typed=el.value};
-  REC.onerror=e=>{RECon=false;micUI(e&&e.error==='not-allowed'?'Mikrofon nije dopušten – piši rukom':'Diktiranje ne radi – piši rukom')};
+  REC.onerror=e=>{RECon=false;if(e&&e.error==='not-allowed')MICDENY=true;
+    micUI(MICDENY?'Pokušaj ponovno':'Diktiranje ne radi – piši rukom')};
   REC.onend=()=>{if(RECon){RECon=false;micUI()}};
   try{REC.start();RECon=true;micUI()}catch(e){RECon=false;micUI('Diktiranje ne radi – piši rukom')}
 }
