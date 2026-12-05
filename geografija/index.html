@@ -406,7 +406,7 @@ const WORLDS={
   pov:{name:'Povijest',tab:'ispit u srijedu',exam:'',date:new Date(2026,11,2),word:'ZVONIMIR'}
 };
 const ONLY='geo';
-const VERZIJA='Verzija 2.5 · 5. 12. 2026.';
+const VERZIJA='Verzija 2.6 · 5. 12. 2026.';
 
 /* ---------- SADRŽAJ: iz Verinih bilješki i pripreme za ispit ---------- */
 const LEVELS_ALL=[
@@ -800,7 +800,8 @@ function refreshAfterSync(){
   if(sp.classList.contains('sp')){if(sp.dataset.m==='pick'||sp.dataset.m==='sync')showSplash(sp.dataset.m)}
   else if(!document.getElementById('ov').innerHTML)renderHome();
 }
-function pushSoon(ms){clearTimeout(pushT);pushT=setTimeout(push,ms==null?1200:ms)}
+function pushSoon(ms){clearTimeout(pushT);pushT=setTimeout(push,ms==null?600:ms)}
+function pushNow(){clearTimeout(pushT);try{push()}catch(e){}}
 function push(){
   if(!fref||!Object.keys(dirty).length)return;
   const u={};Object.keys(dirty).forEach(id=>{if(id!=='_o'&&DB.players[id])u[ONLY+'.players.'+id]=pclean(DB.players[id])});
@@ -1724,7 +1725,10 @@ function updShow(){NEWVER=true;if(document.getElementById('updbar'))return;
   d.innerHTML=`<span>🎉 Nova verzija je spremna</span><button class="btn" data-a="updnow">Osvježi</button>`;
   document.body.appendChild(d)}
 try{navigator.serviceWorker&&navigator.serviceWorker.addEventListener('controllerchange',()=>updShow())}catch(e){}
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)updCheck()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){save();pushNow()}else updCheck()});
+addEventListener('pagehide',()=>{save();pushNow()});
+addEventListener('blur',()=>{save();pushNow()});
+setInterval(()=>{if(typeof dirty!=='undefined'&&Object.keys(dirty).length)pushNow()},20000);
 addEventListener('online',updCheck);
 setInterval(updCheck,30*60*1000);
 setTimeout(updCheck,3000);
