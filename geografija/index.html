@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Verina geografija</title>
+<title>Tajna crvene zemlje</title>
 <link rel="stylesheet" href="fonts.css">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#2a9be6">
@@ -402,7 +402,7 @@ const WORLDS={
   pov:{name:'Povijest',tab:'ispit u srijedu',exam:'',date:new Date(2026,11,2),word:'ZVONIMIR'}
 };
 const ONLY='geo';
-const VERZIJA='Verzija 1.6 · 5. 12. 2026.';
+const VERZIJA='Verzija 1.7 · 5. 12. 2026.';
 
 /* ---------- SADRŽAJ: iz Verinih bilješki i pripreme za ispit ---------- */
 const LEVELS_ALL=[
@@ -1087,7 +1087,7 @@ function renderHome(){
   }).join('');
   const xpIn=S.xp%250;
   document.getElementById('app').innerHTML=`
-  <div class="top"><div class="logo">${shield()}Verina geografija</div>
+  <div class="top"><div class="logo">${shield()}Tajna crvene zemlje</div>
    ${inst?'<button class="inst" data-a="install">Instaliraj</button>':''}<button class="ib" data-a="sound" aria-label="Zvuk">${S.sound?IC.son:IC.soff}</button>${STY?`<button class="ib mzb${MZ.on?'':' off'}" data-a="music" aria-label="Glazba">🎵</button>`:''}<button class="exitb" data-a="exit" aria-label="Izlaz – natrag na izbor igrača">⏏ Izlaz</button></div>
   <div class="scene">${SCN}<div class="hud"><button class="plr" data-a="name">${avOf(S)?`<i class="av">${avSvg(avOf(S))}</i>`:`<i>${esc(NM()[0].toUpperCase())}</i>`}${esc(NM())}</button><button class="hlp2${S.tips&&S.tips.help?'':' pulse'}" data-a="help" aria-label="Pomoć – kako se igra">❓ Pomoć</button><span>★ ${totalStars()}</span><span title="Bodovi">🏅 ${S.xp} <i class="xpb"><b style="width:${xpIn/2.5}%"></b></i></span></div>${W.exam?`<div class="exam"><span class="${n<=1&&n>=0?'hot':''}">${W.exam} · ${dayLabel(n)}</span></div>`:''}</div>
   <div class="duo">${DB.cur?(()=>{const m=myRank();return `<button class="duob" data-a="board"><span class="ic">🏆</span><span><b>${m.pos===1?'Vodiš!':m.pos+'. od '+m.n}</b><small>${m.pos===1?'Obiteljska ljestvica':'vodi '+esc(m.lead?m.lead.name:'')}</small></span></button>`})():''}${(()=>{const got=pzGot(S),k=got.filter(Boolean).length;return `<button class="duob pzb" data-a="puzzle"><span class="pzt">${puzzleSvg(ONLY,got,{id:'thumb',whole:k===got.length})}</span><span><b>${k} / ${got.length}</b><small>${ONLY==='pov'?'ploča':'razglednica'}</small></span></button>`})()}</div>
@@ -1736,7 +1736,7 @@ function showSplash(mode){
     const edit=mode==='edit';
     body=`<p class="p1">${edit?'Igrač '+PNUM():'Igrač '+(DB.order.length+1)}</p><form id="nf" data-m="${mode}"><label for="pname">${edit?'Ime':'Kako se zoveš?'}</label><input id="pname" maxlength="16" autocomplete="off" placeholder="Upiši ime" value="${edit?esc(S.name):''}"><label for="npin">${edit?'Novi PIN (ako ga želiš promijeniti)':'Smisli PIN od 4 broja'}</label><input id="npin" type="tel" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="npr. 1234" style="letter-spacing:8px"><small class="pinn">PIN čuva tvoj profil – nitko drugi ne može igrati umjesto tebe. Zapamti ga!</small><button class="btn big" type="submit">${edit?'SPREMI':'IGRAJ'}</button></form>${DB.order.length?'<button class="lnk" data-a="name">Natrag na igrače</button>':''}`;
   }
-  sp.innerHTML=`<div class="spc"><div class="slogo">${shield()}</div><h1>Verina geografija</h1>${ONLY==='pov'?'<p class="ssub">Hrvatska u ranom srednjem vijeku</p>':''}${body}</div>`;
+  sp.innerHTML=`<div class="spc"><div class="slogo">${shield()}</div><h1>Tajna crvene zemlje</h1>${ONLY==='pov'?'<p class="ssub">Hrvatska u ranom srednjem vijeku</p>':''}${body}</div>`;
   if(mode==='pin')setTimeout(()=>{const i=document.getElementById('pin');if(i)i.focus()},50);
   if(mode==='new'||mode==='edit')setTimeout(()=>{const i=document.getElementById('pname');if(i)i.focus()},50);
 }
