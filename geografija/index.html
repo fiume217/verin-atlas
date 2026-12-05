@@ -403,7 +403,7 @@ const WORLDS={
   pov:{name:'Povijest',tab:'ispit u srijedu',exam:'',date:new Date(2026,11,2),word:'ZVONIMIR'}
 };
 const ONLY='geo';
-const VERZIJA='Verzija 2.0 · 5. 12. 2026.';
+const VERZIJA='Verzija 2.1 · 5. 12. 2026.';
 
 /* ---------- SADRŽAJ: iz Verinih bilješki i pripreme za ispit ---------- */
 const LEVELS_ALL=[
@@ -1574,7 +1574,7 @@ function micKbd(){closeNote();const ta=document.getElementById('cans');if(ta){ta
   const b=document.querySelector('.micb');if(b){MICDENY=true;micUI();const h=b.parentNode.querySelector('.michelp');
     if(h)h.textContent='Na tipkovnici dodirni ikonu mikrofona i reci odgovor.'}}}
 function micBtn(){return SRC?`<button class="micb" data-a="mic"><i>🎤</i>Reci odgovor</button>`:''}
-function micStop(){MICWANT=false;RECon=false;try{REC&&REC.stop()}catch(e){}REC=null}
+function micStop(){MICWANT=false;RECon=false;micDetach()}
 function micUI(msg){const b=document.querySelector('.micb');if(!b)return;
   b.classList.toggle('on',RECon);
   b.innerHTML=`<i>${RECon?'⏹':'🎤'}</i>${msg||(RECon?'Slušam… govori, pa dodirni kad završiš':MICDENY?'Pokušaj ponovno':'Reci odgovor')}`;
@@ -1582,30 +1582,42 @@ function micUI(msg){const b=document.querySelector('.micb');if(!b)return;
   if(MICDENY&&!h){h=document.createElement('p');h.className='hn michelp';h.textContent=MIC_HELP;b.parentNode.insertBefore(h,b.nextSibling)}
   if(!MICDENY&&h)h.remove()}
 const MIC_MAX=5*60*1000;  // najdulje slusanje bez dodira, pet minuta
+let MICTEXT='';               // ono sto je vec izgovoreno i potvrdjeno
+function micDetach(){if(REC){try{REC.onresult=null;REC.onend=null;REC.onerror=null;REC.stop()}catch(e){}}REC=null}
 function micRun(){
   const ta=document.getElementById('cans');if(!ta)return false;
+  micDetach();                 // nikad dva prepoznavanja odjednom
   try{REC=new SRC()}catch(e){return false}
-  REC.lang='hr-HR';REC.interimResults=true;REC.continuous=true;REC.maxAlternatives=1;
-  const base=(ta.value||'').trim();   // ono sto je vec zapisano ostaje
-  REC.onresult=e=>{let t='';for(let i=0;i<e.results.length;i++)t+=e.results[i][0].transcript+' ';
+  const mine=REC;let seen=0;   // koliko potvrdjenih dijelova ove sesije je vec spremljeno
+  mine.lang='hr-HR';mine.interimResults=true;mine.continuous=true;mine.maxAlternatives=1;
+  mine.onresult=e=>{
+    if(REC!==mine)return;
+    let interim='';
+    for(let i=0;i<e.results.length;i++){
+      const r=e.results[i];
+      if(r.isFinal){if(i>=seen){MICTEXT=(MICTEXT+' '+r[0].transcript).trim();seen=i+1}}
+      else interim+=r[0].transcript+' ';
+    }
     const el=document.getElementById('cans');if(!el)return;
-    el.value=(base?base+' ':'')+t.trim();
+    el.value=(MICTEXT+' '+interim).trim();
     el.scrollTop=el.scrollHeight;
     const st=R&&R.steps[R.i];if(st)st.typed=el.value};
-  REC.onerror=e=>{const er=e&&e.error;
+  mine.onerror=e=>{if(REC!==mine)return;const er=e&&e.error;
     if(er==='not-allowed'){MICWANT=false;RECon=false;MICDENY=true;micUI();openMic();return}
-    if(er==='no-speech'||er==='aborted')return;   // tisina nije greska, onend ce ponovno pokrenuti
+    if(er==='no-speech'||er==='aborted')return;   // tisina nije greska
     MICWANT=false;RECon=false;micUI('Diktiranje ne radi – piši rukom')};
-  REC.onend=()=>{
-    if(MICWANT&&Date.now()-MICT0<MIC_MAX&&document.getElementById('cans')){setTimeout(()=>{if(MICWANT)micRun()},250);return}
+  mine.onend=()=>{
+    if(REC!==mine)return;
+    if(MICWANT&&Date.now()-MICT0<MIC_MAX&&document.getElementById('cans')){setTimeout(()=>{if(MICWANT&&REC===mine)micRun()},250);return}
     MICWANT=false;RECon=false;micUI()};
-  try{REC.start();return true}catch(e){return false}
+  try{mine.start();return true}catch(e){return false}
 }
 function micToggle(){
   if(!SRC)return;
   const ta=document.getElementById('cans');if(!ta)return;
   if(RECon){micStop();micUI();return}
   if(MICDENY){openMic();return}
+  MICTEXT=(ta.value||'').trim();   // vec napisano ostaje, dalje se samo nadovezuje
   MICWANT=true;MICT0=Date.now();
   if(micRun()){RECon=true;micUI()}else{MICWANT=false;RECon=false;micUI('Diktiranje ne radi – piši rukom')}
 }
