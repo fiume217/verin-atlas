@@ -206,6 +206,9 @@ i.av svg{position:absolute;inset:0;width:100%!important;height:100%!important}
 .micb{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;margin-top:10px;border-radius:16px;background:#efe9ff;border:3px solid #7a5cff;font:800 18px/1.1 'Baloo 2',sans-serif;color:var(--ink);box-shadow:0 4px 0 #4b33b8}
 .micb i{font-style:normal;font-size:22px}
 .michelp{margin-top:8px}
+.updbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:70;display:flex;gap:10px;align-items:center;justify-content:space-between;background:#fff;border:3px solid #7a5cff;border-radius:18px;padding:10px 12px;box-shadow:0 6px 0 #4b33b8;font:800 16px/1.2 'Baloo 2',sans-serif;color:var(--ink)}
+.updbar .btn{min-height:46px;padding:0 16px;margin:0}
+
 .micb.on{background:#ffe6ea;border-color:var(--red);box-shadow:0 4px 0 #9b1c26;animation:hpulse 1.4s ease-in-out infinite}.verd.bad{background:#ffe6ea;color:#b3123a}
 .cans{width:100%;margin-top:10px;padding:12px 14px;border-radius:14px;border:3px solid #d6d0ea;font:600 18px/1.4 Nunito,sans-serif;resize:vertical;min-height:132px;max-height:46vh;overflow:auto;background:#fff;color:var(--ink)}.cans:focus{outline:none;border-color:#7a5cff}
 .mine{margin-top:12px;background:#f3f0ff;border-radius:14px;padding:10px 12px}.mine small,.anl{display:block;font:800 13px/1.2 'Baloo 2',sans-serif;color:var(--mut);margin-bottom:2px}.mine p{margin:0;font:600 17px/1.4 Nunito,sans-serif;white-space:pre-wrap}
@@ -398,7 +401,7 @@ const WORLDS={
   pov:{name:'Povijest',tab:'ispit u srijedu',exam:'',date:new Date(2026,11,2),word:'ZVONIMIR'}
 };
 const ONLY='pov';
-const VERZIJA='Verzija 1.5 · 5. 12. 2026.';
+const VERZIJA='Verzija 1.6 · 5. 12. 2026.';
 
 /* ---------- SADRŽAJ: iz Verinih bilješki i pripreme za ispit ---------- */
 const LEVELS_ALL=[
@@ -1647,6 +1650,20 @@ function finish(){
   if(newLetter){setTimeout(()=>sfx('bell'),800);if(ONLY==='pov'&&pzGot(S).every(Boolean)&&hasVoice())setTimeout(playPloca,1400)}
   if(!B&&R.mode==='play')tip('stars');
 }
+
+/* ---- javi kad izadje nova verzija, a osvjezi tek na dodir ---- */
+let NEWVER=false;
+function updCheck(){try{navigator.serviceWorker&&navigator.serviceWorker.getRegistration().then(r=>{
+  if(!r)return;if(r.waiting){updShow();return}r.update().catch(()=>{})}).catch(()=>{})}catch(e){}}
+function updShow(){NEWVER=true;if(document.getElementById('updbar'))return;
+  const d=document.createElement('div');d.id='updbar';d.className='updbar';
+  d.innerHTML=`<span>🎉 Nova verzija je spremna</span><button class="btn" data-a="updnow">Osvježi</button>`;
+  document.body.appendChild(d)}
+try{navigator.serviceWorker&&navigator.serviceWorker.addEventListener('controllerchange',()=>updShow())}catch(e){}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)updCheck()});
+addEventListener('online',updCheck);
+setInterval(updCheck,30*60*1000);
+setTimeout(updCheck,3000);
 function closeOv(){if(typeof stopTalk==='function')stopTalk();musicMode('calm');const ov=document.getElementById('ov');ov.className='';ov.innerHTML='';R=null;renderHome()}
 
 /* ---------- DOGAĐAJI ---------- */
@@ -1712,6 +1729,7 @@ document.addEventListener('click',e=>{
   else if(a==='hclose'){closeOv();if(!DB.cur)showSplash('pick')}
   else if(a==='next')nextStep();
   else if(a==='flip'){const st=R.steps[R.i],ta=document.getElementById('cans');if(ta)st.typed=b.dataset.skip?'':ta.value;if(!b.dataset.skip&&!(st.typed||'').trim()){ta.classList.remove('shk');void ta.offsetWidth;ta.classList.add('shk');ta.focus();return}micStop();st.g=grade(st.it.a,st.typed);st.flip=true;sfx(st.g.ok?'ok':st.g.empty?'tap':'bad',0);renderPlay();document.getElementById('ov').scrollTop=0}
+  else if(a==='updnow'){location.reload()}
   else if(a==='mic'){micToggle()}
   else if(a==='micallow'){micAllow()}
   else if(a==='mickbd'){micKbd()}
