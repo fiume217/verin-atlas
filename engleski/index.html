@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="fonts.css">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#6b4cff">
-<meta name="description" content="Kviz-igra za engleski: 40 nepravilnih glagola (past simple i past participle).">
+<meta name="description" content="Kviz-igra za engleski: nepravilni glagola (past simple i past participle).">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="icon" href="icon-192.png" type="image/png">
@@ -133,7 +133,7 @@ C:{n:'Povratnici',d:'prvi i treći oblik su isti',ex:'come – came – come',c:
 D:{n:'Čudaci',d:'posebni slučajevi',ex:'cut – cut – cut',c:'var(--cd)',l:'D',tip:'cut: sva tri oblika su ista. read: piše se isto, ali u past simple i participleu čita se /red/. can nema participle, umjesto njega ide been able to.'}
 };
 var KEYS=['A','B','C','D'];
-var D=RAW.map(function(r,i){return{id:i,inf:r[0],hr:r[1],pd:r[2],ppd:r[3],pa:r[4].split('|'),ppa:r[5].split('|'),g:r[6],s:r[7],t:r[8]}});
+var D=RAW.map(function(r,i){return{id:i,inf:r[0],hr:r[1],pd:r[2],ppd:r[3],pa:r[4].split('|'),ppa:r[5].split('|'),g:r[6],s:r[7],t:r[8]}}).filter(function(v){return v.inf!=='wake'}); /* id = mjesto u RAW, ostaje isto da se ne izgubi spremljeni napredak */
 var $=function(id){return document.getElementById(id)};
 var norm=function(s){return String(s).toLowerCase().trim().replace(/\s+/g,' ')};
 var okAns=function(val,arr){return arr.indexOf(norm(val))>=0};
@@ -199,7 +199,7 @@ function build(n,group,mode){
   return sorted.slice(0,n);
 }
 var SAYS={
- hi:['Bok! Ja sam Sova Mudra. Sakupi zvjezdice i nauči svih 40 glagola!','Danas samo jedna runda, osam pitanja. Spremna?','Svaki glagol koji znaš čini te za jedan korak bližom petici.'],
+ hi:['Bok! Ja sam Sova Mudra. Sakupi zvjezdice i nauči sve glagole s popisa!','Danas samo jedna runda, osam pitanja. Spremna?','Svaki glagol koji znaš čini te za jedan korak bližom petici.'],
  ok:['Točno!','Bravo!','Tako treba!','Odlično!','Super!'],
  no:['Ništa zato, zapamti ovo.','Skoro! Pogledaj točan oblik.','Greške su dio učenja.']
 };
@@ -226,7 +226,7 @@ function home(){
   Q=null;
   var n=countKnown(),er=errors().length;
   var h=topBar(false)+scene(pick1(SAYS.hi))+
-   '<div class="hud"><span class="chip">⭐ '+P.xp+'</span><span class="chip">Znam '+n+' / 40</span><span class="chip">Runde: '+P.rounds+'</span></div>'+
+   '<div class="hud"><span class="chip">⭐ '+P.xp+'</span><span class="chip">Znam '+n+' / '+D.length+'</span><span class="chip">Runde: '+P.rounds+'</span></div>'+
    '<div class="panel"><h2>Današnja runda</h2><div class="mut" style="margin-bottom:12px">8 pitanja, najprije oni glagoli koje još ne znaš.</div>'+
    '<button class="btn" id="daily">Igraj rundu</button>'+
    '<div class="row">'+(er?'<button class="btn s" id="err">Ponovi greške ('+er+')</button>':'')+'<button class="btn s" id="test">Završni test</button></div></div>'+
