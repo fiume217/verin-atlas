@@ -2,11 +2,11 @@
 <html lang="hr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Verine učilice</title>
 <meta name="theme-color" content="#ff5d73">
-<meta name="description" content="Kviz-igre za učenje: povijest (Hrvatska u ranom srednjem vijeku) i geografija (tlo, stanovništvo i naseljenost Hrvatske).">
+<meta name="description" content="Kviz-igre za učenje: povijest (Hrvatska u ranom srednjem vijeku), geografija (tlo, stanovništvo i naseljenost Hrvatske) i engleski (nepravilni glagoli).">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Učilice"><meta name="mobile-web-app-capable" content="yes">
-<meta property="og:title" content="Verine učilice"><meta property="og:description" content="Dvije učilice: povijest i geografija. Odaberi i igraj!"><meta property="og:image" content="https://fiume217.github.io/verin-atlas/povijest/icon-512.png">
+<meta property="og:title" content="Verine učilice"><meta property="og:description" content="Tri učilice: povijest, geografija i engleski. Odaberi i igraj!"><meta property="og:image" content="https://fiume217.github.io/verin-atlas/povijest/icon-512.png">
 <link rel="stylesheet" href="povijest/fonts.css">
 <style>
 *{box-sizing:border-box}html,body{min-height:100%;margin:0}
@@ -15,7 +15,7 @@ h1{margin:0;padding:14px 16px;text-align:center;font:800 clamp(26px,6vw,38px)/1.
 a.t{flex:1;display:grid;place-items:center;align-content:center;gap:14px;text-decoration:none;color:inherit;padding:24px;text-align:center}
 a.t img{width:min(34vw,150px);border-radius:28%;box-shadow:0 8px 0 rgba(0,0,0,.15)}
 a.t b{font:800 clamp(30px,7vw,46px)/1 'Baloo 2',sans-serif}
-.p{background:#ece3d3}a.t.g{background:#0b6db5;color:#fff}
+.p{background:#ece3d3}a.t.g{background:#0b6db5;color:#fff}a.t.e{background:#5436d6;color:#fff}
 .inst{display:none;background:#fff8e7;border-bottom:3px solid #e0b96a;padding:14px 16px;text-align:center}
 .inst.on{display:block}
 .inst p{margin:0 0 10px;font-weight:700;max-width:520px;margin-inline:auto}
@@ -23,12 +23,13 @@ a.t b{font:800 clamp(30px,7vw,46px)/1 'Baloo 2',sans-serif}
 .inst ol{text-align:left;max-width:420px;margin:6px auto 0;padding-left:24px;font-weight:700}
 .inst small{display:block;margin-top:8px;color:#6b6478;font-weight:600}
 .sh{display:inline-block;border:2px solid currentColor;border-radius:5px;padding:0 5px;font-size:15px;line-height:1.3}
-@media (min-width:760px){body{flex-flow:row wrap;align-content:stretch}h1,.inst{flex-basis:100%}a.t{flex:1 1 50%;min-height:calc(100vh - 70px)}}
+@media (min-width:760px){body{flex-flow:row wrap;align-content:stretch}h1,.inst{flex-basis:100%}a.t{flex:1 1 33%;min-height:calc(100vh - 70px)}}
 </style></head><body>
 <h1>Verine učilice</h1>
 <div class="inst" id="inst"></div>
 <a class="t p" href="povijest/"><img src="povijest/icon-512.png" alt=""><b>Tajna Bašćanske ploče</b></a>
 <a class="t g" href="geografija/"><img src="geografija/icon-512.png" alt=""><b>Tajna crvene zemlje</b></a>
+<a class="t e" href="engleski/"><img src="engleski/icon-512.png" alt=""><b>Tajna nepravilnih glagola</b></a>
 <script>
 (function(){
   const box=document.getElementById('inst'),ua=navigator.userAgent;

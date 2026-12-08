@@ -4,6 +4,7 @@ Sadržaj mape:
   index.html      početna stranica s dvije pločice
   povijest/       aplikacija „Verina povijest”
   geografija/     aplikacija „Verina geografija”
+  engleski/       aplikacija „Tajna nepravilnih glagola”
 
 Objava na GitHub Pages (besplatno):
   1. Na github.com napravi novi javni repozitorij, npr. verin-atlas.
