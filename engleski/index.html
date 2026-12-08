@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="fonts.css">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#6b4cff">
-<meta name="description" content="Kviz-igra za engleski: nepravilni glagola (past simple i past participle).">
+<meta name="description" content="Igra pisanja za engleski: nepravilni glagola (past simple i past participle).">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="icon" href="icon-192.png" type="image/png">
@@ -76,6 +76,14 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #fff;
 .stars i{font-style:normal;color:var(--gold);text-shadow:0 3px 0 var(--gold2);opacity:.25;filter:grayscale(1)}.stars i.on{opacity:1;filter:none;animation:pop .5s both}
 .stars i:nth-child(2).on{animation-delay:.15s}.stars i:nth-child(3).on{animation-delay:.3s}
 @keyframes pop{from{transform:scale(.3) rotate(-30deg)}to{transform:none}}
+.bad{color:#d0021b;text-decoration:underline wavy;font-weight:800}
+.lvl{background:#efeafd;border-radius:99px;padding:4px 10px;font-size:14px;color:#4a2fc4}
+.hint{font-style:normal;font:800 16px/1 'Baloo 2',monospace;color:#7a5cff;letter-spacing:1px;margin-left:6px}
+.fld input.okI{border-color:var(--ok);background:var(--okbg)}.fld input.badI{border-color:var(--bad);background:#fff}
+.fb.okish{background:#fff6d6;color:#6b4b00}.fb s{opacity:.7}
+.shk{animation:shk .35s}@keyframes shk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.trow{padding:12px 0;border-bottom:2px solid var(--line)}.trow:last-of-type{border-bottom:0}.tq{font-size:17px}
+.tf{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}.fld.sm{margin-top:6px}.fld.sm input{min-height:46px;font-size:19px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media (max-width:440px){.logo{font-size:21px}.owl{width:84px}.opts{grid-template-columns:1fr}.vr{grid-template-columns:1fr 1fr}.vr>div:first-child{grid-column:1/3}}
 </style>
@@ -154,7 +162,7 @@ function loadJs(u){return new Promise(function(ok,no){var s=document.createEleme
 function mergeIn(r){
   if(!r||typeof r!=='object')return false;
   var before=JSON.stringify(P),rv=r.v||{};
-  Object.keys(rv).forEach(function(id){var a=rec(id),b=rv[id]||{};a.b=Math.max(a.b||0,b.b||0);a.m=Math.max(a.m||0,b.m||0)});
+  Object.keys(rv).forEach(function(id){var a=rec(id),b=rv[id]||{};if((b.t||0)>(a.t||0)){a.b=b.b||0;a.t=b.t}else if(!a.t&&!b.t)a.b=Math.max(a.b||0,b.b||0);a.m=Math.max(a.m||0,b.m||0)});
   P.xp=Math.max(P.xp||0,r.xp||0);P.rounds=Math.max(P.rounds||0,r.rounds||0);P.t=Math.max(P.t||0,r.t||0);
   return JSON.stringify(P)!==before;
 }
@@ -176,44 +184,53 @@ function cloudStart(){
 }
 window.addEventListener('online',function(){if(fam&&syncSt!=='ok')cloudStart()});
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'&&fref){clearTimeout(pushT);push()}});
-function rec(id){if(!P.v[id])P.v[id]={b:0,m:0};return P.v[id]}
-function known(v){return rec(v.id).b>=3}
-function errors(){return D.filter(function(v){var r=rec(v.id);return r.m>0&&r.b<3})}
+/* ---------- napredak po glagolu: b = stupanj (0 prepiši, 1 uz trag, 2-3 iz glave, 4 naučeno) ---------- */
+function rec(id){if(!P.v[id])P.v[id]={b:0,m:0,t:0};return P.v[id]}
+function known(v){return rec(v.id).b>=4}
+function errors(){return D.filter(function(v){var r=rec(v.id);return r.m>0&&r.b<4})}
 function countKnown(k){return D.filter(function(v){return(!k||v.g===k)&&known(v)}).length}
+function stage(v){var b=rec(v.id).b;return b<=0?'copy':b===1?'hint':'head'}
 
 /* ---------- pitanja ---------- */
-function regular(inf){if(/e$/.test(inf))return inf+'d';if(/[^aeiou]y$/.test(inf))return inf.slice(0,-1)+'ied';return inf+'ed'}
-function formOf(v){return v.t==='p'?v.pa[0]:v.ppa[0]}
-function options(v){
-  var ans=formOf(v),other=(v.t==='p'?v.ppa:v.pa)[0];
-  var pool=[regular(v.inf),other,v.inf],tries=0;
-  pool=shuffle(pool).filter(function(x,i,a){return x&&x!==ans&&a.indexOf(x)===i});
-  while(pool.length<3&&tries++<50){var w=pick1(D),f=(v.t==='p'?w.pa:w.ppa)[0];if(f!==ans&&pool.indexOf(f)<0)pool.push(f)}
-  return shuffle(pool.slice(0,3).concat([ans]));
+var F={inf:'Infinitiv',p:'Past simple',pp:'Past participle'};
+function acc(v,k){return k==='inf'?[v.inf]:k==='p'?v.pa:v.ppa}
+function disp(v,k){return k==='inf'?v.inf:k==='p'?v.pd:v.ppd}
+function main1(v,k){return acc(v,k)[0]}
+function normF(s,k){s=norm(s);if(k==='inf')s=s.replace(/^to /,'');return s}
+function okF(v,k,val){return acc(v,k).indexOf(normF(val,k))>=0}
+function hintOf(w){return w.split(' ').map(function(x){return x[0]+' '+Array(x.length).join('_ ')}).join('   ')}
+var AMB=(function(){var cnt={};D.forEach(function(v){v.hr.split(', ').forEach(function(w){cnt[w]=(cnt[w]||0)+1})});return function(v){return v.hr.split(', ').some(function(w){return cnt[w]>1})}})();
+/* vrsta zadatka: a = infinitiv → ostala dva, b = hrvatski → sva tri, c = jedan oblik → ostala dva */
+function makeTask(v,forceKind){
+  var kind=forceKind||(stage(v)==='head'?pick1(['a','b','c']):'a'),given,ask;
+  if(kind==='a'){given={k:'inf',val:v.inf};ask=['p','pp']}
+  else if(kind==='b'){given={k:'hr',val:v.hr};ask=['inf','p','pp']}
+  else{var g=pick1(['p','pp']);given={k:g,val:disp(v,g).split(' / ')[0].replace(' /red/','').replace(' (gotten)','')};ask=['inf',g==='p'?'pp':'p']}
+  return{v:v,kind:kind,given:given,ask:ask};
 }
 function build(n,group,mode){
   var pool=D.filter(function(v){return!group||v.g===group});
   if(mode==='err')pool=errors();
-  var sorted=shuffle(pool).sort(function(a,b){return rec(a.id).b-rec(b.id).b});
-  if(mode==='test')sorted=shuffle(D);
-  return sorted.slice(0,n);
+  if(mode==='test')return shuffle(D).slice(0,n);
+  if(mode==='copy')return pool;
+  return shuffle(pool).sort(function(a,b){return Math.min(rec(a.id).b,4)-Math.min(rec(b.id).b,4)}).slice(0,n);
 }
 var SAYS={
- hi:['Bok! Ja sam Sova Mudra. Sakupi zvjezdice i nauči sve glagole s popisa!','Danas samo jedna runda, osam pitanja. Spremna?','Svaki glagol koji znaš čini te za jedan korak bližom petici.'],
+ hi:['Bok! Ja sam Sova Mudra. Na pismenom se glagoli pišu, pa ih ovdje i pišemo!','Danas jedna runda, osam glagola. Olovka u ruke, ovaj put tipkovnica!','Svaki glagol koji napišeš bez greške korak je bliže petici.'],
  ok:['Točno!','Bravo!','Tako treba!','Odlično!','Super!'],
- no:['Ništa zato, zapamti ovo.','Skoro! Pogledaj točan oblik.','Greške su dio učenja.']
+ no:['Skoro! Pogledaj crvena slova.','Ništa zato, napiši točno još jednom.','Greške su dio učenja.']
 };
 
 /* ---------- stanje igre ---------- */
 var Q=null;
 function start(mode,group){
-  var n=mode==='test'?10:mode==='err'?Math.min(10,errors().length):8;
+  if(mode==='test'){testStart();return}
+  var n=mode==='err'?Math.min(10,errors().length):8;
   var items=build(n,group,mode);
   if(!items.length){home();return}
-  Q={mode:mode,group:group,items:items,i:0,ok:0,hearts:3,done:false,miss:[],xp:0};
+  Q={mode:mode,group:group,items:items,i:0,ok:0,miss:[],xp:0};
   question();
 }
-function typeFor(v){return Q.mode==='test'?'type':(rec(v.id).b>=2?'type':'mc')}
 
 /* ---------- ekrani ---------- */
 var OWL='<svg class="owl" viewBox="0 0 120 130" aria-hidden="true"><polygon points="28,40 38,22 48,44" fill="#a86f38"/><polygon points="92,40 82,22 72,44" fill="#a86f38"/><ellipse cx="60" cy="70" rx="40" ry="44" fill="#c98b4f"/><ellipse cx="22" cy="74" rx="9" ry="26" fill="#a86f38"/><ellipse cx="98" cy="74" rx="9" ry="26" fill="#a86f38"/><ellipse cx="60" cy="84" rx="25" ry="27" fill="#f6e3c4"/><circle cx="44" cy="58" r="15" fill="#fff"/><circle cx="76" cy="58" r="15" fill="#fff"/><circle cx="46" cy="59" r="7" fill="#1b1a1f"/><circle cx="74" cy="59" r="7" fill="#1b1a1f"/><circle cx="48" cy="56" r="2.4" fill="#fff"/><circle cx="76" cy="56" r="2.4" fill="#fff"/><polygon points="60,64 53,75 67,75" fill="#ffc21a"/><ellipse cx="48" cy="114" rx="9" ry="4" fill="#ff9a1a"/><ellipse cx="72" cy="114" rx="9" ry="4" fill="#ff9a1a"/></svg>';
@@ -227,10 +244,10 @@ function home(){
   var n=countKnown(),er=errors().length;
   var h=topBar(false)+scene(pick1(SAYS.hi))+
    '<div class="hud"><span class="chip">⭐ '+P.xp+'</span><span class="chip">Znam '+n+' / '+D.length+'</span><span class="chip">Runde: '+P.rounds+'</span></div>'+
-   '<div class="panel"><h2>Današnja runda</h2><div class="mut" style="margin-bottom:12px">8 pitanja, najprije oni glagoli koje još ne znaš.</div>'+
+   '<div class="panel"><h2>Današnja runda</h2><div class="mut" style="margin-bottom:12px">8 glagola za pisanje. Novi glagoli prvo se prepisuju, zatim pišu uz trag, a na kraju iz glave.</div>'+
    '<button class="btn" id="daily">Igraj rundu</button>'+
-   '<div class="row">'+(er?'<button class="btn s" id="err">Ponovi greške ('+er+')</button>':'')+'<button class="btn s" id="test">Završni test</button></div></div>'+
-   '<div class="panel"><h2>Skupine glagola</h2><div class="mut">Prvo pročitaj skupinu, onda je igraj.</div>';
+   '<div class="row">'+(er?'<button class="btn s" id="err">Ponovi greške ('+er+')</button>':'')+'<button class="btn s" id="test">Pismeni ispit</button></div></div>'+
+   '<div class="panel"><h2>Skupine glagola</h2><div class="mut">Prvo prepiši skupinu, onda je igraj.</div>';
   KEYS.forEach(function(k){
     var g=GR[k],tot=D.filter(function(v){return v.g===k}).length,kn=countKnown(k);
     h+='<div class="world" style="--c:'+g.c+';--p:'+Math.round(100*kn/tot)+'%"><div class="ring"><b>'+g.l+'</b></div><div><h3>'+g.n+' <span class="mut" style="font:700 15px Nunito">('+kn+'/'+tot+')</span></h3><div class="ex">'+g.d+': '+g.ex+'</div><div class="row"><button class="btn s" data-learn="'+k+'">Uči</button><button class="btn" data-play="'+k+'">Igraj</button></div></div></div>';
@@ -245,91 +262,120 @@ function home(){
   for(var j=0;j<p.length;j++)p[j].onclick=function(e){start('world',e.currentTarget.getAttribute('data-play'))};
 }
 
-var cover=false;
 function learn(k){
   var g=GR[k],list=D.filter(function(v){return v.g===k});
-  var h=topBar(true)+scene('Skupina <b>'+g.n+'</b>: '+g.d+'. Pročitaj, pa sakrij oblike i provjeri se.')+
-   '<div class="panel"><h2>'+g.n+' ('+list.length+')</h2><div class="tip">'+g.tip+'</div>'+
-   '<label class="sw"><input type="checkbox" id="cov"'+(cover?' checked':'')+'>Sakrij oblike (dodirni da otkriješ)</label><div class="vl'+(cover?' cov':'')+'">';
+  var h=topBar(true)+scene('Skupina <b>'+g.n+'</b>: '+g.d+'. Pročitaj trik, pa prepiši svaki glagol.')+
+   '<div class="panel"><h2>'+g.n+' ('+list.length+')</h2><div class="tip">'+g.tip+'</div><div class="vl">';
   list.forEach(function(v){h+='<div class="vr"><div class="i">'+v.inf+'<small>'+v.hr+'</small></div><div class="f">'+v.pd+'</div><div class="f">'+v.ppd+'</div></div>'});
-  h+='</div><div style="margin-top:14px"><button class="btn" id="pl">Igraj ovu skupinu</button></div></div>';
+  h+='</div><div style="margin-top:14px"><button class="btn" id="cp">Prepiši skupinu</button></div><div class="row"><button class="btn s" id="pl">Igraj ovu skupinu</button></div></div>';
   set(h);
   $('bk').onclick=home;
+  $('cp').onclick=function(){start('copy',k)};
   $('pl').onclick=function(){start('world',k)};
-  $('cov').onchange=function(e){cover=e.target.checked;learn(k)};
-  var f=document.querySelectorAll('.f');
-  for(var i=0;i<f.length;i++)f[i].onclick=function(e){e.currentTarget.classList.toggle('on')};
 }
 
+/* ---------- jedno pitanje ---------- */
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function marked(typed,right){ /* točan oblik, slova koja je promašila crvena */
+  var a=norm(typed),b=right,n=a.length,m=b.length,L=[],i,j;
+  for(i=0;i<=n;i++){L[i]=[];for(j=0;j<=m;j++)L[i][j]=0}
+  for(i=n-1;i>=0;i--)for(j=m-1;j>=0;j--)L[i][j]=a[i]===b[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+  var out='';i=0;j=0;
+  while(j<m){if(i<n&&a[i]===b[j]){out+=esc(b[j]);i++;j++}else if(i<n&&L[i+1][j]>=L[i][j+1])i++;else{out+='<span class="bad">'+esc(b[j])+'</span>';j++}}
+  return out;
+}
 function question(){
-  var v=Q.items[Q.i];Q.done=false;Q.type=typeFor(v);
-  var head='<div class="qh"><span>Pitanje '+(Q.i+1)+' / '+Q.items.length+'</span>'+(Q.mode==='test'?'<span class="hearts" aria-label="Životi">'+'♥'.repeat(Q.hearts)+'♡'.repeat(3-Q.hearts)+'</span>':'<span>⭐ '+Q.xp+'</span>')+'</div><div class="prog"><b style="width:'+(100*Q.i/Q.items.length)+'%"></b></div>';
-  var body;
-  if(Q.type==='mc'){
-    var parts=v.s.split('___'),form=v.t==='p'?'past simple':'past participle';
-    body='<div class="sent">'+parts[0]+'<span class="gap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>'+parts[1]+'</div><div class="verb">Glagol: <b>'+v.inf+'</b> ('+v.hr+'). Koji oblik treba? <b>'+form+'</b></div><div class="opts">'+
-      options(v).map(function(o){return '<button class="opt" data-o="'+o+'">'+o+'</button>'}).join('')+'</div>';
-  }else{
-    body='<div class="big">to '+v.inf+'</div><div class="verb">'+v.hr+'</div>'+
-      '<label class="fld"><span>Past simple</span><input id="a1" autocomplete="off" autocapitalize="off" spellcheck="false"></label>'+
-      '<label class="fld"><span>Past participle</span><input id="a2" autocomplete="off" autocapitalize="off" spellcheck="false"></label>'+
-      '<div style="margin-top:14px"><button class="btn" id="chk">Provjeri</button></div>';
-  }
-  set(topBar(true)+'<div class="panel" style="margin-top:4px">'+head+body+'<div id="fb" aria-live="polite"></div></div>');
-  $('bk').onclick=function(){if(Q.i===0||Q.done||confirmQuit())home()};
-  if(Q.type==='mc'){
-    var os=document.querySelectorAll('.opt');
-    for(var i=0;i<os.length;i++)os[i].onclick=function(e){answerMC(e.currentTarget)};
-  }else{
-    var go=$('chk');
-    go.onclick=function(){Q.done?nextQ():answerType()};
-    $('a1').onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();$('a2').focus()}};
-    $('a2').onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();Q.done?nextQ():answerType()}};
-    $('a1').focus();
-  }
+  var v=Q.items[Q.i],T=Q.mode==='copy'?makeTask(v,'a'):makeTask(v);
+  var st=Q.mode==='copy'?'copy':stage(v);Q.T=T;Q.st=st;Q.fix=false;Q.done=false;Q.first=true;
+  var head='<div class="qh"><span>Glagol '+(Q.i+1)+' / '+Q.items.length+'</span><span class="lvl">'+{copy:'Prepiši',hint:'Uz trag',head:'Iz glave'}[st]+'</span><span>⭐ '+Q.xp+'</span></div><div class="prog"><b style="width:'+(100*Q.i/Q.items.length)+'%"></b></div>';
+  var ask;
+  if(T.kind==='a')ask='<div class="big">to '+esc(v.inf)+'</div><div class="verb">'+esc(v.hr)+'</div>';
+  else if(T.kind==='b')ask='<div class="verb" style="margin:8px 0 0">Napiši sva tri oblika za:</div><div class="big">'+esc(v.hr)+'</div>'+(AMB(v)?'<div class="verb">Počinje slovom <b>'+v.inf[0]+'</b></div>':'');
+  else ask='<div class="verb" style="margin:8px 0 0">'+F[T.given.k]+':</div><div class="big">'+esc(T.given.val)+'</div><div class="verb">Napiši ostala dva oblika.</div>';
+  if(st==='copy')ask+='<div class="tip">Prepiši: <b>'+esc(v.inf)+' – '+esc(v.pd)+' – '+esc(v.ppd)+'</b></div>';
+  var flds=T.ask.map(function(k){return '<label class="fld"><span>'+F[k]+(st==='hint'?' <i class="hint">'+esc(hintOf(main1(v,k)))+'</i>':'')+'</span><input id="f_'+k+'" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next"></label>'}).join('');
+  set(topBar(true)+'<div class="panel" style="margin-top:4px">'+head+ask+flds+'<div style="margin-top:14px"><button class="btn" id="chk">Provjeri</button></div><div id="fb" aria-live="polite"></div></div>');
+  $('bk').onclick=function(){if(Q.i===0||confirmQuit())home()};
+  $('chk').onclick=act;
+  T.ask.forEach(function(k,ix){$('f_'+k).onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();var nx=T.ask[ix+1];if(nx&&!$('f_'+nx).disabled)$('f_'+nx).focus();else act()}}});
+  $('f_'+T.ask[0]).focus();
 }
 var quitArm=0;
 function confirmQuit(){var t=Date.now();if(t-quitArm<3000)return true;quitArm=t;$('fb').innerHTML='<div class="fb no">Sigurno? Dodirni strelicu još jednom za izlaz.</div>';return false}
-
-function finish(v,good){
-  var r=rec(v.id);
-  if(good){r.b=Math.min(Q.type==='mc'?2:3,r.b+1);Q.ok++;Q.xp+=10;P.xp+=10}
-  else{r.b=Math.max(0,r.b-2);r.m++;Q.miss.push(v.inf);if(Q.mode==='test')Q.hearts--}
-  save();Q.done=true;
+function act(){if(Q.done){nextQ();return}if(Q.fix)checkFix();else check()}
+function check(){
+  var T=Q.T,v=T.v,bad=[];
+  T.ask.forEach(function(k){var el=$('f_'+k);if(okF(v,k,el.value)){el.classList.add('okI');el.disabled=true}else bad.push(k)});
+  var good=!bad.length;
+  if(Q.mode!=='copy')grade(v,good);else if(good){var r=rec(v.id);if(r.b<1){r.b=1;r.t=Date.now();save()}}
+  if(good){Q.ok++;Q.xp+=10;P.xp+=10;save();done(true,'');return}
+  Q.miss.push(v.inf);Q.fix=true;
+  var lines=bad.map(function(k){return '<div>'+F[k]+': '+(norm($('f_'+k).value)?'<s>'+esc(norm($('f_'+k).value))+'</s> → ':'')+'<b>'+marked($('f_'+k).value,main1(v,k))+'</b></div>'}).join('');
+  bad.forEach(function(k){var el=$('f_'+k);el.value='';el.classList.add('badI');el.placeholder='napiši točno'});
+  $('fb').innerHTML='<div class="fb no">'+pick1(SAYS.no)+lines+'<div class="mut">Napiši točan oblik još jednom pa nastavi.</div></div>';
+  $('chk').textContent='Provjeri ispravak';$('f_'+bad[0]).focus();
 }
-function feedback(v,good,extra){
-  var full=v.s.replace('___','<b>'+(v.t==='p'?v.pd:v.ppd).split(' / ')[0].replace(' /red/','').replace(' (gotten)','')+'</b>');
-  $('fb').innerHTML='<div class="fb '+(good?'ok':'no')+'">'+pick1(good?SAYS.ok:SAYS.no)+(extra?' '+extra:'')+'<div>'+v.inf+' – '+v.pd+' – '+v.ppd+'</div>'+(Q.type==='mc'?'<div>'+full+'</div>':'')+'</div><div style="margin-top:12px"><button class="btn" id="nx">'+(Q.i+1>=Q.items.length||(Q.mode==='test'&&Q.hearts<=0)?'Rezultat':'Dalje')+'</button></div>';
-  $('nx').onclick=nextQ;$('nx').focus();
+function checkFix(){
+  var T=Q.T,v=T.v,left=T.ask.filter(function(k){return!$('f_'+k).disabled&&!okF(v,k,$('f_'+k).value)});
+  T.ask.forEach(function(k){var el=$('f_'+k);if(!el.disabled&&okF(v,k,el.value)){el.classList.remove('badI');el.classList.add('okI');el.disabled=true}});
+  if(left.length){var el=$('f_'+left[0]);el.classList.remove('shk');void el.offsetWidth;el.classList.add('shk');el.focus();return}
+  done(false,'Sad je točno.');
 }
-function answerMC(btn){
-  if(Q.done)return;var v=Q.items[Q.i],ans=formOf(v),pick=btn.getAttribute('data-o'),good=pick===ans;
-  var os=document.querySelectorAll('.opt');
-  for(var i=0;i<os.length;i++){var o=os[i].getAttribute('data-o');if(o===ans)os[i].classList.add('ok');else if(os[i]===btn)os[i].classList.add('no');os[i].disabled=true}
-  finish(v,good);feedback(v,good,'');
+function done(good,extra){
+  var v=Q.T.v;Q.done=true;
+  var sent=v.s.replace('___','<b>'+esc((v.t==='p'?v.pd:v.ppd).split(' / ')[0].replace(' /red/','').replace(' (gotten)',''))+'</b>');
+  $('fb').innerHTML='<div class="fb '+(good?'ok':'okish')+'">'+(good?pick1(SAYS.ok):extra)+'<div>'+esc(v.inf)+' – '+esc(v.pd)+' – '+esc(v.ppd)+'</div><div class="mut">'+sent+'</div></div>';
+  var b=$('chk');b.textContent=Q.i+1>=Q.items.length?'Rezultat':'Dalje';b.focus();
 }
-function answerType(){
-  if(Q.done)return;var v=Q.items[Q.i];
-  var c1=okAns($('a1').value,v.pa),c2=okAns($('a2').value,v.ppa),good=c1&&c2;
-  finish(v,good);
-  var ex=good?'':(c1?'Past simple je dobar. ':'Past simple nije dobar. ')+(c2?'Participle je dobar.':'Participle nije dobar.');
-  feedback(v,good,ex);$('chk').style.display='none';
+function grade(v,good){
+  var r=rec(v.id);r.t=Date.now();
+  if(good)r.b=Math.min(4,r.b+1);else{r.b=r.b>=2?1:0;r.m++}
+  save();
 }
-function nextQ(){
-  if(Q.mode==='test'&&Q.hearts<=0||Q.i+1>=Q.items.length){summary();return}
-  Q.i++;question();
-}
+function nextQ(){if(Q.i+1>=Q.items.length){summary();return}Q.i++;question()}
+function starsFor(pct){return pct>=.9?3:pct>=.6?2:1}
 function summary(){
-  var n=Q.items.length,answered=Q.mode==='test'&&Q.hearts<=0?Q.i+1:n,pct=Q.ok/answered;
-  var st=Q.mode==='test'&&Q.hearts<=0?0:(pct>=.9?3:pct>=.6?2:1);
-  P.rounds++;P.xp+=st*5;save();
-  var line=st===3?'Fantastično! Gotovo bez greške.':st===2?'Jako dobro! Još malo i sve je tvoje.':st===1?'Dobar početak. Ponovi greške pa opet.':'Ostala si bez života. Probaj opet, vidjet ćeš da ide bolje.';
-  var h=topBar(false)+scene(line)+'<div class="panel" style="text-align:center"><h2>'+(Q.mode==='test'?'Završni test':'Runda gotova')+'</h2><div class="stars" aria-label="Zvjezdice: '+st+' od 3"><i class="'+(st>0?'on':'')+'">★</i><i class="'+(st>1?'on':'')+'">★</i><i class="'+(st>2?'on':'')+'">★</i></div>'+
-   '<div class="big">'+Q.ok+' / '+answered+'</div><div class="mut" style="margin:6px 0 12px">Zarađeno: ⭐ '+(Q.xp+st*5)+(Q.miss.length?'<br>Za ponoviti: <b>'+Q.miss.join(', ')+'</b>':'')+'</div>'+
-   '<button class="btn" id="again">Nova runda</button><div class="row"><button class="btn s" id="hm">Početna</button></div></div>';
+  var n=Q.items.length,st=starsFor(Q.ok/n);
+  if(Q.mode!=='copy'){P.rounds++;P.xp+=st*5;save()}
+  var line=Q.mode==='copy'?'Prepisano! Sad igraj skupinu pa vidi koliko je ostalo u glavi.':st===3?'Fantastično! Gotovo bez greške.':st===2?'Jako dobro! Još malo i sve je tvoje.':'Dobar početak. Ponovi greške pa opet.';
+  var h=topBar(false)+scene(line)+'<div class="panel" style="text-align:center"><h2>'+(Q.mode==='copy'?'Skupina prepisana':'Runda gotova')+'</h2>'+(Q.mode==='copy'?'':'<div class="stars" aria-label="Zvjezdice: '+st+' od 3"><i class="'+(st>0?'on':'')+'">★</i><i class="'+(st>1?'on':'')+'">★</i><i class="'+(st>2?'on':'')+'">★</i></div>')+
+   '<div class="big">'+Q.ok+' / '+n+'</div><div class="mut" style="margin:6px 0 12px">bez greške iz prve'+(Q.miss.length?'<br>Za ponoviti: <b>'+Q.miss.join(', ')+'</b>':'')+'</div>'+
+   '<button class="btn" id="again">'+(Q.mode==='copy'?'Igraj ovu skupinu':'Nova runda')+'</button><div class="row"><button class="btn s" id="hm">Početna</button></div></div>';
   set(h);
-  $('again').onclick=function(){start(Q.mode==='err'&&!errors().length?'daily':Q.mode,Q.group)};
+  var m=Q.mode,g=Q.group;
+  $('again').onclick=function(){start(m==='copy'?'world':(m==='err'&&!errors().length?'daily':m),g)};
   $('hm').onclick=home;
+}
+
+/* ---------- pismeni ispit: 10 glagola, sve tri vrste zadataka, ocjena na kraju ---------- */
+function testStart(){
+  var items=build(10,null,'test'),kinds=shuffle(['a','a','a','a','b','b','b','c','c','c']);
+  Q={mode:'test',tasks:items.map(function(v,i){return makeTask(v,kinds[i])})};
+  var h=topBar(true)+scene('Pismeni ispit: 10 glagola, bez pomoći. Ocjenu dobiješ kad predaš.')+'<div class="panel">';
+  Q.tasks.forEach(function(T,i){
+    var v=T.v,ask=T.kind==='a'?'<b>to '+esc(v.inf)+'</b>':T.kind==='b'?'<b>'+esc(v.hr)+'</b>'+(AMB(v)?' <span class="mut">(počinje slovom '+v.inf[0]+')</span>':'')+' <span class="mut">– sva tri oblika</span>':F[T.given.k]+': <b>'+esc(T.given.val)+'</b>';
+    h+='<div class="trow"><div class="tq">'+(i+1)+'. '+ask+'</div><div class="tf">'+T.ask.map(function(k){return '<label class="fld sm"><span>'+F[k]+'</span><input id="t'+i+'_'+k+'" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label>'}).join('')+'</div><div id="tr'+i+'"></div></div>';
+  });
+  h+='<div style="margin-top:14px"><button class="btn" id="sub">Predaj ispit</button></div><div id="fb"></div></div>';
+  set(h);
+  $('bk').onclick=function(){if(confirmQuit())home()};
+  $('sub').onclick=function(){if(Q.graded)home();else testGrade()};
+  var ins=document.querySelectorAll('.trow input');
+  for(var i=0;i<ins.length;i++)(function(ix){ins[ix].onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();if(ins[ix+1])ins[ix+1].focus();else $('sub').focus()}}})(i);
+  ins[0].focus();
+}
+function grade5(p){return p>=.9?5:p>=.78?4:p>=.64?3:p>=.5?2:1}
+function testGrade(){
+  var tot=0,ok=0,miss=[];
+  Q.tasks.forEach(function(T,i){
+    var v=T.v,bad=[];
+    T.ask.forEach(function(k){tot++;var el=$('t'+i+'_'+k);el.disabled=true;if(okF(v,k,el.value)){ok++;el.classList.add('okI')}else{el.classList.add('badI');bad.push(k)}});
+    grade(v,!bad.length);if(bad.length)miss.push(v.inf);
+    $('tr'+i).innerHTML=bad.length?'<div class="fb no" style="margin-top:6px">'+bad.map(function(k){return F[k]+': <b>'+marked($('t'+i+'_'+k).value,main1(v,k))+'</b>'}).join('<br>')+'</div>':'';
+  });
+  var oc=grade5(ok/tot);P.rounds++;P.xp+=ok*5;save();Q.graded=true;
+  $('fb').innerHTML='<div class="fb '+(oc>=4?'ok':oc>=2?'okish':'no')+'" style="text-align:center"><div class="big">Ocjena: '+oc+'</div><div>'+ok+' / '+tot+' oblika točno</div>'+(miss.length?'<div>Za ponoviti: '+miss.join(', ')+'</div>':'')+'<div class="mut">Ocjena je otprilike kao u školi, učiteljica može bodovati drukčije.</div></div>';
+  $('sub').textContent='Početna';$('fb').scrollIntoView({behavior:'smooth',block:'center'});
 }
 home();
 cloudStart();
