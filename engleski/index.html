@@ -7,18 +7,18 @@
 <link rel="stylesheet" href="fonts.css">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#6b4cff">
-<meta name="description" content="Igra pisanja za engleski: nepravilni glagola (past simple i past participle).">
+<meta name="description" content="Igra pisanja za engleski: nepravilni glagoli (past simple i past participle).">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
 /* VOICE   šarena igra za dvanaestogodišnjakinju, ista obitelj kao povijest i geografija
-   IDEA    Sova Mudra vodi kroz četiri skupine glagola; runde od osam pitanja, zvjezdice i završni test
-   COLOUR  ljubičasto nebo #b39bff → #33208f, zlatni gumbi, četiri boje skupina
+   IDEA    karta sa sedam postaja; u svakoj: upoznaj glagole, vježbaj pisanje, pobijedi robota ED-ka
+   COLOUR  ljubičasto nebo #b39bff → #33208f, zlatni gumbi, postaje u sedam živih boja
    TYPE    Baloo 2 za naslove i gumbe, Nunito za tekst
-   LAYOUT  jedan stupac do 720px; Sova i govor na vrhu, zadatak u bijeloj ploči */
-:root{color-scheme:light;--ink:#1b1a1f;--mut:#5d5a66;--gold:#ffc21a;--gold2:#d68f00;--red:#e63946;--ok:#16a34a;--okbg:#dcfce7;--bad:#ef4444;--badbg:#fee2e2;--line:#e5e1f0;--ca:#ff5d73;--cb:#7a5cff;--cc:#17a673;--cd:#ff8a1f}
+   LAYOUT  jedan stupac do 720px; lik i govor na vrhu, zadatak u bijeloj ploči */
+:root{color-scheme:light;--ink:#1b1a1f;--mut:#5d5a66;--gold:#ffc21a;--gold2:#d68f00;--red:#e63946;--ok:#16a34a;--okbg:#dcfce7;--bad:#ef4444;--badbg:#fee2e2;--line:#e5e1f0}
 *{box-sizing:border-box;min-width:0}
 html{min-height:100%;background:#33208f}
 body{margin:0;min-height:100vh;font:16px/1.5 Nunito,system-ui,sans-serif;color:var(--ink);background:linear-gradient(180deg,#b39bff 0%,#7a5cff 32%,#5436d6 66%,#33208f 100%) fixed;overflow-x:clip;-webkit-tap-highlight-color:transparent}
@@ -27,256 +27,392 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #fff;
 .app{max-width:720px;margin:0 auto;padding:0 16px 56px}
 .top{display:flex;align-items:center;gap:10px;padding:14px 0 12px;color:#fff}
 .logo{font:800 25px/1.05 'Baloo 2',system-ui,sans-serif;letter-spacing:-.02em;margin-right:auto;text-shadow:0 2px 0 rgba(0,0,0,.18)}
-.ib{width:46px;height:46px;border-radius:16px;background:#fff;color:var(--ink);display:grid;place-items:center;box-shadow:0 4px 0 rgba(0,0,0,.2);font:800 22px/1 'Baloo 2',sans-serif;text-decoration:none}
+.ib{width:46px;height:46px;flex:none;border-radius:16px;background:#fff;color:var(--ink);display:grid;place-items:center;box-shadow:0 4px 0 rgba(0,0,0,.2);font:800 22px/1 'Baloo 2',sans-serif;text-decoration:none}
 .scene{position:relative;display:flex;gap:12px;align-items:flex-end;padding:14px;border-radius:28px;border:4px solid #fff;background:linear-gradient(180deg,#d9ccff,#a78bff);box-shadow:0 8px 0 rgba(0,0,0,.18)}
-.owl{width:104px;flex:none;filter:drop-shadow(0 6px 0 rgba(0,0,0,.14))}
-.say{position:relative;background:#fff;border-radius:20px;padding:12px 14px;font:700 17px/1.35 Nunito,sans-serif;flex:1;margin-bottom:14px}
+.owl{width:96px;flex:none;filter:drop-shadow(0 6px 0 rgba(0,0,0,.14))}
+.say{position:relative;background:#fff;border-radius:20px;padding:12px 14px;font:700 16px/1.35 Nunito,sans-serif;flex:1;margin-bottom:14px}
 .say:before{content:"";position:absolute;left:-10px;bottom:16px;border:10px solid transparent;border-right-color:#fff;border-left:0}
 .hud{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
 .chip{background:#fff;border-radius:99px;padding:6px 14px;font:800 16px/1.1 'Baloo 2',sans-serif;box-shadow:0 3px 0 rgba(0,0,0,.18);display:flex;gap:6px;align-items:center}
+button.chip{min-height:40px}
 .panel{background:#fff;border-radius:24px;padding:16px;margin-top:16px;box-shadow:0 6px 0 rgba(0,0,0,.16)}
 .panel h2{font:800 22px/1.15 'Baloo 2',sans-serif;margin:0 0 6px}
-.mut{color:var(--mut)}
+.mut{color:var(--mut)}.mt{margin-top:14px}.ctr{text-align:center}
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;padding:10px 20px;border-radius:18px;background:var(--gold);color:var(--ink);font:800 21px/1.1 'Baloo 2',sans-serif;box-shadow:0 5px 0 var(--gold2);transition:transform .08s}
 .btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--gold2)}
-.btn.s{background:#efeafd;box-shadow:0 5px 0 #c9bff0;font-size:18px;min-height:50px}
-.btn.s:active{box-shadow:0 1px 0 #c9bff0}
-.btn[disabled]{opacity:.5}
+.btn.s{background:#efeafd;box-shadow:0 5px 0 #c9bff0;font-size:18px;min-height:50px}.btn.s:active{box-shadow:0 1px 0 #c9bff0}
+.btn.red{background:var(--red);color:#fff;box-shadow:0 5px 0 #a3202b}.btn.red:active{box-shadow:0 1px 0 #a3202b}
 .row{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}.row>*{flex:1 1 150px}
-.world{display:grid;grid-template-columns:76px 1fr;gap:14px;align-items:center;padding:14px;border-radius:22px;background:#faf8ff;border:2px solid var(--line);margin-top:12px}
-.ring{width:76px;height:76px;border-radius:50%;background:conic-gradient(var(--c) var(--p),#e9e4f7 0);display:grid;place-items:center}
-.ring b{width:60px;height:60px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font:800 26px/1 'Baloo 2',sans-serif;text-shadow:0 2px 0 rgba(0,0,0,.2);box-shadow:inset 0 -5px 0 rgba(0,0,0,.12),inset 0 4px 0 rgba(255,255,255,.3)}
-.world h3{margin:0;font:800 20px/1.15 'Baloo 2',sans-serif}
-.world .ex{font:700 15px/1.3 Nunito,sans-serif;color:var(--mut)}
-.world .row{margin-top:8px}.world .btn{min-height:44px;font-size:17px;border-radius:14px}
 .tip{background:#efeafd;border-radius:14px;padding:10px 12px;margin:8px 0 12px;font-weight:700;font-size:15px}
-.vl{display:grid;gap:8px}
-.vr{display:grid;grid-template-columns:1.1fr 1.2fr 1.2fr;gap:8px;align-items:center;padding:10px 12px;border-radius:14px;background:#faf8ff;border:2px solid var(--line)}
-.vr .i{font:800 20px/1.1 'Baloo 2',sans-serif}.vr small{display:block;font:600 13px/1.2 Nunito,sans-serif;color:var(--mut)}
-.vr .f{font:800 18px/1.2 'Baloo 2',sans-serif;color:#4a2fc4}
-.cov .f{filter:blur(7px);cursor:pointer;user-select:none}.cov .f.on{filter:none}
-.sw{display:flex;gap:8px;align-items:center;font-weight:800;min-height:44px;margin:4px 0 10px}
-.sw input{width:24px;height:24px;accent-color:#7a5cff}
+/* tajna riječ */
+.wordh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 2px 10px;font:800 18px/1.2 'Baloo 2',sans-serif}
+.wordh small{font:700 14px/1.3 Nunito,sans-serif;color:var(--mut);text-align:right}
+.word{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.slot{border-radius:12px;background:#f2effa;border:2px dashed #d6d0ea;aspect-ratio:1/1.15;display:grid;place-items:center;font:800 26px/1 'Baloo 2',sans-serif;color:#c3bbdc}
+.slot.on{background:linear-gradient(180deg,#ffd84d,#ffb000);border:2px solid #e09a00;box-shadow:0 4px 0 #c98200;color:var(--ink)}
+.slot.new{animation:pop .6s both}
+/* karta */
+.grid{position:relative;margin-top:30px}
+.grid>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.gw{position:absolute;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.stn{position:relative;width:78px;height:78px;border-radius:50%;background:var(--c);color:#fff;box-shadow:0 7px 0 rgba(0,0,0,.28),inset 0 -6px 0 rgba(0,0,0,.12),inset 0 5px 0 rgba(255,255,255,.35);display:grid;place-items:center;font:800 32px/1 'Baloo 2',sans-serif;text-shadow:0 2px 0 rgba(0,0,0,.2);transition:transform .1s}
+.stn:active{transform:translateY(5px)}
+.stn.lock{background:#8f86b5;color:rgba(255,255,255,.75)}
+.stn.big{width:96px;height:96px;font-size:44px}
+.stn .ring{position:absolute;inset:-9px;border-radius:50%;background:conic-gradient(var(--gold) var(--p),rgba(255,255,255,.45) 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 7px),#000 calc(100% - 6px));mask:radial-gradient(farthest-side,transparent calc(100% - 7px),#000 calc(100% - 6px))}
+.stn .me{position:absolute;top:-34px;left:50%;margin-left:-16px;font-size:30px;line-height:1;animation:bob 1.2s ease-in-out infinite;text-shadow:none}
+.stn .rib{position:absolute;bottom:-8px;left:50%;transform:translateX(-50%);background:var(--red);color:#fff;border-radius:99px;padding:3px 9px;font:800 11px/1 'Baloo 2',sans-serif;white-space:nowrap;text-shadow:none}
+.stl{color:#fff;font:800 15px/1.15 'Baloo 2',sans-serif;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.stl .stars{display:block;color:rgba(255,255,255,.4);letter-spacing:2px;font-size:17px}.stl .stars b{color:var(--gold)}
+.foot{color:rgba(255,255,255,.8);text-align:center;font-size:14px;margin-top:26px}
+/* postaja */
+.step{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;width:100%;text-align:left;padding:12px;border-radius:18px;background:#faf8ff;border:2px solid var(--line);margin-top:10px;box-shadow:0 4px 0 #e3dcf6}
+.step:active{transform:translateY(3px);box-shadow:0 1px 0 #e3dcf6}
+.step .ic{width:52px;height:52px;border-radius:16px;background:var(--c);display:grid;place-items:center;font-size:28px}
+.step b{display:block;font:800 19px/1.15 'Baloo 2',sans-serif}.step small{display:block;color:var(--mut);font-weight:700;font-size:14px;line-height:1.3}
+.step .go{font:800 22px/1 'Baloo 2',sans-serif;color:#7a5cff}
+.step.lock{opacity:.55;box-shadow:none}.step.done .go{color:var(--ok)}
+.vchips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
+.vchips span{background:#efeafd;border-radius:99px;padding:4px 12px;font:800 16px/1.2 'Baloo 2',sans-serif}
+.vchips span.q{background:#f2effa;color:#b9b0d6;border:2px dashed #d6d0ea}
+.vchips span.cap{background:var(--badbg);color:#8a1c14}.vchips span.gold{background:linear-gradient(180deg,#ffe58a,#ffcf40)}
+/* kartica glagola */
+.cnum{font:800 15px/1 'Baloo 2',sans-serif;color:#7a5cff;margin-bottom:6px}
+.big{font:800 32px/1.1 'Baloo 2',sans-serif}
+.verb{font:700 16px/1.3 Nunito,sans-serif;color:var(--mut);margin-bottom:8px}
+.forms{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.forms span{background:linear-gradient(180deg,#ffe58a,#ffcf40);border-radius:14px;padding:6px 14px;font:800 22px/1.2 'Baloo 2',sans-serif;box-shadow:0 3px 0 #d9a400;animation:pop .45s both}
+.forms span:nth-child(3){animation-delay:.25s}.forms span:nth-child(5){animation-delay:.5s}
+.forms i{font-style:normal;color:var(--mut);font-weight:800}
+.exs{font-weight:700;color:var(--mut);margin-bottom:6px}.exs b{color:var(--ink)}
+/* pitanje */
 .prog{height:12px;border-radius:9px;background:#e9e4f7;overflow:hidden}.prog b{display:block;height:100%;background:linear-gradient(90deg,#7a5cff,#ff5d73);transition:width .3s}
 .qh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;font:800 16px/1 'Baloo 2',sans-serif}
-.hearts{letter-spacing:2px;color:var(--red)}
-.sent{font:800 25px/1.4 'Baloo 2',sans-serif;margin:8px 0 4px}
-.gap{display:inline-block;min-width:90px;border-bottom:4px solid #7a5cff;text-align:center;color:#7a5cff}
-.verb{font:700 16px/1.3 Nunito,sans-serif;color:var(--mut);margin-bottom:12px}
-.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.opt{min-height:60px;border-radius:18px;background:#fff;border:3px solid #d6ccf5;box-shadow:0 5px 0 #c9bff0;font:800 22px/1.1 'Baloo 2',sans-serif;padding:8px 10px;color:var(--ink)}
-.opt.ok{background:var(--okbg);border-color:var(--ok);box-shadow:0 5px 0 #0f7a36}
-.opt.no{background:var(--badbg);border-color:var(--bad);box-shadow:0 5px 0 #b42318}
-.big{font:800 32px/1.1 'Baloo 2',sans-serif}
+.lvl{background:#efeafd;border-radius:99px;padding:4px 10px;font-size:14px;color:#4a2fc4}
+.hearts{letter-spacing:2px;color:var(--red);font-size:20px;white-space:nowrap}
 .fld{display:block;margin:12px 0 0}.fld span{display:block;font:800 15px/1.2 Nunito,sans-serif;color:var(--mut);margin-bottom:4px}
 .fld input{width:100%;min-height:54px;padding:8px 14px;border-radius:16px;border:3px solid #d6ccf5;background:#faf8ff;font:800 22px/1.2 'Baloo 2',sans-serif}
-.fb{margin-top:14px;padding:12px 14px;border-radius:16px;font-weight:800}
-.fb.ok{background:var(--okbg);color:#0f5a2a}.fb.no{background:var(--badbg);color:#8a1c14}.fb div{font-weight:700;margin-top:2px}
-.stars{display:flex;justify-content:center;gap:10px;font-size:54px;line-height:1;margin:6px 0}
-.stars i{font-style:normal;color:var(--gold);text-shadow:0 3px 0 var(--gold2);opacity:.25;filter:grayscale(1)}.stars i.on{opacity:1;filter:none;animation:pop .5s both}
-.stars i:nth-child(2).on{animation-delay:.15s}.stars i:nth-child(3).on{animation-delay:.3s}
-@keyframes pop{from{transform:scale(.3) rotate(-30deg)}to{transform:none}}
-.bad{color:#d0021b;text-decoration:underline wavy;font-weight:800}
-.lvl{background:#efeafd;border-radius:99px;padding:4px 10px;font-size:14px;color:#4a2fc4}
-.hint{font-style:normal;font:800 16px/1 'Baloo 2',monospace;color:#7a5cff;letter-spacing:1px;margin-left:6px}
 .fld input.okI{border-color:var(--ok);background:var(--okbg)}.fld input.badI{border-color:var(--bad);background:#fff}
-.fb.okish{background:#fff6d6;color:#6b4b00}.fb s{opacity:.7}
-.shk{animation:shk .35s}@keyframes shk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.hint{font-style:normal;font:800 16px/1 'Baloo 2',monospace;color:#7a5cff;letter-spacing:1px;margin-left:6px}
+.fb{margin-top:14px;padding:12px 14px;border-radius:16px;font-weight:800}
+.fb.ok{background:var(--okbg);color:#0f5a2a}.fb.no{background:var(--badbg);color:#8a1c14}.fb.okish{background:#fff6d6;color:#6b4b00}
+.fb div{font-weight:700;margin-top:2px}.fb s{opacity:.7}
+.bad{color:#d0021b;text-decoration:underline wavy;font-weight:800}
+.shk{animation:shk .35s}
+/* robot */
+.bossp{display:grid;grid-template-columns:84px 1fr;gap:12px;align-items:center;padding:12px;border-radius:20px;background:linear-gradient(180deg,#2b2350,#463a86);color:#fff;margin-bottom:12px}
+.bot{font-size:62px;line-height:1;text-align:center;filter:drop-shadow(0 5px 0 rgba(0,0,0,.3))}
+.bot.hit{animation:shk .4s 2}.bot.laugh{animation:bob .35s 3}
+.bossp b{font:800 18px/1 'Baloo 2',sans-serif}
+.hp{height:12px;border-radius:9px;background:rgba(255,255,255,.25);overflow:hidden;margin:6px 0}.hp i{display:block;height:100%;background:linear-gradient(90deg,#ff5d73,#ffc21a);transition:width .4s}
+.bubble{background:#fff;color:var(--ink);border-radius:14px;padding:8px 10px;font:700 14px/1.3 Nunito,sans-serif}
+/* ispit */
 .trow{padding:12px 0;border-bottom:2px solid var(--line)}.trow:last-of-type{border-bottom:0}.tq{font-size:17px}
 .tf{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}.fld.sm{margin-top:6px}.fld.sm input{min-height:46px;font-size:19px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-@media (max-width:440px){.logo{font-size:21px}.owl{width:84px}.opts{grid-template-columns:1fr}.vr{grid-template-columns:1fr 1fr}.vr>div:first-child{grid-column:1/3}}
+/* kraj runde */
+.stars3{display:flex;justify-content:center;gap:10px;font-size:54px;line-height:1;margin:6px 0}
+.stars3 i{font-style:normal;color:var(--gold);text-shadow:0 3px 0 var(--gold2);opacity:.25;filter:grayscale(1)}.stars3 i.on{opacity:1;filter:none;animation:pop .5s both}
+.stars3 i:nth-child(2).on{animation-delay:.15s}.stars3 i:nth-child(3).on{animation-delay:.3s}
+.prize{display:inline-grid;place-items:center;width:84px;height:96px;border-radius:18px;background:linear-gradient(180deg,#ffd84d,#ffb000);border:3px solid #e09a00;box-shadow:0 6px 0 #c98200;font:800 54px/1 'Baloo 2',sans-serif;animation:pop .7s .4s both}
+.secret{font:800 clamp(34px,11vw,58px)/1 'Baloo 2',sans-serif;letter-spacing:.06em;color:#4a2fc4;animation:pop .8s both}
+/* album */
+.alb{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:8px}
+.ac{border-radius:14px;padding:8px 10px;background:#faf8ff;border:2px solid var(--line)}
+.ac b{display:block;font:800 18px/1.1 'Baloo 2',sans-serif}.ac small{display:block;color:var(--mut);font-weight:700;font-size:13px}.ac span{font:800 14px/1.3 'Baloo 2',sans-serif;color:#4a2fc4}
+.ac.gold{background:linear-gradient(180deg,#fff3c4,#ffe07a);border-color:#e0b030}.ac.cap{background:var(--badbg);border-color:#f3b1ab}
+.ac.q{display:grid;place-items:center;min-height:74px;color:#c3bbdc;font:800 28px/1 'Baloo 2',sans-serif;border-style:dashed}
+/* efekti */
+.pop{position:fixed;left:50%;top:38%;transform:translateX(-50%);font:800 34px/1 'Baloo 2',sans-serif;color:var(--gold);text-shadow:0 3px 0 rgba(0,0,0,.3);pointer-events:none;animation:rise 1s both;z-index:9}
+.cf{position:fixed;top:-40px;font-size:26px;pointer-events:none;animation:fall 1.7s linear both;z-index:8}
+@keyframes pop{from{transform:scale(.3) rotate(-20deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes shk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes bob{50%{transform:translateY(-6px)}}
+@keyframes rise{from{opacity:0;transform:translate(-50%,20px)}30%{opacity:1}to{opacity:0;transform:translate(-50%,-70px)}}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.cf,.pop{display:none}}
+@media (max-width:440px){.logo{font-size:21px}.owl{width:76px}.stn{width:70px;height:70px}.stn.big{width:86px;height:86px}.bossp{grid-template-columns:64px 1fr}.bot{font-size:50px}}
 </style>
 </head>
 <body>
 <div class="app" id="app"></div>
 <script>
-/* inf, hrvatski, past (prikaz), participle (prikaz), past (prihvaćeno), participle (prihvaćeno), skupina, rečenica, tražen oblik */
+var VERZIJA='Verzija 2.0 · 8. 12. 2026.';
+/* inf, hrvatski, past (prikaz), participle (prikaz), past (prihvaćeno), participle (prihvaćeno), rečenica, tražen oblik u rečenici, trik */
 var RAW=[
-['be','biti','was / were','been','was|were|was/were|were/was','been','B','I have ___ busy all week.','pp'],
-['become','postati','became','become','became','become','C','Vera has ___ very good at geography.','pp'],
-['begin','početi','began','begun','began','begun','B','The lesson ___ at nine yesterday.','p'],
-['buy','kupiti','bought','bought','bought','bought','A','We have ___ a new tablet.','pp'],
-['can','moći, znati','could','been able to','could','been able to|been able','D','I ___ swim when I was five.','p'],
-['choose','odabrati','chose','chosen','chose','chosen','B','She has ___ a topic for the project.','pp'],
-['come','doći','came','come','came','come','C','He ___ home late yesterday.','p'],
-['cut','rezati','cut','cut','cut','cut','D','Ana has just ___ the cake.','pp'],
-['deal','baviti se, postupati','dealt','dealt','dealt','dealt','A','They have ___ with the problem.','pp'],
-['do','raditi, činiti','did','done','did','done','B','I have ___ my homework.','pp'],
-['dream','sanjati','dreamt / dreamed','dreamt / dreamed','dreamt|dreamed','dreamt|dreamed','A','Last night I ___ about the sea.','p'],
-['drink','piti','drank','drunk','drank','drunk','B','He has ___ all the water.','pp'],
-['drive','voziti','drove','driven','drove','driven','B','We ___ to Zagreb last Sunday.','p'],
-['eat','jesti','ate','eaten','ate','eaten','B','I have never ___ sushi.','pp'],
-['fall','pasti','fell','fallen','fell','fallen','B','The leaves ___ from the tree yesterday.','p'],
-['feel','osjećati','felt','felt','felt','felt','A','I have ___ tired since morning.','pp'],
-['find','naći','found','found','found','found','A','Look! I have ___ my keys.','pp'],
-['fly','letjeti','flew','flown','flew','flown','B','She has never ___ in a plane.','pp'],
-['get','dobiti','got','got (gotten)','got','got|gotten','A','Vera has ___ a good grade.','pp'],
-['go','ići','went','gone','went','gone','B','They have ___ to the sea.','pp'],
-['know','znati','knew','known','knew','known','B','I have ___ him for ten years.','pp'],
-['lose','izgubiti','lost','lost','lost','lost','A','I have ___ my glasses.','pp'],
-['make','napraviti','made','made','made','made','A','We have ___ a quiz game.','pp'],
-['meet','sresti','met','met','met','met','A','I ___ her at the station yesterday.','p'],
-['read','čitati','read /red/','read /red/','read','read','D','I have already ___ this book.','pp'],
-['run','trčati','ran','run','ran','run','C','He has ___ five kilometres today.','pp'],
-['say','reći','said','said','said','said','A','She ___ goodbye and left.','p'],
-['send','poslati','sent','sent','sent','sent','A','I have ___ the email.','pp'],
-['sing','pjevati','sang','sung','sang','sung','B','They ___ a song at the party.','p'],
-['sleep','spavati','slept','slept','slept','slept','A','I ___ badly last night.','p'],
-['spend','potrošiti, provesti','spent','spent','spent','spent','A','He has ___ all his money.','pp'],
-['swim','plivati','swam','swum','swam','swum','B','We ___ in the sea yesterday.','p'],
-['take','uzeti','took','taken','took','taken','B','I have ___ a lot of photos.','pp'],
-['teach','poučavati','taught','taught','taught','taught','A','He has ___ English for twenty years.','pp'],
-['tell','reći, ispričati','told','told','told','told','A','She has already ___ me the news.','pp'],
-['think','misliti','thought','thought','thought','thought','A','I ___ about it all night.','p'],
-['wake','probuditi se','woke','woken','woke','woken','B','I ___ up at six today.','p'],
-['wear','nositi (odjeću)','wore','worn','wore','worn','B','She has ___ that coat all winter.','pp'],
-['win','pobijediti','won','won','won','won','A','Our team has ___ the match.','pp'],
-['write','pisati','wrote','written','wrote','written','B','I have ___ five sentences.','pp']
+['cut','rezati','cut','cut','cut','cut','Ana has just ___ the cake.','pp','Škare su lijene: cut, cut, cut. Ništa se ne mijenja!'],
+['read','čitati','read /red/','read /red/','read','read','I have already ___ this book.','pp','Piše se isto, ali se čita /red/, kao crvena boja.'],
+['come','doći','came','come','came','come','He ___ home late yesterday.','p','Ode u prošlost kao came, pa se vrati kući: come.'],
+['become','postati','became','become','became','become','Vera has ___ very good at geography.','pp','To je come s be- na početku: became, become.'],
+['run','trčati','ran','run','ran','run','He has ___ five kilometres today.','pp','Otrči do ran pa se vrati na run. Puni krug!'],
+['get','dobiti','got','got','got','got|gotten','Vera has ___ a good grade.','pp','e se pretvori u o: got, got. Kratko i slatko.'],
+['meet','sresti','met','met','met','met','I ___ her at the station yesterday.','p','Jedno e ostane kod kuće: met.'],
+['send','poslati','sent','sent','sent','sent','I have ___ the email.','pp','Zadnje d postaje t: sent. Poslano!'],
+['spend','potrošiti, provesti','spent','spent','spent','spent','He has ___ all his money.','pp','Radi isto što i send: spent.'],
+['lose','izgubiti','lost','lost','lost','lost','I have ___ my glasses.','pp','Izgubio je e, a našao t: lost.'],
+['win','pobijediti','won','won','won','won','Our team has ___ the match.','pp','Pobjednik viče „Ooo!”: won.'],
+['make','napraviti','made','made','made','made','We have ___ a quiz game.','pp','k postaje d: made. Kao na etiketi „handmade”.'],
+['say','reći','said','said','said','said','She ___ goodbye and left.','p','Piše se said, a čita /sed/. Pazi na ai!'],
+['tell','reći, ispričati','told','told','told','told','She has already ___ me the news.','pp','„I told you!” znači „Rekla sam ti!”'],
+['find','naći','found','found','found','found','Look! I have ___ my keys.','pp','i postaje ou: found. „Ooo, našla sam!”'],
+['feel','osjećati','felt','felt','felt','felt','I have ___ tired since morning.','pp','Dva e postanu jedno i dođe t: felt.'],
+['sleep','spavati','slept','slept','slept','slept','I ___ badly last night.','p','Jedno e je zaspalo: slept.'],
+['buy','kupiti','bought','bought','bought','bought','We have ___ a new tablet.','pp','b + ough + t. Slova gh se pišu, a ne čuju. Kao duhovi!'],
+['think','misliti','thought','thought','thought','thought','I ___ about it all night.','p','Isti duhovi kao u bought: th + ough + t.'],
+['teach','poučavati','taught','taught','taught','taught','He has ___ English for twenty years.','pp','Pazi: ovdje je au, ne ou! t + augh + t.'],
+['deal','baviti se, postupati','dealt','dealt','dealt','dealt','They have ___ with the problem.','pp','Samo dodaš t: dealt. Čita se /delt/.'],
+['dream','sanjati','dreamt (dreamed)','dreamt (dreamed)','dreamt|dreamed','dreamt|dreamed','Last night I ___ about the sea.','p','Dodaš t: dreamt. Čita se /dremt/. Može i dreamed.'],
+['sing','pjevati','sang','sung','sang','sung','They ___ a song at the party.','p','Zbor pjeva: i, a, u! sing, sang, sung.'],
+['swim','plivati','swam','swum','swam','swum','We ___ in the sea yesterday.','p','Ista pjesma: i, a, u. swim, swam, swum.'],
+['drink','piti','drank','drunk','drank','drunk','He has ___ all the water.','pp','I ovdje i, a, u: drink, drank, drunk.'],
+['begin','početi','began','begun','began','begun','The lesson ___ at nine yesterday.','p','i, a, u na kraju: begin, began, begun.'],
+['eat','jesti','ate','eaten','ate','eaten','I have never ___ sushi.','pp','ate ima ista slova kao eat, samo promiješana. Treći oblik: eat + en.'],
+['fall','pasti','fell','fallen','fell','fallen','The leaves ___ from the tree yesterday.','p','a padne u e: fell. Treći oblik: fall + en.'],
+['take','uzeti','took','taken','took','taken','I have ___ a lot of photos.','pp','Dva o u took. Treći oblik: take + n.'],
+['know','znati','knew','known','knew','known','I have ___ him for ten years.','pp','Tiho k stoji na početku sva tri oblika. know + n = known.'],
+['drive','voziti','drove','driven','drove','driven','We ___ to Zagreb last Sunday.','p','i, o, i: drive, drove, driven.'],
+['write','pisati','wrote','written','wrote','written','I have ___ five sentences.','pp','i, o, i kao drive. U written su dva t!'],
+['be','biti','was / were','been','was|were|was/were|were/was|was / were','been','I have ___ busy all week.','pp','Najveći čudak: I was, you were. Treći oblik: been.'],
+['do','raditi, činiti','did','done','did','done','I have ___ my homework.','pp','did, done. „Done!” kažeš kad je zadaća gotova.'],
+['go','ići','went','gone','went','gone','They have ___ to the sea.','pp','went je posudio od jednog drugog glagola. Treći oblik: gone.'],
+['fly','letjeti','flew','flown','flew','flown','She has never ___ in a plane.','pp','y odleti: flew, flown.'],
+['wear','nositi (odjeću)','wore','worn','wore','worn','She has ___ that coat all winter.','pp','ea postaje o: wore, worn.'],
+['choose','odabrati','chose','chosen','chose','chosen','She has ___ a topic for the project.','pp','Jedno o ispadne: chose. Onda dodaš n: chosen.'],
+['can','moći, znati','could','been able to','could','been able to|been able','I ___ swim when I was five.','p','could ima tiho l. Trećeg oblika nema, pa se kaže been able to.']
 ];
-var GR={
-A:{n:'Blizanci',d:'drugi i treći oblik su isti',ex:'buy – bought – bought',c:'var(--ca)',l:'A',tip:'Naučiš samo dva oblika: ono što dolazi u prošlosti ujedno je i participle. Mnogi završavaju na -ght, -t ili -d (bought, taught, felt, sent, told).'},
-B:{n:'Trojke',d:'sva tri oblika različita',ex:'write – wrote – written',c:'var(--cb)',l:'B',tip:'Participle često završava na -n (known, taken, written, driven, chosen, eaten). Posebna skupina: i → a → u (sing – sang – sung, swim – swam – swum, drink – drank – drunk, begin – began – begun).'},
-C:{n:'Povratnici',d:'prvi i treći oblik su isti',ex:'come – came – come',c:'var(--cc)',l:'C',tip:'Mijenja se samo past simple (came, became, ran). Participle izgleda kao infinitiv.'},
-D:{n:'Čudaci',d:'posebni slučajevi',ex:'cut – cut – cut',c:'var(--cd)',l:'D',tip:'cut: sva tri oblika su ista. read: piše se isto, ali u past simple i participleu čita se /red/. can nema participle, umjesto njega ide been able to.'}
-};
-var KEYS=['A','B','C','D'];
-var D=RAW.map(function(r,i){return{id:i,inf:r[0],hr:r[1],pd:r[2],ppd:r[3],pa:r[4].split('|'),ppa:r[5].split('|'),g:r[6],s:r[7],t:r[8]}}).filter(function(v){return v.inf!=='wake'}); /* id = mjesto u RAW, ostaje isto da se ne izgubi spremljeni napredak */
+var VB={},ALL=RAW.map(function(r){var v={inf:r[0],hr:r[1],pd:r[2],ppd:r[3],pa:r[4].split('|'),ppa:r[5].split('|'),s:r[6],t:r[7],trik:r[8]};VB[v.inf]=v;return v});
+/* postaje: od lakših prema težima; L = slovo tajne riječi */
+var ST=[
+ {id:'s1',n:'Lijenčine',c:'#17a673',L:'O',k:['a'],vs:['cut','read','come','become','run'],hook:'Ovi glagoli se ne vole mijenjati. Neki se ne promijene uopće!',taunt:'Bip-bop! Ja sam ED-ko. Svakom glagolu lijepim -ED: <s>cutted</s>, <s>comed</s>, <s>runned</s>!'},
+ {id:'s2',n:'Blizanci',c:'#ff5d73',L:'D',k:['a'],vs:['get','meet','send','spend','lose','win'],hook:'Drugi i treći oblik sliče kao jaje jajetu. Naučiš jedan, znaš oba!',taunt:'Blizanci? Kod mene su svi isti: <s>geted</s>, <s>meeted</s>, <s>winned</s>!'},
+ {id:'s3',n:'Blizanci se vraćaju',c:'#ffa400',L:'L',k:['a','c'],vs:['make','say','tell','find','feel','sleep'],hook:'Još šest blizanaca. Ovi su malo lukaviji u pisanju.',taunt:'<s>Maked</s>, <s>sayed</s>, <s>telled</s>… Zar nije ljepše?'},
+ {id:'s4',n:'Duhovi GH',c:'#7a5cff',L:'I',k:['a','c'],vs:['buy','think','teach','deal','dream'],hook:'Slova gh se pišu, a ne čuju. Buuu! A dealt i dreamt samo dobiju t.',taunt:'Duhovi? Ne bojim se! <s>Buyed</s>, <s>thinked</s>, <s>teached</s>!'},
+ {id:'s5',n:'Zbor I-A-U',c:'#13b5a0',L:'Č',k:['a','b','c'],vs:['sing','swim','drink','begin'],hook:'Ovaj zbor uvijek pjeva istu pjesmu: i, a, u!',taunt:'Tvoj zbor pjeva i-a-u, a moj samo -ED: <s>singed</s>, <s>swimmed</s>!'},
+ {id:'s6',n:'Klub N',c:'#3a86ff',L:'A',k:['a','b','c'],vs:['eat','fall','take','know','drive','write'],hook:'Na kraju trećeg oblika uvijek sjedi slovo n.',taunt:'Klub N? Kod mene je klub -ED: <s>eated</s>, <s>taked</s>, <s>writed</s>!'},
+ {id:'s7',n:'Čudaci',c:'#ff7a3d',L:'N',k:['a','b','c'],vs:['be','do','go','fly','wear','choose','can'],hook:'Ovi rade što hoće. go, went?! Ozbiljno?',taunt:'Čudaci su mi najdraži: <s>goed</s>, <s>beed</s>, <s>doed</s>. Ha!'}
+];
+ST.forEach(function(S,i){S.i=i;S.verbs=S.vs.map(function(x){VB[x].st=S;return VB[x]})});
+var SECRET='ODLIČAN';
+var BOT={name:'ED-ko',
+ hit:['Bzzt! Kratki spoj!','Au, moj -ED!','Greška u sustavu… točno je!','Otpao mi je vijak!','Bip… to nije bilo u mojim uputama.'],
+ laugh:['Bip-bip-ha-ha!','ED pobjeđuje!','Još jedan glagol za moju zbirku!','Ha! Trebala si dodati -ED.'],
+ win:'Bzzt… sustav se gasi. Odoh se nadograditi!',
+ boss:'Ja sam ED-ko 3000, nadograđena verzija! Sad ću svih 39 glagola pretvoriti u -ED!'};
+var JOKES=['Zašto ED-ko ne voli glagol cut? Nema mu što odrezati: cut, cut, cut!','Glagol go ima prošlost went. Ni on sam ne zna kako se to dogodilo.','ED-ko je jednom napisao „eated”. Računalo mu se srušilo od smijeha.','Glagol read se piše isto, a čita drukčije. Pravi tajni agent!'];
+
 var $=function(id){return document.getElementById(id)};
 var norm=function(s){return String(s).toLowerCase().trim().replace(/\s+/g,' ')};
-var okAns=function(val,arr){return arr.indexOf(norm(val))>=0};
 var rnd=function(n){return Math.floor(Math.random()*n)};
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=rnd(i+1),t=a[i];a[i]=a[j];a[j]=t}return a}
 var pick1=function(a){return a[rnd(a.length)]};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function glag(n){var m=n%10,h=n%100;return n+' '+(m===1&&h!==11?'glagol':'glagola')}
+function regular(inf){if(/e$/.test(inf))return inf+'d';if(/[^aeiou]y$/.test(inf))return inf.slice(0,-1)+'ied';return inf+'ed'}
 
 /* ---------- pohrana ---------- */
-var KEY='verina-glagoli-v1',P={xp:0,rounds:0,v:{},t:0};
-try{var raw=localStorage.getItem(KEY);if(raw){var o=JSON.parse(raw);if(o&&o.v)P=o}}catch(e){}
+var KEY='verina-glagoli-v2';
+function blank(){return{ver:2,xp:0,rounds:0,v:{},st:{},boss:0,pis:0,t:0}}
+var P=blank();
+try{var raw=localStorage.getItem(KEY);if(raw){var o=JSON.parse(raw);if(o&&o.ver===2){P=o;P.v=P.v||{};P.st=P.st||{}}}}catch(e){}
+function rec(k){if(!P.v[k])P.v[k]={h:0,e:0,m:0,t:0};return P.v[k]}
+function stp(id){if(!P.st[id])P.st[id]={l:0,p:0,s:0};return P.st[id]}
 function save(){P.t=Date.now();try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}pushSoon()}
-/* ---- Oblak: ista obitelj i isti Firebase kao geografija i povijest (polje 'eng') ---- */
+/* ---- Oblak: ista obitelj i isti Firebase kao geografija i povijest (polje 'eng2') ---- */
 var FBC={apiKey:"AIzaSyBz7B7e0RScUkrhwSPMvi3NowpdvsLM5XY",authDomain:"verin-atlas.firebaseapp.com",projectId:"verin-atlas",storageBucket:"verin-atlas.firebasestorage.app",messagingSenderId:"776359473099",appId:"1:776359473099:web:4e82665a996c673b0b904e"};
 var FAM='verinObitelj',DEF_FAM='VERA-W27B3H-5',fam='';
 try{fam=localStorage.getItem(FAM)||'';if(/^VERA-W27B3H(-[234])?$/.test(fam)){fam=DEF_FAM;localStorage.setItem(FAM,fam)}if(!fam&&localStorage.getItem(FAM+'Off')!=='1')fam=DEF_FAM}catch(e){}
 var fref=null,fsub=null,pushT=null,syncSt=fam?'spajam':'off';
+function stab(o){if(Array.isArray(o))return '['+o.map(stab).join(',')+']';if(o&&typeof o==='object')return '{'+Object.keys(o).sort().map(function(k){return JSON.stringify(k)+':'+stab(o[k])}).join(',')+'}';return JSON.stringify(o)}
 function loadJs(u){return new Promise(function(ok,no){var s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
 function mergeIn(r){
-  if(!r||typeof r!=='object')return false;
-  var before=JSON.stringify(P),rv=r.v||{};
-  Object.keys(rv).forEach(function(id){var a=rec(id),b=rv[id]||{};if((b.t||0)>(a.t||0)){a.b=b.b||0;a.t=b.t}else if(!a.t&&!b.t)a.b=Math.max(a.b||0,b.b||0);a.m=Math.max(a.m||0,b.m||0)});
+  if(!r||typeof r!=='object'||r.ver!==2)return false;
+  var before=stab(P),rv=r.v||{},rs=r.st||{};
+  Object.keys(rv).forEach(function(k){if(!VB[k])return;var a=rec(k),b=rv[k]||{};if((b.t||0)>(a.t||0)){a.h=b.h||0;a.e=b.e||0;a.t=b.t}a.m=Math.max(a.m||0,b.m||0)});
+  Object.keys(rs).forEach(function(k){var a=stp(k),b=rs[k]||{};a.l=a.l||b.l?1:0;a.p=a.p||b.p?1:0;a.s=Math.max(a.s||0,b.s||0)});
+  P.boss=P.boss||r.boss?1:0;P.pis=Math.max(P.pis||0,r.pis||0);
   P.xp=Math.max(P.xp||0,r.xp||0);P.rounds=Math.max(P.rounds||0,r.rounds||0);P.t=Math.max(P.t||0,r.t||0);
-  return JSON.stringify(P)!==before;
+  return stab(P)!==before;
 }
 function pushSoon(ms){if(!fref)return;clearTimeout(pushT);pushT=setTimeout(push,ms==null?600:ms)}
-function push(){if(!fref)return;fref.set({eng:P,ts:firebase.firestore.FieldValue.serverTimestamp()},{merge:true}).catch(function(){syncSt='greska'})}
+function push(){if(!fref)return;fref.set({eng2:P,ts:firebase.firestore.FieldValue.serverTimestamp()},{merge:true}).catch(function(){syncSt='greska'})}
 function cloudStart(){
   if(!fam)return;
-  (window.firebase&&firebase.firestore?Promise.resolve():loadJs('https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js').then(function(){return loadJs('https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js')}).then(function(){return loadJs('https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js')}))
+  var b='https://www.gstatic.com/firebasejs/10.14.1/';
+  (window.firebase&&firebase.firestore?Promise.resolve():loadJs(b+'firebase-app-compat.js').then(function(){return loadJs(b+'firebase-auth-compat.js')}).then(function(){return loadJs(b+'firebase-firestore-compat.js')}))
   .then(function(){if(!firebase.apps.length)firebase.initializeApp(FBC);return firebase.auth().signInAnonymously()})
   .then(function(){
     if(fsub)fsub();
     fref=firebase.firestore().collection('obitelji').doc(fam);
     fsub=fref.onSnapshot(function(sn){
-      syncSt='ok';var d=sn.exists?sn.data():null,r=d&&d.eng;
+      syncSt='ok';var d=sn.exists?sn.data():null,r=d&&d.eng2;
       if(mergeIn(r)){try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}if(onHome)home()}
-      if(!r||JSON.stringify(r.v||{})!==JSON.stringify(P.v)||r.xp!==P.xp||r.rounds!==P.rounds)pushSoon(300);
+      if(!r||stab(r)!==stab(P))pushSoon(300);
     },function(){syncSt='greska'});
   }).catch(function(){syncSt='offline'});
 }
 window.addEventListener('online',function(){if(fam&&syncSt!=='ok')cloudStart()});
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'&&fref){clearTimeout(pushT);push()}});
-/* ---------- napredak po glagolu: b = stupanj (0 prepiši, 1 uz trag, 2-3 iz glave, 4 naučeno) ---------- */
-function rec(id){if(!P.v[id])P.v[id]={b:0,m:0,t:0};return P.v[id]}
-function known(v){return rec(v.id).b>=4}
-function errors(){return D.filter(function(v){var r=rec(v.id);return r.m>0&&r.b<4})}
-function countKnown(k){return D.filter(function(v){return(!k||v.g===k)&&known(v)}).length}
-function stage(v){var b=rec(v.id).b;return b<=0?'copy':b===1?'hint':'head'}
 
-/* ---------- pitanja ---------- */
+/* ---------- zvuk i efekti ---------- */
+var AC=null,SND=true;try{SND=localStorage.getItem('verinaGlagoliZvuk')!=='0'}catch(e){}
+function tone(f,t,d,type,g){var o=AC.createOscillator(),v=AC.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);v.gain.setValueAtTime(g||.08,t);v.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(v);v.connect(AC.destination);o.start(t);o.stop(t+d+.02)}
+function sfx(k){if(!SND)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();var t=AC.currentTime;
+  if(k==='ok'){tone(660,t,.1);tone(880,t+.09,.16)}else if(k==='bad'){tone(196,t,.22,'sawtooth',.05)}else if(k==='hit'){tone(150,t,.12,'square',.06);tone(990,t+.06,.12)}
+  else if(k==='win'){[523,659,784,1047].forEach(function(f,i){tone(f,t+i*.11,.2)})}else tone(520,t,.05,'triangle',.05)}catch(e){}}
+function popText(t){var e=document.createElement('div');e.className='pop';e.textContent=t;document.body.appendChild(e);setTimeout(function(){e.remove()},1000)}
+function confetti(){var em=['🎉','⭐','✨','🦉','🎊'];for(var i=0;i<16;i++){(function(i){var e=document.createElement('span');e.className='cf';e.textContent=em[i%em.length];e.style.left=(4+rnd(92))+'%';e.style.animationDelay=(i*.06)+'s';document.body.appendChild(e);setTimeout(function(){e.remove()},2800)})(i)}}
+
+/* ---------- stanje napretka ---------- */
+function unlocked(i){return i===0||stp(ST[i-1].id).s>0}
+function known(v){var r=rec(v.inf);return r.h>=2&&!r.e}
+function discovered(){return ALL.filter(function(v){return stp(v.st.id).l})}
+function errs(S){return discovered().filter(function(v){return rec(v.inf).e>0&&(!S||v.st===S)})}
+function totalStars(){return ST.reduce(function(a,S){return a+stp(S.id).s},0)}
+function allDone(){return ST.every(function(S){return stp(S.id).s>0})}
+function nextUp(){
+  for(var i=0;i<ST.length;i++){if(!unlocked(i))break;var S=ST[i],s=stp(S.id);
+    if(!s.l)return{S:S,a:'learn',t:S.n+': upoznaj glagole'};if(!s.p)return{S:S,a:'play',t:S.n+': vježba pisanja'};if(!s.s)return{S:S,a:'duel',t:S.n+': izazov'}}
+  if(allDone()&&!P.boss)return{a:'boss',t:'Završna borba: ED-ko 3000'};
+  return null;
+}
+
+/* ---------- zadaci ---------- */
 var F={inf:'Infinitiv',p:'Past simple',pp:'Past participle'};
 function acc(v,k){return k==='inf'?[v.inf]:k==='p'?v.pa:v.ppa}
+function clean(d){return d.replace(' /red/','').replace(/ \(.*\)/,'')}
 function disp(v,k){return k==='inf'?v.inf:k==='p'?v.pd:v.ppd}
 function main1(v,k){return acc(v,k)[0]}
 function normF(s,k){s=norm(s);if(k==='inf')s=s.replace(/^to /,'');return s}
 function okF(v,k,val){return acc(v,k).indexOf(normF(val,k))>=0}
 function hintOf(w){return w.split(' ').map(function(x){return x[0]+' '+Array(x.length).join('_ ')}).join('   ')}
-var AMB=(function(){var cnt={};D.forEach(function(v){v.hr.split(', ').forEach(function(w){cnt[w]=(cnt[w]||0)+1})});return function(v){return v.hr.split(', ').some(function(w){return cnt[w]>1})}})();
-/* vrsta zadatka: a = infinitiv → ostala dva, b = hrvatski → sva tri, c = jedan oblik → ostala dva */
-function makeTask(v,forceKind){
-  var kind=forceKind||(stage(v)==='head'?pick1(['a','b','c']):'a'),given,ask;
-  if(kind==='a'){given={k:'inf',val:v.inf};ask=['p','pp']}
-  else if(kind==='b'){given={k:'hr',val:v.hr};ask=['inf','p','pp']}
-  else{var g=pick1(['p','pp']);given={k:g,val:disp(v,g).split(' / ')[0].replace(' /red/','').replace(' (gotten)','')};ask=['inf',g==='p'?'pp':'p']}
-  return{v:v,kind:kind,given:given,ask:ask};
+var AMB=(function(){var cnt={};ALL.forEach(function(v){v.hr.split(', ').forEach(function(w){cnt[w]=(cnt[w]||0)+1})});return function(v){return v.hr.split(', ').some(function(w){return cnt[w]>1})}})();
+/* a = infinitiv → ostala dva; b = hrvatski → sva tri; c = jedan oblik → ostala dva. stg: copy (prepiši), hint (uz trag), head (iz glave) */
+function mk(v,kind,stg,old){
+  if(stg!=='head')kind='a';
+  var given,ask;
+  if(kind==='b'){given={k:'hr',val:v.hr};ask=['inf','p','pp']}
+  else if(kind==='c'){var g=v.inf==='can'?'p':pick1(['p','pp']);given={k:g,val:clean(disp(v,g))};ask=['inf',g==='p'?'pp':'p']}
+  else{kind='a';given={k:'inf',val:v.inf};ask=['p','pp']}
+  return{v:v,kind:kind,stg:stg,given:given,ask:ask,old:!!old,rq:0};
 }
-function build(n,group,mode){
-  var pool=D.filter(function(v){return!group||v.g===group});
-  if(mode==='err')pool=errors();
-  if(mode==='test')return shuffle(D).slice(0,n);
-  if(mode==='copy')return pool;
-  return shuffle(pool).sort(function(a,b){return Math.min(rec(a.id).b,4)-Math.min(rec(b.id).b,4)}).slice(0,n);
+function kindsOf(S,n){var out=[];for(var i=0;i<n;i++)out.push(S.k[i%S.k.length]);return shuffle(out)}
+function review(S,n){ /* stari glagoli iz ranijih postaja: prvo greške, pa najslabiji */
+  var pool=discovered().filter(function(v){return v.st.i<S.i});
+  return shuffle(pool).sort(function(a,b){var x=rec(a.inf),y=rec(b.inf);return(y.e-x.e)||(x.h-y.h)}).slice(0,n);
 }
-var SAYS={
- hi:['Bok! Ja sam Sova Mudra. Na pismenom se glagoli pišu, pa ih ovdje i pišemo!','Danas jedna runda, osam glagola. Olovka u ruke, ovaj put tipkovnica!','Svaki glagol koji napišeš bez greške korak je bliže petici.'],
- ok:['Točno!','Bravo!','Tako treba!','Odlično!','Super!'],
- no:['Skoro! Pogledaj crvena slova.','Ništa zato, napiši točno još jednom.','Greške su dio učenja.']
-};
+function gradeV(v,good,stg){
+  if(stg==='copy')return;var r=rec(v.inf);r.t=Date.now();
+  if(good){if(stg==='head'){r.h=Math.min(3,(r.h||0)+1);if(r.e>0)r.e--}}else{r.h=0;r.e=2;r.m=(r.m||0)+1}
+  save();
+}
+function addXp(n){P.xp+=n;if(R)R.xp+=n}
 
-/* ---------- stanje igre ---------- */
-var Q=null;
-function start(mode,group){
-  if(mode==='test'){testStart();return}
-  var n=mode==='err'?Math.min(10,errors().length):8;
-  var items=build(n,group,mode);
-  if(!items.length){home();return}
-  Q={mode:mode,group:group,items:items,i:0,ok:0,miss:[],xp:0};
-  question();
-}
-
-/* ---------- ekrani ---------- */
+/* ---------- ekran ---------- */
 var OWL='<svg class="owl" viewBox="0 0 120 130" aria-hidden="true"><polygon points="28,40 38,22 48,44" fill="#a86f38"/><polygon points="92,40 82,22 72,44" fill="#a86f38"/><ellipse cx="60" cy="70" rx="40" ry="44" fill="#c98b4f"/><ellipse cx="22" cy="74" rx="9" ry="26" fill="#a86f38"/><ellipse cx="98" cy="74" rx="9" ry="26" fill="#a86f38"/><ellipse cx="60" cy="84" rx="25" ry="27" fill="#f6e3c4"/><circle cx="44" cy="58" r="15" fill="#fff"/><circle cx="76" cy="58" r="15" fill="#fff"/><circle cx="46" cy="59" r="7" fill="#1b1a1f"/><circle cx="74" cy="59" r="7" fill="#1b1a1f"/><circle cx="48" cy="56" r="2.4" fill="#fff"/><circle cx="76" cy="56" r="2.4" fill="#fff"/><polygon points="60,64 53,75 67,75" fill="#ffc21a"/><ellipse cx="48" cy="114" rx="9" ry="4" fill="#ff9a1a"/><ellipse cx="72" cy="114" rx="9" ry="4" fill="#ff9a1a"/></svg>';
-function topBar(back){return '<div class="top">'+(back?'<button class="ib" id="bk" aria-label="Natrag">←</button>':'<a class="ib" href="../" aria-label="Sve učilice">⌂</a>')+'<div class="logo">Tajna nepravilnih glagola</div></div>'}
+var onHome=false,BACK=null,R=null;
+function topBar(back){return '<div class="top">'+(back?'<button class="ib" data-a="back" aria-label="Natrag">←</button>':'<a class="ib" href="../" aria-label="Sve učilice">⌂</a>')+'<div class="logo">Tajna nepravilnih glagola</div><button class="ib" data-a="snd" aria-label="Zvuk">'+(SND?'🔊':'🔇')+'</button></div>'}
 function scene(text){return '<div class="scene">'+OWL+'<div class="say" aria-live="polite">'+text+'</div></div>'}
-var onHome=false;
-function set(h){onHome=false;var a=$('app');a.innerHTML=h;window.scrollTo(0,0)}
+function set(h,back){onHome=false;BACK=back||null;$('app').innerHTML=h;window.scrollTo(0,0)}
+function stars3(n){return '<div class="stars3" aria-label="Zvjezdice: '+n+' od 3"><i class="'+(n>0?'on':'')+'">★</i><i class="'+(n>1?'on':'')+'">★</i><i class="'+(n>2?'on':'')+'">★</i></div>'}
 
+/* ---------- početna: karta ---------- */
 function home(){
-  Q=null;
-  var n=countKnown(),er=errors().length;
-  var h=topBar(false)+scene(pick1(SAYS.hi))+
-   '<div class="hud"><span class="chip">⭐ '+P.xp+'</span><span class="chip">Znam '+n+' / '+D.length+'</span><span class="chip">Runde: '+P.rounds+'</span></div>'+
-   '<div class="panel"><h2>Današnja runda</h2><div class="mut" style="margin-bottom:12px">8 glagola za pisanje. Novi glagoli prvo se prepisuju, zatim pišu uz trag, a na kraju iz glave.</div>'+
-   '<button class="btn" id="daily">Igraj rundu</button>'+
-   '<div class="row">'+(er?'<button class="btn s" id="err">Ponovi greške ('+er+')</button>':'')+'<button class="btn s" id="test">Pismeni ispit</button></div></div>'+
-   '<div class="panel"><h2>Skupine glagola</h2><div class="mut">Prvo prepiši skupinu, onda je igraj.</div>';
-  KEYS.forEach(function(k){
-    var g=GR[k],tot=D.filter(function(v){return v.g===k}).length,kn=countKnown(k);
-    h+='<div class="world" style="--c:'+g.c+';--p:'+Math.round(100*kn/tot)+'%"><div class="ring"><b>'+g.l+'</b></div><div><h3>'+g.n+' <span class="mut" style="font:700 15px Nunito">('+kn+'/'+tot+')</span></h3><div class="ex">'+g.d+': '+g.ex+'</div><div class="row"><button class="btn s" data-learn="'+k+'">Uči</button><button class="btn" data-play="'+k+'">Igraj</button></div></div></div>';
-  });
-  h+='</div>';
+  R=null;
+  var er=errs().length,nu=nextUp(),disc=discovered().length,first=!stp('s1').l;
+  var say=first?'Bok! Ja sam Sova Mudra. Robot ED-ko želi svim glagolima zalijepiti -ED. Spasimo ih! Kreni od prve postaje.'
+    :er?'ED-ko je zarobio '+glag(er)+'! '+(er===1?'Oslobodi ga: napiši ga dvaput točno.':'Oslobodi ih: svaki napiši dvaput točno.')
+    :P.boss?'Svi su glagoli slobodni! Dođi ponekad ponoviti, da ih ED-ko opet ne ulovi.':pick1(JOKES);
+  var meI=nu&&nu.S?nu.S.i:(nu?ST.length:-1);
+  var nodes=ST.map(function(S,i){var s=stp(S.id),lk=!unlocked(i);
+    return{lk:lk,c:S.c,a:'st',id:S.id,p:Math.round(100*(s.l+s.p+(s.s?1:0))/3),inner:lk?'?':(s.s?'★':String(i+1)),lab:lk?'':esc(S.n),stars:lk?-1:s.s,me:i===meI}});
+  nodes.push({lk:!allDone(),lka:'lkb',c:'#2b2350',a:'boss',big:1,inner:'🤖',lab:allDone()?'ED-ko 3000':'',rib:'BOSS',won:P.boss,me:meI===ST.length,stars:-1});
+  var canTest=disc>=8;
+  nodes.push({lk:!canTest,lka:'lkt',c:'#e63946',a:'test',inner:'📝',lab:canTest?'Pismeni ispit'+(P.pis?' · najbolje '+P.pis:''):'',stars:-1});
+  var cols=window.innerWidth>=640?5:3,CW=100/cols,RH=158,rows=Math.ceil(nodes.length/cols),H=rows*RH;
+  var cell=nodes.map(function(_,i){var r=Math.floor(i/cols),c0=i%cols;return[r%2?cols-1-c0:c0,r]});
+  var pts=cell.map(function(c){return[(c[0]+.5)*CW,c[1]*RH+40]}),d='M'+pts[0][0]+' '+pts[0][1];
+  for(var i=1;i<pts.length;i++)d+=' L'+pts[i][0]+' '+pts[i][1];
+  var map=nodes.map(function(n,i){
+    var st=n.stars<0?'':'<span class="stars">'+[0,1,2].map(function(k){return k<n.stars?'<b>★</b>':'★'}).join('')+'</span>';
+    return '<div class="gw" style="left:'+cell[i][0]*CW+'%;top:'+cell[i][1]*RH+'px;width:'+CW+'%"><button class="stn'+(n.lk?' lock':'')+(n.big?' big':'')+'" style="--c:'+n.c+'" data-a="'+(n.lk?(n.lka||'lk'):n.a)+'" data-id="'+(n.id||'')+'" aria-label="'+(n.lk?'Zaključano':n.lab)+'">'+
+      (n.p!=null&&!n.lk?'<span class="ring" style="--p:'+n.p+'%"></span>':'')+(n.me?'<span class="me">🦉</span>':'')+(n.rib?'<span class="rib">'+(n.won?'✓ POBIJEĐEN':n.rib)+'</span>':'')+(n.lk&&!n.big?'?':n.inner)+'</button><div class="stl">'+n.lab+st+'</div></div>';
+  }).join('');
+  var got=ST.filter(function(S){return stp(S.id).s>0}).length;
+  var slots=ST.map(function(S){var on=stp(S.id).s>0;return '<div class="slot'+(on?' on':'')+'">'+(on?S.L:'?')+'</div>'}).join('');
+  var h=topBar(false)+scene(say)+
+   '<div class="hud"><span class="chip">⭐ '+P.xp+'</span><span class="chip">★ '+totalStars()+' / '+ST.length*3+'</span><button class="chip" data-a="album">📒 '+disc+' / '+ALL.length+' glagola</button></div>'+
+   '<div class="panel"><div class="wordh"><span>Tajna riječ</span><small>'+got+' / '+ST.length+' slova · po jedno za svaku pobjedu</small></div><div class="word">'+slots+'</div>'+
+   (nu?'<div class="mt"><button class="btn" data-a="go">▶ '+esc(nu.t)+'</button></div>':'')+
+   (er?'<div class="mt"><button class="btn red" data-a="err">Ponovi greške ('+er+')</button></div>':'')+'</div>'+
+   '<div class="grid" style="height:'+H+'px"><svg viewBox="0 0 100 '+H+'" preserveAspectRatio="none" aria-hidden="true"><path d="'+d+'" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="'+d+'" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="5" stroke-dasharray="2 10" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>'+map+'</div>'+
+   '<p class="foot">Glagoli su s Verina popisa za engleski.<br><small>'+VERZIJA+'</small></p>';
   set(h);onHome=true;
-  $('daily').onclick=function(){start('daily',null)};
-  if($('err'))$('err').onclick=function(){start('err',null)};
-  $('test').onclick=function(){start('test',null)};
-  var l=document.querySelectorAll('[data-learn]'),p=document.querySelectorAll('[data-play]');
-  for(var i=0;i<l.length;i++)l[i].onclick=function(e){learn(e.currentTarget.getAttribute('data-learn'))};
-  for(var j=0;j<p.length;j++)p[j].onclick=function(e){start('world',e.currentTarget.getAttribute('data-play'))};
 }
 
-function learn(k){
-  var g=GR[k],list=D.filter(function(v){return v.g===k});
-  var h=topBar(true)+scene('Skupina <b>'+g.n+'</b>: '+g.d+'. Pročitaj trik, pa prepiši svaki glagol.')+
-   '<div class="panel"><h2>'+g.n+' ('+list.length+')</h2><div class="tip">'+g.tip+'</div><div class="vl">';
-  list.forEach(function(v){h+='<div class="vr"><div class="i">'+v.inf+'<small>'+v.hr+'</small></div><div class="f">'+v.pd+'</div><div class="f">'+v.ppd+'</div></div>'});
-  h+='</div><div style="margin-top:14px"><button class="btn" id="cp">Prepiši skupinu</button></div><div class="row"><button class="btn s" id="pl">Igraj ovu skupinu</button></div></div>';
-  set(h);
-  $('bk').onclick=home;
-  $('cp').onclick=function(){start('copy',k)};
-  $('pl').onclick=function(){start('world',k)};
+/* ---------- postaja ---------- */
+function station(S){
+  var s=stp(S.id),er=errs(S).length;
+  var chips=s.l?S.verbs.map(function(v){var r=rec(v.inf);return '<span class="'+(r.e?'cap':known(v)?'gold':'')+'">'+v.inf+'</span>'}).join(''):S.verbs.map(function(){return '<span class="q">?</span>'}).join('');
+  function step(a,ic,t,sub,lock,done){return '<button class="step'+(lock?' lock':'')+(done?' done':'')+'" style="--c:'+S.c+'" data-a="'+(lock?'lk2':a)+'" data-id="'+S.id+'"><span class="ic">'+ic+'</span><span><b>'+t+'</b><small>'+sub+'</small></span><span class="go">'+(lock?'🔒':done?'✓':'▶')+'</span></button>'}
+  var shield=!s.p?'':er?'Očisti greške iz ove postaje ('+er+') i dobivaš štit 🛡️':'Nemaš grešaka u ovoj postaji: štit 🛡️ je tvoj!';
+  var h=topBar(true)+scene(esc(S.hook))+
+   '<div class="panel"><h2>'+(S.i+1)+'. '+esc(S.n)+'</h2><div class="mut">'+(s.l?'Tvoji glagoli iz ove postaje:':glag(S.verbs.length)+' čeka da ih otkriješ:')+'</div><div class="vchips">'+chips+'</div>'+
+   step('learn','📖','1. Upoznaj glagole','Kartice s trikom. Svaki glagol jednom prepiši.',false,s.l)+
+   step('play','✏️','2. Vježba pisanja','Prvo uz trag, onda iz glave.',!s.l,s.p)+
+   step('duel','🤖','3. Izazov: ED-ko',s.s?'Najbolje: '+'★'.repeat(s.s)+'☆'.repeat(3-s.s)+'. Probaj za tri zvjezdice!':'Pobijedi robota i osvoji slovo „'+S.L+'”.',!s.p,s.s>0)+
+   (shield?'<div class="tip mt">'+shield+'</div>':'')+
+   (er?'<button class="btn red" data-a="errS" data-id="'+S.id+'">Ponovi greške postaje ('+er+')</button>':'')+'</div>';
+  set(h,home);
 }
 
-/* ---------- jedno pitanje ---------- */
-function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function marked(typed,right){ /* točan oblik, slova koja je promašila crvena */
+/* ---------- runde ---------- */
+function begin(mode,S,q,extra){R={mode:mode,S:S,q:q,i:0,ok:0,n0:q.length,combo:0,xp:0,miss:[],hearts:3,lostH:0,shield:false,hp:q.length,max:q.length,say:'',anim:''};if(extra)for(var k in extra)R[k]=extra[k];show()}
+function startLearn(S){begin('learn',S,S.verbs.map(function(v){return mk(v,'a','copy')}))}
+function startPlay(S){
+  var q=review(S,3).map(function(v){return mk(v,pick1(v.st.k),'head',true)});
+  shuffle(S.verbs).forEach(function(v){q.push(mk(v,'a','hint'))});
+  var ks=kindsOf(S,S.verbs.length);shuffle(S.verbs).forEach(function(v,i){q.push(mk(v,ks[i],'head'))});
+  begin('play',S,q);
+}
+function startDuel(S){
+  var ks=kindsOf(S,S.verbs.length),q=shuffle(S.verbs).map(function(v,i){return mk(v,ks[i],'head')});
+  review(S,2).forEach(function(v){q.splice(rnd(q.length+1),0,mk(v,pick1(v.st.k),'head',true))});
+  begin('duel',S,q,{shield:!errs(S).length,say:S.taunt,first:true});
+}
+function startErr(S){
+  var list=shuffle(errs(S)).slice(0,6);if(!list.length){S?station(S):home();return}
+  var q=list.map(function(v){return mk(v,'a','head')});
+  shuffle(list).forEach(function(v){q.push(mk(v,pick1(v.st.k),'head'))});
+  begin('err',S||null,q,{list:list});
+}
+function startBoss(){
+  var er=shuffle(errs()).slice(0,8),rest=shuffle(ALL.filter(function(v){return er.indexOf(v)<0})).sort(function(a,b){return rec(a.inf).h-rec(b.inf).h});
+  var vs=shuffle(er.concat(rest.slice(0,12-er.length))),ks=shuffle(['a','a','a','a','b','b','b','b','c','c','c','c']);
+  begin('boss',null,vs.map(function(v,i){return mk(v,ks[i],'head')}),{shield:!errs().length,say:BOT.boss,first:true});
+}
+function fight(){return R.mode==='duel'||R.mode==='boss'}
+function bossPanel(){return '<div class="bossp" id="bp"><div class="bot '+R.anim+'">'+(R.anim==='hit'?'😵':'🤖')+'</div><div><b>'+(R.mode==='boss'?'ED-ko 3000':BOT.name)+'</b><div class="hp"><i style="width:'+(100*R.hp/R.max)+'%"></i></div><div class="bubble">'+R.say+'</div></div></div>'}
+function hearts(){return '<span class="hearts" aria-label="Srca: '+R.hearts+'">'+(R.shield?'🛡️ ':'')+'♥'.repeat(Math.max(0,R.hearts))+'♡'.repeat(3-Math.max(0,R.hearts))+'</span>'}
+function show(){
+  var T=R.q[R.i],v=T.v,fg=fight();R.fix=false;R.done=false;
+  if(fg&&!R.first){R.anim='';R.say='Ja bih napisao „<s>'+regular(v.inf)+'</s>”. Bip!'}R.first=false;
+  var lbl={copy:'Prepiši',hint:'Uz trag',head:'Iz glave'}[T.stg],head;
+  if(fg)head='<div class="qh"><span>'+(R.max-R.hp+1>R.max?R.max:R.max-R.hp+1)+' / '+R.max+'</span>'+hearts()+'</div>'+bossPanel();
+  else head='<div class="qh"><span>'+(R.mode==='learn'?'Novi glagol ':'')+Math.min(R.i+1,R.q.length)+' / '+R.q.length+'</span><span class="lvl">'+(T.old?'Stari znanac · ':'')+lbl+'</span><span>⭐ '+R.xp+'</span></div><div class="prog"><b style="width:'+(100*R.i/R.q.length)+'%"></b></div>';
+  var ask;
+  if(T.stg==='copy'){
+    var ex=v.s.replace('___','<b>'+esc(clean(disp(v,v.t)).split(' / ')[0])+'</b>');
+    ask='<div class="big mt">to '+esc(v.inf)+'</div><div class="verb">'+esc(v.hr)+'</div><div class="forms"><span>'+esc(v.inf)+'</span><i>→</i><span>'+esc(v.pd)+'</span><i>→</i><span>'+esc(v.ppd)+'</span></div><div class="tip">💡 '+esc(v.trik)+'</div><div class="exs">'+ex+'</div><div class="mut"><b>Prepiši da zapamtiš:</b></div>';
+  }else if(T.kind==='a')ask='<div class="big mt">to '+esc(v.inf)+'</div><div class="verb">'+esc(v.hr)+'</div>';
+  else if(T.kind==='b')ask='<div class="verb mt" style="margin-bottom:0">Napiši sva tri oblika za:</div><div class="big">'+esc(v.hr)+'</div>'+(AMB(v)?'<div class="verb">Počinje slovom <b>'+v.inf[0]+'</b></div>':'');
+  else ask='<div class="verb mt" style="margin-bottom:0">'+F[T.given.k]+':</div><div class="big">'+esc(T.given.val)+'</div><div class="verb">Napiši ostala dva oblika.</div>';
+  var flds=T.ask.map(function(k){return '<label class="fld"><span>'+F[k]+(T.stg==='hint'?' <i class="hint">'+esc(hintOf(main1(v,k)))+'</i>':'')+'</span><input id="f_'+k+'" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next"></label>'}).join('');
+  set(topBar(true)+'<div class="panel" style="margin-top:4px">'+head+ask+flds+'<div class="mt"><button class="btn" id="chk" data-a="act">Provjeri</button></div><div id="fb" aria-live="polite"></div></div>',quit);
+  T.ask.forEach(function(k,ix){$('f_'+k).onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();var nx=T.ask[ix+1];if(nx&&!$('f_'+nx).disabled)$('f_'+nx).focus();else act()}}});
+  if(T.stg!=='copy')$('f_'+T.ask[0]).focus();
+}
+var quitArm=0;
+function quit(){var t=Date.now();if(R&&R.i>0&&t-quitArm>3000){quitArm=t;$('fb').innerHTML='<div class="fb no">Sigurno? Dodirni strelicu još jednom za izlaz.</div>';return}var S=R&&R.S;R=null;S?station(S):home()}
+function marked(typed,right){ /* točan oblik; slova koja je promašila su crvena */
   var a=norm(typed),b=right,n=a.length,m=b.length,L=[],i,j;
   for(i=0;i<=n;i++){L[i]=[];for(j=0;j<=m;j++)L[i][j]=0}
   for(i=n-1;i>=0;i--)for(j=m-1;j>=0;j--)L[i][j]=a[i]===b[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
@@ -284,99 +420,130 @@ function marked(typed,right){ /* točan oblik, slova koja je promašila crvena *
   while(j<m){if(i<n&&a[i]===b[j]){out+=esc(b[j]);i++;j++}else if(i<n&&L[i+1][j]>=L[i][j+1])i++;else{out+='<span class="bad">'+esc(b[j])+'</span>';j++}}
   return out;
 }
-function question(){
-  var v=Q.items[Q.i],T=Q.mode==='copy'?makeTask(v,'a'):makeTask(v);
-  var st=Q.mode==='copy'?'copy':stage(v);Q.T=T;Q.st=st;Q.fix=false;Q.done=false;Q.first=true;
-  var head='<div class="qh"><span>Glagol '+(Q.i+1)+' / '+Q.items.length+'</span><span class="lvl">'+{copy:'Prepiši',hint:'Uz trag',head:'Iz glave'}[st]+'</span><span>⭐ '+Q.xp+'</span></div><div class="prog"><b style="width:'+(100*Q.i/Q.items.length)+'%"></b></div>';
-  var ask;
-  if(T.kind==='a')ask='<div class="big">to '+esc(v.inf)+'</div><div class="verb">'+esc(v.hr)+'</div>';
-  else if(T.kind==='b')ask='<div class="verb" style="margin:8px 0 0">Napiši sva tri oblika za:</div><div class="big">'+esc(v.hr)+'</div>'+(AMB(v)?'<div class="verb">Počinje slovom <b>'+v.inf[0]+'</b></div>':'');
-  else ask='<div class="verb" style="margin:8px 0 0">'+F[T.given.k]+':</div><div class="big">'+esc(T.given.val)+'</div><div class="verb">Napiši ostala dva oblika.</div>';
-  if(st==='copy')ask+='<div class="tip">Prepiši: <b>'+esc(v.inf)+' – '+esc(v.pd)+' – '+esc(v.ppd)+'</b></div>';
-  var flds=T.ask.map(function(k){return '<label class="fld"><span>'+F[k]+(st==='hint'?' <i class="hint">'+esc(hintOf(main1(v,k)))+'</i>':'')+'</span><input id="f_'+k+'" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next"></label>'}).join('');
-  set(topBar(true)+'<div class="panel" style="margin-top:4px">'+head+ask+flds+'<div style="margin-top:14px"><button class="btn" id="chk">Provjeri</button></div><div id="fb" aria-live="polite"></div></div>');
-  $('bk').onclick=function(){if(Q.i===0||confirmQuit())home()};
-  $('chk').onclick=act;
-  T.ask.forEach(function(k,ix){$('f_'+k).onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();var nx=T.ask[ix+1];if(nx&&!$('f_'+nx).disabled)$('f_'+nx).focus();else act()}}});
-  $('f_'+T.ask[0]).focus();
-}
-var quitArm=0;
-function confirmQuit(){var t=Date.now();if(t-quitArm<3000)return true;quitArm=t;$('fb').innerHTML='<div class="fb no">Sigurno? Dodirni strelicu još jednom za izlaz.</div>';return false}
-function act(){if(Q.done){nextQ();return}if(Q.fix)checkFix();else check()}
+function act(){if(!R)return;if(R.done){next();return}if(R.fix)checkFix();else check()}
+function refreshBoss(){var e=$('bp');if(e)e.outerHTML=bossPanel();var h=document.querySelector('.hearts');if(h)h.outerHTML=hearts()}
 function check(){
-  var T=Q.T,v=T.v,bad=[];
+  var T=R.q[R.i],v=T.v,bad=[],fg=fight();
   T.ask.forEach(function(k){var el=$('f_'+k);if(okF(v,k,el.value)){el.classList.add('okI');el.disabled=true}else bad.push(k)});
-  var good=!bad.length;
-  if(Q.mode!=='copy')grade(v,good);else if(good){var r=rec(v.id);if(r.b<1){r.b=1;r.t=Date.now();save()}}
-  if(good){Q.ok++;Q.xp+=10;P.xp+=10;save();done(true,'');return}
-  Q.miss.push(v.inf);Q.fix=true;
-  var lines=bad.map(function(k){return '<div>'+F[k]+': '+(norm($('f_'+k).value)?'<s>'+esc(norm($('f_'+k).value))+'</s> → ':'')+'<b>'+marked($('f_'+k).value,main1(v,k))+'</b></div>'}).join('');
+  var good=!bad.length;gradeV(v,good,T.stg);
+  if(good){
+    R.ok++;R.combo++;var g=T.stg==='copy'?2:T.stg==='hint'?5:10;addXp(g);save();
+    if(fg){R.hp--;R.anim='hit';R.say=pick1(BOT.hit);sfx('hit');refreshBoss()}else sfx('ok');
+    if(R.combo===3||R.combo===5||R.combo===8){addXp(5);save();popText('🔥 '+R.combo+' zaredom!')}else popText('+'+g);
+    finishQ(true,'');return;
+  }
+  R.combo=0;sfx('bad');R.fix=true;var note='';
+  if(T.stg!=='copy'){if(R.miss.indexOf(v.inf)<0)R.miss.push(v.inf);if(fg||T.rq<2){var c=mk(v,T.kind,T.stg,T.old);c.rq=T.rq+1;R.q.push(c)}}
+  if(fg){if(R.shield){R.shield=false;note='🛡️ Štit je odbio udarac! ';R.say='Štit?! To nije pošteno!'}else{R.hearts--;R.lostH++;R.say=pick1(BOT.laugh)}R.anim='laugh';refreshBoss()}
+  var lines=bad.map(function(k){var t=norm($('f_'+k).value);return '<div>'+F[k]+': '+(t?'<s>'+esc(t)+'</s> → ':'')+'<b>'+marked(t,main1(v,k))+'</b></div>'}).join('');
   bad.forEach(function(k){var el=$('f_'+k);el.value='';el.classList.add('badI');el.placeholder='napiši točno'});
-  $('fb').innerHTML='<div class="fb no">'+pick1(SAYS.no)+lines+'<div class="mut">Napiši točan oblik još jednom pa nastavi.</div></div>';
+  $('fb').innerHTML='<div class="fb no">'+note+(T.stg==='copy'?'Pogledaj još jednom gore.':'Pogledaj crvena slova.')+lines+'<div class="mut">Napiši točan oblik još jednom pa nastavi.</div></div>';
   $('chk').textContent='Provjeri ispravak';$('f_'+bad[0]).focus();
 }
 function checkFix(){
-  var T=Q.T,v=T.v,left=T.ask.filter(function(k){return!$('f_'+k).disabled&&!okF(v,k,$('f_'+k).value)});
-  T.ask.forEach(function(k){var el=$('f_'+k);if(!el.disabled&&okF(v,k,el.value)){el.classList.remove('badI');el.classList.add('okI');el.disabled=true}});
+  var T=R.q[R.i],v=T.v,left=[];
+  T.ask.forEach(function(k){var el=$('f_'+k);if(el.disabled)return;if(okF(v,k,el.value)){el.classList.remove('badI');el.classList.add('okI');el.disabled=true}else left.push(k)});
   if(left.length){var el=$('f_'+left[0]);el.classList.remove('shk');void el.offsetWidth;el.classList.add('shk');el.focus();return}
-  done(false,'Sad je točno.');
+  finishQ(false,'Sad je točno.'+(T.stg!=='copy'?' Vratit će se još jednom.':''));
 }
-function done(good,extra){
-  var v=Q.T.v;Q.done=true;
-  var sent=v.s.replace('___','<b>'+esc((v.t==='p'?v.pd:v.ppd).split(' / ')[0].replace(' /red/','').replace(' (gotten)',''))+'</b>');
-  $('fb').innerHTML='<div class="fb '+(good?'ok':'okish')+'">'+(good?pick1(SAYS.ok):extra)+'<div>'+esc(v.inf)+' – '+esc(v.pd)+' – '+esc(v.ppd)+'</div><div class="mut">'+sent+'</div></div>';
-  var b=$('chk');b.textContent=Q.i+1>=Q.items.length?'Rezultat':'Dalje';b.focus();
+function finishQ(good,extra){
+  var T=R.q[R.i],v=T.v;R.done=true;
+  $('fb').innerHTML='<div class="fb '+(good?'ok':'okish')+'">'+(good?pick1(['Točno!','Bravo!','Tako treba!','Odlično!','Super!']):extra)+'<div>'+esc(v.inf)+' – '+esc(v.pd)+' – '+esc(v.ppd)+'</div></div>';
+  var b=$('chk');b.textContent=(fight()&&R.hearts<=0)||R.i+1>=R.q.length?'Rezultat':'Dalje';b.focus();
 }
-function grade(v,good){
-  var r=rec(v.id);r.t=Date.now();
-  if(good)r.b=Math.min(4,r.b+1);else{r.b=r.b>=2?1:0;r.m++}
-  save();
+function next(){if(fight()&&R.hearts<=0){lost();return}if(R.i+1>=R.q.length){finish();return}R.i++;show()}
+function lost(){
+  var S=R.S,m=R.miss.slice(),boss=R.mode==='boss';R=null;sfx('bad');
+  set(topBar(true)+scene('ED-ko je ovaj put bio jači. Ništa zato: ponovi greške pa mu se vrati!')+
+   '<div class="panel ctr"><div style="font-size:64px;line-height:1">🤖</div><h2>'+pick1(BOT.laugh)+'</h2><div class="mut">Zarobio je: <b>'+m.join(', ')+'</b></div>'+
+   '<div class="mt"><button class="btn red" data-a="'+(S?'errS':'err')+'" data-id="'+(S?S.id:'')+'">Ponovi greške</button></div><div class="row"><button class="btn s" data-a="'+(boss?'boss':'duel')+'" data-id="'+(S?S.id:'')+'">Probaj opet</button><button class="btn s" data-a="home">Karta</button></div></div>',S?function(){station(S)}:home);
 }
-function nextQ(){if(Q.i+1>=Q.items.length){summary();return}Q.i++;question()}
-function starsFor(pct){return pct>=.9?3:pct>=.6?2:1}
-function summary(){
-  var n=Q.items.length,st=starsFor(Q.ok/n);
-  if(Q.mode!=='copy'){P.rounds++;P.xp+=st*5;save()}
-  var line=Q.mode==='copy'?'Prepisano! Sad igraj skupinu pa vidi koliko je ostalo u glavi.':st===3?'Fantastično! Gotovo bez greške.':st===2?'Jako dobro! Još malo i sve je tvoje.':'Dobar početak. Ponovi greške pa opet.';
-  var h=topBar(false)+scene(line)+'<div class="panel" style="text-align:center"><h2>'+(Q.mode==='copy'?'Skupina prepisana':'Runda gotova')+'</h2>'+(Q.mode==='copy'?'':'<div class="stars" aria-label="Zvjezdice: '+st+' od 3"><i class="'+(st>0?'on':'')+'">★</i><i class="'+(st>1?'on':'')+'">★</i><i class="'+(st>2?'on':'')+'">★</i></div>')+
-   '<div class="big">'+Q.ok+' / '+n+'</div><div class="mut" style="margin:6px 0 12px">bez greške iz prve'+(Q.miss.length?'<br>Za ponoviti: <b>'+Q.miss.join(', ')+'</b>':'')+'</div>'+
-   '<button class="btn" id="again">'+(Q.mode==='copy'?'Igraj ovu skupinu':'Nova runda')+'</button><div class="row"><button class="btn s" id="hm">Početna</button></div></div>';
-  set(h);
-  var m=Q.mode,g=Q.group;
-  $('again').onclick=function(){start(m==='copy'?'world':(m==='err'&&!errors().length?'daily':m),g)};
-  $('hm').onclick=home;
+function finish(){
+  var S=R.S,m=R.mode,miss=R.miss.slice(),xp=R.xp,h='',say='';
+  if(m==='learn'){
+    var first=!stp(S.id).l;stp(S.id).l=1;if(first)addXp(10);save();sfx('win');
+    say='Otkrila si '+glag(S.verbs.length)+'! Sad su u tvom albumu. Vrijeme je za pisanje.';
+    h='<h2>Novi glagoli u albumu</h2><div class="alb" style="text-align:left">'+S.verbs.map(card).join('')+'</div><div class="mt"><button class="btn" data-a="play" data-id="'+S.id+'">✏️ Na vježbu pisanja</button></div><div class="row"><button class="btn s" data-a="home">Karta</button></div>';
+  }else if(m==='play'){
+    stp(S.id).p=1;P.rounds++;addXp(15);save();sfx('win');
+    say=miss.length?'Vježba gotova! Glagoli koje si pogriješila čekaju u „Ponovi greške”.':'Bez ijedne greške! ED-ko se već trese.';
+    h='<h2>Vježba gotova</h2><div class="big">⭐ +'+(xp+15)+'</div><div class="mut" style="margin:6px 0 12px">'+(miss.length?'Za ponoviti: <b>'+miss.join(', ')+'</b>':'Sve iz prve!')+'</div>'+
+      (miss.length?'<button class="btn red" data-a="errS" data-id="'+S.id+'">Ponovi greške pa po štit 🛡️</button><div class="row"><button class="btn s" data-a="duel" data-id="'+S.id+'">🤖 Odmah na izazov</button><button class="btn s" data-a="home">Karta</button></div>'
+       :'<button class="btn" data-a="duel" data-id="'+S.id+'">🤖 Na izazov sa štitom 🛡️</button><div class="row"><button class="btn s" data-a="home">Karta</button></div>');
+  }else if(m==='duel'){
+    var st=R.lostH===0?3:R.lostH===1?2:1,s=stp(S.id),firstWin=!s.s;s.s=Math.max(s.s,st);P.rounds++;addXp(20+st*10);save();sfx('win');confetti();
+    var nx=ST[S.i+1];
+    say=BOT.win;
+    h='<h2>Pobjeda nad ED-kom!</h2>'+stars3(st)+(firstWin?'<div class="mut">Osvojila si slovo tajne riječi:</div><div class="mt"><span class="prize">'+S.L+'</span></div>':'')+
+      '<div class="mut" style="margin:10px 0 12px">⭐ +'+(xp+20+st*10)+(miss.length?'<br>Za ponoviti: <b>'+miss.join(', ')+'</b>':'')+(st<3?'<br>Za tri zvjezdice pobijedi bez izgubljenog srca.':'')+'</div>'+
+      (nx?'<button class="btn" data-a="st" data-id="'+nx.id+'">Sljedeća postaja ▶</button>':'<button class="btn" data-a="boss">🤖 Završna borba!</button>')+'<div class="row"><button class="btn s" data-a="home">Karta</button></div>';
+  }else if(m==='boss'){
+    P.boss=1;P.rounds++;addXp(100);save();sfx('win');confetti();
+    say='Uspjela si! Svi su glagoli slobodni, a ED-ko ide na popravak.';
+    h='<h2>Tajna nepravilnih glagola je…</h2><div class="secret">'+SECRET+'</div><div class="mut" style="margin:10px 0 12px">To je ocjena koju ED-ko nikad nije dobio. 👑<br>⭐ +'+(xp+100)+'</div><button class="btn" data-a="test">📝 Probaj pismeni ispit</button><div class="row"><button class="btn s" data-a="home">Karta</button></div>';
+  }else{
+    P.rounds++;save();sfx('win');
+    var free=R.list.filter(function(v){return!rec(v.inf).e}),left=errs().length;
+    say=left?'Dobro ide! Još '+glag(left)+' čeka na oslobođenje.':'Svi su glagoli slobodni! ED-ko je bijesan.';
+    h='<h2>'+(free.length?'Oslobođeno: '+free.length:'Još malo!')+'</h2>'+(free.length?'<div class="vchips" style="justify-content:center">'+free.map(function(v){return '<span class="gold">'+v.inf+'</span>'}).join('')+'</div>':'')+
+      '<div class="mut" style="margin:8px 0 12px">Glagol je slobodan kad ga dvaput napišeš točno iz glave.</div>'+(left?'<button class="btn red" data-a="err">Ponovi greške ('+left+')</button>':'')+'<div class="row">'+(S?'<button class="btn s" data-a="st" data-id="'+S.id+'">Natrag na postaju</button>':'')+'<button class="btn s" data-a="home">Karta</button></div>';
+  }
+  R=null;set(topBar(true)+scene(say)+'<div class="panel ctr">'+h+'</div>',S?function(){station(S)}:home);
 }
 
-/* ---------- pismeni ispit: 10 glagola, sve tri vrste zadataka, ocjena na kraju ---------- */
+/* ---------- album ---------- */
+function card(v){var r=rec(v.inf);return '<div class="ac'+(r.e?' cap':known(v)?' gold':'')+'"><b>'+v.inf+(r.e?' 🔒':known(v)?' ⭐':'')+'</b><small>'+esc(v.hr)+'</small><span>'+esc(v.pd)+' · '+esc(v.ppd)+'</span></div>'}
+function album(){
+  var h=topBar(true)+scene('Ovo je tvoj album. Zlatni glagoli su naučeni, crvene je zarobio ED-ko, a upitnici još čekaju.')+'<div class="panel">';
+  ST.forEach(function(S){var l=stp(S.id).l;h+='<h2 class="mt">'+(S.i+1)+'. '+(unlocked(S.i)?esc(S.n):'???')+'</h2><div class="alb">'+S.verbs.map(function(v){return l?card(v):'<div class="ac q">?</div>'}).join('')+'</div>'});
+  set(h+'</div>',home);
+}
+
+/* ---------- pismeni ispit: kao u školi, ocjena na kraju ---------- */
+var TS=null;
 function testStart(){
-  var items=build(10,null,'test'),kinds=shuffle(['a','a','a','a','b','b','b','c','c','c']);
-  Q={mode:'test',tasks:items.map(function(v,i){return makeTask(v,kinds[i])})};
-  var h=topBar(true)+scene('Pismeni ispit: 10 glagola, bez pomoći. Ocjenu dobiješ kad predaš.')+'<div class="panel">';
-  Q.tasks.forEach(function(T,i){
+  var pool=discovered(),n=Math.min(10,pool.length),ks=shuffle(['a','a','a','a','b','b','b','c','c','c']);
+  TS={tasks:shuffle(pool).slice(0,n).map(function(v,i){return mk(v,ks[i],'head')}),graded:false};
+  var h=topBar(true)+scene('Pismeni ispit: '+glag(n)+' od onih koje si otkrila, bez pomoći. Ocjenu dobiješ kad predaš.')+'<div class="panel">';
+  TS.tasks.forEach(function(T,i){
     var v=T.v,ask=T.kind==='a'?'<b>to '+esc(v.inf)+'</b>':T.kind==='b'?'<b>'+esc(v.hr)+'</b>'+(AMB(v)?' <span class="mut">(počinje slovom '+v.inf[0]+')</span>':'')+' <span class="mut">– sva tri oblika</span>':F[T.given.k]+': <b>'+esc(T.given.val)+'</b>';
     h+='<div class="trow"><div class="tq">'+(i+1)+'. '+ask+'</div><div class="tf">'+T.ask.map(function(k){return '<label class="fld sm"><span>'+F[k]+'</span><input id="t'+i+'_'+k+'" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label>'}).join('')+'</div><div id="tr'+i+'"></div></div>';
   });
-  h+='<div style="margin-top:14px"><button class="btn" id="sub">Predaj ispit</button></div><div id="fb"></div></div>';
-  set(h);
-  $('bk').onclick=function(){if(confirmQuit())home()};
-  $('sub').onclick=function(){if(Q.graded)home();else testGrade()};
+  set(h+'<div class="mt"><button class="btn" id="sub" data-a="sub">Predaj ispit</button></div><div id="fb"></div></div>',home);
   var ins=document.querySelectorAll('.trow input');
   for(var i=0;i<ins.length;i++)(function(ix){ins[ix].onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();if(ins[ix+1])ins[ix+1].focus();else $('sub').focus()}}})(i);
-  ins[0].focus();
 }
 function grade5(p){return p>=.9?5:p>=.78?4:p>=.64?3:p>=.5?2:1}
 function testGrade(){
+  if(TS.graded){home();return}
   var tot=0,ok=0,miss=[];
-  Q.tasks.forEach(function(T,i){
+  TS.tasks.forEach(function(T,i){
     var v=T.v,bad=[];
     T.ask.forEach(function(k){tot++;var el=$('t'+i+'_'+k);el.disabled=true;if(okF(v,k,el.value)){ok++;el.classList.add('okI')}else{el.classList.add('badI');bad.push(k)}});
-    grade(v,!bad.length);if(bad.length)miss.push(v.inf);
+    gradeV(v,!bad.length,'head');if(bad.length)miss.push(v.inf);
     $('tr'+i).innerHTML=bad.length?'<div class="fb no" style="margin-top:6px">'+bad.map(function(k){return F[k]+': <b>'+marked($('t'+i+'_'+k).value,main1(v,k))+'</b>'}).join('<br>')+'</div>':'';
   });
-  var oc=grade5(ok/tot);P.rounds++;P.xp+=ok*5;save();Q.graded=true;
-  $('fb').innerHTML='<div class="fb '+(oc>=4?'ok':oc>=2?'okish':'no')+'" style="text-align:center"><div class="big">Ocjena: '+oc+'</div><div>'+ok+' / '+tot+' oblika točno</div>'+(miss.length?'<div>Za ponoviti: '+miss.join(', ')+'</div>':'')+'<div class="mut">Ocjena je otprilike kao u školi, učiteljica može bodovati drukčije.</div></div>';
-  $('sub').textContent='Početna';$('fb').scrollIntoView({behavior:'smooth',block:'center'});
+  var oc=grade5(ok/tot);P.rounds++;P.xp+=ok*5;P.pis=Math.max(P.pis||0,oc);save();TS.graded=true;sfx(oc>=4?'win':'ok');if(oc===5)confetti();
+  $('fb').innerHTML='<div class="fb '+(oc>=4?'ok':oc>=2?'okish':'no')+' ctr"><div class="big">Ocjena: '+oc+'</div><div>'+ok+' / '+tot+' oblika točno</div>'+(miss.length?'<div>Za ponoviti: '+miss.join(', ')+'</div>':'')+'<div class="mut">Ocjena je otprilike kao u školi; učiteljica može bodovati drukčije.</div></div>';
+  $('sub').textContent='Karta';$('fb').scrollIntoView({behavior:'smooth',block:'center'});
 }
+
+/* ---------- dodiri ---------- */
+function byId(id){for(var i=0;i<ST.length;i++)if(ST[i].id===id)return ST[i];return null}
+var ACT={
+  back:function(){(BACK||home)()},home:home,album:album,act:act,sub:testGrade,
+  snd:function(){SND=!SND;try{localStorage.setItem('verinaGlagoliZvuk',SND?'1':'0')}catch(e){}var b=document.querySelector('[data-a="snd"]');if(b)b.textContent=SND?'🔊':'🔇';sfx('tap')},
+  st:function(id){sfx('tap');station(byId(id))},
+  lk:function(){popText('🔒 Prvo pobijedi ED-ka u prethodnoj postaji')},
+  lk2:function(){popText('🔒 Prvo završi prethodni korak')},
+  lkb:function(){popText('🔒 Prvo prođi svih sedam postaja')},lkt:function(){popText('🔒 Otključava se kad otkriješ 8 glagola')},
+  go:function(){var n=nextUp();if(!n)return;sfx('tap');if(n.a==='boss')startBoss();else station(n.S)},
+  learn:function(id){sfx('tap');startLearn(byId(id))},play:function(id){sfx('tap');startPlay(byId(id))},duel:function(id){sfx('tap');startDuel(byId(id))},
+  err:function(){sfx('tap');startErr(null)},errS:function(id){sfx('tap');startErr(byId(id))},
+  boss:function(){sfx('tap');startBoss()},test:function(){sfx('tap');testStart()}
+};
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-a]');if(!b)return;var f=ACT[b.getAttribute('data-a')];if(f)f(b.getAttribute('data-id'))});
+var rz=null;window.addEventListener('resize',function(){if(!onHome)return;clearTimeout(rz);rz=setTimeout(function(){if(onHome)home()},200)});
 home();
 cloudStart();
 if('serviceWorker' in navigator)window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(function(){})});
