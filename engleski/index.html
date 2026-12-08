@@ -131,9 +131,9 @@ button.chip{min-height:40px}
 .hi{font:800 26px/1.2 'Baloo 2',sans-serif;margin:0 0 12px}
 .sinfo{font:600 15px/1.4 Nunito,sans-serif;margin:0 0 12px;color:#3d3556}
 .cloud{font:700 13px/1.35 Nunito,sans-serif;color:var(--mut);margin:14px 0 0}
-.ptop{display:flex;justify-content:center;margin:0 0 12px}
-.ptop button{display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 20px;min-height:52px;border-radius:16px;background:#fff4d6;box-shadow:0 4px 0 rgba(0,0,0,.12);font-size:24px;line-height:1}
-.ptop b{font:800 17px/1.1 'Baloo 2',sans-serif}
+.ptop{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+.ptop button{display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 14px;min-height:52px;border-radius:16px;background:#fff4d6;box-shadow:0 4px 0 rgba(0,0,0,.12);font-size:24px;line-height:1}
+.ptop b{font:800 16px/1.1 'Baloo 2',sans-serif}
 .plist{display:grid;gap:10px;text-align:left}
 .pbtn{display:flex;align-items:center;gap:12px;width:100%;padding:10px 14px;border-radius:18px;background:#f6f3ff;border:3px solid transparent;box-shadow:0 4px 0 #d6d0ea;min-height:64px;text-align:left}
 .pbtn.on{border-color:#7a5cff;background:#efe9ff}
@@ -189,6 +189,30 @@ i.av.ini{color:#fff;font:800 22px/1 'Baloo 2',sans-serif}
 .duob .ic{font-size:28px;line-height:1}
 .duob b{display:block;font:800 19px/1.1 'Baloo 2',sans-serif}
 .duob small{display:block;font:700 13px/1.25 Nunito,sans-serif;color:var(--mut);overflow-wrap:anywhere}
+/* pomoć: pitaj sovicu i kako se igra */
+.askd{display:flex;align-items:center;gap:10px;width:100%;margin-top:12px;padding:8px 12px;border-radius:16px;background:#fff8e1;border:2px dashed #e0b44a;text-align:left;color:var(--ink)}
+.askd b{display:block;font:800 16px/1.2 'Baloo 2',sans-serif}
+.askd small{font:600 13px/1.25 Nunito,sans-serif;color:var(--mut)}
+.askd .ad{width:44px;height:48px;flex:0 0 44px;font-style:normal;display:grid;place-items:center}
+.askd .owl{width:44px;filter:none}
+.sheet.ask{background:#fffaf0}
+.nh{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.nh .owl{width:66px;filter:none}
+.nh b{font:800 20px/1.1 'Baloo 2',sans-serif}
+.nh p{margin:2px 0 0;font:600 15px/1.35 Nunito,sans-serif;color:var(--mut)}
+.nent{background:#fff;border-radius:14px;padding:10px 12px;border-left:5px solid #e0b44a}
+.nent small{display:block;font:700 14px/1.2 Nunito,sans-serif;color:var(--mut)}
+.nent p{margin:0;font:700 15px/1.4 Nunito,sans-serif}
+.nent .forms{gap:6px}.nent .forms span{font-size:19px;padding:5px 10px}
+.hn{margin:10px 0 0;font:600 15px/1.4 Nunito,sans-serif;color:var(--mut)}
+.help h3{font:800 19px/1.2 'Baloo 2',sans-serif;margin:16px 0 8px;color:#7a5cff}
+.jl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.jl li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;align-items:start;font:600 15px/1.4 Nunito,sans-serif}
+.jl i{font-style:normal;font-size:19px;line-height:1.15;text-align:center}
+.jl b{font-weight:800}
+.hlp{min-width:40px;justify-content:center;padding:6px 12px}
+.pulse{animation:hpulse 1.4s ease-in-out infinite}
+@keyframes hpulse{50%{transform:scale(1.12);box-shadow:0 3px 0 rgba(0,0,0,.18),0 0 0 6px rgba(255,194,26,.55)}}
 .jump{background:linear-gradient(135deg,#fff3c4,#ffd36b);border-radius:14px;padding:10px 12px;font:800 18px/1.2 'Baloo 2',sans-serif;margin-bottom:12px;animation:pop .6s both}
 .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#1b1a1f;color:#fff;padding:12px 18px;border-radius:16px;font:800 16px/1.2 'Baloo 2',sans-serif;z-index:80;box-shadow:0 6px 0 rgba(0,0,0,.25);width:max-content;max-width:90vw;text-align:center}
 /* efekti */
@@ -208,7 +232,7 @@ i.av.ini{color:#fff;font:800 22px/1 'Baloo 2',sans-serif}
 <div id="sp"></div>
 <div id="ov"></div>
 <script>
-var VERZIJA='Verzija 2.1 · 8. 12. 2026.';
+var VERZIJA='Verzija 2.2 · 8. 12. 2026.';
 /* inf, hrvatski, past (prikaz), participle (prikaz), past (prihvaćeno), participle (prihvaćeno), rečenica, tražen oblik u rečenici, trik */
 var RAW=[
 ['cut','rezati','cut','cut','cut','cut','Ana has just ___ the cake.','pp','Škare su lijene: cut, cut, cut. Ništa se ne mijenja!'],
@@ -476,7 +500,7 @@ function stars3(n){return '<div class="stars3" aria-label="Zvjezdice: '+n+' od 3
 function home(){
   R=null;
   var er=errs().length,nu=nextUp(),disc=discovered().length,first=!stp('s1').l,rk=myRank();
-  var say=first?'Bok'+(P.name?', '+esc(P.name):'')+'! Ja sam Sova Mudra. Robot ED-ko želi svim glagolima zalijepiti -ED. Spasimo ih! Kreni od prve postaje.'
+  var say=first?'Bok'+(P.name?', '+esc(P.name):'')+'! Ja sam Sova Mudra. Robot ED-ko želi svim glagolima zalijepiti <span style="white-space:nowrap">-ED</span>. Spasimo ih! Kreni od prve postaje. Upute su pod ❓.'
     :er?'ED-ko je zarobio '+glag(er)+'! '+(er===1?'Oslobodi ga: napiši ga dvaput točno.':'Oslobodi ih: svaki napiši dvaput točno.')
     :rk.msg&&Math.floor(Date.now()/45000)%5<3?rk.msg
     :P.boss?'Svi su glagoli slobodni! Dođi ponekad ponoviti, da ih ED-ko opet ne ulovi.':pick1(JOKES);
@@ -498,7 +522,7 @@ function home(){
   var got=ST.filter(function(S){return stp(S.id).s>0}).length;
   var slots=ST.map(function(S){var on=stp(S.id).s>0;return '<div class="slot'+(on?' on':'')+'">'+(on?S.L:'?')+'</div>'}).join('');
   var h=topBar(false)+scene(say)+
-   '<div class="hud"><button class="chip plr" data-a="exit" aria-label="Promijeni igrača">'+pIcon(P)+'<span>'+esc(P.name||'Igrač')+'</span><span class="mut">⏏</span></button><span class="chip">⭐ '+P.xp+'</span><span class="chip">★ '+totalStars()+' / '+ST.length*3+'</span></div>'+
+   '<div class="hud"><button class="chip plr" data-a="exit" aria-label="Promijeni igrača">'+pIcon(P)+'<span>'+esc(P.name||'Igrač')+'</span><span class="mut">⏏</span></button><span class="chip">⭐ '+P.xp+'</span><span class="chip">★ '+totalStars()+' / '+ST.length*3+'</span><button class="chip hlp'+(HELPSEEN?'':' pulse')+'" data-a="help" aria-label="Pomoć – kako se igra">❓</button></div>'+
    '<div class="duo"><button class="duob" data-a="board"><span class="ic">🏆</span><span><b>'+rk.t+'</b><small>'+rk.s+'</small></span></button><button class="duob" data-a="album"><span class="ic">📒</span><span><b>'+disc+' / '+ALL.length+'</b><small>album glagola</small></span></button></div>'+
    '<div class="panel"><div class="wordh"><span>Tajna riječ</span><small>'+got+' / '+ST.length+' slova · po jedno za svaku pobjedu</small></div><div class="word">'+slots+'</div>'+
    (nu?'<div class="mt"><button class="btn" data-a="go">▶ '+esc(nu.t)+'</button></div>':'')+
@@ -525,7 +549,7 @@ function station(S){
 }
 
 /* ---------- runde ---------- */
-function begin(mode,S,q,extra){R={mode:mode,S:S,q:q,i:0,ok:0,n0:q.length,combo:0,xp:0,miss:[],hearts:3,lostH:0,shield:false,hp:q.length,max:q.length,say:'',anim:'',pos0:myPos()};if(extra)for(var k in extra)R[k]=extra[k];show()}
+function begin(mode,S,q,extra){R={mode:mode,S:S,q:q,i:0,ok:0,n0:q.length,combo:0,xp:0,miss:[],hearts:3,lostH:0,shield:false,hp:q.length,max:q.length,say:'',anim:'',pos0:myPos(),helped:[]};if(extra)for(var k in extra)R[k]=extra[k];show()}
 function startLearn(S){begin('learn',S,S.verbs.map(function(v){return mk(v,'a','copy')}))}
 function startPlay(S){
   var q=review(S,3).map(function(v){return mk(v,pick1(v.st.k),'head',true)});
@@ -566,7 +590,7 @@ function show(){
   else if(T.kind==='b')ask='<div class="verb mt" style="margin-bottom:0">Napiši sva tri oblika za:</div><div class="big">'+esc(v.hr)+'</div>'+(AMB(v)?'<div class="verb">Počinje slovom <b>'+v.inf[0]+'</b></div>':'');
   else ask='<div class="verb mt" style="margin-bottom:0">'+F[T.given.k]+':</div><div class="big">'+esc(T.given.val)+'</div><div class="verb">Napiši ostala dva oblika.</div>';
   var flds=T.ask.map(function(k){return '<label class="fld"><span>'+F[k]+(T.stg==='hint'?' <i class="hint">'+esc(hintOf(main1(v,k)))+'</i>':'')+'</span><input id="f_'+k+'" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next"></label>'}).join('');
-  set(topBar(true)+'<div class="panel" style="margin-top:4px">'+head+ask+flds+'<div class="mt"><button class="btn" id="chk" data-a="act">Provjeri</button></div><div id="fb" aria-live="polite"></div></div>',quit);
+  set(topBar(true)+'<div class="panel" style="margin-top:4px">'+head+ask+flds+'<div class="mt"><button class="btn" id="chk" data-a="act">Provjeri</button></div>'+askBtn(T)+'<div id="fb" aria-live="polite"></div></div>',quit);
   T.ask.forEach(function(k,ix){$('f_'+k).onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();var nx=T.ask[ix+1];if(nx&&!$('f_'+nx).disabled)$('f_'+nx).focus();else act()}}});
   if(T.stg!=='copy')$('f_'+T.ask[0]).focus();
 }
@@ -585,9 +609,10 @@ function refreshBoss(){var e=$('bp');if(e)e.outerHTML=bossPanel();var h=document
 function check(){
   var T=R.q[R.i],v=T.v,bad=[],fg=fight();
   T.ask.forEach(function(k){var el=$('f_'+k);if(okF(v,k,el.value)){el.classList.add('okI');el.disabled=true}else bad.push(k)});
-  var good=!bad.length;gradeV(v,good,T.stg);
+  var good=!bad.length,ab=$('askb');if(ab)ab.remove();
+  gradeV(v,good,good&&T.peek?'hint':T.stg); /* uz sovinu pomoć točan odgovor ne broji se kao „iz glave” */
   if(good){
-    R.ok++;R.combo++;var g=T.stg==='copy'?2:T.stg==='hint'?5:10;addXp(g);save();
+    R.ok++;R.combo++;var g=T.stg==='copy'?2:T.peek?4:T.stg==='hint'?5:10;addXp(g);save();
     if(fg){R.hp--;R.anim='hit';R.say=pick1(BOT.hit);sfx('hit');refreshBoss()}else sfx('ok');
     if(R.combo===3||R.combo===5||R.combo===8){addXp(5);save();popText('🔥 '+R.combo+' zaredom!')}else popText('+'+g);
     finishQ(true,'');return;
@@ -619,7 +644,7 @@ function lost(){
    '<div class="mt"><button class="btn red" data-a="'+(S?'errS':'err')+'" data-id="'+(S?S.id:'')+'">Ponovi greške</button></div><div class="row"><button class="btn s" data-a="'+(boss?'boss':'duel')+'" data-id="'+(S?S.id:'')+'">Probaj opet</button><button class="btn s" data-a="home">Karta</button></div></div>',S?function(){station(S)}:home);
 }
 function finish(){
-  var S=R.S,m=R.mode,miss=R.miss.slice(),xp=R.xp,h='',say='';
+  var S=R.S,m=R.mode,miss=R.miss.slice(),xp=R.xp,h='',say='',hl=R.helped.length?'<br>Sova je pomogla: <b>'+R.helped.join(', ')+'</b>':'';
   if(m==='learn'){
     var first=!stp(S.id).l;stp(S.id).l=1;if(first)addXp(10);save();sfx('win');
     say='Otkriveno: '+glag(S.verbs.length)+'! Sad su u tvom albumu. Vrijeme je za pisanje.';
@@ -627,7 +652,7 @@ function finish(){
   }else if(m==='play'){
     stp(S.id).p=1;P.rounds++;addXp(15);save();sfx('win');
     say=miss.length?'Vježba gotova! Glagoli s greškom čekaju u „Ponovi greške”.':'Bez ijedne greške! ED-ko se već trese.';
-    h='<h2>Vježba gotova</h2><div class="big">⭐ +'+(xp+15)+'</div><div class="mut" style="margin:6px 0 12px">'+(miss.length?'Za ponoviti: <b>'+miss.join(', ')+'</b>':'Sve iz prve!')+'</div>'+
+    h='<h2>Vježba gotova</h2><div class="big">⭐ +'+(xp+15)+'</div><div class="mut" style="margin:6px 0 12px">'+(miss.length?'Za ponoviti: <b>'+miss.join(', ')+'</b>':hl?'Bez greške.':'Sve iz prve!')+hl+'</div>'+
       (errs(S).length?'<button class="btn red" data-a="errS" data-id="'+S.id+'">Ponovi greške pa po štit 🛡️</button><div class="row"><button class="btn s" data-a="duel" data-id="'+S.id+'">🤖 Odmah na izazov</button><button class="btn s" data-a="home">Karta</button></div>'
        :'<button class="btn" data-a="duel" data-id="'+S.id+'">🤖 Na izazov sa štitom 🛡️</button><div class="row">'+(errs().length?'<button class="btn s" data-a="err">Ponovi greške ('+errs().length+')</button>':'')+'<button class="btn s" data-a="home">Karta</button></div>');
   }else if(m==='duel'){
@@ -635,7 +660,7 @@ function finish(){
     var nx=ST[S.i+1];
     say=BOT.win;
     h='<h2>Pobjeda nad ED-kom!</h2>'+stars3(st)+(firstWin?'<div class="mut">Novo slovo tajne riječi:</div><div class="mt"><span class="prize">'+S.L+'</span></div>':'')+
-      '<div class="mut" style="margin:10px 0 12px">⭐ +'+(xp+20+st*10)+(miss.length?'<br>Za ponoviti: <b>'+miss.join(', ')+'</b>':'')+(st<3?'<br>Za tri zvjezdice pobijedi bez izgubljenog srca.':'')+'</div>'+
+      '<div class="mut" style="margin:10px 0 12px">⭐ +'+(xp+20+st*10)+(miss.length?'<br>Za ponoviti: <b>'+miss.join(', ')+'</b>':'')+hl+(st<3?'<br>Za tri zvjezdice pobijedi bez izgubljenog srca.':'')+'</div>'+
       (nx?'<button class="btn" data-a="st" data-id="'+nx.id+'">Sljedeća postaja ▶</button>':'<button class="btn" data-a="boss">🤖 Završna borba!</button>')+'<div class="row"><button class="btn s" data-a="home">Karta</button></div>';
   }else if(m==='boss'){
     P.boss=1;P.rounds++;addXp(100);save();sfx('win');confetti();
@@ -705,7 +730,7 @@ function showSplash(mode){
   if(mode==='pick'&&!DB.order.length&&!fam)mode='new';
   SPM=mode;sp.className='sp';
   if(mode==='pick'){
-    body='<div class="ptop"><button data-a="board">🏆<b>Ljestvica</b></button></div><p class="hi">Tko igra?</p><div class="plist">'+ranking().map(function(x,r){
+    body='<div class="ptop"><button data-a="board">🏆<b>Ljestvica</b></button><button data-a="help">❓<b>Kako se igra</b></button></div><p class="hi">Tko igra?</p><div class="plist">'+ranking().map(function(x,r){
       var p=x.p,md=x.xp?['gold','silver','bronze'][r]||'':'',lk=!canUse(x.id),arm=RSARM===x.id;
       return '<div class="pcard'+(lk?' plk':'')+'"><button class="pbtn'+(x.id===DB.cur&&!lk?' on':'')+(md?' '+md:'')+'" data-a="pick" data-p="'+x.id+'">'+pIcon(p)+'<span class="nm"><b>'+esc(p.name)+'</b><small>★ '+x.st+' · naučeno '+x.kn+'/'+ALL.length+'</small></span><span class="pxp">'+(md?'<span class="md">'+{gold:'🥇',silver:'🥈',bronze:'🥉'}[md]+'</span>':'')+'<b>'+x.xp+'</b><small>bodova</small></span></button>'+
         (lk?'':'<div class="pico"><button data-a="avp" data-p="'+x.id+'">👑 Lik</button><button data-a="editp" data-p="'+x.id+'">✏️ Ime i PIN</button><button data-a="resetp" data-p="'+x.id+'"'+(arm?' class="warn"':'')+'>'+(arm?'Obrisati napredak? Dodirni opet':'↺ Ispočetka')+'</button></div>')+'</div>';
@@ -769,18 +794,69 @@ function myRank(){ /* mjesto na ljestvici i poruka o suparniku */
   }
   return o;
 }
+/* ---------- pomoć: „Pitaj sovicu” pri pisanju i „Kako se igra” (po uzoru na povijest i geografiju) ---------- */
+var ASKO=false,HELPK='verinaGlagoliPomoc',HELPSEEN=false;try{HELPSEEN=localStorage.getItem(HELPK)==='1'}catch(e){}
+var ASKSAY=['Hu-hu! Evo kartice. Pogledaj, zapamti pa napiši.','Ni sove ne znaju sve napamet. Pogledaj, zapamti pa napiši.','Šapnut ću ti, ali ED-ku ni riječi! Pogledaj, zapamti pa napiši.'];
+function askBtn(T){return T.stg==='copy'?'':'<button class="askd" id="askb" data-a="ask"><i class="ad">'+OWL+'</i><span><b>Ne znaš? Pitaj sovicu</b><small>pokaže ti karticu glagola · točan odgovor tada +4</small></span></button>'}
+function openAsk(){
+  if(!R||R.fix||R.done)return;var T=R.q[R.i],v=T.v;if(T.stg==='copy')return;
+  T.peek=1;if(R.helped.indexOf(v.inf)<0)R.helped.push(v.inf);sfx('tap');
+  var sm=document.querySelector('#askb small');if(sm)sm.textContent='sova je pomogla · točan odgovor sada +4';
+  if(fight()){R.anim='';R.say='Hej! Sova ti šapće? Nije fer! Bip!';refreshBoss()}
+  var ov=$('ov');BOARD=false;ASKO=true;ov.className='ov';
+  ov.innerHTML='<div class="sheet ask" role="dialog" aria-modal="true" aria-label="Sova pomaže"><div class="nh">'+OWL+'<div><b>Sova Mudra</b><p>'+pick1(ASKSAY)+'</p></div></div>'+
+   '<div class="nent"><small>'+esc(v.hr)+'</small><div class="forms"><span>'+esc(v.inf)+'</span><i>→</i><span>'+esc(v.pd)+'</span><i>→</i><span>'+esc(v.ppd)+'</span></div><p>💡 '+esc(v.trik)+'</p></div>'+
+   '<p class="hn">Kartica se zatvara prije pisanja. Točan odgovor sada nosi +4 (umjesto +'+(T.stg==='hint'?5:10)+') i ne broji se kao naučen iz glave.</p><div class="mt"><button class="btn" data-a="askclose">Zapamćeno, idem pisati</button></div></div>';
+  ov.scrollTop=0;
+}
+function closeAsk(){
+  closeOv();if(!R||R.done)return;var T=R.q[R.i];
+  for(var i=0;i<T.ask.length;i++){var el=$('f_'+T.ask[i]);if(el&&!el.disabled&&!el.value){el.focus();return}}
+}
+function renderHelp(){
+  if(!HELPSEEN){HELPSEEN=true;try{localStorage.setItem(HELPK,'1')}catch(e){}var hb=document.querySelector('.hlp');if(hb)hb.classList.remove('pulse')}
+  var ov=$('ov');BOARD=false;ASKO=false;ov.className='ov';
+  function li(ic,t,d){return '<li><i>'+ic+'</i><span><b>'+t+'</b> '+d+'</span></li>'}
+  ov.innerHTML='<div class="sheet help" role="dialog" aria-modal="true" aria-label="Kako se igra"><div class="bh"><h2>❓ Kako se igra</h2><button class="ib" data-a="close" aria-label="Zatvori">✕</button></div>'+
+   '<h3>1. Tko igra</h3><ul class="jl">'+
+    li('👤','Svoj profil:','svatko napravi svoj (+ Novi igrač), smisli PIN od 4 broja i odabere lik. Isti profil vrijedi na mobitelu, tabletu i računalu.')+
+    li('🔒','Lokot','pokraj imena znači da na ovom uređaju treba upisati PIN. Bez PIN-a ulazi samo onaj tko je ovdje igrao zadnji.')+
+    li('👑','Lik, ime i PIN','mijenjaš ispod svog imena na „Tko igra?”. ↺ Ispočetka briše bodove i zvjezdice, a ime, lik i PIN ostaju.')+
+    li('⏏','Promjena igrača:','dodirni svoje ime na karti. Sve se samo sprema.')+
+   '</ul><h3>2. Karta</h3><ul class="jl">'+
+    li('▶','Postaje idu redom.','Sljedeća se otvori kad pobijediš robota ED-ka u prethodnoj.')+
+    li('❓','Upitnik','je zaključana postaja. Njezini glagoli skriveni su dok ne dođeš do nje.')+
+    li('🔤','Tajna riječ:','svaka pobjeda donosi jedno slovo.')+
+   '</ul><h3>3. Postaja u tri koraka</h3><ul class="jl">'+
+    li('📖','Upoznaj glagole:','kartica s trikom za pamćenje. Svaki glagol jednom prepišeš.')+
+    li('✏️','Vježba pisanja:','prvo uz trag (prvo slovo i crtice), zatim iz glave.')+
+    li('🤖','Izazov:','dvoboj s ED-kom, koji bi svim glagolima zalijepio -ed. Točan glagol je udarac njemu, a greška tebi uzima jedno od tri srca.')+
+    li('🛡️','Štit','odbija jednu grešku u izazovu. Dobiješ ga ako nemaš grešaka iz te postaje.')+
+   '</ul><h3>4. Pisanje i pomoć</h3><ul class="jl">'+
+    li('⌨️','Piši slovo po slovo.','Velika i mala slova nisu važna, a tipka Enter vodi u sljedeće polje.')+
+    li('🦉','Ne znaš? Pitaj sovicu:','pokaže ti karticu glagola. Točan odgovor tada nosi +4 umjesto +10 i ne broji se kao naučen iz glave.')+
+    li('❌','Greška:','točan oblik napišeš još jednom, a glagol zarobi ED-ko. Oslobodiš ga kad ga dvaput napišeš točno iz glave (crveni gumb „Ponovi greške”).')+
+   '</ul><h3>5. Bodovi i nagrade</h3><ul class="jl">'+
+    li('⭐','Bodovi:','iz glave 10, uz trag 5, uz sovinu pomoć 4, prepisano 2. Niz točnih donosi +5, a pobjeda nad ED-kom 30 do 50.')+
+    li('🏆','Obiteljska ljestvica','pokazuje tko ima najviše bodova.')+
+    li('📒','Album','čuva sve otkrivene glagole. Zlatni su naučeni, a crvene je zarobio ED-ko.')+
+    li('📝','Pismeni ispit','otvara se kad otkriješ 8 glagola. Piše se bez pomoći, a ocjenu dobiješ na kraju.')+
+   '</ul><div class="mt"><button class="btn" data-a="close">Idemo igrati</button></div></div>';
+  ov.scrollTop=0;
+}
+
 function myPos(){var r=ranking();for(var i=0;i<r.length;i++)if(r[i].id===DB.cur)return i+1;return 0}
 function renderBoard(){
   BOARD=true;var ov=$('ov'),rows=ranking(),md=['🥇','🥈','🥉'];ov.className='ov';
   ov.innerHTML='<div class="sheet" role="dialog" aria-modal="true" aria-label="Obiteljska ljestvica"><div class="bh"><h2>🏆 Obiteljska ljestvica</h2><button class="ib" data-a="close" aria-label="Zatvori">✕</button></div><div class="brows">'+
    (rows.map(function(x,i){return '<div class="brow'+(x.id===DB.cur&&!SPM?' mine':'')+(i<3&&x.xp?' med':'')+'"><span class="rk">'+(x.xp&&i<3?md[i]:i+1)+'</span>'+pIcon(x.p)+'<span class="nm"><b>'+esc(x.p.name)+'</b><small>★ '+x.st+' · naučeno '+x.kn+'/'+ALL.length+(x.p.pis?' · ispit '+x.p.pis:'')+'</small></span><span class="pts">'+x.xp+'<small>bodova</small></span></div>'}).join('')||'<p class="sinfo">Još nema igrača.</p>')+
-   '</div><p class="sinfo" style="margin:12px 0 0">Bodovi: točno napisan glagol iz glave 10 (uz trag 5, prepisan 2), niz točnih zaredom +5, završena vježba 15, pobjeda nad ED-kom 30 do 50, završna borba 100, pismeni ispit 5 po točnom obliku.</p><div class="mt"><button class="btn" data-a="close">Natrag</button></div></div>';
+   '</div><p class="sinfo" style="margin:12px 0 0">Bodovi: točno napisan glagol iz glave 10 (uz trag 5, uz sovinu pomoć 4, prepisan 2), niz točnih zaredom +5, završena vježba 15, pobjeda nad ED-kom 30 do 50, završna borba 100, pismeni ispit 5 po točnom obliku.</p><div class="mt"><button class="btn" data-a="close">Natrag</button></div></div>';
   ov.scrollTop=0;
 }
-function closeOv(){BOARD=false;var ov=$('ov');ov.className='';ov.innerHTML=''}
+function closeOv(){BOARD=false;ASKO=false;var ov=$('ov');ov.className='';ov.innerHTML=''}
 function refreshAfterSync(){if(BOARD)renderBoard();if(SPM==='pick')showSplash('pick');else if(!SPM&&onHome){var y=window.scrollY;home();window.scrollTo(0,y)}}
 function syncUI(){if(SPM==='pick')showSplash('pick');var c=$('cst');if(c)c.textContent=CLOUD[syncSt]}
-document.addEventListener('keydown',function(e){if(e.key==='Escape'&&BOARD)closeOv()});
+document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;if(ASKO)closeAsk();else if($('ov').className)closeOv()});
 
 /* ---------- dodiri ---------- */
 function byId(id){for(var i=0;i<ST.length;i++)if(ST[i].id===id)return ST[i];return null}
@@ -805,6 +881,7 @@ var ACT={
     touch(id);sfx('win');toast('↺ '+p.name+' kreće ispočetka');showSplash('pick');if(!R)home();
   },
   board:function(){sfx('tap');renderBoard()},close:closeOv,
+  ask:openAsk,askclose:closeAsk,help:function(){sfx('tap');renderHelp()},
   go:function(){var n=nextUp();if(!n)return;sfx('tap');if(n.a==='boss')startBoss();else station(n.S)},
   learn:function(id){sfx('tap');startLearn(byId(id))},play:function(id){sfx('tap');startPlay(byId(id))},duel:function(id){sfx('tap');startDuel(byId(id))},
   err:function(){sfx('tap');startErr(null)},errS:function(id){sfx('tap');startErr(byId(id))},
