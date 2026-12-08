@@ -142,9 +142,40 @@ function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=rnd(i+1),t=a
 var pick1=function(a){return a[rnd(a.length)]};
 
 /* ---------- pohrana ---------- */
-var KEY='verina-glagoli-v1',P={xp:0,rounds:0,v:{}};
+var KEY='verina-glagoli-v1',P={xp:0,rounds:0,v:{},t:0};
 try{var raw=localStorage.getItem(KEY);if(raw){var o=JSON.parse(raw);if(o&&o.v)P=o}}catch(e){}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}}
+function save(){P.t=Date.now();try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}pushSoon()}
+/* ---- Oblak: ista obitelj i isti Firebase kao geografija i povijest (polje 'eng') ---- */
+var FBC={apiKey:"AIzaSyBz7B7e0RScUkrhwSPMvi3NowpdvsLM5XY",authDomain:"verin-atlas.firebaseapp.com",projectId:"verin-atlas",storageBucket:"verin-atlas.firebasestorage.app",messagingSenderId:"776359473099",appId:"1:776359473099:web:4e82665a996c673b0b904e"};
+var FAM='verinObitelj',DEF_FAM='VERA-W27B3H-5',fam='';
+try{fam=localStorage.getItem(FAM)||'';if(/^VERA-W27B3H(-[234])?$/.test(fam)){fam=DEF_FAM;localStorage.setItem(FAM,fam)}if(!fam&&localStorage.getItem(FAM+'Off')!=='1')fam=DEF_FAM}catch(e){}
+var fref=null,fsub=null,pushT=null,syncSt=fam?'spajam':'off';
+function loadJs(u){return new Promise(function(ok,no){var s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+function mergeIn(r){
+  if(!r||typeof r!=='object')return false;
+  var before=JSON.stringify(P),rv=r.v||{};
+  Object.keys(rv).forEach(function(id){var a=rec(id),b=rv[id]||{};a.b=Math.max(a.b||0,b.b||0);a.m=Math.max(a.m||0,b.m||0)});
+  P.xp=Math.max(P.xp||0,r.xp||0);P.rounds=Math.max(P.rounds||0,r.rounds||0);P.t=Math.max(P.t||0,r.t||0);
+  return JSON.stringify(P)!==before;
+}
+function pushSoon(ms){if(!fref)return;clearTimeout(pushT);pushT=setTimeout(push,ms==null?600:ms)}
+function push(){if(!fref)return;fref.set({eng:P,ts:firebase.firestore.FieldValue.serverTimestamp()},{merge:true}).catch(function(){syncSt='greska'})}
+function cloudStart(){
+  if(!fam)return;
+  (window.firebase&&firebase.firestore?Promise.resolve():loadJs('https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js').then(function(){return loadJs('https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js')}).then(function(){return loadJs('https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js')}))
+  .then(function(){if(!firebase.apps.length)firebase.initializeApp(FBC);return firebase.auth().signInAnonymously()})
+  .then(function(){
+    if(fsub)fsub();
+    fref=firebase.firestore().collection('obitelji').doc(fam);
+    fsub=fref.onSnapshot(function(sn){
+      syncSt='ok';var d=sn.exists?sn.data():null,r=d&&d.eng;
+      if(mergeIn(r)){try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}if(onHome)home()}
+      if(!r||JSON.stringify(r.v||{})!==JSON.stringify(P.v)||r.xp!==P.xp||r.rounds!==P.rounds)pushSoon(300);
+    },function(){syncSt='greska'});
+  }).catch(function(){syncSt='offline'});
+}
+window.addEventListener('online',function(){if(fam&&syncSt!=='ok')cloudStart()});
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'&&fref){clearTimeout(pushT);push()}});
 function rec(id){if(!P.v[id])P.v[id]={b:0,m:0};return P.v[id]}
 function known(v){return rec(v.id).b>=3}
 function errors(){return D.filter(function(v){var r=rec(v.id);return r.m>0&&r.b<3})}
@@ -188,9 +219,11 @@ function typeFor(v){return Q.mode==='test'?'type':(rec(v.id).b>=2?'type':'mc')}
 var OWL='<svg class="owl" viewBox="0 0 120 130" aria-hidden="true"><polygon points="28,40 38,22 48,44" fill="#a86f38"/><polygon points="92,40 82,22 72,44" fill="#a86f38"/><ellipse cx="60" cy="70" rx="40" ry="44" fill="#c98b4f"/><ellipse cx="22" cy="74" rx="9" ry="26" fill="#a86f38"/><ellipse cx="98" cy="74" rx="9" ry="26" fill="#a86f38"/><ellipse cx="60" cy="84" rx="25" ry="27" fill="#f6e3c4"/><circle cx="44" cy="58" r="15" fill="#fff"/><circle cx="76" cy="58" r="15" fill="#fff"/><circle cx="46" cy="59" r="7" fill="#1b1a1f"/><circle cx="74" cy="59" r="7" fill="#1b1a1f"/><circle cx="48" cy="56" r="2.4" fill="#fff"/><circle cx="76" cy="56" r="2.4" fill="#fff"/><polygon points="60,64 53,75 67,75" fill="#ffc21a"/><ellipse cx="48" cy="114" rx="9" ry="4" fill="#ff9a1a"/><ellipse cx="72" cy="114" rx="9" ry="4" fill="#ff9a1a"/></svg>';
 function topBar(back){return '<div class="top">'+(back?'<button class="ib" id="bk" aria-label="Natrag">←</button>':'<a class="ib" href="../" aria-label="Sve učilice">⌂</a>')+'<div class="logo">Tajna nepravilnih glagola</div></div>'}
 function scene(text){return '<div class="scene">'+OWL+'<div class="say" aria-live="polite">'+text+'</div></div>'}
-function set(h){var a=$('app');a.innerHTML=h;window.scrollTo(0,0)}
+var onHome=false;
+function set(h){onHome=false;var a=$('app');a.innerHTML=h;window.scrollTo(0,0)}
 
 function home(){
+  Q=null;
   var n=countKnown(),er=errors().length;
   var h=topBar(false)+scene(pick1(SAYS.hi))+
    '<div class="hud"><span class="chip">⭐ '+P.xp+'</span><span class="chip">Znam '+n+' / 40</span><span class="chip">Runde: '+P.rounds+'</span></div>'+
@@ -203,7 +236,7 @@ function home(){
     h+='<div class="world" style="--c:'+g.c+';--p:'+Math.round(100*kn/tot)+'%"><div class="ring"><b>'+g.l+'</b></div><div><h3>'+g.n+' <span class="mut" style="font:700 15px Nunito">('+kn+'/'+tot+')</span></h3><div class="ex">'+g.d+': '+g.ex+'</div><div class="row"><button class="btn s" data-learn="'+k+'">Uči</button><button class="btn" data-play="'+k+'">Igraj</button></div></div></div>';
   });
   h+='</div>';
-  set(h);
+  set(h);onHome=true;
   $('daily').onclick=function(){start('daily',null)};
   if($('err'))$('err').onclick=function(){start('err',null)};
   $('test').onclick=function(){start('test',null)};
@@ -299,6 +332,7 @@ function summary(){
   $('hm').onclick=home;
 }
 home();
+cloudStart();
 if('serviceWorker' in navigator)window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(function(){})});
 </script>
 </body>
