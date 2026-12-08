@@ -232,7 +232,7 @@ i.av.ini{color:#fff;font:800 22px/1 'Baloo 2',sans-serif}
 <div id="sp"></div>
 <div id="ov"></div>
 <script>
-var VERZIJA='Verzija 2.2 · 8. 12. 2026.';
+var VERZIJA='Verzija 2.3 · 8. 12. 2026.';
 /* inf, hrvatski, past (prikaz), participle (prikaz), past (prihvaćeno), participle (prihvaćeno), rečenica, tražen oblik u rečenici, trik */
 var RAW=[
 ['cut','rezati','cut','cut','cut','cut','Ana has just ___ the cake.','pp','Škare su lijene: cut, cut, cut. Ništa se ne mijenja!'],
@@ -499,8 +499,9 @@ function stars3(n){return '<div class="stars3" aria-label="Zvjezdice: '+n+' od 3
 /* ---------- početna: karta ---------- */
 function home(){
   R=null;
-  var er=errs().length,nu=nextUp(),disc=discovered().length,first=!stp('s1').l,rk=myRank();
+  var er=errs().length,nu=nextUp(),disc=discovered().length,first=!stp('s1').l,rk=myRank(),dn=dayList().length;
   var say=first?'Bok'+(P.name?', '+esc(P.name):'')+'! Ja sam Sova Mudra. Robot ED-ko želi svim glagolima zalijepiti <span style="white-space:nowrap">-ED</span>. Spasimo ih! Kreni od prve postaje. Upute su pod ❓.'
+    :dn?'Glagoli od prije čekaju ponavljanje ('+dn+'). Kreni od njih, pa onda na nove!'
     :er?'ED-ko je zarobio '+glag(er)+'! '+(er===1?'Oslobodi ga: napiši ga dvaput točno.':'Oslobodi ih: svaki napiši dvaput točno.')
     :rk.msg&&Math.floor(Date.now()/45000)%5<3?rk.msg
     :P.boss?'Svi su glagoli slobodni! Dođi ponekad ponoviti, da ih ED-ko opet ne ulovi.':pick1(JOKES);
@@ -525,6 +526,7 @@ function home(){
    '<div class="hud"><button class="chip plr" data-a="exit" aria-label="Promijeni igrača">'+pIcon(P)+'<span>'+esc(P.name||'Igrač')+'</span><span class="mut">⏏</span></button><span class="chip">⭐ '+P.xp+'</span><span class="chip">★ '+totalStars()+' / '+ST.length*3+'</span><button class="chip hlp'+(HELPSEEN?'':' pulse')+'" data-a="help" aria-label="Pomoć – kako se igra">❓</button></div>'+
    '<div class="duo"><button class="duob" data-a="board"><span class="ic">🏆</span><span><b>'+rk.t+'</b><small>'+rk.s+'</small></span></button><button class="duob" data-a="album"><span class="ic">📒</span><span><b>'+disc+' / '+ALL.length+'</b><small>album glagola</small></span></button></div>'+
    '<div class="panel"><div class="wordh"><span>Tajna riječ</span><small>'+got+' / '+ST.length+' slova · po jedno za svaku pobjedu</small></div><div class="word">'+slots+'</div>'+
+   (dn?'<div class="mt"><button class="btn pur" data-a="day">🔁 Današnje ponavljanje ('+dn+')</button></div>':'')+
    (nu?'<div class="mt"><button class="btn" data-a="go">▶ '+esc(nu.t)+'</button></div>':'')+
    (er?'<div class="mt"><button class="btn red" data-a="err">Ponovi greške ('+er+')</button></div>':'')+'</div>'+
    '<div class="grid" style="height:'+H+'px"><svg viewBox="0 0 100 '+H+'" preserveAspectRatio="none" aria-hidden="true"><path d="'+d+'" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="'+d+'" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="5" stroke-dasharray="2 10" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>'+map+'</div>'+
@@ -573,7 +575,17 @@ function startBoss(){
   var vs=shuffle(er.concat(rest.slice(0,12-er.length))),ks=shuffle(['a','a','a','a','b','b','b','b','c','c','c','c']);
   begin('boss',null,vs.map(function(v,i){return mk(v,ks[i],'head')}),{shield:!errs().length,say:BOT.boss,first:true});
 }
+/* dnevno ponavljanje: otkriveni glagoli koji su već vježbani, nisu zarobljeni i danas još nisu bili na redu */
+function dayList(){
+  var d=new Date();d.setHours(0,0,0,0);var t0=d.getTime();
+  return discovered().filter(function(v){var r=rec(v.inf);return r.t>0&&r.t<t0&&!r.e}).sort(function(a,b){var x=rec(a.inf),y=rec(b.inf);return(x.h-y.h)||(x.t-y.t)});
+}
+function startDay(){ /* do 12 najslabijih, redoslijed u rundi promiješan */
+  var list=dayList().slice(0,12);if(!list.length){home();return}
+  begin('day',null,shuffle(list).map(function(v){return mk(v,pick1(v.st.k),'head',true)}));
+}
 function fight(){return R.mode==='duel'||R.mode==='boss'}
+function backMode(){return fight()||R.mode==='day'} /* ovdje pogodak uz sovu ne vrijedi: glagol se vraća */
 function bossPanel(){return '<div class="bossp" id="bp"><div class="bot '+R.anim+'">'+(R.anim==='hit'?'😵':'🤖')+'</div><div><b>'+(R.mode==='boss'?'ED-ko 3000':BOT.name)+'</b><div class="hp"><i style="width:'+(100*R.hp/R.max)+'%"></i></div><div class="bubble">'+R.say+'</div></div></div>'}
 function hearts(){return '<span class="hearts" aria-label="Srca: '+R.hearts+'">'+(R.shield?'🛡️ ':'')+'♥'.repeat(Math.max(0,R.hearts))+'♡'.repeat(3-Math.max(0,R.hearts))+'</span>'}
 function show(){
@@ -610,9 +622,14 @@ function check(){
   var T=R.q[R.i],v=T.v,bad=[],fg=fight();
   T.ask.forEach(function(k){var el=$('f_'+k);if(okF(v,k,el.value)){el.classList.add('okI');el.disabled=true}else bad.push(k)});
   var good=!bad.length,ab=$('askb');if(ab)ab.remove();
+  if(good&&T.peek&&backMode()){
+    var bq=mk(v,T.kind,'head',T.old);bq.rq=T.rq;bq.noask=1;bq.back=1;R.q.push(bq);
+    if(fg){R.anim='';R.say='To ti je šapnula sova! Ne vrijedi. Bip!';refreshBoss()}
+    sfx('ok');finishQ(false,'Dobro prepisano. Ovaj se glagol vraća malo kasnije, a tada ga napiši iz glave.');return;
+  }
   gradeV(v,good,good&&T.peek?'hint':T.stg); /* uz sovinu pomoć točan odgovor ne broji se kao „iz glave” */
   if(good){
-    R.ok++;R.combo++;var g=T.stg==='copy'?2:T.peek?4:T.stg==='hint'?5:10;addXp(g);save();
+    R.ok++;R.combo++;var g=T.stg==='copy'?2:T.peek?4:T.stg==='hint'?5:T.back?6:10;addXp(g);save();
     if(fg){R.hp--;R.anim='hit';R.say=pick1(BOT.hit);sfx('hit');refreshBoss()}else sfx('ok');
     if(R.combo===3||R.combo===5||R.combo===8){addXp(5);save();popText('🔥 '+R.combo+' zaredom!')}else popText('+'+g);
     finishQ(true,'');return;
@@ -666,6 +683,12 @@ function finish(){
     P.boss=1;P.rounds++;addXp(100);save();sfx('win');confetti();
     say='Pobjeda! Svi su glagoli slobodni, a ED-ko ide na popravak.';
     h='<h2>Tajna nepravilnih glagola je…</h2><div class="secret">'+SECRET+'</div><div class="mut" style="margin:10px 0 12px">To je ocjena koju ED-ko nikad nije dobio. 👑<br>⭐ +'+(xp+100)+'</div><button class="btn" data-a="test">📝 Probaj pismeni ispit</button><div class="row"><button class="btn s" data-a="home">Karta</button></div>';
+  }else if(m==='day'){
+    P.rounds++;addXp(10);save();sfx('win');
+    var left=dayList().length,eAll=errs().length;
+    say=miss.length?'Ponavljanje gotovo! Glagoli s greškom čekaju u „Ponovi greške”.':'Sve iz glave! Tako se pamti.';
+    h='<h2>Ponavljanje gotovo</h2><div class="big">⭐ +'+(xp+10)+'</div><div class="mut" style="margin:6px 0 12px">'+(miss.length?'Za ponoviti: <b>'+miss.join(', ')+'</b>':'Bez greške.')+hl+'</div>'+
+      (left?'<button class="btn pur" data-a="day">🔁 Još ponavljanja ('+left+')</button>':'')+(eAll?'<div class="mt"><button class="btn red" data-a="err">Ponovi greške ('+eAll+')</button></div>':'')+'<div class="row"><button class="btn s" data-a="home">Karta</button></div>';
   }else{
     P.rounds++;save();sfx('win');
     var free=R.list.filter(function(v){return!rec(v.inf).e}),left=errs().length;
@@ -797,16 +820,20 @@ function myRank(){ /* mjesto na ljestvici i poruka o suparniku */
 /* ---------- pomoć: „Pitaj sovicu” pri pisanju i „Kako se igra” (po uzoru na povijest i geografiju) ---------- */
 var ASKO=false,HELPK='verinaGlagoliPomoc',HELPSEEN=false;try{HELPSEEN=localStorage.getItem(HELPK)==='1'}catch(e){}
 var ASKSAY=['Hu-hu! Evo kartice. Pogledaj, zapamti pa napiši.','Ni sove ne znaju sve napamet. Pogledaj, zapamti pa napiši.','Šapnut ću ti, ali ED-ku ni riječi! Pogledaj, zapamti pa napiši.'];
-function askBtn(T){return T.stg==='copy'?'':'<button class="askd" id="askb" data-a="ask"><i class="ad">'+OWL+'</i><span><b>Ne znaš? Pitaj sovicu</b><small>pokaže ti karticu glagola · točan odgovor tada +4</small></span></button>'}
+function askBtn(T){
+  if(T.stg==='copy')return '';
+  if(T.noask)return '<p class="hn" id="askb">🦉 Sova ti je ovaj glagol već pokazala. Sad ga napiši iz glave!</p>';
+  return '<button class="askd" id="askb" data-a="ask"><i class="ad">'+OWL+'</i><span><b>Ne znaš? Pitaj sovicu</b><small>'+(backMode()?'pokaže ti karticu · glagol se zatim vraća i pišeš ga iz glave':'pokaže ti karticu glagola · točan odgovor tada +4')+'</small></span></button>';
+}
 function openAsk(){
-  if(!R||R.fix||R.done)return;var T=R.q[R.i],v=T.v;if(T.stg==='copy')return;
+  if(!R||R.fix||R.done)return;var T=R.q[R.i],v=T.v;if(T.stg==='copy'||T.noask)return;
   T.peek=1;if(R.helped.indexOf(v.inf)<0)R.helped.push(v.inf);sfx('tap');
-  var sm=document.querySelector('#askb small');if(sm)sm.textContent='sova je pomogla · točan odgovor sada +4';
+  var sm=document.querySelector('#askb small');if(sm)sm.textContent=backMode()?'sova je pomogla · glagol se vraća kasnije':'sova je pomogla · točan odgovor sada +4';
   if(fight()){R.anim='';R.say='Hej! Sova ti šapće? Nije fer! Bip!';refreshBoss()}
   var ov=$('ov');BOARD=false;ASKO=true;ov.className='ov';
   ov.innerHTML='<div class="sheet ask" role="dialog" aria-modal="true" aria-label="Sova pomaže"><div class="nh">'+OWL+'<div><b>Sova Mudra</b><p>'+pick1(ASKSAY)+'</p></div></div>'+
    '<div class="nent"><small>'+esc(v.hr)+'</small><div class="forms"><span>'+esc(v.inf)+'</span><i>→</i><span>'+esc(v.pd)+'</span><i>→</i><span>'+esc(v.ppd)+'</span></div><p>💡 '+esc(v.trik)+'</p></div>'+
-   '<p class="hn">Kartica se zatvara prije pisanja. Točan odgovor sada nosi +4 (umjesto +'+(T.stg==='hint'?5:10)+') i ne broji se kao naučen iz glave.</p><div class="mt"><button class="btn" data-a="askclose">Zapamćeno, idem pisati</button></div></div>';
+   '<p class="hn">Kartica se zatvara prije pisanja. '+(backMode()?(fight()?'U izazovu ovaj pogodak ne pogađa robota. ':'')+'Glagol se vraća malo kasnije i tada ga pišeš iz glave (+6 umjesto +10).':'Točan odgovor sada nosi +4 (umjesto +'+(T.stg==='hint'?5:10)+') i ne broji se kao naučen iz glave.')+'</p><div class="mt"><button class="btn" data-a="askclose">Zapamćeno, idem pisati</button></div></div>';
   ov.scrollTop=0;
 }
 function closeAsk(){
@@ -827,6 +854,7 @@ function renderHelp(){
     li('▶','Postaje idu redom.','Sljedeća se otvori kad pobijediš robota ED-ka u prethodnoj.')+
     li('❓','Upitnik','je zaključana postaja. Njezini glagoli skriveni su dok ne dođeš do nje.')+
     li('🔤','Tajna riječ:','svaka pobjeda donosi jedno slovo.')+
+    li('🔁','Današnje ponavljanje','pita iz glave glagole koji danas još nisu bili na redu. Najbolje je njime početi dan.')+
    '</ul><h3>3. Postaja u tri koraka</h3><ul class="jl">'+
     li('📖','Upoznaj glagole:','kartica s trikom za pamćenje. Svaki glagol jednom prepišeš.')+
     li('✏️','Vježba pisanja:','prvo uz trag (prvo slovo i crtice), zatim iz glave.')+
@@ -834,7 +862,7 @@ function renderHelp(){
     li('🛡️','Štit','odbija jednu grešku u izazovu. Dobiješ ga ako nemaš grešaka iz te postaje.')+
    '</ul><h3>4. Pisanje i pomoć</h3><ul class="jl">'+
     li('⌨️','Piši slovo po slovo.','Velika i mala slova nisu važna, a tipka Enter vodi u sljedeće polje.')+
-    li('🦉','Ne znaš? Pitaj sovicu:','pokaže ti karticu glagola. Točan odgovor tada nosi +4 umjesto +10 i ne broji se kao naučen iz glave.')+
+    li('🦉','Ne znaš? Pitaj sovicu:','pokaže ti karticu glagola. U vježbi točan odgovor tada nosi +4 umjesto +10. U izazovu i ponavljanju takav pogodak ne vrijedi: glagol se vrati malo kasnije i tada ga pišeš iz glave.')+
     li('❌','Greška:','točan oblik napišeš još jednom, a glagol zarobi ED-ko. Oslobodiš ga kad ga dvaput napišeš točno iz glave (crveni gumb „Ponovi greške”).')+
    '</ul><h3>5. Bodovi i nagrade</h3><ul class="jl">'+
     li('⭐','Bodovi:','iz glave 10, uz trag 5, uz sovinu pomoć 4, prepisano 2. Niz točnih donosi +5, a pobjeda nad ED-kom 30 do 50.')+
@@ -850,7 +878,7 @@ function renderBoard(){
   BOARD=true;var ov=$('ov'),rows=ranking(),md=['🥇','🥈','🥉'];ov.className='ov';
   ov.innerHTML='<div class="sheet" role="dialog" aria-modal="true" aria-label="Obiteljska ljestvica"><div class="bh"><h2>🏆 Obiteljska ljestvica</h2><button class="ib" data-a="close" aria-label="Zatvori">✕</button></div><div class="brows">'+
    (rows.map(function(x,i){return '<div class="brow'+(x.id===DB.cur&&!SPM?' mine':'')+(i<3&&x.xp?' med':'')+'"><span class="rk">'+(x.xp&&i<3?md[i]:i+1)+'</span>'+pIcon(x.p)+'<span class="nm"><b>'+esc(x.p.name)+'</b><small>★ '+x.st+' · naučeno '+x.kn+'/'+ALL.length+(x.p.pis?' · ispit '+x.p.pis:'')+'</small></span><span class="pts">'+x.xp+'<small>bodova</small></span></div>'}).join('')||'<p class="sinfo">Još nema igrača.</p>')+
-   '</div><p class="sinfo" style="margin:12px 0 0">Bodovi: točno napisan glagol iz glave 10 (uz trag 5, uz sovinu pomoć 4, prepisan 2), niz točnih zaredom +5, završena vježba 15, pobjeda nad ED-kom 30 do 50, završna borba 100, pismeni ispit 5 po točnom obliku.</p><div class="mt"><button class="btn" data-a="close">Natrag</button></div></div>';
+   '</div><p class="sinfo" style="margin:12px 0 0">Bodovi: točno napisan glagol iz glave 10 (uz trag 5, uz sovinu pomoć 4, prepisan 2), niz točnih zaredom +5, završena vježba 15, ponavljanje 10, pobjeda nad ED-kom 30 do 50, završna borba 100, pismeni ispit 5 po točnom obliku.</p><div class="mt"><button class="btn" data-a="close">Natrag</button></div></div>';
   ov.scrollTop=0;
 }
 function closeOv(){BOARD=false;ASKO=false;var ov=$('ov');ov.className='';ov.innerHTML=''}
@@ -881,7 +909,7 @@ var ACT={
     touch(id);sfx('win');toast('↺ '+p.name+' kreće ispočetka');showSplash('pick');if(!R)home();
   },
   board:function(){sfx('tap');renderBoard()},close:closeOv,
-  ask:openAsk,askclose:closeAsk,help:function(){sfx('tap');renderHelp()},
+  ask:openAsk,askclose:closeAsk,day:function(){sfx('tap');startDay()},help:function(){sfx('tap');renderHelp()},
   go:function(){var n=nextUp();if(!n)return;sfx('tap');if(n.a==='boss')startBoss();else station(n.S)},
   learn:function(id){sfx('tap');startLearn(byId(id))},play:function(id){sfx('tap');startPlay(byId(id))},duel:function(id){sfx('tap');startDuel(byId(id))},
   err:function(){sfx('tap');startErr(null)},errS:function(id){sfx('tap');startErr(byId(id))},
