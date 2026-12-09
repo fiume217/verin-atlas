@@ -232,7 +232,7 @@ i.av.ini{color:#fff;font:800 22px/1 'Baloo 2',sans-serif}
 <div id="sp"></div>
 <div id="ov"></div>
 <script>
-var VERZIJA='Verzija 2.3 · 8. 12. 2026.';
+var VERZIJA='Verzija 2.4 · 9. 12. 2026.';
 /* inf, hrvatski, past (prikaz), participle (prikaz), past (prihvaćeno), participle (prihvaćeno), rečenica, tražen oblik u rečenici, trik */
 var RAW=[
 ['cut','rezati','cut','cut','cut','cut','Ana has just ___ the cake.','pp','Škare su lijene: cut, cut, cut. Ništa se ne mijenja!'],
@@ -543,7 +543,7 @@ function station(S){
   var h=topBar(true)+scene(esc(S.hook))+
    '<div class="panel"><h2>'+(S.i+1)+'. '+esc(S.n)+'</h2><div class="mut">'+(s.l?'Tvoji glagoli iz ove postaje:':glag(S.verbs.length)+' čeka da ih otkriješ:')+'</div><div class="vchips">'+chips+'</div>'+
    step('learn','📖','1. Upoznaj glagole','Kartice s trikom. Svaki glagol jednom prepiši.',false,s.l)+
-   step('play','✏️','2. Vježba pisanja','Prvo uz trag, onda iz glave.',!s.l,s.p)+
+   step('play','✏️','2. Vježba pisanja',(function(){var x=runGet(S);return x?'Nastavi gdje si stala: '+Math.min(x.i+1,x.q.length)+' / '+x.q.length:'Prvo uz trag, onda iz glave.'})(),!s.l,s.p)+
    step('duel','🤖','3. Izazov: ED-ko',s.s?'Najbolje: '+'★'.repeat(s.s)+'☆'.repeat(3-s.s)+'. Probaj za tri zvjezdice!':'Pobijedi robota i osvoji slovo „'+S.L+'”.',!s.p,s.s>0)+
    (shield?'<div class="tip mt">'+shield+'</div>':'')+
    (er?'<button class="btn red" data-a="errS" data-id="'+S.id+'">Ponovi greške postaje ('+er+')</button>':'')+'</div>';
@@ -552,8 +552,32 @@ function station(S){
 
 /* ---------- runde ---------- */
 function begin(mode,S,q,extra){R={mode:mode,S:S,q:q,i:0,ok:0,n0:q.length,combo:0,xp:0,miss:[],hearts:3,lostH:0,shield:false,hp:q.length,max:q.length,say:'',anim:'',pos0:myPos(),helped:[]};if(extra)for(var k in extra)R[k]=extra[k];show()}
+/* nedovršena vježba pisanja: pamti se na ovom uređaju, po igraču i postaji, pa se nastavlja gdje je stala */
+var RUNK='verinGlagoliRunda';
+function runAll(){try{var o=JSON.parse(localStorage.getItem(RUNK)||'{}');return o&&typeof o==='object'?o:{}}catch(e){return{}}}
+function runPut(o){try{localStorage.setItem(RUNK,JSON.stringify(o))}catch(e){}}
+function runKey(S){return DB.cur&&S?DB.cur+'|'+S.id:''}
+function runGet(S){var k=runKey(S),x=k&&runAll()[k];if(!x||!Array.isArray(x.q)||!x.q.length)return null;if(x.rs!==(P.rs||0))return null;return x}
+function runDel(S){var o=runAll(),k=runKey(S);if(k&&o[k]){delete o[k];runPut(o)}}
+function runDelP(id){var o=runAll(),ch=false;Object.keys(o).forEach(function(k){if(k.indexOf(id+'|')===0){delete o[k];ch=true}});if(ch)runPut(o)}
+function runSave(){ /* poziva se kad je pitanje riješeno: nastavak kreće od sljedećeg */
+  if(!R||R.mode!=='play'||!R.S)return;var k=runKey(R.S);if(!k)return;var o=runAll();
+  o[k]={rs:P.rs||0,i:R.i+1,ok:R.ok,xp:R.xp,combo:R.combo,miss:R.miss.slice(),helped:R.helped.slice(),pos0:R.pos0,
+    q:R.q.map(function(T){return{v:T.v.inf,k:T.kind,s:T.stg,g:T.given,o:T.old?1:0,r:T.rq||0,pk:T.peek?1:0,b:T.back?1:0,na:T.noask?1:0}})};
+  runPut(o);
+}
+function runResume(S,x){
+  var q=[];x.q.forEach(function(t){var v=VB[t.v];if(!v||!t.g)return;var T=mk(v,t.k,t.s,t.o);
+    if(T.kind==='c'&&(t.g.k==='p'||t.g.k==='pp')){T.given={k:t.g.k,val:clean(disp(v,t.g.k))};T.ask=['inf',t.g.k==='p'?'pp':'p']}
+    T.rq=t.r||0;if(t.pk)T.peek=1;if(t.b)T.back=1;if(t.na)T.noask=1;q.push(T)});
+  if(!q.length||x.q.length!==q.length){runDel(S);return false}
+  R={mode:'play',S:S,q:q,i:Math.min(Math.max(0,+x.i||0),q.length),ok:+x.ok||0,n0:q.length,combo:+x.combo||0,xp:+x.xp||0,miss:Array.isArray(x.miss)?x.miss:[],hearts:3,lostH:0,shield:false,hp:q.length,max:q.length,say:'',anim:'',pos0:x.pos0||myPos(),helped:Array.isArray(x.helped)?x.helped:[]};
+  if(R.i>=R.q.length){finish();return true}
+  toast('Nastavljaš gdje si stala: '+(R.i+1)+' / '+R.q.length);show();return true;
+}
 function startLearn(S){begin('learn',S,S.verbs.map(function(v){return mk(v,'a','copy')}))}
 function startPlay(S){
+  var sv=runGet(S);if(sv&&runResume(S,sv))return;
   var q=review(S,3).map(function(v){return mk(v,pick1(v.st.k),'head',true)});
   shuffle(S.verbs).forEach(function(v){q.push(mk(v,'a','hint'))});
   var ks=kindsOf(S,S.verbs.length);shuffle(S.verbs).forEach(function(v,i){q.push(mk(v,ks[i],'head'))});
@@ -649,7 +673,7 @@ function checkFix(){
   finishQ(false,'Sad je točno.'+(T.stg!=='copy'?' Vratit će se još jednom.':''));
 }
 function finishQ(good,extra){
-  var T=R.q[R.i],v=T.v;R.done=true;
+  var T=R.q[R.i],v=T.v;R.done=true;runSave();
   $('fb').innerHTML='<div class="fb '+(good?'ok':'okish')+'">'+(good?pick1(['Točno!','Bravo!','Tako treba!','Odlično!','Super!']):extra)+'<div>'+esc(v.inf)+' – '+esc(v.pd)+' – '+esc(v.ppd)+'</div></div>';
   var b=$('chk');b.textContent=(fight()&&R.hearts<=0)||R.i+1>=R.q.length?'Rezultat':'Dalje';b.focus();
 }
@@ -667,7 +691,7 @@ function finish(){
     say='Otkriveno: '+glag(S.verbs.length)+'! Sad su u tvom albumu. Vrijeme je za pisanje.';
     h='<h2>Novi glagoli u albumu</h2><div class="alb" style="text-align:left">'+S.verbs.map(card).join('')+'</div><div class="mt"><button class="btn" data-a="play" data-id="'+S.id+'">✏️ Na vježbu pisanja</button></div><div class="row"><button class="btn s" data-a="home">Karta</button></div>';
   }else if(m==='play'){
-    stp(S.id).p=1;P.rounds++;addXp(15);save();sfx('win');
+    runDel(S);stp(S.id).p=1;P.rounds++;addXp(15);save();sfx('win');
     say=miss.length?'Vježba gotova! Glagoli s greškom čekaju u „Ponovi greške”.':'Bez ijedne greške! ED-ko se već trese.';
     h='<h2>Vježba gotova</h2><div class="big">⭐ +'+(xp+15)+'</div><div class="mut" style="margin:6px 0 12px">'+(miss.length?'Za ponoviti: <b>'+miss.join(', ')+'</b>':hl?'Bez greške.':'Sve iz prve!')+hl+'</div>'+
       (errs(S).length?'<button class="btn red" data-a="errS" data-id="'+S.id+'">Ponovi greške pa po štit 🛡️</button><div class="row"><button class="btn s" data-a="duel" data-id="'+S.id+'">🤖 Odmah na izazov</button><button class="btn s" data-a="home">Karta</button></div>'
@@ -905,7 +929,7 @@ var ACT={
   resetp:function(_,b){
     var id=b.getAttribute('data-p'),p=DB.players[id];if(!p||!canUse(id))return;
     if(RSARM!==id){RSARM=id;sfx('tap');showSplash('pick');setTimeout(function(){if(RSARM===id){RSARM=null;if(SPM==='pick')showSplash('pick')}},4000);return}
-    RSARM=null;var n=blank();n.name=p.name;n.pin=p.pin;n.av=p.av;n.rs=Date.now();DB.players[id]=n;if(DB.cur===id)P=n;
+    RSARM=null;runDelP(id);var n=blank();n.name=p.name;n.pin=p.pin;n.av=p.av;n.rs=Date.now();DB.players[id]=n;if(DB.cur===id)P=n;
     touch(id);sfx('win');toast('↺ '+p.name+' kreće ispočetka');showSplash('pick');if(!R)home();
   },
   board:function(){sfx('tap');renderBoard()},close:closeOv,
