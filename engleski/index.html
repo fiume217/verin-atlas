@@ -233,7 +233,7 @@ i.av.ini{color:#fff;font:800 22px/1 'Baloo 2',sans-serif}
 <div id="sp"></div>
 <div id="ov"></div>
 <script>
-var VERZIJA='Verzija 2.8 · 10. 12. 2026.';
+var VERZIJA='Verzija 2.9 · 10. 12. 2026.';
 /* inf, hrvatski, past (prikaz), participle (prikaz), past (prihvaćeno), participle (prihvaćeno), rečenica, tražen oblik u rečenici, trik */
 var RAW=[
 ['cut','rezati','cut','cut','cut','cut','Ana has just ___ the cake.','pp','Škare su lijene: cut, cut, cut. Ništa se ne mijenja!'],
@@ -346,6 +346,8 @@ var AVS=['🦊','🐱','🐶','🐼','🐸','🦄','🐯','🐙','🦁','🐧','
 var IDOK=/^p[0-9]{6,20}$/;
 function num(x){x=+x;return isFinite(x)?x:0}
 function blank(){return{name:'',pin:'',av:'',xp:0,rounds:0,v:{},st:{},boss:0,pis:0,t:0}}
+/* RESET_RS: sav napredak stariji od ovog trenutka briše se kod svih (Enes, 10. 12. 2026.); ime, PIN i lik ostaju */
+var RESET_RS=1796916900000;
 function sane(p){ /* sve što dolazi s diska ili iz oblaka prolazi ovuda: samo poznata polja, brojevi su brojevi */
   var o=blank();if(!p||typeof p!=='object')return o;
   o.name=String(p.name||'').trim().slice(0,16);o.pin=String(p.pin||'').slice(0,12);o.av=AVS.indexOf(p.av)>=0?p.av:'';
@@ -354,6 +356,7 @@ function sane(p){ /* sve što dolazi s diska ili iz oblaka prolazi ovuda: samo p
   Object.keys(v).forEach(function(k){var x=v[k];if(VB.hasOwnProperty(k)&&x&&typeof x==='object')o.v[k]={h:num(x.h),e:num(x.e),m:num(x.m),t:num(x.t)}});
   var s=p.st&&typeof p.st==='object'?p.st:{};
   ST.forEach(function(S){var x=s[S.id];if(x&&typeof x==='object')o.st[S.id]={l:x.l?1:0,p:x.p?1:0,s:Math.min(3,Math.max(0,num(x.s)))}});
+  if((o.rs||0)<RESET_RS){var n=blank();n.name=o.name;n.pin=o.pin;n.av=o.av;n.t=o.t;n.rs=RESET_RS;o=n}
   return o;
 }
 var DB={cur:null,players:{},order:[]};
@@ -410,7 +413,7 @@ function mergeP(a,b){ /* a = ovaj uređaj, b = oblak; rezultat je isti kojim god
 }
 function onRemote(r){
   var rp=r&&r.players&&typeof r.players==='object'?r.players:{},ro=r&&Array.isArray(r.order)?r.order:[],rem={},chg=false;
-  Object.keys(rp).forEach(function(id){if(!IDOK.test(id))return;var p=sane(rp[id]);if(p.name)rem[id]=p});
+  Object.keys(rp).forEach(function(id){if(!IDOK.test(id))return;var p=sane(rp[id]);if(p.name){rem[id]=p;if(num(rp[id]&&rp[id].rs)<RESET_RS)dirty[id]=1}}); /* stari zapis u oblaku: pošalji obrisani */
   if(firstSnap){ /* isto ime na dva uređaja = isti igrač */
     Object.keys(DB.players).forEach(function(lid){
       if(rem[lid])return;var nm=DB.players[lid].name.toLowerCase();
