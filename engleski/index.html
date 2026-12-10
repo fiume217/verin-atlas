@@ -85,6 +85,7 @@ button.chip{min-height:40px}
 .forms span:nth-child(3){animation-delay:.25s}.forms span:nth-child(5){animation-delay:.5s}
 .forms i{font-style:normal;color:var(--mut);font-weight:800}
 .exs{font-weight:700;color:var(--mut);margin-bottom:6px}.exs b{color:var(--ink)}
+.sen{font:700 20px/1.5 Nunito,sans-serif;margin:8px 0 4px}.gap{display:inline-block;min-width:64px;border-bottom:3px solid #7a5cff;margin:0 4px}.sen small,.tq small{color:var(--mut);font-weight:800}
 /* pitanje */
 .prog{height:12px;border-radius:9px;background:#e9e4f7;overflow:hidden}.prog b{display:block;height:100%;background:linear-gradient(90deg,#7a5cff,#ff5d73);transition:width .3s}
 .qh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;font:800 16px/1 'Baloo 2',sans-serif}
@@ -232,7 +233,7 @@ i.av.ini{color:#fff;font:800 22px/1 'Baloo 2',sans-serif}
 <div id="sp"></div>
 <div id="ov"></div>
 <script>
-var VERZIJA='Verzija 2.4 · 9. 12. 2026.';
+var VERZIJA='Verzija 2.5 · 10. 12. 2026.';
 /* inf, hrvatski, past (prikaz), participle (prikaz), past (prihvaćeno), participle (prihvaćeno), rečenica, tražen oblik u rečenici, trik */
 var RAW=[
 ['cut','rezati','cut','cut','cut','cut','Ana has just ___ the cake.','pp','Škare su lijene: cut, cut, cut. Ništa se ne mijenja!'],
@@ -471,11 +472,15 @@ var AMB=(function(){var cnt={};ALL.forEach(function(v){v.hr.split(', ').forEach(
 function mk(v,kind,stg,old){
   if(stg!=='head')kind='a';
   var given,ask;
-  if(kind==='b'){given={k:'hr',val:v.hr};ask=['inf','p','pp']}
+  if(kind==='d'){given={k:'s',val:v.s};ask=[v.t]} /* d = rečenica s prazninom: pravi oblik na pravo mjesto */
+  else if(kind==='b'){given={k:'hr',val:v.hr};ask=['inf','p','pp']}
   else if(kind==='c'){var g=v.inf==='can'?'p':pick1(['p','pp']);given={k:g,val:clean(disp(v,g))};ask=['inf',g==='p'?'pp':'p']}
   else{kind='a';given={k:'inf',val:v.inf};ask=['p','pp']}
   return{v:v,kind:kind,stg:stg,given:given,ask:ask,old:!!old,rq:0};
 }
+function senHtml(v){return esc(v.s).replace('___','<span class="gap">&nbsp;</span> <small>('+esc(v.inf)+')</small>')}
+var SENRULE='💡 Ima li ispred praznine <b>have</b> ili <b>has</b>? Piši 3. oblik (past participle). Nema? Radnja je prošla, pa piši 2. oblik (past simple).';
+function senWhy(T){return T.ask[0]==='pp'?'Ispred je have ili has, pa ide 3. oblik.':'Nema have ni has, a radnja je prošla, pa ide 2. oblik.'}
 function kindsOf(S,n){var out=[];for(var i=0;i<n;i++)out.push(S.k[i%S.k.length]);return shuffle(out)}
 function review(S,n){ /* stari glagoli iz ranijih postaja: prvo greške, pa najslabiji */
   var pool=discovered().filter(function(v){return v.st.i<S.i});
@@ -527,6 +532,7 @@ function home(){
    '<div class="duo"><button class="duob" data-a="board"><span class="ic">🏆</span><span><b>'+rk.t+'</b><small>'+rk.s+'</small></span></button><button class="duob" data-a="album"><span class="ic">📒</span><span><b>'+disc+' / '+ALL.length+'</b><small>album glagola</small></span></button></div>'+
    '<div class="panel"><div class="wordh"><span>Tajna riječ</span><small>'+got+' / '+ST.length+' slova · po jedno za svaku pobjedu</small></div><div class="word">'+slots+'</div>'+
    (dn?'<div class="mt"><button class="btn pur" data-a="day">🔁 Današnje ponavljanje ('+dn+')</button></div>':'')+
+   (disc>=8?'<div class="mt"><button class="btn s" data-a="sen">✍️ Glagol u rečenici</button></div>':'')+
    (nu?'<div class="mt"><button class="btn" data-a="go">▶ '+esc(nu.t)+'</button></div>':'')+
    (er?'<div class="mt"><button class="btn red" data-a="err">Ponovi greške ('+er+')</button></div>':'')+'</div>'+
    '<div class="grid" style="height:'+H+'px"><svg viewBox="0 0 100 '+H+'" preserveAspectRatio="none" aria-hidden="true"><path d="'+d+'" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="'+d+'" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="5" stroke-dasharray="2 10" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>'+map+'</div>'+
@@ -594,6 +600,11 @@ function startErr(S){
   shuffle(list).forEach(function(v){q.push(mk(v,pick1(v.st.k),'head'))});
   begin('err',S||null,q,{list:list});
 }
+function startSen(){ /* glagol u rečenici: do 10 otkrivenih glagola, prvo greške i najslabiji */
+  var pool=discovered();if(pool.length<8){home();return}
+  var list=shuffle(pool).sort(function(a,b){var x=rec(a.inf),y=rec(b.inf);return(y.e-x.e)||(x.h-y.h)}).slice(0,10);
+  begin('sen',null,shuffle(list).map(function(v){return mk(v,'d','head')}));
+}
 function startBoss(){
   var er=shuffle(errs()).slice(0,8),rest=shuffle(ALL.filter(function(v){return er.indexOf(v)<0})).sort(function(a,b){return rec(a.inf).h-rec(b.inf).h});
   var vs=shuffle(er.concat(rest.slice(0,12-er.length))),ks=shuffle(['a','a','a','a','b','b','b','b','c','c','c','c']);
@@ -622,10 +633,11 @@ function show(){
   if(T.stg==='copy'){
     var ex=v.s.replace('___','<b>'+esc(clean(disp(v,v.t)).split(' / ')[0])+'</b>');
     ask='<div class="big mt">to '+esc(v.inf)+'</div><div class="verb">'+esc(v.hr)+'</div><div class="forms"><span>'+esc(v.inf)+'</span><i>→</i><span>'+esc(v.pd)+'</span><i>→</i><span>'+esc(v.ppd)+'</span></div><div class="tip">💡 '+esc(v.trik)+'</div><div class="exs">'+ex+'</div><div class="mut"><b>Prepiši da zapamtiš:</b></div>';
-  }else if(T.kind==='a')ask='<div class="big mt">to '+esc(v.inf)+'</div><div class="verb">'+esc(v.hr)+'</div>';
+  }else if(T.kind==='d')ask='<div class="verb mt" style="margin-bottom:0">Upiši pravi oblik glagola:</div><div class="sen">'+senHtml(v)+'</div><div class="tip">'+SENRULE+'</div>';
+  else if(T.kind==='a')ask='<div class="big mt">to '+esc(v.inf)+'</div><div class="verb">'+esc(v.hr)+'</div>';
   else if(T.kind==='b')ask='<div class="verb mt" style="margin-bottom:0">Napiši sva tri oblika za:</div><div class="big">'+esc(v.hr)+'</div>'+(AMB(v)?'<div class="verb">Počinje slovom <b>'+v.inf[0]+'</b></div>':'');
   else ask='<div class="verb mt" style="margin-bottom:0">'+F[T.given.k]+':</div><div class="big">'+esc(T.given.val)+'</div><div class="verb">Napiši ostala dva oblika.</div>';
-  var flds=T.ask.map(function(k){return '<label class="fld"><span>'+F[k]+(T.stg==='hint'?' <i class="hint">'+esc(hintOf(main1(v,k)))+'</i>':'')+'</span><input id="f_'+k+'" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next"></label>'}).join('');
+  var flds=T.ask.map(function(k){return '<label class="fld"><span>'+(T.kind==='d'?'Glagol':F[k])+(T.stg==='hint'?' <i class="hint">'+esc(hintOf(main1(v,k)))+'</i>':'')+'</span><input id="f_'+k+'" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next"></label>'}).join('');
   set(topBar(true)+'<div class="panel" style="margin-top:4px">'+head+ask+flds+'<div class="mt"><button class="btn" id="chk" data-a="act">Provjeri</button></div>'+askBtn(T)+'<div id="fb" aria-live="polite"></div></div>',quit);
   T.ask.forEach(function(k,ix){$('f_'+k).onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();var nx=T.ask[ix+1];if(nx&&!$('f_'+nx).disabled)$('f_'+nx).focus();else act()}}});
   if(T.stg!=='copy')$('f_'+T.ask[0]).focus();
@@ -651,7 +663,7 @@ function check(){
     if(fg){R.anim='';R.say='To ti je šapnula sova! Ne vrijedi. Bip!';refreshBoss()}
     sfx('ok');finishQ(false,'Dobro prepisano. Ovaj se glagol vraća malo kasnije, a tada ga napiši iz glave.');return;
   }
-  gradeV(v,good,good&&T.peek?'hint':T.stg); /* uz sovinu pomoć točan odgovor ne broji se kao „iz glave” */
+  if(T.kind!=='d')gradeV(v,good,good&&T.peek?'hint':T.stg); /* rečenice ne mijenjaju napredak glagola; uz sovinu pomoć točan odgovor ne broji se kao „iz glave” */
   if(good){
     R.ok++;R.combo++;var g=T.stg==='copy'?2:T.peek?4:T.stg==='hint'?5:T.back?6:10;addXp(g);save();
     if(fg){R.hp--;R.anim='hit';R.say=pick1(BOT.hit);sfx('hit');refreshBoss()}else sfx('ok');
@@ -663,7 +675,7 @@ function check(){
   if(fg){if(R.shield){R.shield=false;note='🛡️ Štit je odbio udarac! ';R.say='Štit?! To nije pošteno!'}else{R.hearts--;R.lostH++;R.say=pick1(BOT.laugh)}R.anim='laugh';refreshBoss()}
   var lines=bad.map(function(k){var t=norm($('f_'+k).value);return '<div>'+F[k]+': '+(t?'<s>'+esc(t)+'</s> → ':'')+'<b>'+marked(t,main1(v,k))+'</b></div>'}).join('');
   bad.forEach(function(k){var el=$('f_'+k);el.value='';el.classList.add('badI');el.placeholder='napiši točno'});
-  $('fb').innerHTML='<div class="fb no">'+note+(T.stg==='copy'?'Pogledaj još jednom gore.':'Pogledaj crvena slova.')+lines+'<div class="mut">Napiši točan oblik još jednom pa nastavi.</div></div>';
+  $('fb').innerHTML='<div class="fb no">'+note+(T.stg==='copy'?'Pogledaj još jednom gore.':'Pogledaj crvena slova.')+lines+(T.kind==='d'?'<div>'+senWhy(T)+'</div>':'')+'<div class="mut">Napiši točan oblik još jednom pa nastavi.</div></div>';
   $('chk').textContent='Provjeri ispravak';$('f_'+bad[0]).focus();
 }
 function checkFix(){
@@ -707,6 +719,10 @@ function finish(){
     P.boss=1;P.rounds++;addXp(100);save();sfx('win');confetti();
     say='Pobjeda! Svi su glagoli slobodni, a ED-ko ide na popravak.';
     h='<h2>Tajna nepravilnih glagola je…</h2><div class="secret">'+SECRET+'</div><div class="mut" style="margin:10px 0 12px">To je ocjena koju ED-ko nikad nije dobio. 👑<br>⭐ +'+(xp+100)+'</div><button class="btn" data-a="test">📝 Probaj pismeni ispit</button><div class="row"><button class="btn s" data-a="home">Karta</button></div>';
+  }else if(m==='sen'){
+    P.rounds++;addXp(10);save();sfx('win');
+    say=miss.length?'Dobro je! Pogledaj još jednom glagole s greškom.':'Svaki glagol na pravom mjestu! Tako se piše pismeni.';
+    h='<h2>Rečenice gotove</h2><div class="big">⭐ +'+(xp+10)+'</div><div class="mut" style="margin:6px 0 12px">'+(miss.length?'Za ponoviti: <b>'+miss.join(', ')+'</b>':'Bez greške.')+hl+'</div><button class="btn" data-a="sen">✍️ Još rečenica</button><div class="row"><button class="btn s" data-a="home">Karta</button></div>';
   }else if(m==='day'){
     P.rounds++;addXp(10);save();sfx('win');
     var left=dayList().length,eAll=errs().length;
@@ -736,11 +752,12 @@ function album(){
 var TS=null;
 function testStart(){
   var pool=discovered(),n=Math.min(10,pool.length),ks=shuffle(['a','a','a','a','b','b','b','c','c','c']);
-  TS={tasks:shuffle(pool).slice(0,n).map(function(v,i){return mk(v,ks[i],'head')}),graded:false};
-  var h=topBar(true)+scene('Pismeni ispit: '+glag(n)+' iz tvog albuma, bez pomoći. Ocjenu dobiješ kad predaš.')+'<div class="panel">';
+  var pk=shuffle(pool).slice(0,n),rest=pool.filter(function(v){return pk.indexOf(v)<0}),sp=shuffle(rest.length>=5?rest:pool).slice(0,5);
+  TS={tasks:pk.map(function(v,i){return mk(v,ks[i],'head')}).concat(sp.map(function(v){return mk(v,'d','head')})),graded:false};
+  var h=topBar(true)+scene('Pismeni ispit: '+glag(n)+' i '+sp.length+' rečenica iz tvog albuma, bez pomoći. Ocjenu dobiješ kad predaš.')+'<div class="panel">';
   TS.tasks.forEach(function(T,i){
-    var v=T.v,ask=T.kind==='a'?'<b>to '+esc(v.inf)+'</b>':T.kind==='b'?'<b>'+esc(v.hr)+'</b>'+(AMB(v)?' <span class="mut">(počinje slovom '+v.inf[0]+')</span>':'')+' <span class="mut">– sva tri oblika</span>':F[T.given.k]+': <b>'+esc(T.given.val)+'</b>';
-    h+='<div class="trow"><div class="tq">'+(i+1)+'. '+ask+'</div><div class="tf">'+T.ask.map(function(k){return '<label class="fld sm"><span>'+F[k]+'</span><input id="t'+i+'_'+k+'" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label>'}).join('')+'</div><div id="tr'+i+'"></div></div>';
+    var v=T.v,ask=T.kind==='d'?senHtml(v):T.kind==='a'?'<b>to '+esc(v.inf)+'</b>':T.kind==='b'?'<b>'+esc(v.hr)+'</b>'+(AMB(v)?' <span class="mut">(počinje slovom '+v.inf[0]+')</span>':'')+' <span class="mut">– sva tri oblika</span>':F[T.given.k]+': <b>'+esc(T.given.val)+'</b>';
+    h+='<div class="trow"><div class="tq">'+(i+1)+'. '+ask+'</div><div class="tf">'+T.ask.map(function(k){return '<label class="fld sm"><span>'+(T.kind==='d'?'Glagol':F[k])+'</span><input id="t'+i+'_'+k+'" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label>'}).join('')+'</div><div id="tr'+i+'"></div></div>';
   });
   set(h+'<div class="mt"><button class="btn" id="sub" data-a="sub">Predaj ispit</button></div><div id="fb"></div></div>',home);
   var ins=document.querySelectorAll('.trow input');
@@ -753,7 +770,7 @@ function testGrade(){
   TS.tasks.forEach(function(T,i){
     var v=T.v,bad=[];
     T.ask.forEach(function(k){tot++;var el=$('t'+i+'_'+k);el.disabled=true;if(okF(v,k,el.value)){ok++;el.classList.add('okI')}else{el.classList.add('badI');bad.push(k)}});
-    gradeV(v,!bad.length,'head');if(bad.length)miss.push(v.inf);
+    if(T.kind!=='d')gradeV(v,!bad.length,'head');if(bad.length&&miss.indexOf(v.inf)<0)miss.push(v.inf);
     $('tr'+i).innerHTML=bad.length?'<div class="fb no" style="margin-top:6px">'+bad.map(function(k){return F[k]+': <b>'+marked($('t'+i+'_'+k).value,main1(v,k))+'</b>'}).join('<br>')+'</div>':'';
   });
   var oc=grade5(ok/tot);P.rounds++;P.xp+=ok*5;P.pis=Math.max(P.pis||0,oc);save();TS.graded=true;sfx(oc>=4?'win':'ok');if(oc===5)confetti();
@@ -879,6 +896,7 @@ function renderHelp(){
     li('❓','Upitnik','je zaključana postaja. Njezini glagoli skriveni su dok ne dođeš do nje.')+
     li('🔤','Tajna riječ:','svaka pobjeda donosi jedno slovo.')+
     li('🔁','Današnje ponavljanje','pita iz glave glagole koji danas još nisu bili na redu. Najbolje je njime početi dan.')+
+    li('✍️','Glagol u rečenici','otvara se kad otkriješ 8 glagola. Upišeš pravi oblik u rečenicu: ima li ispred have ili has, ide 3. oblik, a inače 2.')+
    '</ul><h3>3. Postaja u tri koraka</h3><ul class="jl">'+
     li('📖','Upoznaj glagole:','kartica s trikom za pamćenje. Svaki glagol jednom prepišeš.')+
     li('✏️','Vježba pisanja:','prvo uz trag (prvo slovo i crtice), zatim iz glave.')+
@@ -892,7 +910,7 @@ function renderHelp(){
     li('⭐','Bodovi:','iz glave 10, uz trag 5, uz sovinu pomoć 4, prepisano 2. Niz točnih donosi +5, a pobjeda nad ED-kom 30 do 50.')+
     li('🏆','Obiteljska ljestvica','pokazuje tko ima najviše bodova.')+
     li('📒','Album','čuva sve otkrivene glagole. Zlatni su naučeni, a crvene je zarobio ED-ko.')+
-    li('📝','Pismeni ispit','otvara se kad otkriješ 8 glagola. Piše se bez pomoći, a ocjenu dobiješ na kraju.')+
+    li('📝','Pismeni ispit','otvara se kad otkriješ 8 glagola: 10 glagola i 5 rečenica. Piše se bez pomoći, a ocjenu dobiješ na kraju.')+
    '</ul><div class="mt"><button class="btn" data-a="close">Idemo igrati</button></div></div>';
   ov.scrollTop=0;
 }
@@ -937,7 +955,7 @@ var ACT={
   go:function(){var n=nextUp();if(!n)return;sfx('tap');if(n.a==='boss')startBoss();else station(n.S)},
   learn:function(id){sfx('tap');startLearn(byId(id))},play:function(id){sfx('tap');startPlay(byId(id))},duel:function(id){sfx('tap');startDuel(byId(id))},
   err:function(){sfx('tap');startErr(null)},errS:function(id){sfx('tap');startErr(byId(id))},
-  boss:function(){sfx('tap');startBoss()},test:function(){sfx('tap');testStart()}
+  boss:function(){sfx('tap');startBoss()},sen:function(){sfx('tap');startSen()},test:function(){sfx('tap');testStart()}
 };
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-a]');if(!b)return;var f=ACT[b.getAttribute('data-a')];if(f)f(b.getAttribute('data-id'),b)});
 var rz=null;window.addEventListener('resize',function(){if(!onHome||SPM)return;clearTimeout(rz);rz=setTimeout(function(){if(onHome&&!SPM)home()},200)});
