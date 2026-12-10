@@ -233,7 +233,7 @@ i.av.ini{color:#fff;font:800 22px/1 'Baloo 2',sans-serif}
 <div id="sp"></div>
 <div id="ov"></div>
 <script>
-var VERZIJA='Verzija 2.9 · 10. 12. 2026.';
+var VERZIJA='Verzija 3.0 · 10. 12. 2026.';
 /* inf, hrvatski, past (prikaz), participle (prikaz), past (prihvaćeno), participle (prihvaćeno), rečenica, tražen oblik u rečenici, trik */
 var RAW=[
 ['cut','rezati','cut','cut','cut','cut','Ana has just ___ the cake.','pp','Škare su lijene: cut, cut, cut. Ništa se ne mijenja!'],
@@ -310,6 +310,21 @@ var RRAW=[
 ['jump','skočiti','jumped','ed','The dog ___ into the water.'],['listen','slušati','listened','ed','After lunch, we ___ to music.'],
 ['clean','čistiti','cleaned','ed','I ___ my room on Saturday.'],['finish','završiti','finished','ed','Finally, we ___ the game.'],
 ['hug','zagrliti','hugged','dbl','She ___ her friend.'],['use','koristiti','used','e','I ___ a dictionary in the test.']];
+/* trikovi i opisi postaja bez 3. oblika, za PS_ONLY */
+var TRP={cut:'Škare su lijene: cut ostaje cut. Ništa se ne mijenja!',come:'U prošlosti o postaje a: come → came.',become:'To je come s be- na početku: become → became.',
+run:'u postaje a: run → ran. Otrčao je!',get:'e se pretvori u o: get → got. Kratko i slatko.',sing:'Zbor u prošlosti pjeva a: sing → sang.',
+swim:'Ista pjesma: i postaje a. swim → swam.',drink:'I ovdje i postaje a: drink → drank.',begin:'i postaje a: begin → began.',
+eat:'ate ima ista slova kao eat, samo promiješana.',fall:'a padne u e: fall → fell. Pazi: felt je od feel!',take:'Dva o u took.',
+know:'Tiho k ostaje: know → knew.',drive:'i postaje o: drive → drove.',write:'i postaje o, kao kod drive: write → wrote.',
+be:'Najveći čudak: I / he / she / it was, you / we / they were.',do:'do → did. „I did it!” znači „Uspjela sam!”',
+go:'went je posudio od jednog drugog glagola.',fly:'y odleti: fly → flew.',wear:'ea postaje o: wear → wore.',
+choose:'Jedno o ispadne: choose → chose.',can:'could ima tiho l.'};
+var HKP={s2:'Ovi glagoli u prošlosti promijene samo slovo ili dva. Lako se pamte!',s3:'Još šest glagola. Ovi su malo lukaviji u pisanju.',
+s5:'Ovaj zbor u prošlosti uvijek pjeva a: sang, swam, drank, began!',s6:'Ovi glagoli u prošlosti mijenjaju samoglasnik: ate, fell, took, knew, drove, wrote.'};
+var TNP={s5:'Tvoj zbor pjeva a, a moj samo -ED: <s>singed</s>, <s>swimmed</s>!'};
+function trikOf(v){return PS_ONLY&&TRP[v.inf]||v.trik}
+function hookOf(S){return PS_ONLY&&HKP[S.id]||S.hook}
+function tauntOf(S){return PS_ONLY&&TNP[S.id]||S.taunt}
 var REG=RRAW.map(function(r){var pa=r[2].split('|');return{inf:r[0],hr:r[1],pd:pa[0],ppd:pa[0],pa:pa,ppa:pa,trik:RR[r[3]],ps:[r[4],r[2]],reg:1,s:r[4],t:'p'}});
 var VB={},ALL=RAW.map(function(r){var v={inf:r[0],hr:r[1],pd:r[2],ppd:r[3],pa:r[4].split('|'),ppa:r[5].split('|'),s:r[6],t:r[7],trik:r[8]};VB[v.inf]=v;return v});
 /* postaje: od lakših prema težima; L = slovo tajne riječi */
@@ -590,7 +605,7 @@ function station(S){
   var chips=s.l?S.verbs.map(function(v){var r=rec(v.inf);return '<span class="'+(r.e?'cap':known(v)?'gold':'')+'">'+v.inf+'</span>'}).join(''):S.verbs.map(function(){return '<span class="q">?</span>'}).join('');
   function step(a,ic,t,sub,lock,done){return '<button class="step'+(lock?' lock':'')+(done?' done':'')+'" style="--c:'+S.c+'" data-a="'+(lock?'lk2':a)+'" data-id="'+S.id+'"><span class="ic">'+ic+'</span><span><b>'+t+'</b><small>'+sub+'</small></span><span class="go">'+(lock?'🔒':done?'✓':'▶')+'</span></button>'}
   var shield=!s.p?'':er?'Očisti greške iz ove postaje ('+er+') i dobivaš štit 🛡️':'Nemaš grešaka u ovoj postaji: štit 🛡️ je tvoj!';
-  var h=topBar(true)+scene(esc(S.hook))+
+  var h=topBar(true)+scene(esc(hookOf(S)))+
    '<div class="panel"><h2>'+(S.i+1)+'. '+esc(S.n)+'</h2><div class="mut">'+(s.l?'Tvoji glagoli iz ove postaje:':glag(S.verbs.length)+' čeka da ih otkriješ:')+'</div><div class="vchips">'+chips+'</div>'+
    step('learn','📖','1. Upoznaj glagole','Kartice s trikom. Svaki glagol jednom prepiši.',false,s.l)+
    step('play','✏️','2. Vježba pisanja',(function(){var x=runGet(S);return x?'Nastavi gdje si stala: '+Math.min(x.i+1,x.q.length)+' / '+x.q.length:'Prvo uz trag, onda iz glave.'})(),!s.l,s.p)+
@@ -636,7 +651,7 @@ function startPlay(S){
 function startDuel(S){
   var ks=kindsOf(S,S.verbs.length),q=shuffle(S.verbs).map(function(v,i){return mk(v,ks[i],'head')});
   review(S,2).forEach(function(v){q.splice(rnd(q.length+1),0,mk(v,pick1(v.st.k),'head',true))});
-  begin('duel',S,q,{shield:!errs(S).length,say:S.taunt,first:true});
+  begin('duel',S,q,{shield:!errs(S).length,say:tauntOf(S),first:true});
 }
 function startErr(S){
   var list=shuffle(errs(S)).slice(0,6);if(!list.length){S?station(S):home();return}
@@ -680,7 +695,7 @@ function show(){
   var ask;
   if(T.stg==='copy'){
     var ex=PS_ONLY&&PSS[v.inf]?esc(PSS[v.inf][0]).replace('___','<b>'+esc(PSS[v.inf][1].split('|')[0])+'</b>'):v.s.replace('___','<b>'+esc(clean(disp(v,v.t)).split(' / ')[0])+'</b>');
-    ask='<div class="big mt">to '+esc(v.inf)+'</div><div class="verb">'+esc(v.hr)+'</div><div class="forms"><span>'+formsH(v)+'</span></div><div class="tip">💡 '+esc(v.trik)+'</div><div class="exs">'+ex+'</div><div class="mut"><b>Prepiši da zapamtiš:</b></div>';
+    ask='<div class="big mt">to '+esc(v.inf)+'</div><div class="verb">'+esc(v.hr)+'</div><div class="forms"><span>'+formsH(v)+'</span></div><div class="tip">💡 '+esc(trikOf(v))+'</div><div class="exs">'+ex+'</div><div class="mut"><b>Prepiši da zapamtiš:</b></div>';
   }else if(T.kind==='d')ask='<div class="verb mt" style="margin-bottom:0">Upiši pravi oblik glagola:</div><div class="sen">'+senHtml(T)+'</div><div class="tip">'+SENRULE+'</div>';
   else if(T.kind==='a')ask='<div class="big mt">to '+esc(v.inf)+'</div><div class="verb">'+esc(v.hr)+'</div>';
   else if(T.kind==='b')ask='<div class="verb mt" style="margin-bottom:0">'+(PS_ONLY?'Napiši infinitiv i past simple za:':'Napiši sva tri oblika za:')+'</div><div class="big">'+esc(v.hr)+'</div>'+(AMB(v)?'<div class="verb">Počinje slovom <b>'+v.inf[0]+'</b></div>':'');
@@ -926,7 +941,7 @@ function openAsk(){
   if(fight()){R.anim='';R.say='Hej! Sova ti šapće? Nije fer! Bip!';refreshBoss()}
   var ov=$('ov');BOARD=false;ASKO=true;ov.className='ov';
   ov.innerHTML='<div class="sheet ask" role="dialog" aria-modal="true" aria-label="Sova pomaže"><div class="nh">'+OWL+'<div><b>Sova Mudra</b><p>'+pick1(ASKSAY)+'</p></div></div>'+
-   '<div class="nent"><small>'+esc(v.hr)+'</small><div class="forms"><span>'+formsH(v)+'</span></div><p>💡 '+esc(v.trik)+'</p></div>'+
+   '<div class="nent"><small>'+esc(v.hr)+'</small><div class="forms"><span>'+formsH(v)+'</span></div><p>💡 '+esc(trikOf(v))+'</p></div>'+
    '<p class="hn">Kartica se zatvara prije pisanja. '+(backMode()?(fight()?'U izazovu ovaj pogodak ne pogađa robota. ':'')+'Glagol se vraća malo kasnije i tada ga pišeš iz glave (+6 umjesto +10).':'Točan odgovor sada nosi +4 (umjesto +'+(T.stg==='hint'?5:10)+') i ne broji se kao naučen iz glave.')+'</p><div class="mt"><button class="btn" data-a="askclose">Zapamćeno, idem pisati</button></div></div>';
   ov.scrollTop=0;
 }
