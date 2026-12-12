@@ -17,7 +17,7 @@ Objava Veri (tek kad Enes odobri):
 
     python3 patch21.py /tmp/zamjenice-1.6.html content.js engine.js ../../hrvatski/index.html --live
 
-uz to: u `patch21.py` postaviti `DATUM`, a u `hrvatski/sw.js` podići ime predmemorije (`verina-zamjenice-v7` → `v8`).
+uz to: u `patch21.py` postaviti `DATUM`, a u `hrvatski/sw.js` podići ime predmemorije (`verina-zamjenice-v9` → `v10`).
 
 Pravila: id zadatka je redni broj u postaji i uz njega se pamti napredak. Zadaci se ne brišu i ne premještaju; novi idu na kraj postaje (`add(S, …)` u `content.js`).
 

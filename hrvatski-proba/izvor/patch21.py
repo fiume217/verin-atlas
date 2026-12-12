@@ -18,7 +18,10 @@ def rep(old, new, count=1):
 
 # ---------- izdanje ----------
 if LIVE:
-    rep("var VERZIJA='Verzija 1.6 · 12. 12. 2026.';", "var VERZIJA='Verzija 2.0 · " + DATUM + "';")
+    rep("var VERZIJA='Verzija 1.6 · 12. 12. 2026.';", "var VERZIJA='Verzija 2.1 · " + DATUM + "';")
+    # (2.1) svi igrači kreću od nule: napredak stariji od ovog trenutka poništava se na svakom uređaju i u oblaku (imena, PIN-ovi i likovi ostaju)
+    rep("var RESET_RS=0;", "var RESET_RS=1797104463947;")
+    rep("var TBLK='verinZamjeniceTablice'", "var TBLK='verinZamjeniceTablice2'")
 else:
     # proba: zasebna adresa, zasebni igrači, bez oblaka
     rep('<title>Tajna zamjenica</title>', '<title>Tajna zamjenica · proba</title>\n<meta name="robots" content="noindex">')
