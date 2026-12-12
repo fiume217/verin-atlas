@@ -272,7 +272,7 @@ details.nb[disabled]{opacity:.55;pointer-events:none}
 <div id="sp"></div>
 <div id="ov"></div>
 <script>
-var VERZIJA='Verzija 1.1 · 12. 12. 2026.';
+var VERZIJA='Verzija 1.2 · 12. 12. 2026.';
 /* ---------- gradivo: udžbenik str. 19–34 i Verina bilježnica ----------
    lv: 1 = prepoznaj (b), 2 = sklonidba u tablici (a), 3 = napiši oblik (d), 4 = rod, broj, padež (c), 5 = zamka (f, g)
    [riječ] u rečenici = podcrtana zamjenica. Odgovori s / su jednako točni. */
@@ -548,14 +548,15 @@ var pick1=function(a){return a[rnd(a.length)]};
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 /* ---------- igrači i pohrana (isto kao u geografiji i povijesti) ---------- */
 var KEY='verinZamjenice1',WLD='zamjenice';
-var AVS=['🦊','🐱','🐶','🐼','🐸','🦄','🐯','🐙','🦁','🐧','🐨','🐵'];
+/* likovi: drukčiji nego u ostalim učilicama (Verina želja, 12. 12. 2026.); stari se priznaju dok igrač ne odabere novi */
+var AVS=['🐢','🦔','🐿️','🦦','🦥','🐞','🦋','🐬','🦜','🦩','🐳','🦒','🦘','🐝','🐹','🐰'],OLDAV=['🦊','🐱','🐶','🐼','🐸','🦄','🐯','🐙','🦁','🐧','🐨','🐵'];
 var IDOK=/^p[0-9]{6,20}$/;
 function num(x){x=+x;return isFinite(x)?x:0}
 function blank(){return{name:'',pin:'',av:'',xp:0,rounds:0,v:{},st:{},boss:0,pis:0,t:0}}
 var RESET_RS=0;
 function sane(p){ /* sve što dolazi s diska ili iz oblaka prolazi ovuda: samo poznata polja, brojevi su brojevi */
   var o=blank();if(!p||typeof p!=='object')return o;
-  o.name=String(p.name||'').trim().slice(0,16);o.pin=String(p.pin||'').slice(0,12);o.av=AVS.indexOf(p.av)>=0?p.av:'';
+  o.name=String(p.name||'').trim().slice(0,16);o.pin=String(p.pin||'').slice(0,12);o.av=AVS.indexOf(p.av)>=0||OLDAV.indexOf(p.av)>=0?p.av:'';
   o.xp=Math.max(0,num(p.xp));o.rounds=Math.max(0,num(p.rounds));o.boss=p.boss?1:0;o.pis=Math.min(5,Math.max(0,num(p.pis)));o.t=num(p.t);if(p.rs)o.rs=num(p.rs);
   var v=p.v&&typeof p.v==='object'?p.v:{};
   Object.keys(v).forEach(function(k){var x=v[k];if(TK.hasOwnProperty(k)&&x&&typeof x==='object')o.v[k]={h:num(x.h),e:num(x.e),m:num(x.m),t:num(x.t)}});
@@ -1089,7 +1090,7 @@ function hideSplash(){SPM='';var sp=$('sp');sp.className='';sp.innerHTML=''}
 function enter(){hideSplash();closeOv();R=null;home();sfx('win')}
 function doPick(id){
   DB.cur=id;P=DB.players[id];setAuth(P);save();
-  if(!P.av){AVFOR=id;AVRET='enter';showSplash('av');return}
+  if(!P.av||AVS.indexOf(P.av)<0){AVFOR=id;AVRET='enter';showSplash('av');return}
   enter();
 }
 document.addEventListener('submit',function(e){
