@@ -272,12 +272,13 @@ details.nb[disabled]{opacity:.55;pointer-events:none}
 <div id="sp"></div>
 <div id="ov"></div>
 <script>
-var VERZIJA='Verzija 1.2 · 12. 12. 2026.';
+var VERZIJA='Verzija 1.3 · 12. 12. 2026.';
 /* ---------- gradivo: udžbenik str. 19–34 i Verina bilježnica ----------
    lv: 1 = prepoznaj (b), 2 = sklonidba u tablici (a), 3 = napiši oblik (d), 4 = rod, broj, padež (c), 5 = zamka (f, g)
    [riječ] u rečenici = podcrtana zamjenica. Odgovori s / su jednako točni. */
 var PADS=['N','G','D','A','V','L','I'];
-var PADQ={N:'tko? što?',G:'koga? čega?',D:'komu? čemu?',A:'koga? što?',V:'oj!',L:'o komu? o čemu?',I:'s kim? čime?'};
+var PADQ={N:'tko? što?',G:'koga? čega?',D:'komu? čemu?',A:'koga? što?',V:'oj!',L:'o komu?',I:'s kim?'};
+var PADCARD={h:'Kako odrediti padež?',b:'<p>Iz rečenice postavi <b>pitanje</b>: uzmi glagol (ili prijedlog) i pitaj padežnim pitanjem. Zamjenica je odgovor.</p><table class="rt"><tr><td><b>N</b></td><td>tko? što?</td></tr><tr><td><b>G</b></td><td>koga? čega? (bez koga?)</td></tr><tr><td><b>D</b></td><td>komu? čemu?</td></tr><tr><td><b>A</b></td><td>koga? što? (vidim koga?)</td></tr><tr><td><b>V</b></td><td>oj! (dozivanje)</td></tr><tr><td><b>L</b></td><td>o komu? o čemu? (uvijek s prijedlogom)</td></tr><tr><td><b>I</b></td><td>s kim? čime?</td></tr></table><p class="ex">Sviđa se <b>komu</b>? → tebi → dativ.<br>Pogledao je <b>koga</b>? → njega → akuzativ.</p><p>Pazi: G i A često izgledaju isto (koga?). Pitaj se po glagolu: <i>nema koga</i> = G, <i>vidim koga</i> = A.</p>'};
 var OSOBE=['1. osoba jednine','2. osoba jednine','3. osoba jednine','1. osoba množine','2. osoba množine','3. osoba množine'];
 var BLIZ=['blizu govornika','blizu sugovornika','daleko od obojice'];
 function ch(lv,q,o,a,why){return{t:'ch',lv:lv,q:q,o:o,a:a,why:why}}
@@ -718,7 +719,7 @@ function tblHtml(k,T,test){ /* T = zadatak (prazna polja), bez T = cijela tablic
   return h+'</table>'+(k.note?'<div class="mut tbn">'+esc(k.note)+'</div>':'')+'</div>';
 }
 function cardHtml(c){return (c.b||'')+(c.tb?c.tb.map(function(z){return tblHtml(tbByName(z))}).join(''):'')}
-function kindsName(k){return k.t==='tb'?'Tablica':k.lv===1?'Prepoznaj':k.lv===3?'Napiši oblik':k.lv===4?'Rod, broj, padež':'Zamka!'}
+function kindsName(k){return k.t==='tb'?'Tablica':k.lv===1?'Prepoznaj':k.lv===3?'Napiši oblik':k.lv===4?(k.o==='pad'?'Padež':'Rod, broj, padež'):'Zamka!'}
 function ansText(k){return k.t==='ch'?k.a:k.t==='wr'?k.a[0]:''}
 function gradeT(k,good,stg){
   var r=rec(k.id);r.t=Date.now();
@@ -1144,10 +1145,11 @@ function openAsk(){
   var sm=document.querySelector('#askb small');if(sm)sm.textContent=backMode()?'sova je pomogla · zadatak se vraća kasnije':'sova je pomogla · točan odgovor sada +4';
   if(fight()){R.anim='';R.say='Hej! Sova ti šapće? Nije fer! Bip!';refreshBoss()}
   var c=S.cards[S.sc[k.lv]!=null?S.sc[k.lv]:0];
+  if(k.o==='pad')c=PADCARD;
   if(k.t==='tb')c={h:'Sjeti se!',b:'<p>Zamisli imenicu uz zamjenicu i pitaj se padežnim pitanjem: <b>koga? čega?</b> (G), <b>komu? čemu?</b> (D), <b>koga? što?</b> (A), <b>o komu? o čemu?</b> (L), <b>s kim? čime?</b> (I).</p><p class="ex">Prvi oblik (N) je već upisan: '+esc(k.r[0][0]?k.r[0][0][0]:'nema ga')+'.</p>'+(k.note?'<p>'+esc(k.note)+'</p>':'')};
   var ov=$('ov');BOARD=false;ASKO=true;ov.className='ov';
   ov.innerHTML='<div class="sheet ask" role="dialog" aria-modal="true" aria-label="Sova pomaže"><div class="nh">'+OWL+'<div><b>Sova Mudra</b><p>'+pick1(ASKSAY)+'</p></div></div>'+
-   '<div class="nent"><small>'+esc(c.h)+'</small><div class="card">'+(c.b||'')+'</div></div>'+
+   '<div class="nent"><small>'+esc(c.h)+'</small><div class="card">'+cardHtml(c)+'</div></div>'+
    '<p class="hn">'+(backMode()?(fight()?'U mini testu ovaj pogodak ne pogađa Brkka. ':'')+'Zadatak se vraća malo kasnije i tada ga rješavaš sama.':'Točan odgovor sada nosi +4 i ne broji se kao naučen iz glave.')+'</p><div class="mt"><button class="btn" data-a="askclose">Zapamćeno, idem riješiti</button></div></div>';
   ov.scrollTop=0;
 }
