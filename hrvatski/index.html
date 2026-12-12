@@ -263,6 +263,7 @@ details.nb summary b{font:800 18px/1.1 'Baloo 2',sans-serif}details.nb summary s
 details.nb h3{font:800 18px/1.2 'Baloo 2',sans-serif;margin:14px 0 4px;color:#0b6b57}
 details.nb[disabled]{opacity:.55;pointer-events:none}
 .sen u.pw{white-space:nowrap}
+.arr{color:#0d7d66;font-weight:800}
 @media (max-width:440px){.opts.pads{grid-template-columns:repeat(4,minmax(0,1fr))}.opt{font-size:16px}.dt td{font-size:16px}.dt td.pd{width:56px}}
 </style>
 </head>
@@ -271,7 +272,7 @@ details.nb[disabled]{opacity:.55;pointer-events:none}
 <div id="sp"></div>
 <div id="ov"></div>
 <script>
-var VERZIJA='Verzija 1.0 · 12. 12. 2026.';
+var VERZIJA='Verzija 1.1 · 12. 12. 2026.';
 /* ---------- gradivo: udžbenik str. 19–34 i Verina bilježnica ----------
    lv: 1 = prepoznaj (b), 2 = sklonidba u tablici (a), 3 = napiši oblik (d), 4 = rod, broj, padež (c), 5 = zamka (f, g)
    [riječ] u rečenici = podcrtana zamjenica. Odgovori s / su jednako točni. */
@@ -314,13 +315,13 @@ var ST=[
   tb('mi',NN,['mi;-','nas;-','nama;nam','nas;-','-;-','nama;-','nama;-']),
   tb('vi',NN,['vi;-','vas;-','vama;vam','vas;-','vi;-','vama;-','vama;-']),
   tb('oni, one, ona',NN,['oni;-','njih;ih','njima;im','njih;ih','-;-','njima;-','njima;-']),
-  wr(3,'Uputio [im] je kratko pismo.','Napiši naglašeni oblik:','njima','Im → njima (dativ od oni).'),
-  wr(3,'Nemoj [me] ništa pitati.','Napiši naglašeni oblik:','mene','Me → mene.'),
-  wr(3,'Lastavić [mu] je pomogao.','Napiši naglašeni oblik:','njemu','Mu → njemu (dativ od on).'),
-  wr(3,'Vjeruje [nam] u potpunosti.','Napiši naglašeni oblik:','nama','Nam → nama (dativ od mi).'),
-  wr(3,'Poklonila [joj] je cvijeće.','Napiši naglašeni oblik:','njoj','Joj → njoj (dativ od ona).'),
-  wr(3,'Pogledao [ga] je u čudu.','Napiši naglašeni oblik:','njega','Ga → njega (akuzativ od on).'),
-  wr(3,'[Mene] su pozvali na rođendan.','Napiši nenaglašeni, kraći oblik:','me','Mene → me: Pozvali su me na rođendan.'),
+  wr(3,'Uputio [im] je kratko pismo. → ___ je uputio kratko pismo.','Napiši naglašeni oblik:','njima','Im → njima (dativ od oni). Naglašeni oblik ide na početak: Njima je uputio pismo.'),
+  wr(3,'Nemoj [me] ništa pitati. → ___ nemoj ništa pitati.','Napiši naglašeni oblik:','mene','Me → mene.'),
+  wr(3,'Lastavić [mu] je pomogao. → ___ je Lastavić pomogao.','Napiši naglašeni oblik:','njemu','Mu → njemu (dativ od on).'),
+  wr(3,'Vjeruje [nam] u potpunosti. → ___ vjeruje u potpunosti.','Napiši naglašeni oblik:','nama','Nam → nama (dativ od mi).'),
+  wr(3,'Poklonila [joj] je cvijeće. → ___ je poklonila cvijeće.','Napiši naglašeni oblik:','njoj','Joj → njoj (dativ od ona).'),
+  wr(3,'Pogledao [ga] je u čudu. → ___ je pogledao u čudu.','Napiši naglašeni oblik:','njega','Ga → njega (akuzativ od on). Naglašeni oblik ide na početak: Njega je pogledao u čudu.'),
+  wr(3,'[Mene] su pozvali na rođendan. → Pozvali su ___ na rođendan.','Napiši nenaglašeni, kraći oblik:','me','Mene → me: Pozvali su me na rođendan.'),
   wr(3,'Razgovarali smo o ___. (on)','Upiši zamjenicu u pravom obliku:','njemu','Iza prijedloga ide naglašeni oblik: o njemu.'),
   wr(3,'Idem u kino sa ___. (ja)','Upiši zamjenicu u pravom obliku:','mnom|mnome','S kim? Sa mnom. Iza prijedloga ide naglašeni oblik.'),
   wr(3,'Cijeli dan mislim na ___. (ti)','Upiši zamjenicu u pravom obliku:','tebe','Iza prijedloga ide naglašeni oblik: na tebe.'),
@@ -364,7 +365,7 @@ var ST=[
   wr(3,'Pričala je o ___.','Upiši povratnu zamjenicu:','sebi','O komu? O sebi (lokativ).'),
   wr(3,'Bio je izvan ___ od sreće.','Upiši povratnu zamjenicu:','sebe','Izvan koga? Sebe (genitiv).'),
   wr(3,'Kupila je ___ novu knjigu. (naglašeni oblik)','Upiši povratnu zamjenicu:','sebi','Komu? Sebi (dativ).'),
-  wr(3,'[Sebi] je napravio sendvič.','Napiši kraći oblik:','si','Sebi → si: Napravio si je sendvič.'),
+  wr(3,'[Sebi] je napravio sendvič. → Napravio ___ je sendvič.','Napiši kraći oblik:','si','Sebi → si: Napravio si je sendvič.'),
   ch(4,'Vidim [sebe] u zrcalu.','pad','A','Vidim koga? → sebe. Akuzativ.'),
   ch(4,'Kupila je [sebi] knjigu.','pad','D','Kupila komu? → sebi. Dativ.'),
   ch(4,'Ponio je kišobran sa [sobom].','pad','I','S kim? → sa sobom. Instrumental.'),
@@ -690,7 +691,7 @@ function confetti(){var em=['🎉','⭐','✨','🦉','🎊'];for(var i=0;i<16;i
 var PADT=['tko?','koga?','komu?','koga?','oj!','o komu?','s kim?'];
 function normA(s){return String(s).toLowerCase().replace(/[.,!?;:„”"'()]/g,' ').trim().replace(/\s+/g,' ').replace(/^(o|s|sa|u|na|bez|za|od|k|ka|prema|izvan) /,'')}
 function okW(acc,val){var v=normA(val);return !!v&&acc.some(function(a){return normA(a)===v})}
-function sentHtml(q){return esc(q).replace(/\[([^\]]+)\]/g,'<u class="pw">$1</u>').replace(/___/g,'<span class="gap">&nbsp;</span>')}
+function sentHtml(q){return esc(q).replace(/ → /g,'<br><span class="arr">→</span> ').replace(/\[([^\]]+)\]/g,'<u class="pw">$1</u>').replace(/___/g,'<span class="gap">&nbsp;</span>')}
 function optsOf(k){if(k.o==='pad')return PADS.slice();if(k.o==='os')return OSOBE.slice();if(k.o===BLIZ||k.o.length===3)return k.o.slice();return shuffle(k.o)}
 function optLbl(k,o){return k.o==='pad'?'<b>'+o+'</b><small>'+PADQ[o]+'</small>':esc(o)}
 function cells(k){var out=[];k.r.forEach(function(row,ri){if(ri===0)return;row.forEach(function(c,ci){if(c)out.push(ri+'_'+ci)})});return out}
