@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tajna zamjenica</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#14a383">
+<meta name="description" content="Učilica za hrvatski, 6. razred: zamjenice (osobne, povratna, posvojne, povratno-posvojna, upitne, pokazne).">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+/* VOICE   šarena igra za dvanaestogodišnjakinju, ista obitelj kao povijest, geografija i glagoli
+   IDEA    karta sa šest postaja i probnim ispitom; u svakoj: pravila, vježba, mini test s robotom Brkkom
+   COLOUR  ljubičasto nebo #8fe3cf → #074a3d, zlatni gumbi, postaje u sedam živih boja
+   TYPE    Baloo 2 za naslove i gumbe, Nunito za tekst
+   LAYOUT  jedan stupac do 720px; lik i govor na vrhu, zadatak u bijeloj ploči */
+:root{color-scheme:light;--ink:#1b1a1f;--mut:#5d5a66;--gold:#ffc21a;--gold2:#d68f00;--red:#e63946;--ok:#16a34a;--okbg:#dcfce7;--bad:#ef4444;--badbg:#fee2e2;--line:#dcefe9}
+*{box-sizing:border-box;min-width:0}
+html{min-height:100%;background:#074a3d}
+body{margin:0;min-height:100vh;font:16px/1.5 Nunito,system-ui,sans-serif;color:var(--ink);background:linear-gradient(180deg,#8fe3cf 0%,#14a383 32%,#0d7d66 66%,#074a3d 100%) fixed;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 6px #14a383}
+.app{max-width:720px;margin:0 auto;padding:0 16px 56px}
+.top{display:flex;align-items:center;gap:10px;padding:14px 0 12px;color:#fff}
+.logo{font:800 25px/1.05 'Baloo 2',system-ui,sans-serif;letter-spacing:-.02em;margin-right:auto;text-shadow:0 2px 0 rgba(0,0,0,.18)}
+.ib{width:46px;height:46px;flex:none;border-radius:16px;background:#fff;color:var(--ink);display:grid;place-items:center;box-shadow:0 4px 0 rgba(0,0,0,.2);font:800 22px/1 'Baloo 2',sans-serif;text-decoration:none}
+.scene{position:relative;display:flex;gap:12px;align-items:flex-end;padding:14px;border-radius:28px;border:4px solid #fff;background:linear-gradient(180deg,#c8f2e6,#5fd1b3);box-shadow:0 8px 0 rgba(0,0,0,.18)}
+.owl{width:96px;flex:none;filter:drop-shadow(0 6px 0 rgba(0,0,0,.14))}
+.say{position:relative;background:#fff;border-radius:20px;padding:12px 14px;font:700 16px/1.35 Nunito,sans-serif;flex:1;margin-bottom:14px}
+.say:before{content:"";position:absolute;left:-10px;bottom:16px;border:10px solid transparent;border-right-color:#fff;border-left:0}
+.hud{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.chip{background:#fff;border-radius:99px;padding:6px 14px;font:800 16px/1.1 'Baloo 2',sans-serif;box-shadow:0 3px 0 rgba(0,0,0,.18);display:flex;gap:6px;align-items:center}
+button.chip{min-height:40px}
+.panel{background:#fff;border-radius:24px;padding:16px;margin-top:16px;box-shadow:0 6px 0 rgba(0,0,0,.16)}
+.panel h2{font:800 22px/1.15 'Baloo 2',sans-serif;margin:0 0 6px}
+.mut{color:var(--mut)}.mt{margin-top:14px}.ctr{text-align:center}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;padding:10px 20px;border-radius:18px;background:var(--gold);color:var(--ink);font:800 21px/1.1 'Baloo 2',sans-serif;box-shadow:0 5px 0 var(--gold2);transition:transform .08s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--gold2)}
+.btn.s{background:#e3f7f1;box-shadow:0 5px 0 #a9dfd0;font-size:18px;min-height:50px}.btn.s:active{box-shadow:0 1px 0 #a9dfd0}
+.btn.red{background:var(--red);color:#fff;box-shadow:0 5px 0 #a3202b}.btn.red:active{box-shadow:0 1px 0 #a3202b}
+.row{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}.row>*{flex:1 1 150px}
+.tip{background:#e3f7f1;border-radius:14px;padding:10px 12px;margin:8px 0 12px;font-weight:700;font-size:15px}
+/* tajna riječ */
+.wordh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 2px 10px;font:800 18px/1.2 'Baloo 2',sans-serif}
+.wordh small{font:700 14px/1.3 Nunito,sans-serif;color:var(--mut);text-align:right}
+.word{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.slot{border-radius:12px;background:#eef9f6;border:2px dashed #c9e6de;aspect-ratio:1/1.15;display:grid;place-items:center;font:800 26px/1 'Baloo 2',sans-serif;color:#b5d6cd}
+.slot.on{background:linear-gradient(180deg,#ffd84d,#ffb000);border:2px solid #e09a00;box-shadow:0 4px 0 #c98200;color:var(--ink)}
+.slot.new{animation:pop .6s both}
+/* karta */
+.grid{position:relative;margin-top:30px}
+.grid>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.gw{position:absolute;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.stn{position:relative;width:78px;height:78px;border-radius:50%;background:var(--c);color:#fff;box-shadow:0 7px 0 rgba(0,0,0,.28),inset 0 -6px 0 rgba(0,0,0,.12),inset 0 5px 0 rgba(255,255,255,.35);display:grid;place-items:center;font:800 32px/1 'Baloo 2',sans-serif;text-shadow:0 2px 0 rgba(0,0,0,.2);transition:transform .1s}
+.stn:active{transform:translateY(5px)}
+.stn.lock{background:#86a89f;color:rgba(255,255,255,.75)}
+.stn.big{width:96px;height:96px;font-size:44px}
+.stn .ring{position:absolute;inset:-9px;border-radius:50%;background:conic-gradient(var(--gold) var(--p),rgba(255,255,255,.45) 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 7px),#000 calc(100% - 6px));mask:radial-gradient(farthest-side,transparent calc(100% - 7px),#000 calc(100% - 6px))}
+.stn .me{position:absolute;top:-34px;left:50%;margin-left:-16px;font-size:30px;line-height:1;animation:bob 1.2s ease-in-out infinite;text-shadow:none}
+.stn .rib{position:absolute;bottom:-8px;left:50%;transform:translateX(-50%);background:var(--red);color:#fff;border-radius:99px;padding:3px 9px;font:800 11px/1 'Baloo 2',sans-serif;white-space:nowrap;text-shadow:none}
+.stl{color:#fff;font:800 15px/1.15 'Baloo 2',sans-serif;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.stl .stars{display:block;color:rgba(255,255,255,.4);letter-spacing:2px;font-size:17px}.stl .stars b{color:var(--gold)}
+.foot{color:rgba(255,255,255,.8);text-align:center;font-size:14px;margin-top:26px}
+/* postaja */
+.step{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;width:100%;text-align:left;padding:12px;border-radius:18px;background:#f8fdfb;border:2px solid var(--line);margin-top:10px;box-shadow:0 4px 0 #cfeee5}
+.step:active{transform:translateY(3px);box-shadow:0 1px 0 #cfeee5}
+.step .ic{width:52px;height:52px;border-radius:16px;background:var(--c);display:grid;place-items:center;font-size:28px}
+.step b{display:block;font:800 19px/1.15 'Baloo 2',sans-serif}.step small{display:block;color:var(--mut);font-weight:700;font-size:14px;line-height:1.3}
+.step .go{font:800 22px/1 'Baloo 2',sans-serif;color:#14a383}
+.step.lock{opacity:.55;box-shadow:none}.step.done .go{color:var(--ok)}
+.vchips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
+.vchips span{background:#e3f7f1;border-radius:99px;padding:4px 12px;font:800 16px/1.2 'Baloo 2',sans-serif}
+.vchips span.q{background:#eef9f6;color:#a9cbc2;border:2px dashed #c9e6de}
+.vchips span.cap{background:var(--badbg);color:#8a1c14}.vchips span.gold{background:linear-gradient(180deg,#ffe58a,#ffcf40)}
+/* kartica glagola */
+.cnum{font:800 15px/1 'Baloo 2',sans-serif;color:#14a383;margin-bottom:6px}
+.big{font:800 32px/1.1 'Baloo 2',sans-serif}
+.verb{font:700 16px/1.3 Nunito,sans-serif;color:var(--mut);margin-bottom:8px}
+.forms{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.forms span{background:linear-gradient(180deg,#ffe58a,#ffcf40);border-radius:14px;padding:6px 14px;font:800 22px/1.2 'Baloo 2',sans-serif;box-shadow:0 3px 0 #d9a400;animation:pop .45s both}
+.forms span:nth-child(3){animation-delay:.25s}.forms span:nth-child(5){animation-delay:.5s}
+.forms i{font-style:normal;color:var(--mut);font-weight:800}
+.exs{font-weight:700;color:var(--mut);margin-bottom:6px}.exs b{color:var(--ink)}
+.sen{font:700 20px/1.5 Nunito,sans-serif;margin:8px 0 4px}.gap{display:inline-block;min-width:64px;border-bottom:3px solid #14a383;margin:0 4px}.sen small,.tq small{color:var(--mut);font-weight:800}
+/* pitanje */
+.prog{height:12px;border-radius:9px;background:#dcf3ec;overflow:hidden}.prog b{display:block;height:100%;background:linear-gradient(90deg,#14a383,#ff5d73);transition:width .3s}
+.qh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;font:800 16px/1 'Baloo 2',sans-serif}
+.lvl{background:#e3f7f1;border-radius:99px;padding:4px 10px;font-size:14px;color:#0b6b57}
+.hearts{letter-spacing:2px;color:var(--red);font-size:20px;white-space:nowrap}
+.fld{display:block;margin:12px 0 0}.fld span{display:block;font:800 15px/1.2 Nunito,sans-serif;color:var(--mut);margin-bottom:4px}
+.fld input{width:100%;min-height:54px;padding:8px 14px;border-radius:16px;border:3px solid #bfe9dd;background:#f8fdfb;font:800 22px/1.2 'Baloo 2',sans-serif}
+.fld input.okI{border-color:var(--ok);background:var(--okbg)}.fld input.badI{border-color:var(--bad);background:#fff}
+.hint{font-style:normal;font:800 16px/1 'Baloo 2',monospace;color:#14a383;letter-spacing:1px;margin-left:6px}
+.fb{margin-top:14px;padding:12px 14px;border-radius:16px;font-weight:800}
+.fb.ok{background:var(--okbg);color:#0f5a2a}.fb.no{background:var(--badbg);color:#8a1c14}.fb.okish{background:#fff6d6;color:#6b4b00}
+.fb div{font-weight:700;margin-top:2px}.fb s{opacity:.7}
+.bad{color:#d0021b;text-decoration:underline wavy;font-weight:800}
+.shk{animation:shk .35s}
+/* robot */
+.bossp{display:grid;grid-template-columns:84px 1fr;gap:12px;align-items:center;padding:12px;border-radius:20px;background:linear-gradient(180deg,#12352e,#1f5e50);color:#fff;margin-bottom:12px}
+.bot{font-size:62px;line-height:1;text-align:center;filter:drop-shadow(0 5px 0 rgba(0,0,0,.3))}
+.bot.hit{animation:shk .4s 2}.bot.laugh{animation:bob .35s 3}
+.bossp b{font:800 18px/1 'Baloo 2',sans-serif}
+.hp{height:12px;border-radius:9px;background:rgba(255,255,255,.25);overflow:hidden;margin:6px 0}.hp i{display:block;height:100%;background:linear-gradient(90deg,#ff5d73,#ffc21a);transition:width .4s}
+.bubble{background:#fff;color:var(--ink);border-radius:14px;padding:8px 10px;font:700 14px/1.3 Nunito,sans-serif}
+/* ispit */
+.trow{padding:12px 0;border-bottom:2px solid var(--line)}.trow:last-of-type{border-bottom:0}.tq{font-size:17px}
+.tf{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;align-items:end}.fld.sm{margin-top:6px}.fld.sm input{min-height:46px;font-size:19px}
+/* kraj runde */
+.stars3{display:flex;justify-content:center;gap:10px;font-size:54px;line-height:1;margin:6px 0}
+.stars3 i{font-style:normal;color:var(--gold);text-shadow:0 3px 0 var(--gold2);opacity:.25;filter:grayscale(1)}.stars3 i.on{opacity:1;filter:none;animation:pop .5s both}
+.stars3 i:nth-child(2).on{animation-delay:.15s}.stars3 i:nth-child(3).on{animation-delay:.3s}
+.prize{display:inline-grid;place-items:center;width:84px;height:96px;border-radius:18px;background:linear-gradient(180deg,#ffd84d,#ffb000);border:3px solid #e09a00;box-shadow:0 6px 0 #c98200;font:800 54px/1 'Baloo 2',sans-serif;animation:pop .7s .4s both}
+.secret{font:800 clamp(34px,11vw,58px)/1 'Baloo 2',sans-serif;letter-spacing:.06em;color:#0b6b57;animation:pop .8s both}
+/* album */
+.alb{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:8px}
+.ac{border-radius:14px;padding:8px 10px;background:#f8fdfb;border:2px solid var(--line)}
+.ac b{display:block;font:800 18px/1.1 'Baloo 2',sans-serif}.ac small{display:block;color:var(--mut);font-weight:700;font-size:13px}.ac span{font:800 14px/1.3 'Baloo 2',sans-serif;color:#0b6b57}
+.ac.gold{background:linear-gradient(180deg,#fff3c4,#ffe07a);border-color:#e0b030}.ac.cap{background:var(--badbg);border-color:#f3b1ab}
+.ac.q{display:grid;place-items:center;min-height:74px;color:#b5d6cd;font:800 28px/1 'Baloo 2',sans-serif;border-style:dashed}
+/* igrači, PIN i ljestvica (isti izgled kao u geografiji i povijesti) */
+.sp{position:fixed;inset:0;z-index:50;background:linear-gradient(180deg,#8fe3cf 0%,#14a383 32%,#0d7d66 66%,#074a3d 100%);display:flex;padding:20px 16px;overflow-y:auto}
+.sp>.spc{margin:auto}
+.spc{width:min(100%,460px);background:#fff;border-radius:32px;padding:22px 20px 24px;text-align:center;box-shadow:0 12px 0 rgba(0,0,0,.18)}
+.spc .owl{width:80px;display:block;margin:0 auto;filter:none}
+.spc h1{font:800 clamp(26px,7vw,36px)/1.05 'Baloo 2',sans-serif;margin:6px 0 12px;letter-spacing:-.02em}
+.p1{display:inline-block;background:linear-gradient(90deg,#ff5d73,#14a383);color:#fff;border-radius:99px;padding:6px 16px;font:800 16px/1 'Baloo 2',sans-serif;letter-spacing:.04em;margin:4px 0 12px}
+.hi{font:800 26px/1.2 'Baloo 2',sans-serif;margin:0 0 12px}
+.sinfo{font:600 15px/1.4 Nunito,sans-serif;margin:0 0 12px;color:#2f4a44}
+.cloud{font:700 13px/1.35 Nunito,sans-serif;color:var(--mut);margin:14px 0 0}
+.ptop{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+.ptop button{display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 14px;min-height:52px;border-radius:16px;background:#fff4d6;box-shadow:0 4px 0 rgba(0,0,0,.12);font-size:24px;line-height:1}
+.ptop b{font:800 16px/1.1 'Baloo 2',sans-serif}
+.plist{display:grid;gap:10px;text-align:left}
+.pbtn{display:flex;align-items:center;gap:12px;width:100%;padding:10px 14px;border-radius:18px;background:#f1fbf8;border:3px solid transparent;box-shadow:0 4px 0 #c9e6de;min-height:64px;text-align:left}
+.pbtn.on{border-color:#14a383;background:#e3f7f1}
+.pbtn .nm{flex:1}
+.pbtn .nm b{display:block;font:800 20px/1.1 'Baloo 2',sans-serif;overflow-wrap:anywhere}
+.pbtn .nm small{font-weight:700;color:var(--mut)}
+.pxp{flex:none;display:grid;justify-items:end;text-align:right}
+.pxp .md{font-size:24px;line-height:1}
+.pxp b{font:800 20px/1 'Baloo 2',sans-serif;color:#14a383}
+.pxp small{font:700 11px/1.2 Nunito,sans-serif;color:var(--mut)}
+.pbtn.gold{background:linear-gradient(135deg,#fff3c4,#ffd36b);box-shadow:0 4px 0 #c98a00}
+.pbtn.silver{background:linear-gradient(135deg,#f4f6fa,#d9dee8);box-shadow:0 4px 0 #a9b0bf}
+.pbtn.bronze{background:linear-gradient(135deg,#fbe9dc,#e9b48c);box-shadow:0 4px 0 #b97a4a}
+.plk .pxp::after{content:'🔒';font-size:16px}
+.pico{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin:8px 4px 4px}
+.pico button{min-height:40px;padding:0 12px;border-radius:12px;background:#e3f7f1;font:800 15px/1 'Baloo 2',sans-serif;box-shadow:0 2px 0 rgba(0,0,0,.1)}
+.pico button.warn{background:var(--red);color:#fff}
+i.av{font-style:normal;width:46px;height:46px;flex:none;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#fff6d6,#ffd36b);font-size:28px;line-height:1;box-shadow:0 3px 0 rgba(0,0,0,.16)}
+i.av.ini{color:#fff;font:800 22px/1 'Baloo 2',sans-serif}
+.bigav i.av{width:88px;height:88px;font-size:54px;margin:0 auto}
+.bigav i.av.ini{font-size:40px}
+.plr{gap:8px;padding:4px 12px 4px 4px;max-width:100%}
+.plr i.av{width:32px;height:32px;font-size:20px;box-shadow:none}
+.plr i.av.ini{font-size:16px}
+.plr span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.spc form{display:grid;gap:10px;text-align:left}
+.spc label{font:800 16px/1.2 'Baloo 2',sans-serif}
+.spc input{width:100%;min-height:54px;padding:8px 14px;border-radius:16px;border:3px solid #bfe9dd;background:#f8fdfb;font:800 22px/1.2 'Baloo 2',sans-serif}
+.spc input::placeholder{letter-spacing:1px;font-size:18px;color:#93b8ae}
+.pinn{display:block;margin-top:-4px;font:600 14px/1.35 Nunito,sans-serif;color:var(--mut)}
+.lnk{display:block;margin:14px auto 0;font:800 15px/1 'Baloo 2',sans-serif;color:#14a383;text-decoration:underline;min-height:44px}
+.btn.pur{background:#14a383;color:#fff;box-shadow:0 5px 0 #0b6b57}.btn.pur:active{box-shadow:0 1px 0 #0b6b57}
+.avg{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.avb{aspect-ratio:1;border-radius:18px;background:#f1fbf8;border:3px solid transparent;box-shadow:0 4px 0 #c9e6de;font-size:34px;line-height:1;display:grid;place-items:center}
+.avb.on{border-color:#14a383;background:#e3f7f1}
+.ov{position:fixed;inset:0;z-index:60;background:rgba(20,16,40,.6);display:grid;align-items:center;justify-items:center;padding:16px;overflow-y:auto}
+.sheet{width:min(100%,560px);background:#fff;border-radius:28px;padding:20px;box-shadow:0 10px 0 rgba(0,0,0,.18);margin:auto 0}
+.bh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.bh h2{font:800 clamp(22px,6vw,30px)/1.05 'Baloo 2',sans-serif;margin:0}
+.bh .ib{background:#e8f7f3;box-shadow:none}
+.brows{display:grid;gap:8px}
+.brow{display:grid;grid-template-columns:34px 46px minmax(0,1fr) auto;gap:10px;align-items:center;background:#f4fcfa;border-radius:16px;padding:8px 12px}
+.brow.med{background:#fff6d6}
+.brow.mine{outline:3px solid #14a383}
+.brow .rk{font:800 22px/1 'Baloo 2',sans-serif;text-align:center}
+.brow .nm b{display:block;font:800 18px/1.1 'Baloo 2',sans-serif;overflow-wrap:anywhere}
+.brow .nm small{font:700 13px/1.3 Nunito,sans-serif;color:var(--mut)}
+.brow .pts{text-align:right;font:800 24px/1 'Baloo 2',sans-serif;color:#14a383}
+.brow .pts small{display:block;font:700 11px/1.2 Nunito,sans-serif;color:var(--mut)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.duob{display:flex;align-items:center;gap:10px;text-align:left;background:#fff;border-radius:18px;padding:8px 12px;min-height:64px;box-shadow:0 5px 0 rgba(0,0,0,.16)}
+.duob:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.16)}
+.duob .ic{font-size:28px;line-height:1}
+.duob b{display:block;font:800 19px/1.1 'Baloo 2',sans-serif}
+.duob small{display:block;font:700 13px/1.25 Nunito,sans-serif;color:var(--mut);overflow-wrap:anywhere}
+/* pomoć: pitaj sovicu i kako se igra */
+.askd{display:flex;align-items:center;gap:10px;width:100%;margin-top:12px;padding:8px 12px;border-radius:16px;background:#fff8e1;border:2px dashed #e0b44a;text-align:left;color:var(--ink)}
+.askd b{display:block;font:800 16px/1.2 'Baloo 2',sans-serif}
+.askd small{font:600 13px/1.25 Nunito,sans-serif;color:var(--mut)}
+.askd .ad{width:44px;height:48px;flex:0 0 44px;font-style:normal;display:grid;place-items:center}
+.askd .owl{width:44px;filter:none}
+.sheet.ask{background:#fffaf0}
+.nh{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.nh .owl{width:66px;filter:none}
+.nh b{font:800 20px/1.1 'Baloo 2',sans-serif}
+.nh p{margin:2px 0 0;font:600 15px/1.35 Nunito,sans-serif;color:var(--mut)}
+.nent{background:#fff;border-radius:14px;padding:10px 12px;border-left:5px solid #e0b44a}
+.nent small{display:block;font:700 14px/1.2 Nunito,sans-serif;color:var(--mut)}
+.nent p{margin:0;font:700 15px/1.4 Nunito,sans-serif}
+.nent .forms{gap:6px}.nent .forms span{font-size:19px;padding:5px 10px}
+.hn{margin:10px 0 0;font:600 15px/1.4 Nunito,sans-serif;color:var(--mut)}
+.help h3{font:800 19px/1.2 'Baloo 2',sans-serif;margin:16px 0 8px;color:#14a383}
+.jl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.jl li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;align-items:start;font:600 15px/1.4 Nunito,sans-serif}
+.jl i{font-style:normal;font-size:19px;line-height:1.15;text-align:center}
+.jl b{font-weight:800}
+.hlp{min-width:40px;justify-content:center;padding:6px 12px}
+.pulse{animation:hpulse 1.4s ease-in-out infinite}
+@keyframes hpulse{50%{transform:scale(1.12);box-shadow:0 3px 0 rgba(0,0,0,.18),0 0 0 6px rgba(255,194,26,.55)}}
+.jump{background:linear-gradient(135deg,#fff3c4,#ffd36b);border-radius:14px;padding:10px 12px;font:800 18px/1.2 'Baloo 2',sans-serif;margin-bottom:12px;animation:pop .6s both}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#1b1a1f;color:#fff;padding:12px 18px;border-radius:16px;font:800 16px/1.2 'Baloo 2',sans-serif;z-index:80;box-shadow:0 6px 0 rgba(0,0,0,.25);width:max-content;max-width:90vw;text-align:center}
+/* efekti */
+.pop{position:fixed;left:50%;top:38%;transform:translateX(-50%);font:800 34px/1 'Baloo 2',sans-serif;color:var(--gold);text-shadow:0 3px 0 rgba(0,0,0,.3);pointer-events:none;animation:rise 1s both;z-index:70;white-space:nowrap}
+.cf{position:fixed;top:-40px;font-size:26px;pointer-events:none;animation:fall 1.7s linear both;z-index:8}
+@keyframes pop{from{transform:scale(.3) rotate(-20deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes shk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes bob{50%{transform:translateY(-6px)}}
+@keyframes rise{from{opacity:0;transform:translate(-50%,20px)}30%{opacity:1}to{opacity:0;transform:translate(-50%,-70px)}}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.cf,.pop{display:none}}
+@media (max-width:440px){.logo{font-size:21px}.owl{width:76px}.stn{width:70px;height:70px}.stn.big{width:86px;height:86px}.bossp{grid-template-columns:64px 1fr}.bot{font-size:50px}}
+/* zamjenice: odgovori, tablice, kartice */
+.word{grid-template-columns:repeat(6,minmax(0,1fr))}
+.pw{text-decoration:underline 3px #ff5d73;text-underline-offset:4px;font-weight:800}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-top:10px}
+.opts.pads{grid-template-columns:repeat(4,minmax(0,1fr))}
+.opt{min-height:54px;padding:8px 10px;border-radius:16px;background:#f8fdfb;border:3px solid #bfe9dd;font:800 18px/1.15 'Baloo 2',sans-serif;box-shadow:0 4px 0 #cfeee5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center}
+.opt small{font:700 11px/1.1 Nunito,sans-serif;color:var(--mut)}
+.opt:active{transform:translateY(3px);box-shadow:0 1px 0 #cfeee5}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.no{border-color:var(--bad);background:var(--badbg)}.opt.on{border-color:#0d7d66;background:#c8f2e6}
+.opt:disabled{cursor:default}
+.opts.sm .opt{min-height:44px;font-size:16px}
+.tbw{margin:10px 0;overflow-x:auto}
+.tbt{font:800 20px/1.2 'Baloo 2',sans-serif;color:#0b6b57;margin-bottom:4px}
+table.dt{border-collapse:separate;border-spacing:4px;width:100%}
+.dt th{font:800 13px/1.1 Nunito,sans-serif;color:var(--mut);text-align:left;padding:0 4px}
+.dt td{background:#f8fdfb;border-radius:10px;padding:4px 8px;font:800 18px/1.2 'Baloo 2',sans-serif;height:46px}
+.dt td.pd{background:none;width:74px;padding:0}.dt td.pd b{display:block;font:800 20px/1 'Baloo 2',sans-serif}.dt td.pd small{font:700 10px/1.1 Nunito,sans-serif;color:var(--mut)}
+.dt td.na{color:#b5d6cd;text-align:center;background:none}
+.dt td.gv{background:#e3f7f1}
+.dt td:has(input){padding:0;background:none}
+.ci{width:100%;min-height:44px;padding:4px 10px;border-radius:12px;border:3px solid #bfe9dd;background:#fff;font:800 18px/1.2 'Baloo 2',sans-serif}
+.ci.okI{border-color:var(--ok);background:var(--okbg)}.ci.badI{border-color:var(--bad)}
+.ci::placeholder{color:#e2a1a1;font-weight:700}
+.tbn{font-size:13px;font-weight:700;margin-top:2px}
+.card p{margin:8px 0}.card ul{margin:6px 0;padding-left:22px}.card li{margin:3px 0;font-weight:600}
+.card .ex{background:#fff8e1;border-left:5px solid #e0b44a;border-radius:10px;padding:8px 12px;font-weight:700}
+table.rt{border-collapse:collapse;width:100%;margin:8px 0;font-weight:700}
+.rt th,.rt td{border:2px solid #dcefe9;padding:6px 8px;text-align:left}.rt th{background:#e3f7f1;font:800 14px/1.2 Nunito,sans-serif}
+.ml{text-align:left;margin:6px auto 12px;max-width:460px;padding-left:22px;font-weight:700}
+details.nb{border:2px solid var(--line);border-radius:18px;margin-top:10px;padding:0 12px;background:#f8fdfb}
+details.nb summary{display:grid;grid-template-columns:44px 1fr;gap:2px 10px;align-items:center;padding:10px 0;cursor:pointer;list-style:none}
+details.nb summary::-webkit-details-marker{display:none}
+details.nb summary .ic{grid-row:span 2;width:44px;height:44px;border-radius:14px;background:var(--c);color:#fff;display:grid;place-items:center;font:800 22px/1 'Baloo 2',sans-serif}
+details.nb summary b{font:800 18px/1.1 'Baloo 2',sans-serif}details.nb summary small{color:var(--mut);font-weight:700}
+details.nb h3{font:800 18px/1.2 'Baloo 2',sans-serif;margin:14px 0 4px;color:#0b6b57}
+details.nb[disabled]{opacity:.55;pointer-events:none}
+.sen u.pw{white-space:nowrap}
+@media (max-width:440px){.opts.pads{grid-template-columns:repeat(4,minmax(0,1fr))}.opt{font-size:16px}.dt td{font-size:16px}.dt td.pd{width:56px}}
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+<div id="sp"></div>
+<div id="ov"></div>
+<script>
+var VERZIJA='Verzija 1.0 · 12. 12. 2026.';
+/* ---------- gradivo: udžbenik str. 19–34 i Verina bilježnica ----------
+   lv: 1 = prepoznaj (b), 2 = sklonidba u tablici (a), 3 = napiši oblik (d), 4 = rod, broj, padež (c), 5 = zamka (f, g)
+   [riječ] u rečenici = podcrtana zamjenica. Odgovori s / su jednako točni. */
+var PADS=['N','G','D','A','V','L','I'];
+var PADQ={N:'tko? što?',G:'koga? čega?',D:'komu? čemu?',A:'koga? što?',V:'oj!',L:'o komu? o čemu?',I:'s kim? čime?'};
+var OSOBE=['1. osoba jednine','2. osoba jednine','3. osoba jednine','1. osoba množine','2. osoba množine','3. osoba množine'];
+var BLIZ=['blizu govornika','blizu sugovornika','daleko od obojice'];
+function ch(lv,q,o,a,why){return{t:'ch',lv:lv,q:q,o:o,a:a,why:why}}
+function wr(lv,q,ask,a,why){return{t:'wr',lv:lv,q:q,ask:ask,a:a.split('|'),why:why}}
+/* tablica: z = naslov, cols = stupci, r = 7 redaka (N–I); ćelije odvaja ';', više točnih oblika '/', '-' = nema oblika */
+function tb(z,cols,r,note){return{t:'tb',lv:2,z:z,cols:cols,r:r.map(function(x){return x.split(';').map(function(c){return c==='-'?null:c.split('/')})}),note:note||''}}
+var NN=['naglašeni','nenaglašeni'];
+
+var ST=[
+{id:'s1',n:'Osobne zamjenice',sh:'Osobne',c:'#e63946',L:'Z',
+ hook:'Osobne zamjenice zamjenjuju osobe u razgovoru: ja, ti, on… Imaju duge i kratke oblike. Pazi na me, mu i ju!',
+ taunt:'Bip! Ja sam Brkko i sve brkam! „Nemoj me pitati”, to je dativ! A „Lastavić nu je pomogao”! Bip-bop!',
+ cards:[
+  {h:'Tko sudjeluje u razgovoru?',b:'<p><b>Osobne zamjenice</b> zamjenjuju osobe koje sudjeluju u razgovoru.</p><table class="rt"><tr><th></th><th>jednina</th><th>množina</th></tr><tr><td>1. govorna osoba</td><td>ja</td><td>mi</td></tr><tr><td>2. sugovorna osoba</td><td>ti</td><td>vi</td></tr><tr><td>3. negovorna osoba</td><td>on, ona, ono</td><td>oni, one, ona</td></tr></table><p class="ex"><u>Emil</u> je plemenit i vedar dječak. → <b>On</b> je plemenit i vedar dječak.</p>'},
+  {h:'Sklonidba: ja, ti, on, ona',tb:['ja','ti','on, ono','ona']},
+  {h:'Sklonidba: mi, vi, oni',tb:['mi','vi','oni, one, ona']},
+  {h:'Naglašeni i nenaglašeni oblik',b:'<p>Osobne zamjenice imaju <b>dulje, naglašene</b> oblike (mene, meni, njega) i <b>kraće, nenaglašene</b> oblike (me, mi, ga).</p><p class="ex"><b>Mene</b> su pozvali na rođendan. · Pozvali su <b>me</b> na rođendan.</p><p>Naglašeni oblik ide:</p><ul><li>kad nešto želiš <b>naglasiti</b> (udžbenik, str. 19)</li><li>na <b>početku</b> rečenice: <i>Mene su pozvali.</i></li><li>iza <b>prijedloga</b>: <i>o meni, s njim, na tebe</i>. Iza prijedloga nema kratkog oblika!</li></ul><p class="mut">Posljednja dva pravila su iz gramatike; u Verinoj bilježnici: „O tebi… nema kratice”.</p>'},
+  {h:'Ju ili je?',b:'<p>Zamjenica <b>ona</b> u akuzativu ima naglašeni oblik <b>nju</b> i dva nenaglašena: <b>je</b> i <b>ju</b>.</p><p>U hrvatskom jeziku prednost se daje obliku <b>je</b> (Verina bilježnica). <b>Ju</b> ide samo:</p><ul><li>ispred <b>je</b> (pomoćni glagol biti): <i>Pozvao <b>ju</b> je.</i></li><li>kad je ispred nje slog <b>je</b>: <i>Ni<u>je</u> <b>ju</b> vidio.</i></li></ul><p class="ex">Jučer sam <b>je</b> opet pozvao.</p>'},
+  {h:'Vi velikim slovom',b:'<p><b>Vi</b> (i Vas, Vama, Vam) pišemo <b>velikim</b> slovom kad se <b>jednoj osobi</b> obraćamo s poštovanjem.</p><p class="ex">Poštovana učiteljice, želim <b>Vam</b> napisati riječi zahvalnosti.</p><p>Kad se obraćamo <b>većem broju osoba</b>, pišemo <b>vi</b> malim slovom.</p>'}
+ ],
+ sc:{1:0,2:1,3:3,4:1,5:4},
+ k:[
+  ch(1,'[Ja] volim čitati knjige.','os','1. osoba jednine','Ja govorim o sebi: to je govorna osoba.'),
+  ch(1,'Jesi li [ti] napisala zadaću?','os','2. osoba jednine','Ti je osoba s kojom razgovaram: sugovorna osoba.'),
+  ch(1,'[Oni] su stigli prvi.','os','3. osoba množine','Oni ne sudjeluju u razgovoru i ima ih više: negovorne osobe.'),
+  ch(1,'[Mi] idemo u kino.','os','1. osoba množine','Mi znači ja i još netko: govorne osobe.'),
+  ch(1,'Kada [vi] putujete na more?','os','2. osoba množine','Vi su osobe s kojima razgovaram.'),
+  ch(1,'[Ona] pjeva u zboru.','os','3. osoba jednine','Ona ne sudjeluje u razgovoru: negovorna osoba.'),
+  ch(1,'U hvatanju lopova pomogli su [mu] prijatelji.','os','3. osoba jednine','Mu je kraći oblik od njemu (on): negovorna osoba.'),
+  ch(1,'Pozvali su [nas] na rođendan.','os','1. osoba množine','Nas je oblik zamjenice mi.'),
+  tb('ja',NN,['ja;-','mene;me','meni;mi','mene;me','-;-','meni;-','mnom/mnome;-']),
+  tb('ti',NN,['ti;-','tebe;te','tebi;ti','tebe;te','ti;-','tebi;-','tobom;-']),
+  tb('on, ono',NN,['on;-','njega;ga','njemu;mu','njega;ga/nj','-;-','njemu;-','njim/njime;-']),
+  tb('ona',NN,['ona;-','nje;je','njoj;joj','nju;je/ju','-;-','njoj;-','njom/njome;-'],'U akuzativu vrijede je i ju.'),
+  tb('mi',NN,['mi;-','nas;-','nama;nam','nas;-','-;-','nama;-','nama;-']),
+  tb('vi',NN,['vi;-','vas;-','vama;vam','vas;-','vi;-','vama;-','vama;-']),
+  tb('oni, one, ona',NN,['oni;-','njih;ih','njima;im','njih;ih','-;-','njima;-','njima;-']),
+  wr(3,'Uputio [im] je kratko pismo.','Napiši naglašeni oblik:','njima','Im → njima (dativ od oni).'),
+  wr(3,'Nemoj [me] ništa pitati.','Napiši naglašeni oblik:','mene','Me → mene.'),
+  wr(3,'Lastavić [mu] je pomogao.','Napiši naglašeni oblik:','njemu','Mu → njemu (dativ od on).'),
+  wr(3,'Vjeruje [nam] u potpunosti.','Napiši naglašeni oblik:','nama','Nam → nama (dativ od mi).'),
+  wr(3,'Poklonila [joj] je cvijeće.','Napiši naglašeni oblik:','njoj','Joj → njoj (dativ od ona).'),
+  wr(3,'Pogledao [ga] je u čudu.','Napiši naglašeni oblik:','njega','Ga → njega (akuzativ od on).'),
+  wr(3,'[Mene] su pozvali na rođendan.','Napiši nenaglašeni, kraći oblik:','me','Mene → me: Pozvali su me na rođendan.'),
+  wr(3,'Razgovarali smo o ___. (on)','Upiši zamjenicu u pravom obliku:','njemu','Iza prijedloga ide naglašeni oblik: o njemu.'),
+  wr(3,'Idem u kino sa ___. (ja)','Upiši zamjenicu u pravom obliku:','mnom|mnome','S kim? Sa mnom. Iza prijedloga ide naglašeni oblik.'),
+  wr(3,'Cijeli dan mislim na ___. (ti)','Upiši zamjenicu u pravom obliku:','tebe','Iza prijedloga ide naglašeni oblik: na tebe.'),
+  ch(4,'Nemoj [me] ništa pitati.','pad','A','Pitati koga? → mene. To je akuzativ, a ne dativ!'),
+  ch(4,'Vjeruje [nam] u potpunosti.','pad','D','Vjeruje komu? → nama. Dativ.'),
+  ch(4,'Pogledao [ga] je u čudu.','pad','A','Pogledao koga? → njega. Akuzativ.'),
+  ch(4,'Bez [nje] sam nitko i ništa.','pad','G','Bez koga? → nje. Genitiv.'),
+  ch(4,'Sviđa li [ti] se Marija?','pad','D','Sviđa se komu? → tebi. Dativ.'),
+  ch(4,'O [tebi] imam dobro mišljenje.','pad','L','O komu? → o tebi. Lokativ.'),
+  ch(4,'Idem u šetnju s [njim].','pad','I','S kim? → s njim. Instrumental.'),
+  ch(4,'Bez [njih] ne mogu na posao.','pad','G','Bez koga? → njih. Genitiv.'),
+  ch(4,'Uputio [im] je kratko pismo.','pad','D','Uputio komu? → njima. Dativ.'),
+  ch(5,'Pozvao ___ je.',['ju','je'],'ju','Ispred je (pomoćni glagol biti) ide ju: Pozvao ju je.'),
+  ch(5,'Nije ___ vidio.',['ju','je'],'ju','Kad je ispred slog je, ide ju: Nije ju vidio.'),
+  ch(5,'Jučer sam ___ opet pozvao.',['je','ju'],'je','Inače prednost ima je: Jučer sam je opet pozvao.'),
+  wr(5,'Lastavić ___ je pomogao. (on, kraći oblik)','Upiši zamjenicu:','mu','Kraći oblik od njemu je mu (ne nu!).'),
+  ch(5,'Poštovana učiteljice, želim ___ napisati riječi zahvalnosti.',['Vam','vam'],'Vam','Obraćamo se jednoj osobi s poštovanjem: Vam velikim slovom.'),
+  ch(5,'Djeco, danas ste ___ bili najbolji!',['vi','Vi'],'vi','Obraćamo se većem broju osoba: vi malim slovom.')
+ ]},
+{id:'s2',n:'Povratna zamjenica',sh:'Povratna',c:'#ff8c1a',L:'N',
+ hook:'Kad netko nešto radi sam sebi, stiže povratna zamjenica: sebe, se, si. Ogledalce, ogledalce…',
+ taunt:'Umivam si lice, napravio se sendvič… se, si, svejedno! Bip!',
+ cards:[
+  {h:'Radnja na sebi',b:'<p><b>Povratna zamjenica sebe</b> zamjenjuje sve osobne zamjenice kada onaj tko obavlja radnju čini to <b>na sebi</b>.</p><p class="ex">Vidim <b>sebe</b> u zrcalu. Tko vidi sebe? (ja)<br>Odijevam <b>se</b> na krevetu. Tko se odijeva? (ja)<br>Češljam <b>se</b> maminom četkom.</p>'},
+  {h:'Oblici povratne zamjenice',tb:['sebe'],b:'<p>Nema oblika u nominativu i vokativu. U genitivu, dativu i akuzativu ima naglašene (sebe, sebi, sebe) i nenaglašene oblike (se, si, se).</p>'},
+  {h:'Se ili si?',b:'<p>Pitaj se <b>koga?</b> ili <b>komu?</b></p><ul><li>Umivam <b>koga</b>? Sebe → <b>se</b> (akuzativ): <i>Umivam se.</i></li><li>Napravio je <b>komu</b>? Sebi → <b>si</b> (dativ): <i>Napravio si je mjesto za spavanje.</i></li></ul>'},
+  {h:'Povratni glagoli',b:'<p><b>Povratni glagoli</b> uza se imaju povratnu zamjenicu <b>se</b>: smijem se, umivam se, skrbim se, natječem se.</p>'}
+ ],
+ sc:{1:0,2:1,3:1,4:1,5:2},
+ k:[
+  ch(1,'Vidim [sebe] u zrcalu.',['osobna','povratna'],'povratna','Radnju obavljam ja, i to na sebi.'),
+  ch(1,'Vidim [tebe] u zrcalu.',['osobna','povratna'],'osobna','Ne vidim sebe, nego tebe: osobna zamjenica ti.'),
+  ch(1,'Češljam [se] maminom četkom.',['osobna','povratna'],'povratna','Češljam sebe → se.'),
+  ch(1,'Napravio [si] je mjesto za spavanje.',['osobna','povratna'],'povratna','Napravio je komu? Sebi → si.'),
+  ch(1,'Marko [se] odijeva na krevetu.',['osobna','povratna'],'povratna','Marko odijeva sebe → se.'),
+  ch(1,'Ana gleda [nju] kroz prozor.',['osobna','povratna'],'osobna','Ana gleda drugu osobu (nju), ne sebe.'),
+  ch(1,'Pričao je o [njemu] cijelu večer.',['osobna','povratna'],'osobna','Pričao je o nekom drugom (on): osobna.'),
+  ch(1,'Nikad ne misli na [sebe].',['osobna','povratna'],'povratna','Misli na sebe → povratna.'),
+  tb('sebe',NN,['-;-','sebe;se','sebi;si','sebe;se','-;-','sebi;-','sobom;-'],'Nema oblika u N i V.'),
+  wr(3,'Ponio je kišobran sa ___.','Upiši povratnu zamjenicu:','sobom','S kim? Sa sobom (instrumental).'),
+  wr(3,'Pričala je o ___.','Upiši povratnu zamjenicu:','sebi','O komu? O sebi (lokativ).'),
+  wr(3,'Bio je izvan ___ od sreće.','Upiši povratnu zamjenicu:','sebe','Izvan koga? Sebe (genitiv).'),
+  wr(3,'Kupila je ___ novu knjigu. (naglašeni oblik)','Upiši povratnu zamjenicu:','sebi','Komu? Sebi (dativ).'),
+  wr(3,'[Sebi] je napravio sendvič.','Napiši kraći oblik:','si','Sebi → si: Napravio si je sendvič.'),
+  ch(4,'Vidim [sebe] u zrcalu.','pad','A','Vidim koga? → sebe. Akuzativ.'),
+  ch(4,'Kupila je [sebi] knjigu.','pad','D','Kupila komu? → sebi. Dativ.'),
+  ch(4,'Ponio je kišobran sa [sobom].','pad','I','S kim? → sa sobom. Instrumental.'),
+  ch(4,'Pričala je o [sebi].','pad','L','O komu? → o sebi. Lokativ.'),
+  ch(4,'Bio je izvan [sebe] od sreće.','pad','G','Izvan koga? → sebe. Genitiv.'),
+  ch(5,'Umivam ___ hladnom vodom.',['se','si'],'se','Umivam koga? Sebe → se (akuzativ).'),
+  ch(5,'Napravio ___ je sendvič.',['se','si'],'si','Napravio komu? Sebi → si (dativ).'),
+  ch(5,'Kupila ___ je novu torbu.',['se','si'],'si','Kupila komu? Sebi → si (dativ).'),
+  ch(5,'Češljam ___ svako jutro.',['se','si'],'se','Češljam koga? Sebe → se (akuzativ).')
+ ]},
+{id:'s3',n:'Posvojne zamjenice',sh:'Posvojne',c:'#13a37c',L:'A',
+ hook:'Čije je to? Posvojne zamjenice kažu komu što pripada: moj, tvoj, njegov, njezin, naš, vaš, njihov.',
+ taunt:'Njihov je osobna zamjenica, kao njih! A „njezina kosa” je u množini! Bip-bop!',
+ cards:[
+  {h:'Čije je što?',b:'<p><b>Posvojne zamjenice</b> zamjenjuju posvojne pridjeve i označuju pripada li što govornoj, sugovornoj ili negovornoj osobi. Odgovaraju na pitanje <b>Čiji? Čija? Čije?</b></p><table class="rt"><tr><th></th><th>jednina</th><th>množina</th></tr><tr><td>1. osoba</td><td>moj</td><td>naš</td></tr><tr><td>2. osoba</td><td>tvoj</td><td>vaš</td></tr><tr><td>3. osoba</td><td>njegov, njezin</td><td>njihov</td></tr></table><p class="ex"><b>Perino</b> je drvce spremno. → <b>Moje</b> je drvce spremno.</p>'},
+  {h:'Njih ili njihov?',b:'<p>Pazi, ove dvije se lako pobrkaju!</p><ul><li><b>njih</b> je <b>osobna</b> zamjenica (od oni): <i>Vidio sam <b>njih</b>.</i></li><li><b>njihov</b> je <b>posvojna</b> zamjenica: kaže čije je što: <i>To je <b>njihov</b> pas.</i></li></ul>'},
+  {h:'Rod, broj i padež',b:'<p>Posvojne zamjenice sklanjaju se kao posvojni pridjevi pa su u <b>istom rodu, broju i padežu kao imenica</b> na koju se odnose.</p><p>Savjet iz udžbenika: uz zamjenicu uvijek zamisli imenicu.</p><p class="ex"><b>Moja</b> baka je najbolja. (ž. r., jd., N)<br><b>Mojoj</b> baki ništa nije teško. (ž. r., jd., D)<br><b>Njezina</b> kosa (kosa je jedna → jednina!)</p>'},
+  {h:'Sklonidba: moj i moja',tb:['moj (m. r., jd.)','moja (ž. r., jd.)'],b:'<p>U genitivu, dativu i lokativu imaju dulji i kraći oblik. Akuzativ muškog roda za živo je kao genitiv (vidim <b>mog</b> brata), a za neživo kao nominativ (vidim <b>moj</b> stol).</p>'},
+  {h:'Vaš velikim slovom',b:'<p><b>Vaš</b> pišemo velikim slovom kad se <b>jednoj osobi</b> obraćamo s poštovanjem: <i>Poštovani učitelju, uvijek će Vas se sjećati Vaš učenik.</i></p><p>Kad se obraćamo <b>većem broju osoba</b>: <b>vaš</b> malim slovom.</p>'}
+ ],
+ sc:{1:0,2:3,3:2,4:2,5:1},
+ k:[
+  ch(1,'To je [njihov] pas.',['osobna','posvojna'],'posvojna','Čiji pas? Njihov. Posvojna kaže komu što pripada.'),
+  ch(1,'Vidio sam [njih] u parku.',['osobna','posvojna'],'osobna','Njih zamjenjuje osobe (oni) i ne kaže čije je što.'),
+  ch(1,'[Tvoj] vrt je njegovan.',['osobna','posvojna'],'posvojna','Čiji vrt? Tvoj.'),
+  ch(1,'Bez [njih] ne mogu na posao.',['osobna','posvojna'],'osobna','Bez koga? Njih: osobna zamjenica.'),
+  ch(1,'[Njegovo] bilje napreduje.',['osobna','posvojna'],'posvojna','Čije bilje? Njegovo.'),
+  ch(1,'Dao sam [joj] knjigu.',['osobna','posvojna'],'osobna','Komu? Joj (njoj): osobna zamjenica.'),
+  ch(1,'[Naša] baka spašava pčele.',['osobna','posvojna'],'posvojna','Čija baka? Naša.'),
+  ch(1,'[Vaše] cvijeće lijepo miriše. Kome pripada cvijeće?',['govornoj osobi','sugovornoj osobi','negovornoj osobi'],'sugovornoj osobi','Vaše: pripada osobama s kojima razgovaram.'),
+  ch(1,'[Moja] baka voli prirodu. Kome pripada baka?',['govornoj osobi','sugovornoj osobi','negovornoj osobi'],'govornoj osobi','Moja: pripada meni, govornoj osobi.'),
+  ch(1,'[Njegove] voćke su se rascvjetale. Kome pripadaju voćke?',['govornoj osobi','sugovornoj osobi','negovornoj osobi'],'negovornoj osobi','Njegove: pripadaju njemu, negovornoj osobi.'),
+  tb('moj (m. r., jd.)',['duži oblik','kraći oblik'],['moj;-','mojeg/mojega;mog/moga','mojem/mojemu;mom/momu/mome','mojeg/mojega;mog/moga','moj;-','mojem/mojemu;mom/mome/momu','mojim;-'],'Akuzativ je ovdje za živo (vidim mog brata).'),
+  tb('moja (ž. r., jd.)',['oblik'],['moja','moje','mojoj','moju','moja','mojoj','mojom']),
+  wr(3,'Pomogao sam ___ baki. (moj)','Upiši zamjenicu u pravom obliku:','mojoj','Komu? Baki (ž. r., jd., D) → mojoj.'),
+  wr(3,'Igram se s ___ psom. (moj)','Upiši zamjenicu u pravom obliku:','mojim','S kim? Psom (m. r., jd., I) → mojim.'),
+  wr(3,'Razgovarali smo o ___ prijatelju. (tvoj)','Upiši zamjenicu u pravom obliku:','tvojem|tvojemu|tvom|tvome|tvomu','O komu? Prijatelju (m. r., jd., L) → tvojem ili tvom.'),
+  wr(3,'Nema ___ učiteljice. (njihov)','Upiši zamjenicu u pravom obliku:','njihove','Koga nema? Učiteljice (ž. r., jd., G) → njihove.'),
+  wr(3,'Vidim ___ kuću. (naš)','Upiši zamjenicu u pravom obliku:','našu','Vidim što? Kuću (ž. r., jd., A) → našu.'),
+  ch(4,'[Moja] baka je najbolja.',['ž. r., jd., N','ž. r., mn., N','s. r., jd., N','ž. r., jd., A'],'ž. r., jd., N','Baka: ženski rod, jednina, nominativ (tko?).'),
+  ch(4,'[Mojoj] baki ništa nije teško.',['ž. r., jd., D','ž. r., jd., L','ž. r., jd., G','m. r., jd., D'],'ž. r., jd., D','Komu nije teško? Baki: ž. r., jd., dativ.'),
+  ch(4,'Sa [našom] bakom svi su dobri.',['ž. r., jd., I','ž. r., jd., L','ž. r., mn., I','ž. r., jd., A'],'ž. r., jd., I','S kim? S bakom: ž. r., jd., instrumental.'),
+  ch(4,'[Njezina] kosa je duga i smeđa.',['ž. r., jd., N','ž. r., mn., N','s. r., mn., N','ž. r., jd., G'],'ž. r., jd., N','Kosa je jedna → jednina! Ženski rod, nominativ.'),
+  ch(4,'Ovo su [njihove] knjige.',['ž. r., mn., N','ž. r., jd., G','ž. r., mn., A','m. r., mn., N'],'ž. r., mn., N','Knjige: ženski rod, množina, nominativ (što su?).'),
+  ch(4,'Bez [tvojih] prijatelja nije zabavno.',['m. r., mn., G','m. r., mn., L','m. r., jd., G','ž. r., mn., G'],'m. r., mn., G','Bez koga? Prijatelja: m. r., mn., genitiv.'),
+  ch(4,'Razgovarali smo o [vašem] psu.',['m. r., jd., L','m. r., jd., D','s. r., jd., L','m. r., mn., L'],'m. r., jd., L','O komu? O psu: m. r., jd., lokativ.'),
+  ch(4,'Vidim [tvog] brata.',['m. r., jd., A','m. r., jd., G','m. r., jd., N','s. r., jd., A'],'m. r., jd., A','Vidim koga? Brata: m. r., jd., akuzativ (živo, pa je oblik kao genitiv).'),
+  ch(5,'Koja je od ovih zamjenica posvojna?',['njihov','njih'],'njihov','Njihov kaže čije je što (posvojna). Njih zamjenjuje osobe (osobna).'),
+  wr(5,'Ovo je kuća od njih. → Ovo je ___ kuća.','Upiši posvojnu zamjenicu:','njihova','Čija kuća? Njihova (ne njih!).'),
+  ch(5,'Poštovana gospođo, ___ pismo je stiglo.',['Vaše','vaše'],'Vaše','Jednoj osobi s poštovanjem: Vaše velikim slovom.'),
+  ch(5,'Učenici, ___ torbe ostale su u razredu.',['vaše','Vaše'],'vaše','Obraćamo se većem broju osoba: vaše malim slovom.')
+ ]},
+{id:'s4',n:'Povratno-posvojna zamjenica',sh:'Svoj',c:'#3a86ff',L:'L',
+ hook:'Svoj, svoja, svoje: kad stvar pripada baš onome tko obavlja radnju. Tea nosi svoju majicu, a ne tuđu!',
+ taunt:'Ja ću ti dati moju knjigu, a Tea nosi njezinu majicu. Čiju? Ne znam! Bip!',
+ cards:[
+  {h:'Svoje ili tuđe?',b:'<p><b>Povratno-posvojna zamjenica svoj</b> zamjenjuje sve posvojne zamjenice. Njome se određuje da što pripada <b>onome tko obavlja radnju</b>.</p><p class="ex">Tea nosi <b>svoju</b> žutu majicu. → majica pripada Tei.<br>Tea nosi <b>njezinu</b> žutu majicu. → majica pripada nekoj drugoj djevojčici (Ivani).</p>'},
+  {h:'Svoj za sve osobe',b:'<p class="ex">Ja ću ti dati <b>svoju</b> knjigu.<br>Ti ćeš mi dati <b>svoju</b> knjigu.<br>On će mi dati <b>svoju</b> knjigu.<br>Mi ćemo vam dati <b>svoje</b> knjige.</p><p>Ne „moju”, „tvoju”, „našu”: knjiga pripada onome tko je daje, pa ide <b>svoj</b>.</p><p class="ex">Mi ćemo sa <s>našim</s> <b>svojim</b> prijateljima ići na izlet. (Verina bilježnica)</p>'},
+  {h:'Sklonidba',b:'<p>Povratno-posvojna zamjenica <b>svoj</b> sklanja se kao zamjenica <b>moj</b> i slaže se s imenicom u rodu, broju i padežu.</p><p class="ex"><b>Svojoj</b> baki poklonit ću cvijeće. (ž. r., jd., D)<br>Sa <b>svojom</b> bakom radit ću u vrtu. (ž. r., jd., I)</p>'}
+ ],
+ sc:{1:0,3:2,4:2,5:1},
+ k:[
+  ch(1,'Kraljević je dao [svoje] zlatne listiće.',['posvojna','povratno-posvojna'],'povratno-posvojna','Listići pripadaju onome tko obavlja radnju (kraljeviću) → svoje.'),
+  ch(1,'[Njegov] šofer pomogao je piscu.',['posvojna','povratno-posvojna'],'posvojna','Čiji šofer? Njegov: posvojna zamjenica.'),
+  ch(1,'Tea nosi [svoju] žutu majicu.',['posvojna','povratno-posvojna'],'povratno-posvojna','Majica pripada Tei, a Tea obavlja radnju → svoju.'),
+  ch(1,'Tea nosi [njezinu] žutu majicu.',['posvojna','povratno-posvojna'],'posvojna','Majica pripada nekoj drugoj djevojčici → njezinu (posvojna).'),
+  ch(1,'Lastavić se želio vratiti [svojoj] trski.',['posvojna','povratno-posvojna'],'povratno-posvojna','Trska pripada Lastaviću, koji obavlja radnju → svojoj.'),
+  ch(1,'Na meni je [moja] žuta majica.',['posvojna','povratno-posvojna'],'posvojna','Moja: posvojna zamjenica.'),
+  ch(1,'Tea nosi [njezinu] žutu majicu. Čija je majica?',['Teina','neke druge djevojčice'],'neke druge djevojčice','Da je Teina, pisalo bi: Tea nosi svoju majicu.'),
+  ch(1,'Tea nosi [svoju] žutu majicu. Čija je majica?',['Teina','neke druge djevojčice'],'Teina','Svoju: pripada onoj koja je nosi, Tei.'),
+  wr(3,'Uzmi ___ torbu. (svoj)','Upiši zamjenicu u pravom obliku:','svoju','Uzmi što? Torbu (ž. r., jd., A) → svoju.'),
+  wr(3,'Pisao je pismo ___ mami. (svoj)','Upiši zamjenicu u pravom obliku:','svojoj','Komu? Mami (ž. r., jd., D) → svojoj.'),
+  wr(3,'Došla je sa ___ psom. (svoj)','Upiši zamjenicu u pravom obliku:','svojim','S kim? Sa psom (m. r., jd., I) → svojim.'),
+  wr(3,'Ne mogu bez ___ prijatelja. (svoj)','Upiši zamjenicu u pravom obliku:','svojih','Bez koga? Prijatelja (m. r., mn., G) → svojih.'),
+  wr(3,'Pričao je o ___ putovanju. (svoj)','Upiši zamjenicu u pravom obliku:','svojem|svojemu|svom|svome|svomu','O čemu? Putovanju (s. r., jd., L) → svojem ili svom.'),
+  ch(4,'[Svojoj] baki poklonit ću cvijeće.',['ž. r., jd., D','ž. r., jd., L','ž. r., jd., G','m. r., jd., D'],'ž. r., jd., D','Komu? Baki: ž. r., jd., dativ.'),
+  ch(4,'Sa [svojom] bakom radit ću u vrtu.',['ž. r., jd., I','ž. r., jd., L','ž. r., jd., A','ž. r., mn., I'],'ž. r., jd., I','S kim? S bakom: ž. r., jd., instrumental.'),
+  ch(4,'Mi ćemo sa [svojim] prijateljima ići na izlet.',['m. r., mn., I','m. r., jd., I','m. r., mn., D','s. r., mn., I'],'m. r., mn., I','S kim? S prijateljima: m. r., mn., instrumental.'),
+  ch(4,'Lastavić se želio vratiti [svojoj] trski.',['ž. r., jd., D','ž. r., jd., L','ž. r., jd., A','ž. r., mn., D'],'ž. r., jd., D','Vratiti se čemu? Trski: ž. r., jd., dativ.'),
+  ch(5,'Mi ćemo sa ___ prijateljima ići na izlet.',['svojim','našim'],'svojim','Prijatelji pripadaju nama, a mi idemo na izlet → svojim.'),
+  ch(5,'Izvadite ___ čitanke.',['svoje','vaše'],'svoje','Čitanke pripadaju onima koji ih vade → svoje.'),
+  ch(5,'Ja ću ti dati ___ knjigu.',['svoju','moju'],'svoju','Knjiga pripada meni, a ja je dajem → svoju.'),
+  ch(5,'Ti ćeš mi dati ___ knjigu.',['svoju','tvoju'],'svoju','Knjiga pripada tebi, a ti je daješ → svoju.'),
+  ch(5,'Marko je posudio ___ bicikl bratu.',['svoj','njegov'],'svoj','Bicikl je Markov, a Marko obavlja radnju → svoj.')
+ ]},
+{id:'s5',n:'Upitne zamjenice',sh:'Upitne',c:'#9b5de5',L:'K',
+ hook:'Tko? Što? Koji? Čiji? Kakav? Kolik? Upitne zamjenice pitaju umjesto riječi koju očekujemo u odgovoru.',
+ taunt:'Šta? Šta? Šta je to „što”? Bip!',
+ cards:[
+  {h:'Pitanja',b:'<p><b>Upitne zamjenice</b> su upitne riječi u upitnim rečenicama. Zamjenjuju riječ ili riječi koje se očekuju u odgovoru: <b>tko, što, koji, čiji, kakav, kolik</b>.</p><p class="ex"><b>Tko</b> je najbolji prijatelj prijedlogu? – Imenica.<br><b>Čega</b> se najviše boji pitanje? – Čestice da.</p><ul><li><b>tko</b> – osoba · <b>što</b> – stvar</li><li><b>koji</b> – biramo jedan od više</li><li><b>čiji</b> – komu pripada</li><li><b>kakav</b> – osobina · <b>kolik</b> – veličina</li></ul>'},
+  {h:'Sklonidba: tko, što, koji',tb:['tko i što','koji (m. r., jd.)'],b:'<p>Padežne oblike zamjenica tko i što poznaješ kao padežna pitanja. Zamjenice koji, čiji, kakav i kolik sklanjaju se kao pridjevi.</p>'},
+  {h:'Što, a ne šta',b:'<p>U razgovornom jeziku često se čuje <b>šta</b>. U hrvatskom standardnom jeziku upitna zamjenica glasi <b>što</b>.</p><p class="ex"><s>Šta</s> <b>Što</b> si želio raditi danas?</p>'},
+  {h:'Upitne i odnosne',b:'<p>Iste riječi mogu biti i <b>odnosne zamjenice</b>: tada ne pitaju, nego <b>spajaju dvije rečenice</b>.</p><p class="ex">Pogriješio je onaj <b>tko</b> napiše vlastitu imenicu malim slovom.<br>Najbolji je prijatelj prijedlogu imenica, <b>što</b> potvrđuje njihov odnos.</p>'}
+ ],
+ sc:{1:0,2:1,3:1,4:1,5:2},
+ k:[
+  ch(1,'___ je pojeo kolač? – Brat.',['Tko','Što','Koji','Čiji'],'Tko','Pitamo za osobu → tko.'),
+  ch(1,'___ čitaš? – Knjigu.',['Što','Tko','Kakav','Kolik'],'Što','Pitamo za stvar → što.'),
+  ch(1,'___ je ovo kaput? – Tatin.',['Čiji','Koji','Kakav','Tko'],'Čiji','Pitamo komu pripada → čiji.'),
+  ch(1,'___ ti se film najviše sviđa? – Onaj o vilama.',['Koji','Kakav','Čiji','Što'],'Koji','Biramo jedan od više filmova → koji.'),
+  ch(1,'___ je odnos između lokativa i prijedloga? – Nerazdvojiv.',['Kakav','Koji','Kolik','Čiji'],'Kakav','Pitamo za osobinu → kakav.'),
+  ch(1,'___ je taj kamion? – Golem kao kuća.',['Kolik','Kakav','Koji','Što'],'Kolik','Pitamo za veličinu → kolik.'),
+  ch(1,'___ se najviše boji pitanje? – Čestice da.',['Čega','Koga','Što','Čemu'],'Čega','Bojati se čega? Genitiv od što.'),
+  ch(1,'[Tko] je pojeo kolač?',['upitna','odnosna'],'upitna','Pita nešto, a rečenica završava upitnikom.'),
+  ch(1,'Pogriješio je onaj [tko] napiše vlastitu imenicu malim slovom.',['upitna','odnosna'],'odnosna','Ne pita ništa, nego spaja dvije rečenice.'),
+  ch(1,'[Što] si želio raditi danas?',['upitna','odnosna'],'upitna','Pita nešto: upitna zamjenica.'),
+  ch(1,'Najbolji je prijatelj prijedlogu imenica, [što] potvrđuje njihov odnos.',['upitna','odnosna'],'odnosna','Spaja dvije rečenice: odnosna zamjenica.'),
+  ch(1,'Ovo je dječak [koji] je pobijedio.',['upitna','odnosna'],'odnosna','Spaja dvije rečenice: odnosna zamjenica.'),
+  ch(1,'[Koji] je tvoj omiljeni predmet?',['upitna','odnosna'],'upitna','Pita nešto: upitna zamjenica.'),
+  tb('tko i što',['tko','što'],['tko;što','koga;čega','komu/kome;čemu','koga;što','-;-','komu/kome;čemu','kim/kime;čim/čime']),
+  tb('koji (m. r., jd.)',['oblik'],['koji','kojeg/kojega','kojem/kojemu','kojeg/kojega','-','kojem/kojemu','kojim'],'Akuzativ je ovdje za živo; za neživo je koji.'),
+  wr(3,'O ___ razmišljaš? (tko)','Upiši zamjenicu u pravom obliku:','komu|kome','O komu? Lokativ od tko.'),
+  wr(3,'S ___ ideš u kino? (tko)','Upiši zamjenicu u pravom obliku:','kim|kime','S kim? Instrumental od tko.'),
+  wr(3,'___ se bojiš? (što)','Upiši zamjenicu u pravom obliku:','čega','Bojati se čega? Genitiv od što.'),
+  wr(3,'___ se raduješ? (što)','Upiši zamjenicu u pravom obliku:','čemu','Radovati se čemu? Dativ od što.'),
+  wr(3,'Bez ___ ne možeš? (tko)','Upiši zamjenicu u pravom obliku:','koga','Bez koga? Genitiv od tko.'),
+  wr(3,'___ autobusom putuješ? (koji)','Upiši zamjenicu u pravom obliku:','kojim','Čime? Autobusom (m. r., jd., I) → kojim.'),
+  ch(4,'[Kojim] autobusom putuješ?',['m. r., jd., I','m. r., jd., D','m. r., mn., I','s. r., jd., I'],'m. r., jd., I','Čime? Autobusom: m. r., jd., instrumental.'),
+  ch(4,'U [kojoj] kući živiš?',['ž. r., jd., L','ž. r., jd., D','ž. r., jd., G','ž. r., mn., L'],'ž. r., jd., L','U čemu? U kući: ž. r., jd., lokativ.'),
+  ch(4,'[Čije] su ovo knjige?',['ž. r., mn., N','ž. r., jd., G','s. r., jd., N','ž. r., mn., A'],'ž. r., mn., N','Knjige: ž. r., množina, nominativ.'),
+  ch(4,'[Kakvu] haljinu želiš?',['ž. r., jd., A','ž. r., jd., N','ž. r., mn., A','ž. r., jd., I'],'ž. r., jd., A','Želiš što? Haljinu: ž. r., jd., akuzativ.'),
+  ch(5,'___ si želio raditi danas?',['Što','Šta'],'Što','U hrvatskom standardnom jeziku: što, a ne šta.'),
+  ch(5,'___ ćeš joj darovati za rođendan?',['Što','Šta'],'Što','U hrvatskom standardnom jeziku: što, a ne šta.')
+ ]},
+{id:'s6',n:'Pokazne zamjenice',sh:'Pokazne',c:'#ff5d73',L:'A',
+ hook:'Ovaj, taj, onaj: pokazne zamjenice pokazuju na što i kažu kojoj je osobi to blizu.',
+ taunt:'Taj televizor je blizu mene! Ili tebe? Ili onoga tamo? Bzzt! A „ti dječaci” je osobna! Bip!',
+ cards:[
+  {h:'Ovaj, taj, onaj',b:'<p><b>Pokazne zamjenice</b> pokazuju na što i određuju kojoj je osobi što blisko.</p><table class="rt"><tr><th></th><th>Koji?</th><th>Kakav?</th><th>Kolik?</th></tr><tr><td>blizu govornika</td><td>ovaj</td><td>ovakav</td><td>ovolik</td></tr><tr><td>blizu sugovornika</td><td>taj</td><td>takav</td><td>tolik</td></tr><tr><td>daleko od obojice</td><td>onaj</td><td>onakav</td><td>onolik</td></tr></table><p class="ex">Želim <b>ovaj</b> televizor! (uz mene)<br><b>Taj</b> televizor nije za vas. (uz tebe, sugovornika!)<br>Bolje da uzmete <b>onaj</b> tamo. (daleko od obojice)</p>'},
+  {h:'Sklonidba: ovaj i ova',tb:['ovaj (m. r., jd.)','ova (ž. r., jd.)'],b:'<p>Pokazne zamjenice sklanjaju se kao pridjevi. Savjet: uz zamjenicu uvijek dodaj imenicu, lakše je.</p>'},
+  {h:'Osobna ili pokazna?',b:'<p>Oblici osobnih i pokaznih zamjenica katkad se jednako pišu. <b>Pokazna</b> stoji uz imenicu na koju pokazuje.</p><table class="rt"><tr><th>osobna</th><th>pokazna</th></tr><tr><td><b>Ti</b> si mi najdraža osoba.</td><td><b>Ti</b> dječaci su baš pristojni.</td></tr><tr><td><b>Ona</b> je potvrdila dolazak.</td><td><b>Ona</b> djevojčica raduje se dolasku.</td></tr><tr><td>Mislila sam <b>te</b> nazvati.</td><td>Pozovi <b>te</b> prijatelje.</td></tr></table><p>Pokazne zamjenice pokazuju na što, a osobne zamjenjuju govornu, sugovornu i negovornu osobu.</p>'}
+ ],
+ sc:{1:0,2:1,3:1,4:1,5:2},
+ k:[
+  ch(1,'Želim [ovaj] televizor!',BLIZ,'blizu govornika','Tata pokazuje televizor uz sebe → ovaj.'),
+  ch(1,'[Taj] televizor nije za vas.',BLIZ,'blizu sugovornika','Prodavač pokazuje televizor uz tatu, svog sugovornika → taj.'),
+  ch(1,'Bolje da uzmete [onaj] tamo.',BLIZ,'daleko od obojice','Televizor je daleko i od tate i od prodavača → onaj.'),
+  ch(1,'Daj mi [tu] olovku koju držiš.',BLIZ,'blizu sugovornika','Olovka je kod onoga s kim razgovaram → ta (tu).'),
+  ch(1,'[Ova] klupa je mokra, sjedim na njoj.',BLIZ,'blizu govornika','Klupa je uz mene → ova.'),
+  ch(1,'Vidiš li [onog] čovjeka na brodu?',BLIZ,'daleko od obojice','Čovjek je daleko od obojice → onaj (onog).'),
+  ch(1,'[Ovaj] televizor mi se sviđa.',['Koji?','Kakav?','Kolik?'],'Koji?','Ovaj, taj, onaj odgovaraju na pitanje koji?'),
+  ch(1,'[Takav] televizor ima i baka.',['Koji?','Kakav?','Kolik?'],'Kakav?','Ovakav, takav, onakav odgovaraju na pitanje kakav?'),
+  ch(1,'[Onolik] televizor ne stane u sobu.',['Koji?','Kakav?','Kolik?'],'Kolik?','Ovolik, tolik, onolik odgovaraju na pitanje kolik?'),
+  tb('ovaj (m. r., jd.)',['oblik'],['ovaj','ovog/ovoga','ovom/ovomu','ovog/ovoga','-','ovom/ovome','ovim/ovime'],'Akuzativ je ovdje za živo; za neživo je ovaj.'),
+  tb('ova (ž. r., jd.)',['oblik'],['ova','ove','ovoj','ovu','-','ovoj','ovom']),
+  wr(3,'Želim ___ haljinu. (ovaj)','Upiši zamjenicu u pravom obliku:','ovu','Želim što? Haljinu (ž. r., jd., A) → ovu.'),
+  wr(3,'Sjedni na ___ stolicu. (taj)','Upiši zamjenicu u pravom obliku:','tu','Na što? Stolicu (ž. r., jd., A) → tu.'),
+  wr(3,'Razgovarali smo o ___ filmu. (onaj)','Upiši zamjenicu u pravom obliku:','onom|onome','O čemu? Filmu (m. r., jd., L) → onom ili onome.'),
+  wr(3,'Vidiš li ___ psa? (onaj)','Upiši zamjenicu u pravom obliku:','onog|onoga','Vidiš koga? Psa (m. r., jd., A, živo) → onog.'),
+  wr(3,'Nema ___ olovke. (ovaj)','Upiši zamjenicu u pravom obliku:','ove','Čega nema? Olovke (ž. r., jd., G) → ove.'),
+  ch(4,'Na [onom] stolu je lijepo cvijeće.',['m. r., jd., L','m. r., jd., D','s. r., jd., L','m. r., mn., L'],'m. r., jd., L','Na čemu? Na stolu: m. r., jd., lokativ.'),
+  ch(4,'[Tolikog] čovjeka lako je zapamtiti.',['m. r., jd., A','m. r., jd., G','m. r., jd., N','m. r., mn., A'],'m. r., jd., A','Zapamtiti koga? Čovjeka: m. r., jd., akuzativ (živo, pa je oblik kao genitiv).'),
+  ch(4,'[Ovakav] dan je za pamćenje.',['m. r., jd., N','m. r., jd., A','s. r., jd., N','m. r., mn., N'],'m. r., jd., N','Dan: m. r., jd., nominativ (što je za pamćenje?).'),
+  ch(4,'Pozovi [te] prijatelje na rođendan.',['m. r., mn., A','m. r., mn., N','ž. r., mn., A','m. r., jd., A'],'m. r., mn., A','Pozovi koga? Prijatelje: m. r., mn., akuzativ.'),
+  ch(4,'[Ona] djevojčica raduje se dolasku.',['ž. r., jd., N','ž. r., mn., N','s. r., mn., N','ž. r., jd., A'],'ž. r., jd., N','Djevojčica: ž. r., jd., nominativ.'),
+  ch(5,'[Ti] si mi najdraža osoba na svijetu.',['osobna','pokazna'],'osobna','Ti zamjenjuje osobu s kojom razgovaram.'),
+  ch(5,'[Ti] dječaci su baš pristojni.',['osobna','pokazna'],'pokazna','Uz ti stoji imenica (dječaci) na koju pokazuje → pokazna.'),
+  ch(5,'[Ona] je potvrdila svoj dolazak.',['osobna','pokazna'],'osobna','Ona zamjenjuje osobu i ne stoji uz imenicu → osobna.'),
+  ch(5,'[Ona] djevojčica raduje se dolasku.',['osobna','pokazna'],'pokazna','Ona stoji uz imenicu djevojčica → pokazna.'),
+  ch(5,'Mislila sam [te] nazvati.',['osobna','pokazna'],'osobna','Te znači tebe: osobna zamjenica.'),
+  ch(5,'Pozovi [te] prijatelje na rođendan.',['osobna','pokazna'],'pokazna','Te stoji uz imenicu prijatelje → pokazna.')
+ ]}
+];
+var TK={},ALL=[];
+ST.forEach(function(S,i){S.i=i;S.k.forEach(function(k,j){k.id=S.id+'-'+(j+1);k.S=S;TK[k.id]=k;ALL.push(k)});S.tbs=S.k.filter(function(k){return k.t==='tb'})});
+function tbByName(z){return ALL.filter(function(k){return k.t==='tb'&&k.z===z})[0]}
+var SECRET='ZNALKA';
+var BOT={name:'Brkko',
+ hit:['Bzzt! Kratki spoj!','Au! Opet si točno!','Greška u sustavu… točno je!','Otpao mi je vijak!','Bip… to nije bilo u mojim uputama.'],
+ laugh:['Bip-bip-ha-ha!','Brkko pobjeđuje!','Još jedna zamjenica za moju zbirku!','Ha! Sve sam ti pobrkao!'],
+ win:'Bzzt… sustav se gasi. Odoh se nadograditi!'};
+var JOKES=['Zašto se zamjenica sebe nikad ne izgubi? Uvijek nosi sebe sa sobom!','Brkko je jednom rekao „šta”. Učiteljica mu je dala jedinicu i šraf.','Ja, ti, on, ona… a tko će oprati suđe? Mi!','Pitanje se najviše boji čestice da. A Brkko se boji tebe!'];
+
+var $=function(id){return document.getElementById(id)};
+var norm=function(s){return String(s).toLowerCase().trim().replace(/\s+/g,' ')};
+var rnd=function(n){return Math.floor(Math.random()*n)};
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=rnd(i+1),t=a[i];a[i]=a[j];a[j]=t}return a}
+var pick1=function(a){return a[rnd(a.length)]};
+var pick1=function(a){return a[rnd(a.length)]};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+/* ---------- igrači i pohrana (isto kao u geografiji i povijesti) ---------- */
+var KEY='verinZamjenice1',WLD='zamjenice';
+var AVS=['🦊','🐱','🐶','🐼','🐸','🦄','🐯','🐙','🦁','🐧','🐨','🐵'];
+var IDOK=/^p[0-9]{6,20}$/;
+function num(x){x=+x;return isFinite(x)?x:0}
+function blank(){return{name:'',pin:'',av:'',xp:0,rounds:0,v:{},st:{},boss:0,pis:0,t:0}}
+var RESET_RS=0;
+function sane(p){ /* sve što dolazi s diska ili iz oblaka prolazi ovuda: samo poznata polja, brojevi su brojevi */
+  var o=blank();if(!p||typeof p!=='object')return o;
+  o.name=String(p.name||'').trim().slice(0,16);o.pin=String(p.pin||'').slice(0,12);o.av=AVS.indexOf(p.av)>=0?p.av:'';
+  o.xp=Math.max(0,num(p.xp));o.rounds=Math.max(0,num(p.rounds));o.boss=p.boss?1:0;o.pis=Math.min(5,Math.max(0,num(p.pis)));o.t=num(p.t);if(p.rs)o.rs=num(p.rs);
+  var v=p.v&&typeof p.v==='object'?p.v:{};
+  Object.keys(v).forEach(function(k){var x=v[k];if(TK.hasOwnProperty(k)&&x&&typeof x==='object')o.v[k]={h:num(x.h),e:num(x.e),m:num(x.m),t:num(x.t)}});
+  var s=p.st&&typeof p.st==='object'?p.st:{};
+  ST.forEach(function(S){var x=s[S.id];if(x&&typeof x==='object')o.st[S.id]={l:x.l?1:0,p:x.p?1:0,s:Math.min(3,Math.max(0,num(x.s)))}});
+  if((o.rs||0)<RESET_RS){var n=blank();n.name=o.name;n.pin=o.pin;n.av=o.av;n.t=o.t;n.rs=RESET_RS;o=n}
+  return o;
+}
+var DB={cur:null,players:{},order:[]};
+try{(function(){
+  var raw=JSON.parse(localStorage.getItem(KEY)||'null');if(!raw||typeof raw.players!=='object'||!raw.players)return;
+  Object.keys(raw.players).forEach(function(id){if(!IDOK.test(id))return;var p=sane(raw.players[id]);if(p.name)DB.players[id]=p});
+  (Array.isArray(raw.order)?raw.order:[]).forEach(function(id){if(DB.players.hasOwnProperty(id)&&DB.order.indexOf(id)<0)DB.order.push(id)});
+  Object.keys(DB.players).forEach(function(id){if(DB.order.indexOf(id)<0)DB.order.push(id)});
+  if(typeof raw.cur==='string'&&DB.players.hasOwnProperty(raw.cur))DB.cur=raw.cur;
+})()}catch(e){}
+var P=DB.cur?DB.players[DB.cur]:blank(); /* napredak igrača koji upravo igra */
+function rec(k){if(!P.v[k])P.v[k]={h:0,e:0,m:0,t:0};return P.v[k]}
+function stp(id){if(!P.st[id])P.st[id]={l:0,p:0,s:0};return P.st[id]}
+function store(){try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}}
+function save(){if(!DB.cur)return;P.t=Date.now();DB.players[DB.cur]=P;store();if(fam){dirty[DB.cur]=1;dirty._o=1;pushSoon()}}
+function touch(id){var p=DB.players[id];if(!p)return;p.t=Date.now();store();if(fam){dirty[id]=1;dirty._o=1;pushSoon()}}
+function pStars(p){var n=0;ST.forEach(function(S){var x=p.st[S.id];if(x)n+=x.s||0});return n}
+function pKnown(p){var n=0;ALL.forEach(function(k){var r=p.v[k.id];if(r&&r.h>=2&&!r.e)n++});return n}
+function ranking(){ /* svi igrači, najbolji prvi */
+  return DB.order.filter(function(id){return DB.players[id]}).map(function(id,k){var p=DB.players[id];return{id:id,k:k,p:p,xp:p.xp||0,st:pStars(p),kn:pKnown(p)}})
+    .sort(function(a,b){return b.xp-a.xp||b.st-a.st||a.k-b.k});
+}
+/* PIN: isti način kao u geografiji i povijesti (isti glavni PIN za roditelja) */
+var AUTHK='verinAuth_'+KEY,PINM='1hcp';
+function pinHash(p){var x=7,s=String(p);for(var i=0;i<s.length;i++)x=(x*31+s.charCodeAt(i))%1000003;return x.toString(36)}
+function authName(){try{return localStorage.getItem(AUTHK)||''}catch(e){return ''}}
+function setAuth(p){try{localStorage.setItem(AUTHK,p.name.trim().toLowerCase())}catch(e){}}
+function canUse(id){var p=DB.players[id];return !!p&&(!p.pin||authName()===p.name.trim().toLowerCase())}
+
+/* ---- Oblak: ista obitelj i isti Firebase kao geografija i povijest; ova igra piše samo u polje 'zamjenice' ---- */
+var FBC={apiKey:"AIzaSyBz7B7e0RScUkrhwSPMvi3NowpdvsLM5XY",authDomain:"verin-atlas.firebaseapp.com",projectId:"verin-atlas",storageBucket:"verin-atlas.firebasestorage.app",messagingSenderId:"776359473099",appId:"1:776359473099:web:4e82665a996c673b0b904e"};
+var FAM='verinObitelj',DEF_FAM='VERA-W27B3H-5',fam='';
+try{fam=localStorage.getItem(FAM)||'';if(/^VERA-W27B3H(-[234])?$/.test(fam)){fam=DEF_FAM;localStorage.setItem(FAM,fam)}if(!fam&&localStorage.getItem(FAM+'Off')!=='1')fam=DEF_FAM}catch(e){}
+var fref=null,fsub=null,pushT=null,syncSt=fam?'spajam':'off',dirty={},firstSnap=true;
+function stab(o){if(Array.isArray(o))return '['+o.map(stab).join(',')+']';if(o&&typeof o==='object')return '{'+Object.keys(o).sort().map(function(k){return JSON.stringify(k)+':'+stab(o[k])}).join(',')+'}';return JSON.stringify(o)}
+function clone(o){return JSON.parse(JSON.stringify(o))}
+function loadJs(u){return new Promise(function(ok,no){var s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+function mergeP(a,b){ /* a = ovaj uređaj, b = oblak; rezultat je isti kojim god redom stigli */
+  var ra=a.rs||0,rb=b.rs||0;
+  if(ra!==rb)return clone(ra>rb?a:b); /* „Kreni ispočetka” pobjeđuje stariji napredak */
+  var o=clone(a.t>b.t||(a.t===b.t&&stab(a)>=stab(b))?a:b); /* ime, PIN i lik: od novijeg */
+  o.v={};
+  [a.v,b.v].forEach(function(src){Object.keys(src).forEach(function(k){
+    var x=src[k],y=o.v[k];if(!y){o.v[k]={h:x.h,e:x.e,m:x.m,t:x.t};return}
+    var m=Math.max(x.m,y.m);
+    if(x.t>y.t)o.v[k]={h:x.h,e:x.e,m:m,t:x.t};
+    else if(x.t===y.t)o.v[k]={h:Math.max(x.h,y.h),e:Math.max(x.e,y.e),m:m,t:x.t};
+    else y.m=m;
+  })});
+  o.st={};
+  [a.st,b.st].forEach(function(src){Object.keys(src).forEach(function(k){var x=src[k],y=o.st[k]||{l:0,p:0,s:0};o.st[k]={l:x.l||y.l?1:0,p:x.p||y.p?1:0,s:Math.max(x.s,y.s)}})});
+  o.boss=a.boss||b.boss?1:0;o.pis=Math.max(a.pis,b.pis);o.xp=Math.max(a.xp,b.xp);o.rounds=Math.max(a.rounds,b.rounds);o.t=Math.max(a.t,b.t);
+  return o;
+}
+function onRemote(r){
+  var rp=r&&r.players&&typeof r.players==='object'?r.players:{},ro=r&&Array.isArray(r.order)?r.order:[],rem={},chg=false;
+  Object.keys(rp).forEach(function(id){if(!IDOK.test(id))return;var p=sane(rp[id]);if(p.name){rem[id]=p;if(num(rp[id]&&rp[id].rs)<RESET_RS)dirty[id]=1}}); /* stari zapis u oblaku: pošalji obrisani */
+  if(firstSnap){ /* isto ime na dva uređaja = isti igrač */
+    Object.keys(DB.players).forEach(function(lid){
+      if(rem[lid])return;var nm=DB.players[lid].name.toLowerCase();
+      var rid=Object.keys(rem).filter(function(x){return!DB.players[x]&&rem[x].name.toLowerCase()===nm})[0];
+      if(!rid)return;
+      DB.players[rid]=DB.players[lid];delete DB.players[lid];DB.order=DB.order.map(function(x){return x===lid?rid:x});if(DB.cur===lid)DB.cur=rid;delete dirty[lid];chg=true;
+    });
+    firstSnap=false;
+  }
+  Object.keys(rem).forEach(function(id){
+    var Rm=rem[id];if(!DB.players[id]){DB.players[id]=Rm;chg=true;return}
+    var m=mergeP(DB.players[id],Rm);
+    if(stab(m)!==stab(DB.players[id])){DB.players[id]=m;chg=true}
+    if(stab(m)!==stab(Rm))dirty[id]=1;
+  });
+  Object.keys(DB.players).forEach(function(id){if(!rem[id])dirty[id]=1});
+  ro=ro.filter(function(id){return typeof id==='string'&&IDOK.test(id)});
+  var no=ro.filter(function(id,i){return DB.players[id]&&ro.indexOf(id)===i});
+  DB.order.forEach(function(id){if(no.indexOf(id)<0&&DB.players[id])no.push(id)});
+  Object.keys(DB.players).forEach(function(id){if(no.indexOf(id)<0)no.push(id)});
+  if(no.join()!==DB.order.join()){DB.order=no;chg=true}
+  if(DB.order.some(function(id){return ro.indexOf(id)<0}))dirty._o=1;
+  if(chg){if(DB.cur&&DB.players[DB.cur])P=DB.players[DB.cur];store();refreshAfterSync()}
+  if(Object.keys(dirty).length)pushSoon(300);
+}
+function pushSoon(ms){if(!fref)return;clearTimeout(pushT);pushT=setTimeout(push,ms==null?600:ms)}
+function push(){
+  var ids=Object.keys(dirty);if(!fref||!ids.length)return;
+  var u={},sent=dirty;dirty={};
+  ids.forEach(function(id){if(id!=='_o'&&DB.players[id])u[WLD+'.players.'+id]=clone(DB.players[id])});
+  if(DB.order.length)u[WLD+'.order']=firebase.firestore.FieldValue.arrayUnion.apply(null,DB.order);
+  u.ts=firebase.firestore.FieldValue.serverTimestamp();
+  fref.update(u).catch(function(e){
+    Object.keys(sent).forEach(function(k){dirty[k]=1});
+    if(e&&e.code==='not-found')fref.set({ts:Date.now()},{merge:true}).then(function(){pushSoon(100)}).catch(function(){syncSt='greska';syncUI()});
+    else{syncSt='greska';syncUI()}
+  });
+}
+function flush(){if(fref&&Object.keys(dirty).length){clearTimeout(pushT);try{push()}catch(e){}}}
+function cloudStart(){
+  if(!fam)return;syncSt='spajam';syncUI();
+  var b='https://www.gstatic.com/firebasejs/10.14.1/';
+  (window.firebase&&firebase.firestore?Promise.resolve():loadJs(b+'firebase-app-compat.js').then(function(){return loadJs(b+'firebase-auth-compat.js')}).then(function(){return loadJs(b+'firebase-firestore-compat.js')}))
+  .then(function(){if(!firebase.apps.length)firebase.initializeApp(FBC);return firebase.auth().signInAnonymously()})
+  .then(function(){
+    if(fsub)fsub();
+    fref=firebase.firestore().collection('obitelji').doc(fam);firstSnap=true;
+    fsub=fref.onSnapshot(function(sn){
+      syncSt='ok';var d=sn.exists?sn.data():null;
+      if(!d){Object.keys(DB.players).forEach(function(id){dirty[id]=1});dirty._o=1;fref.set({ts:Date.now()},{merge:true}).then(function(){pushSoon(100)}).catch(function(){syncSt='greska';syncUI()})}
+      else onRemote(d[WLD]);
+      syncUI();
+    },function(){syncSt='greska';syncUI()});
+  }).catch(function(){syncSt='offline';syncUI()});
+}
+window.addEventListener('online',function(){if(fam&&syncSt!=='ok')cloudStart()});
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')flush()});
+window.addEventListener('pagehide',flush);
+
+/* ---------- zvuk i efekti ---------- */
+var AC=null,SND=true;try{SND=localStorage.getItem('verinaZamjeniceZvuk')!=='0'}catch(e){}
+function tone(f,t,d,type,g){var o=AC.createOscillator(),v=AC.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);v.gain.setValueAtTime(g||.08,t);v.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(v);v.connect(AC.destination);o.start(t);o.stop(t+d+.02)}
+function sfx(k){if(!SND)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();var t=AC.currentTime;
+  if(k==='ok'){tone(660,t,.1);tone(880,t+.09,.16)}else if(k==='bad'){tone(196,t,.22,'sawtooth',.05)}else if(k==='hit'){tone(150,t,.12,'square',.06);tone(990,t+.06,.12)}
+  else if(k==='win'){[523,659,784,1047].forEach(function(f,i){tone(f,t+i*.11,.2)})}else tone(520,t,.05,'triangle',.05)}catch(e){}}
+function popText(t){var e=document.createElement('div');e.className='pop';e.textContent=t;document.body.appendChild(e);setTimeout(function(){e.remove()},1000)}
+function confetti(){var em=['🎉','⭐','✨','🦉','🎊'];for(var i=0;i<16;i++){(function(i){var e=document.createElement('span');e.className='cf';e.textContent=em[i%em.length];e.style.left=(4+rnd(92))+'%';e.style.animationDelay=(i*.06)+'s';document.body.appendChild(e);setTimeout(function(){e.remove()},2800)})(i)}}
+
+/* ---------- zadaci ---------- */
+var PADT=['tko?','koga?','komu?','koga?','oj!','o komu?','s kim?'];
+function normA(s){return String(s).toLowerCase().replace(/[.,!?;:„”"'()]/g,' ').trim().replace(/\s+/g,' ').replace(/^(o|s|sa|u|na|bez|za|od|k|ka|prema|izvan) /,'')}
+function okW(acc,val){var v=normA(val);return !!v&&acc.some(function(a){return normA(a)===v})}
+function sentHtml(q){return esc(q).replace(/\[([^\]]+)\]/g,'<u class="pw">$1</u>').replace(/___/g,'<span class="gap">&nbsp;</span>')}
+function optsOf(k){if(k.o==='pad')return PADS.slice();if(k.o==='os')return OSOBE.slice();if(k.o===BLIZ||k.o.length===3)return k.o.slice();return shuffle(k.o)}
+function optLbl(k,o){return k.o==='pad'?'<b>'+o+'</b><small>'+PADQ[o]+'</small>':esc(o)}
+function cells(k){var out=[];k.r.forEach(function(row,ri){if(ri===0)return;row.forEach(function(c,ci){if(c)out.push(ri+'_'+ci)})});return out}
+function hintOf(w){return w.split(' ').map(function(x){return x[0]+' '+Array(x.length).join('_ ')}).join('   ')}
+/* stg: hint (uz trag), mid (pola tablice), head (iz glave) */
+function mk(k,stg,old){
+  var T={k:k,stg:stg||'head',old:!!old,rq:0};
+  if(k.t==='ch'){T.stg='head';T.opts=optsOf(k)}
+  if(k.t==='tb'){var c=shuffle(cells(k)),n=T.stg==='hint'?2:T.stg==='mid'?Math.ceil(c.length/2):c.length;T.bl=c.slice(0,n)}
+  return T;
+}
+function cellAcc(k,key){var p=key.split('_');return k.r[+p[0]][+p[1]]}
+function cellName(k,key){var p=key.split('_');return PADS[+p[0]]+(k.cols.length>1?' ('+k.cols[+p[1]]+')':'')}
+function tblHtml(k,T,test){ /* T = zadatak (prazna polja), bez T = cijela tablica za učenje */
+  var h='<div class="tbw"><div class="tbt">'+esc(k.z)+'</div><table class="dt"><tr><th></th>'+k.cols.map(function(c){return '<th>'+esc(c)+'</th>'}).join('')+'</tr>';
+  k.r.forEach(function(row,ri){
+    h+='<tr><td class="pd"><b>'+PADS[ri]+'</b><small>'+PADT[ri]+'</small></td>';
+    row.forEach(function(c,ci){var key=ri+'_'+ci;
+      if(!c)h+='<td class="na">–</td>';
+      else if(T&&T.bl.indexOf(key)>=0)h+='<td><input class="ci" id="'+(test?'t'+test+'_':'c_')+key+'" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="'+esc(cellName(k,key))+'"></td>';
+      else h+='<td class="gv">'+esc(c.join(' / '))+'</td>'});
+    h+='</tr>'});
+  return h+'</table>'+(k.note?'<div class="mut tbn">'+esc(k.note)+'</div>':'')+'</div>';
+}
+function cardHtml(c){return (c.b||'')+(c.tb?c.tb.map(function(z){return tblHtml(tbByName(z))}).join(''):'')}
+function kindsName(k){return k.t==='tb'?'Tablica':k.lv===1?'Prepoznaj':k.lv===3?'Napiši oblik':k.lv===4?'Rod, broj, padež':'Zamka!'}
+function ansText(k){return k.t==='ch'?k.a:k.t==='wr'?k.a[0]:''}
+function gradeT(k,good,stg){
+  var r=rec(k.id);r.t=Date.now();
+  if(good){if(stg==='head'){r.h=Math.min(3,(r.h||0)+1);if(r.e>0)r.e--}}else{r.h=0;r.e=2;r.m=(r.m||0)+1}
+  save();
+}
+function addXp(n){P.xp+=n;if(R)R.xp+=n}
+
+/* ---------- stanje napretka ---------- */
+function unlocked(i){return i===0||stp(ST[i-1].id).s>0}
+function known(k){var r=rec(k.id);return r.h>=2&&!r.e}
+function discovered(){return ALL.filter(function(k){return stp(k.S.id).l})}
+function errs(S){return discovered().filter(function(k){return rec(k.id).e>0&&(!S||k.S===S)})}
+function totalStars(){return ST.reduce(function(a,S){return a+stp(S.id).s},0)}
+function allDone(){return ST.every(function(S){return stp(S.id).s>0})}
+function nextUp(){
+  for(var i=0;i<ST.length;i++){if(!unlocked(i))break;var S=ST[i],s=stp(S.id);
+    if(!s.l)return{S:S,a:'learn',t:S.sh+': upoznaj pravila'};if(!s.p)return{S:S,a:'play',t:S.sh+': vježba'};if(!s.s)return{S:S,a:'duel',t:S.sh+': mini test'}}
+  if(allDone()&&!P.pis)return{a:'test',t:'Probni ispit'};
+  return null;
+}
+function review(S,n){var pool=discovered().filter(function(k){return k.S.i<S.i&&k.t!=='tb'});
+  return shuffle(pool).sort(function(a,b){var x=rec(a.id),y=rec(b.id);return(y.e-x.e)||(x.h-y.h)}).slice(0,n)}
+function lvl(S,l){return S.k.filter(function(k){return k.lv===l&&k.t!=='tb'})}
+
+/* ---------- ekran ---------- */
+var OWL='<svg class="owl" viewBox="0 0 120 130" aria-hidden="true"><polygon points="28,40 38,22 48,44" fill="#a86f38"/><polygon points="92,40 82,22 72,44" fill="#a86f38"/><ellipse cx="60" cy="70" rx="40" ry="44" fill="#c98b4f"/><ellipse cx="22" cy="74" rx="9" ry="26" fill="#a86f38"/><ellipse cx="98" cy="74" rx="9" ry="26" fill="#a86f38"/><ellipse cx="60" cy="84" rx="25" ry="27" fill="#f6e3c4"/><circle cx="44" cy="58" r="15" fill="#fff"/><circle cx="76" cy="58" r="15" fill="#fff"/><circle cx="46" cy="59" r="7" fill="#1b1a1f"/><circle cx="74" cy="59" r="7" fill="#1b1a1f"/><circle cx="48" cy="56" r="2.4" fill="#fff"/><circle cx="76" cy="56" r="2.4" fill="#fff"/><polygon points="60,64 53,75 67,75" fill="#ffc21a"/><ellipse cx="48" cy="114" rx="9" ry="4" fill="#ff9a1a"/><ellipse cx="72" cy="114" rx="9" ry="4" fill="#ff9a1a"/></svg>';
+var onHome=false,BACK=null,R=null,TITLE='Tajna zamjenica';
+function topBar(back){return '<div class="top">'+(back?'<button class="ib" data-a="back" aria-label="Natrag">←</button>':'<a class="ib" href="../" aria-label="Sve učilice">⌂</a>')+'<div class="logo">'+TITLE+'</div><button class="ib" data-a="snd" aria-label="Zvuk">'+(SND?'🔊':'🔇')+'</button></div>'}
+function scene(text){return '<div class="scene">'+OWL+'<div class="say" aria-live="polite">'+text+'</div></div>'}
+function set(h,back){onHome=false;BACK=back||null;$('app').innerHTML=h;window.scrollTo(0,0)}
+function stars3(n){return '<div class="stars3" aria-label="Zvjezdice: '+n+' od 3"><i class="'+(n>0?'on':'')+'">★</i><i class="'+(n>1?'on':'')+'">★</i><i class="'+(n>2?'on':'')+'">★</i></div>'}
+function zad(n){var m=n%10,h=n%100;return n+' '+(m===1&&h!==11?'zadatak':m>=2&&m<=4&&(h<12||h>14)?'zadatka':'zadataka')}
+
+/* ---------- početna: karta ---------- */
+function home(){
+  R=null;
+  var er=errs().length,nu=nextUp(),first=!stp('s1').l,rk=myRank(),dn=dayList().length;
+  var say=first?'Bok'+(P.name?', '+esc(P.name):'')+'! Ja sam Sova Mudra. Robot Brkko sve zamjenice brka: njih i njihov, se i si, taj i onaj. Pomozi mi ga pobijediti! Kreni od prve postaje. Upute su pod ❓.'
+    :dn?'Zadaci od prije čekaju ponavljanje ('+dn+'). Kreni od njih, pa onda dalje!'
+    :er?'Brkko je pobrkao '+zad(er)+'! Ispravi '+(er===1?'ga':'ih')+': svaki riješi dvaput točno.'
+    :rk.msg&&Math.floor(Date.now()/45000)%5<3?rk.msg
+    :P.pis?'Probni ispit je gotov! Dođi ponekad ponoviti, da ti Brkko opet ne pobrka zamjenice.':pick1(JOKES);
+  var meI=nu&&nu.S?nu.S.i:(nu?ST.length:-1);
+  var nodes=ST.map(function(S,i){var s=stp(S.id),lk=!unlocked(i);
+    return{lk:lk,c:S.c,a:'st',id:S.id,p:Math.round(100*(s.l+s.p+(s.s?1:0))/3),inner:lk?'?':(s.s?'★':String(i+1)),lab:lk?'':esc(S.sh),stars:lk?-1:s.s,me:i===meI}});
+  var canTest=allDone();
+  nodes.push({lk:!canTest,lka:'lkt',c:'#1b1a1f',a:'test',big:1,inner:'📝',lab:canTest?'Probni ispit'+(P.pis?' · najbolje '+P.pis:''):'',rib:'ISPIT',me:meI===ST.length,stars:-1});
+  var cols=window.innerWidth>=640?4:3,CW=100/cols,RH=158,rows=Math.ceil(nodes.length/cols),H=rows*RH;
+  var cell=nodes.map(function(_,i){var r=Math.floor(i/cols),c0=i%cols;return[r%2?cols-1-c0:c0,r]});
+  var pts=cell.map(function(c){return[(c[0]+.5)*CW,c[1]*RH+40]}),d='M'+pts[0][0]+' '+pts[0][1];
+  for(var i=1;i<pts.length;i++)d+=' L'+pts[i][0]+' '+pts[i][1];
+  var map=nodes.map(function(n,i){
+    var st=n.stars<0?'':'<span class="stars">'+[0,1,2].map(function(k){return k<n.stars?'<b>★</b>':'★'}).join('')+'</span>';
+    return '<div class="gw" style="left:'+cell[i][0]*CW+'%;top:'+cell[i][1]*RH+'px;width:'+CW+'%"><button class="stn'+(n.lk?' lock':'')+(n.big?' big':'')+'" style="--c:'+n.c+'" data-a="'+(n.lk?(n.lka||'lk'):n.a)+'" data-id="'+(n.id||'')+'" aria-label="'+(n.lk?'Zaključano':n.lab)+'">'+
+      (n.p!=null&&!n.lk?'<span class="ring" style="--p:'+n.p+'%"></span>':'')+(n.me?'<span class="me">'+(P.av||'🦉')+'</span>':'')+(n.rib?'<span class="rib">'+(P.pis?'✓ '+P.pis:n.rib)+'</span>':'')+(n.lk&&!n.big?'?':n.inner)+'</button><div class="stl">'+n.lab+st+'</div></div>';
+  }).join('');
+  var got=ST.filter(function(S){return stp(S.id).s>0}).length;
+  var slots=ST.map(function(S){var on=stp(S.id).s>0;return '<div class="slot'+(on?' on':'')+'">'+(on?S.L:'?')+'</div>'}).join('');
+  var nk=ALL.filter(known).length;
+  var h=topBar(false)+scene(say)+
+   '<div class="hud"><button class="chip plr" data-a="exit" aria-label="Promijeni igrača">'+pIcon(P)+'<span>'+esc(P.name||'Igrač')+'</span><span class="mut">⏏</span></button><span class="chip">⭐ '+P.xp+'</span><span class="chip">★ '+totalStars()+' / '+ST.length*3+'</span><button class="chip hlp'+(HELPSEEN?'':' pulse')+'" data-a="help" aria-label="Pomoć – kako se igra">❓</button></div>'+
+   '<div class="duo"><button class="duob" data-a="board"><span class="ic">🏆</span><span><b>'+rk.t+'</b><small>'+rk.s+'</small></span></button><button class="duob" data-a="album"><span class="ic">📒</span><span><b>Pravila</b><small>naučeno '+nk+' / '+ALL.length+'</small></span></button></div>'+
+   '<div class="panel"><div class="wordh"><span>Tajna riječ</span><small>'+got+' / '+ST.length+' slova · po jedno za svaki mini test</small></div><div class="word">'+slots+'</div>'+
+   (dn?'<div class="mt"><button class="btn pur" data-a="day">🔁 Današnje ponavljanje ('+Math.min(dn,12)+')</button></div>':'')+
+   (nu?'<div class="mt"><button class="btn" data-a="go">▶ '+esc(nu.t)+'</button></div>':'')+
+   (er?'<div class="mt"><button class="btn red" data-a="err">Ispravi Brkkove zamke ('+er+')</button></div>':'')+'</div>'+
+   '<div class="grid" style="height:'+H+'px"><svg viewBox="0 0 100 '+H+'" preserveAspectRatio="none" aria-hidden="true"><path d="'+d+'" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="'+d+'" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="5" stroke-dasharray="2 10" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>'+map+'</div>'+
+   '<p class="foot">Gradivo: udžbenik, str. 19–34, i Verina bilježnica.<br><small id="cst">'+CLOUD[syncSt]+'</small><br><small>'+VERZIJA+'</small></p>';
+  set(h);onHome=true;
+}
+
+/* ---------- postaja ---------- */
+function station(S){
+  var s=stp(S.id),er=errs(S).length,nk=S.k.filter(known).length;
+  function step(a,ic,t,sub,lock,done){return '<button class="step'+(lock?' lock':'')+(done?' done':'')+'" style="--c:'+S.c+'" data-a="'+(lock?'lk2':a)+'" data-id="'+S.id+'"><span class="ic">'+ic+'</span><span><b>'+t+'</b><small>'+sub+'</small></span><span class="go">'+(lock?'🔒':done?'✓':'▶')+'</span></button>'}
+  var shield=!s.p?'':er?'Ispravi greške iz ove postaje ('+er+') i dobivaš štit 🛡️':'Nemaš grešaka u ovoj postaji: štit 🛡️ je tvoj!';
+  var x=runGet(S);
+  var h=topBar(true)+scene(esc(S.hook))+
+   '<div class="panel"><h2>'+(S.i+1)+'. '+esc(S.n)+'</h2><div class="mut">'+(s.l?'Naučeno: '+nk+' / '+S.k.length+' zadataka':'Pravila i '+zad(S.k.length)+' čekaju da ih otkriješ.')+'</div>'+
+   step('learn','📖','1. Upoznaj pravila',S.cards.length+' kartica iz udžbenika i bilježnice.',false,s.l)+
+   step('play','✏️','2. Vježba',x?'Nastavi gdje si stala: '+Math.min(x.i+1,x.q.length)+' / '+x.q.length:'Od lakših prema težima, sa sovinom pomoći.',!s.l,s.p)+
+   step('duel','🤖','3. Mini test: Brkko',s.s?'Najbolje: '+'★'.repeat(s.s)+'☆'.repeat(3-s.s)+'. Probaj za tri zvjezdice!':'Pobijedi Brkka i osvoji slovo „'+S.L+'”.',!s.p,s.s>0)+
+   (shield?'<div class="tip mt">'+shield+'</div>':'')+
+   (er?'<button class="btn red" data-a="errS" data-id="'+S.id+'">Ispravi greške postaje ('+er+')</button>':'')+'</div>';
+  set(h,home);
+}
+
+/* ---------- učenje: kartice s pravilima ---------- */
+var LR=null;
+function startLearn(S){LR={S:S,i:0};showCard()}
+function showCard(){
+  var S=LR.S,c=S.cards[LR.i],last=LR.i+1>=S.cards.length;
+  set(topBar(true)+'<div class="panel" style="margin-top:4px"><div class="qh"><span>Kartica '+(LR.i+1)+' / '+S.cards.length+'</span><span class="lvl">'+esc(S.sh)+'</span></div><div class="prog"><b style="width:'+(100*LR.i/S.cards.length)+'%"></b></div>'+
+    '<h2 class="mt">'+esc(c.h)+'</h2><div class="card">'+cardHtml(c)+'</div><div class="mt"><button class="btn" data-a="cnext">'+(last?'Gotovo, idem vježbati ✓':'Dalje ▶')+'</button></div>'+(LR.i?'<div class="row"><button class="btn s" data-a="cprev">◀ Natrag</button></div>':'')+'</div>',function(){LR=null;station(S)});
+}
+function cardNext(){
+  if(LR.i+1<LR.S.cards.length){LR.i++;sfx('tap');showCard();return}
+  var S=LR.S,first=!stp(S.id).l;LR=null;stp(S.id).l=1;if(first)P.xp+=10;save();sfx('win');
+  set(topBar(true)+scene('Pravila su sad u tvojoj bilježnici 📒. Vrijeme je za vježbu!')+'<div class="panel ctr"><h2>Pravila naučena</h2>'+(first?'<div class="big">⭐ +10</div>':'')+'<div class="mt"><button class="btn" data-a="play" data-id="'+S.id+'">✏️ Na vježbu</button></div><div class="row"><button class="btn s" data-a="home">Karta</button></div></div>',function(){station(S)});
+}
+
+/* ---------- runde ---------- */
+function begin(mode,S,q,extra){R={mode:mode,S:S,q:q,i:0,ok:0,n0:q.length,combo:0,xp:0,miss:[],hearts:3,lostH:0,shield:false,hp:q.length,max:q.length,say:'',anim:'',pos0:myPos(),helped:[]};if(extra)for(var k in extra)R[k]=extra[k];show()}
+/* nedovršena vježba: pamti se na ovom uređaju, po igraču i postaji */
+var RUNK='verinZamjeniceRunda';
+function runAll(){try{var o=JSON.parse(localStorage.getItem(RUNK)||'{}');return o&&typeof o==='object'?o:{}}catch(e){return{}}}
+function runPut(o){try{localStorage.setItem(RUNK,JSON.stringify(o))}catch(e){}}
+function runKey(S){return DB.cur&&S?DB.cur+'|'+S.id:''}
+function runGet(S){var k=runKey(S),x=k&&runAll()[k];if(!x||!Array.isArray(x.q)||!x.q.length)return null;if(x.rs!==(P.rs||0))return null;return x}
+function runDel(S){var o=runAll(),k=runKey(S);if(k&&o[k]){delete o[k];runPut(o)}}
+function runDelP(id){var o=runAll(),ch=false;Object.keys(o).forEach(function(k){if(k.indexOf(id+'|')===0){delete o[k];ch=true}});if(ch)runPut(o)}
+function runSave(){
+  if(!R||R.mode!=='play'||!R.S)return;var k=runKey(R.S);if(!k)return;var o=runAll();
+  o[k]={rs:P.rs||0,i:R.i+1,ok:R.ok,xp:R.xp,combo:R.combo,miss:R.miss.slice(),helped:R.helped.slice(),pos0:R.pos0,
+    q:R.q.map(function(T){return{id:T.k.id,s:T.stg,o:T.old?1:0,r:T.rq||0,pk:T.peek?1:0,b:T.back?1:0,na:T.noask?1:0,op:T.opts||null,bl:T.bl||null}})};
+  runPut(o);
+}
+function runResume(S,x){
+  var q=[];x.q.forEach(function(t){var k=TK[t.id];if(!k)return;var T=mk(k,t.s,t.o);if(t.op&&k.t==='ch')T.opts=t.op;if(t.bl&&k.t==='tb')T.bl=t.bl.filter(function(c){return cells(k).indexOf(c)>=0});
+    T.rq=t.r||0;if(t.pk)T.peek=1;if(t.b)T.back=1;if(t.na)T.noask=1;q.push(T)});
+  if(!q.length||x.q.length!==q.length){runDel(S);return false}
+  R={mode:'play',S:S,q:q,i:Math.min(Math.max(0,+x.i||0),q.length),ok:+x.ok||0,n0:q.length,combo:+x.combo||0,xp:+x.xp||0,miss:Array.isArray(x.miss)?x.miss:[],hearts:3,lostH:0,shield:false,hp:q.length,max:q.length,say:'',anim:'',pos0:x.pos0||myPos(),helped:Array.isArray(x.helped)?x.helped:[]};
+  if(R.i>=R.q.length){finish();return true}
+  toast('Nastavljaš gdje si stala: '+(R.i+1)+' / '+R.q.length);show();return true;
+}
+function startPlay(S){ /* od lakših prema težima: prepoznaj → tablica → napiši oblik → rod, broj, padež → zamke */
+  var sv=runGet(S);if(sv&&runResume(S,sv))return;
+  var q=review(S,2).map(function(k){return mk(k,'head',true)});
+  shuffle(lvl(S,1)).slice(0,5).forEach(function(k){q.push(mk(k))});
+  var tbs=shuffle(S.tbs);if(tbs[0])q.push(mk(tbs[0],'hint'));if(tbs[1])q.push(mk(tbs[1],'mid'));
+  var w=shuffle(lvl(S,3)).slice(0,6);w.forEach(function(k,i){q.push(mk(k,i<w.length/2?'hint':'head'))});
+  shuffle(lvl(S,4)).slice(0,5).forEach(function(k){q.push(mk(k))});
+  shuffle(lvl(S,5)).forEach(function(k){q.push(mk(k))});
+  begin('play',S,q);
+}
+function startDuel(S){
+  var q=[];
+  shuffle(lvl(S,1)).slice(0,2).forEach(function(k){q.push(mk(k))});
+  if(S.tbs.length)q.push(mk(pick1(S.tbs),'head'));
+  shuffle(lvl(S,3)).slice(0,2).forEach(function(k){q.push(mk(k))});
+  shuffle(lvl(S,4)).slice(0,2).forEach(function(k){q.push(mk(k))});
+  shuffle(lvl(S,5)).slice(0,3).forEach(function(k){q.push(mk(k))});
+  q=shuffle(q);review(S,2).forEach(function(k){q.splice(rnd(q.length+1),0,mk(k,'head',true))});
+  begin('duel',S,q,{shield:!errs(S).length,say:S.taunt,first:true});
+}
+function startErr(S){
+  var list=shuffle(errs(S)).slice(0,8);if(!list.length){S?station(S):home();return}
+  begin('err',S||null,list.map(function(k){return mk(k,'head')}),{list:list});
+}
+function dayList(){
+  var d=new Date();d.setHours(0,0,0,0);var t0=d.getTime();
+  return discovered().filter(function(k){var r=rec(k.id);return r.t>0&&r.t<t0&&!r.e}).sort(function(a,b){var x=rec(a.id),y=rec(b.id);return(x.h-y.h)||(x.t-y.t)});
+}
+function startDay(){var list=dayList().slice(0,12);if(!list.length){home();return}begin('day',null,shuffle(list).map(function(k){return mk(k,'head',true)}))}
+function fight(){return R.mode==='duel'}
+function backMode(){return fight()||R.mode==='day'}
+function bossPanel(){return '<div class="bossp" id="bp"><div class="bot '+R.anim+'">'+(R.anim==='hit'?'😵':'🤖')+'</div><div><b>'+BOT.name+'</b><div class="hp"><i style="width:'+(100*R.hp/R.max)+'%"></i></div><div class="bubble">'+R.say+'</div></div></div>'}
+function hearts(){return '<span class="hearts" aria-label="Srca: '+R.hearts+'">'+(R.shield?'🛡️ ':'')+'♥'.repeat(Math.max(0,R.hearts))+'♡'.repeat(3-Math.max(0,R.hearts))+'</span>'}
+function brkko(k){if(k.t==='ch'){var w=k.o==='pad'||k.o==='os'?null:(Array.isArray(k.o)?k.o.filter(function(o){return o!==k.a}):[]);var x=w&&w.length?pick1(w):k.o==='pad'?pick1(PADS.filter(function(p){return p!==k.a})):null;return x?'Ja bih rekao „<s>'+esc(x)+'</s>”. Bip!':'Ovo ću ti sigurno pobrkati! Bip!'}return k.t==='tb'?'Cijelu tablicu ću ti pobrkati! Bzzt!':'Ja bih napisao nešto sasvim krivo. Bip!'}
+function show(){
+  var T=R.q[R.i],k=T.k,fg=fight();R.fix=false;R.done=false;
+  if(fg&&!R.first){R.anim='';R.say=brkko(k)}R.first=false;
+  var lbl=(T.old?'Stari znanac · ':'')+(k.t==='tb'?{hint:'Tablica · uz trag',mid:'Tablica · pola',head:'Tablica · iz glave'}[T.stg]:k.t==='wr'&&T.stg==='hint'?kindsName(k)+' · uz trag':kindsName(k)),head;
+  if(fg)head='<div class="qh"><span>'+(R.max-R.hp+1>R.max?R.max:R.max-R.hp+1)+' / '+R.max+'</span>'+hearts()+'</div>'+bossPanel();
+  else head='<div class="qh"><span>'+Math.min(R.i+1,R.q.length)+' / '+R.q.length+'</span><span class="lvl">'+lbl+'</span><span>⭐ '+R.xp+'</span></div><div class="prog"><b style="width:'+(100*R.i/R.q.length)+'%"></b></div>';
+  var ask='';
+  if(k.t==='ch'){
+    ask=(/\[|___/.test(k.q)?'<div class="sen">'+sentHtml(k.q)+'</div>':'<div class="sen">'+esc(k.q)+'</div>')+
+      '<div class="verb">'+(k.o==='pad'?'U kojem je padežu podcrtana zamjenica?':k.o==='os'?'Koja je to osoba?':/___/.test(k.q)?'Što ide na crtu?':/\[/.test(k.q)&&!/\?$/.test(k.q)?'Odaberi točan odgovor za podcrtanu riječ:':'Odaberi točan odgovor:')+'</div>'+
+      '<div class="opts'+(k.o==='pad'?' pads':'')+'">'+T.opts.map(function(o,i){return '<button class="opt" data-a="pick1" data-id="'+i+'">'+optLbl(k,o)+'</button>'}).join('')+'</div>';
+  }else if(k.t==='wr'){
+    ask='<div class="sen">'+sentHtml(k.q)+'</div><label class="fld"><span>'+esc(k.ask)+(T.stg==='hint'?' <i class="hint">'+esc(hintOf(k.a[0]))+'</i>':'')+'</span><input id="f_w" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done"></label>';
+  }else{
+    ask='<div class="verb mt">'+(T.stg==='head'?'Napiši sve oblike iz glave:':'Upiši oblike koji nedostaju:')+'</div>'+tblHtml(k,T);
+  }
+  var chk=k.t==='ch'?'<div class="mt" id="chkw" hidden><button class="btn" id="chk" data-a="act">Dalje</button></div>':'<div class="mt"><button class="btn" id="chk" data-a="act">Provjeri</button></div>';
+  set(topBar(true)+'<div class="panel" style="margin-top:4px">'+head+ask+chk+askBtn(T)+'<div id="fb" aria-live="polite"></div></div>',quit);
+  var ins=document.querySelectorAll('.panel input');
+  for(var i=0;i<ins.length;i++)(function(ix){ins[ix].onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();for(var j=ix+1;j<ins.length;j++)if(!ins[j].disabled){ins[j].focus();return}act()}}})(i);
+  if(ins[0])ins[0].focus();
+}
+var quitArm=0;
+function quit(){var t=Date.now();if(R&&R.i>0&&t-quitArm>3000){quitArm=t;$('fb').innerHTML='<div class="fb no">Sigurno? Dodirni strelicu još jednom za izlaz.</div>';return}var S=R&&R.S;R=null;S?station(S):home()}
+function marked(typed,right){
+  var a=normA(typed),b=right,n=a.length,m=b.length,L=[],i,j;
+  for(i=0;i<=n;i++){L[i]=[];for(j=0;j<=m;j++)L[i][j]=0}
+  for(i=n-1;i>=0;i--)for(j=m-1;j>=0;j--)L[i][j]=a[i]===b[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+  var out='';i=0;j=0;
+  while(j<m){if(i<n&&a[i]===b[j]){out+=esc(b[j]);i++;j++}else if(i<n&&L[i+1][j]>=L[i][j+1])i++;else{out+='<span class="bad">'+esc(b[j])+'</span>';j++}}
+  return out;
+}
+function act(){if(!R)return;if(R.done){next();return}if(R.q[R.i].k.t==='ch')return;if(R.fix)checkFix();else check()}
+function refreshBoss(){var e=$('bp');if(e)e.outerHTML=bossPanel();var h=document.querySelector('.hearts');if(h)h.outerHTML=hearts()}
+function fields(T){return T.k.t==='wr'?[{id:'f_w',acc:T.k.a,nm:''}]:T.k.t==='tb'?T.bl.map(function(c){return{id:'c_'+c,acc:cellAcc(T.k,c),nm:cellName(T.k,c)}}):[]}
+/* zajedničko: točno ili krivo */
+function judge(T,good,showFix){
+  var k=T.k,fg=fight();
+  if(good&&T.peek&&backMode()){
+    var bq=mk(k,'head',T.old);bq.rq=T.rq;bq.noask=1;bq.back=1;R.q.push(bq);
+    if(fg){R.anim='';R.say='To ti je šapnula sova! Ne vrijedi. Bip!';refreshBoss()}
+    sfx('ok');finishQ(false,'Dobro. Ovaj se zadatak vraća malo kasnije, a tada ga riješi bez pomoći.');return;
+  }
+  gradeT(k,good,good&&T.peek?'hint':T.stg);
+  if(good){
+    R.ok++;R.combo++;var g=T.peek?4:T.stg!=='head'?5:k.t==='ch'?6:10;if(T.back&&g>6)g=6;addXp(g);save();
+    if(fg){R.hp--;R.anim='hit';R.say=pick1(BOT.hit);sfx('hit');refreshBoss()}else sfx('ok');
+    if(R.combo===3||R.combo===5||R.combo===8){addXp(5);save();popText('🔥 '+R.combo+' zaredom!')}else popText('+'+g);
+    finishQ(true,'');return;
+  }
+  R.combo=0;sfx('bad');var note='';
+  if(R.miss.indexOf(k.id)<0)R.miss.push(k.id);if(fg||T.rq<2){var c=mk(k,T.stg==='hint'?'mid':T.stg,T.old);c.rq=T.rq+1;R.q.push(c)}
+  if(fg){if(R.shield){R.shield=false;note='🛡️ Štit je odbio udarac! ';R.say='Štit?! To nije pošteno!'}else{R.hearts--;R.lostH++;R.say=pick1(BOT.laugh)}R.anim='laugh';refreshBoss()}
+  return note;
+}
+function pick1o(ix){
+  if(!R||R.done)return;var T=R.q[R.i],k=T.k,v=T.opts[+ix],good=v===k.a,ab=$('askb');if(ab)ab.remove();
+  var bs=document.querySelectorAll('.opt');for(var i=0;i<bs.length;i++){bs[i].disabled=true;if(T.opts[i]===k.a)bs[i].classList.add('ok');else if(i===+ix)bs[i].classList.add('no')}
+  $('chkw').hidden=false;
+  var note=judge(T,good);if(good)return;
+  finishQ(false,(note||'')+'Točno je: <b>'+esc(k.a)+'</b>.',true);
+}
+function check(){
+  var T=R.q[R.i],k=T.k,bad=[],ab=$('askb');if(ab)ab.remove();
+  fields(T).forEach(function(f){var el=$(f.id);if(okW(f.acc,el.value)){el.classList.add('okI');el.disabled=true}else bad.push(f)});
+  var good=!bad.length,note=judge(T,good);if(good)return;
+  if(R.done)return;R.fix=true;
+  var lines=bad.map(function(f){var t=normA($(f.id).value);return '<div>'+(f.nm?esc(f.nm)+': ':'')+(t?'<s>'+esc(t)+'</s> → ':'')+'<b>'+marked(t,f.acc[0])+'</b>'+(f.acc.length>1?' <span class="mut">(može i: '+esc(f.acc.slice(1).join(', '))+')</span>':'')+'</div>'}).join('');
+  bad.forEach(function(f){var el=$(f.id);el.value='';el.classList.add('badI');el.placeholder='napiši točno'});
+  $('fb').innerHTML='<div class="fb no">'+(note||'')+'Pogledaj crvena slova.'+lines+(k.why?'<div>'+esc(k.why)+'</div>':'')+'<div class="mut">Napiši '+(bad.length>1?'točne oblike':'točan oblik')+' još jednom pa nastavi.</div></div>';
+  $('chk').textContent='Provjeri ispravak';$(bad[0].id).focus();
+}
+function checkFix(){
+  var T=R.q[R.i],left=[];
+  fields(T).forEach(function(f){var el=$(f.id);if(el.disabled)return;if(okW(f.acc,el.value)){el.classList.remove('badI');el.classList.add('okI');el.disabled=true}else left.push(f)});
+  if(left.length){shake($(left[0].id));$(left[0].id).focus();return}
+  finishQ(false,'Sad je točno. Vratit će se još jednom.');
+}
+function finishQ(good,extra,isCh){
+  var T=R.q[R.i],k=T.k;R.done=true;runSave();
+  var why=k.why?'<div>'+esc(k.why)+'</div>':'';
+  $('fb').innerHTML='<div class="fb '+(good?'ok':'okish')+'">'+(good?pick1(['Točno!','Bravo!','Tako treba!','Odlično!','Super!']):extra)+why+(isCh&&!good&&!fight()&&T.rq<2?'<div class="mut">Ovaj zadatak vratit će se još jednom.</div>':'')+'</div>';
+  var b=$('chk');b.textContent=(fight()&&R.hearts<=0)||R.i+1>=R.q.length?'Rezultat':'Dalje';b.focus();
+}
+function next(){if(fight()&&R.hearts<=0){lost();return}if(R.i+1>=R.q.length){finish();return}R.i++;show()}
+function missList(m){return m.map(function(id){return TK[id]}).filter(Boolean).map(function(k){return esc(k.t==='tb'?'tablica „'+k.z+'”':k.q.replace(/[\[\]]/g,'').replace(/ \(.*\)$/,'').slice(0,60))}).filter(function(x,i,a){return a.indexOf(x)===i}).map(function(x){return '<li>'+x+'</li>'}).join('')}
+function lost(){
+  var S=R.S,m=R.miss.slice();R=null;sfx('bad');
+  set(topBar(true)+scene('Brkko je ovaj put bio jači. Ništa zato: ispravi greške pa mu se vrati!')+
+   '<div class="panel ctr"><div style="font-size:64px;line-height:1">🤖</div><h2>'+pick1(BOT.laugh)+'</h2><div class="mut">Pobrkao ti je:</div><ul class="ml">'+missList(m)+'</ul>'+
+   '<div class="mt"><button class="btn red" data-a="errS" data-id="'+S.id+'">Ispravi greške</button></div><div class="row"><button class="btn s" data-a="duel" data-id="'+S.id+'">Probaj opet</button><button class="btn s" data-a="home">Karta</button></div></div>',function(){station(S)});
+}
+function finish(){
+  var S=R.S,m=R.mode,miss=R.miss.slice(),xp=R.xp,h='',say='',hl=R.helped.length?'<br>Sova je pomogla '+R.helped.length+' puta.':'';
+  var ml=miss.length?'<div class="mut">Za ponoviti:</div><ul class="ml">'+missList(miss)+'</ul>':'';
+  if(m==='play'){
+    runDel(S);stp(S.id).p=1;P.rounds++;addXp(15);save();sfx('win');
+    say=miss.length?'Vježba gotova! Zadaci s greškom čekaju u „Ispravi greške”.':'Bez ijedne greške! Brkko se već trese.';
+    h='<h2>Vježba gotova</h2><div class="big">⭐ +'+(xp+15)+'</div><div class="mut" style="margin:6px 0 12px">'+(miss.length?'':'Sve iz prve!')+hl+'</div>'+ml+
+      (errs(S).length?'<button class="btn red" data-a="errS" data-id="'+S.id+'">Ispravi greške pa po štit 🛡️</button><div class="row"><button class="btn s" data-a="duel" data-id="'+S.id+'">🤖 Odmah na mini test</button><button class="btn s" data-a="home">Karta</button></div>'
+       :'<button class="btn" data-a="duel" data-id="'+S.id+'">🤖 Na mini test sa štitom 🛡️</button><div class="row"><button class="btn s" data-a="home">Karta</button></div>');
+  }else if(m==='duel'){
+    var st=R.lostH===0?3:R.lostH===1?2:1,s=stp(S.id),firstWin=!s.s;s.s=Math.max(s.s,st);P.rounds++;addXp(20+st*10);save();sfx('win');confetti();
+    var nx=ST[S.i+1];say=BOT.win;
+    h='<h2>Pobjeda nad Brkkom!</h2>'+stars3(st)+(firstWin?'<div class="mut">Novo slovo tajne riječi:</div><div class="mt"><span class="prize">'+S.L+'</span></div>':'')+
+      '<div class="mut" style="margin:10px 0 12px">⭐ +'+(xp+20+st*10)+hl+(st<3?'<br>Za tri zvjezdice pobijedi bez izgubljenog srca.':'')+'</div>'+ml+
+      (nx?'<button class="btn" data-a="st" data-id="'+nx.id+'">Sljedeća postaja ▶</button>':'<div class="secret">'+SECRET+'</div><div class="mut" style="margin:8px 0 12px">Tajna riječ je otkrivena! Sad si prava znalka zamjenica. 👑</div><button class="btn" data-a="test">📝 Probni ispit</button>')+'<div class="row"><button class="btn s" data-a="home">Karta</button></div>';
+  }else if(m==='day'){
+    P.rounds++;addXp(10);save();sfx('win');
+    var left=dayList().length,eAll=errs().length;
+    say=miss.length?'Ponavljanje gotovo! Zadaci s greškom čekaju u „Ispravi greške”.':'Sve točno! Tako se pamti.';
+    h='<h2>Ponavljanje gotovo</h2><div class="big">⭐ +'+(xp+10)+'</div><div class="mut" style="margin:6px 0 12px">'+(miss.length?'':'Bez greške.')+hl+'</div>'+ml+
+      (left?'<button class="btn pur" data-a="day">🔁 Još ponavljanja ('+Math.min(left,12)+')</button>':'')+(eAll?'<div class="mt"><button class="btn red" data-a="err">Ispravi greške ('+eAll+')</button></div>':'')+'<div class="row"><button class="btn s" data-a="home">Karta</button></div>';
+  }else{
+    P.rounds++;save();sfx('win');
+    var fixed=R.list.filter(function(k){return!rec(k.id).e}).length,left2=errs().length;
+    say=left2?'Dobro ide! Još '+zad(left2)+' čeka ispravak.':'Sve je ispravljeno! Brkko je bijesan.';
+    h='<h2>'+(fixed?'Ispravljeno: '+fixed:'Još malo!')+'</h2><div class="mut" style="margin:8px 0 12px">Zadatak je ispravljen kad ga dvaput riješiš točno bez pomoći.</div>'+(left2?'<button class="btn red" data-a="err">Ispravi greške ('+left2+')</button>':'')+'<div class="row">'+(S?'<button class="btn s" data-a="st" data-id="'+S.id+'">Natrag na postaju</button>':'')+'<button class="btn s" data-a="home">Karta</button></div>';
+  }
+  var pos=myPos(),jump=R.pos0&&pos&&pos<R.pos0?'<div class="jump">🏆 Skok na ljestvici! Sada si '+pos+'. od '+ranking().length+'.</div>':'';
+  R=null;set(topBar(true)+scene(say)+'<div class="panel ctr">'+jump+h+'</div>',S?function(){station(S)}:home);
+}
+
+/* ---------- bilježnica: pravila otkrivenih postaja ---------- */
+function album(){
+  var h=topBar(true)+scene('Ovo je tvoja bilježnica pravila. Otvori postaju i pročitaj kad god zatreba.')+'<div class="panel">';
+  ST.forEach(function(S){var l=stp(S.id).l,nk=S.k.filter(known).length;
+    h+='<details class="nb"'+(l?'':' disabled')+'><summary style="--c:'+S.c+'"><span class="ic">'+(l?S.i+1:'🔒')+'</span><b>'+(unlocked(S.i)?esc(S.n):'???')+'</b><small>'+(l?'naučeno '+nk+' / '+S.k.length:'još nije otkriveno')+'</small></summary>'+
+     (l?S.cards.map(function(c){return '<h3>'+esc(c.h)+'</h3><div class="card">'+cardHtml(c)+'</div>'}).join(''):'')+'</details>'});
+  set(h+'</div>',home);
+}
+
+/* ---------- probni ispit: kao u školi, ocjena na kraju ---------- */
+var TS=null;
+function testStart(){
+  if(!allDone()){toast('🔒 Prvo pobijedi Brkka u svih šest postaja');return}
+  var pool=function(l){return shuffle(ALL.filter(function(k){return k.lv===l&&k.t!=='tb'}))};
+  var tasks=[mk(pick1(ALL.filter(function(k){return k.t==='tb'})),'head')];
+  var b=pool(1).slice(0,3).concat([pick1(lvl(ST[5],5))]);
+  tasks=tasks.concat(b.map(function(k){return mk(k)}),pool(4).slice(0,3).map(function(k){return mk(k)}),pool(3).slice(0,3).map(function(k){return mk(k)}),
+    pool(5).filter(function(k){return b.indexOf(k)<0}).slice(0,3).map(function(k){return mk(k)}));
+  TS={tasks:tasks,sel:{},graded:false};
+  var h=topBar(true)+scene('Probni ispit: '+zad(tasks.length)+', bez pomoći. Riješi sve pa predaj; ocjenu dobiješ na kraju.')+'<div class="panel">';
+  tasks.forEach(function(T,i){var k=T.k,n=i+1,body='';
+    if(k.t==='tb')body='<div class="tq">'+n+'. Napiši sklonidbu.</div>'+tblHtml(k,T,n);
+    else if(k.t==='wr')body='<div class="tq">'+n+'. '+sentHtml(k.q)+'</div><label class="fld sm"><span>'+esc(k.ask)+'</span><input id="t'+n+'_w" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label>';
+    else body='<div class="tq">'+n+'. '+sentHtml(k.q)+(k.o==='pad'?' <span class="mut">– padež?</span>':k.o==='os'?' <span class="mut">– osoba?</span>':'')+'</div><div class="opts sm'+(k.o==='pad'?' pads':'')+'">'+T.opts.map(function(o,j){return '<button class="opt" data-a="tsel" data-id="'+n+'|'+j+'">'+optLbl(k,o)+'</button>'}).join('')+'</div>';
+    h+='<div class="trow">'+body+'<div id="tr'+n+'"></div></div>';
+  });
+  set(h+'<div class="mt"><button class="btn" id="sub" data-a="sub">Predaj ispit</button></div><div id="fb"></div></div>',home);
+}
+function tSel(id){if(!TS||TS.graded)return;var p=id.split('|'),n=+p[0];TS.sel[n]=+p[1];var bs=document.querySelectorAll('[data-id^="'+n+'|"]');for(var i=0;i<bs.length;i++)bs[i].classList.toggle('on',bs[i].getAttribute('data-id')===id);sfx('tap')}
+function grade5(p){return p>=.9?5:p>=.78?4:p>=.64?3:p>=.5?2:1}
+function testGrade(){
+  if(TS.graded){home();return}
+  var tot=0,ok=0;
+  TS.tasks.forEach(function(T,i){var k=T.k,n=i+1,pts=0,fb='';
+    if(k.t==='ch'){var s=TS.sel[n],v=s==null?null:T.opts[s];pts=v===k.a?1:0;
+      var bs=document.querySelectorAll('[data-id^="'+n+'|"]');for(var j=0;j<bs.length;j++){bs[j].disabled=true;if(T.opts[j]===k.a)bs[j].classList.add('ok');else if(j===s)bs[j].classList.add('no')}
+      if(!pts)fb='Točno: <b>'+esc(k.a)+'</b>. '+esc(k.why);}
+    else if(k.t==='wr'){var el=$('t'+n+'_w');el.disabled=true;pts=okW(k.a,el.value)?1:0;el.classList.add(pts?'okI':'badI');if(!pts)fb='Točno: <b>'+marked(el.value,k.a[0])+'</b>. '+esc(k.why)}
+    else{var good=0,bad=[];T.bl.forEach(function(c){var e=$('t'+n+'_'+c);e.disabled=true;if(okW(cellAcc(k,c),e.value)){good++;e.classList.add('okI')}else{e.classList.add('badI');bad.push(esc(cellName(k,c))+': <b>'+esc(cellAcc(k,c)[0])+'</b>')}});
+      pts=good/T.bl.length;if(bad.length)fb='Točno: '+bad.join(' · ')}
+    gradeT(k,pts===1,'head');tot++;ok+=pts;
+    $('tr'+n).innerHTML=fb?'<div class="fb no" style="margin-top:6px">'+fb+'</div>':'';
+  });
+  var oc=grade5(ok/tot);P.rounds++;P.xp+=Math.round(ok*5);P.pis=Math.max(P.pis||0,oc);save();TS.graded=true;sfx(oc>=4?'win':'ok');if(oc===5)confetti();
+  $('fb').innerHTML='<div class="fb '+(oc>=4?'ok':oc>=2?'okish':'no')+' ctr"><div class="big">Ocjena: '+oc+'</div><div>'+(Math.round(ok*10)/10)+' / '+tot+' bodova</div><div class="mut">Ocjena je otprilike kao u školi; učiteljica može bodovati drukčije. Tablica nosi dio boda za svaki točan oblik.</div></div>';
+  $('sub').textContent='Karta';$('fb').scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+/* ---------- igrači: tko igra, PIN, lik, ljestvica ---------- */
+var SPM='',PINFOR=null,EDIT=null,AVFOR=null,AVRET='',RSARM=null,BOARD=false;
+var PCOL=['#ff5d73','#ffa400','#13b5a0','#7a5cff','#ff7a3d','#3a86ff','#16a34a'];
+var CLOUD={ok:'☁️ Spojeno. Napredak se sprema i vidi na svim uređajima.',spajam:'⏳ Spajam se s oblakom i tražim igrače…',offline:'📴 Nema interneta. Napredak se čuva na ovom uređaju i šalje kad se spojiš.',greska:'⚠️ Spajanje s oblakom nije uspjelo. Napredak se čuva samo na ovom uređaju.',off:'Ovaj uređaj nije spojen s obiteljskim kodom, pa se napredak čuva samo ovdje.'};
+function pIcon(p){
+  if(p&&p.av)return '<i class="av">'+p.av+'</i>';
+  var nm=(p&&p.name)||'?',h=0;for(var i=0;i<nm.length;i++)h+=nm.charCodeAt(i);
+  return '<i class="av ini" style="background:'+PCOL[h%PCOL.length]+'">'+esc(Array.from(nm)[0].toUpperCase())+'</i>';
+}
+function toast(msg){var e=document.createElement('div');e.className='toast';e.textContent=msg;document.body.appendChild(e);setTimeout(function(){e.remove()},2400)}
+function shake(el){el.classList.remove('shk');void el.offsetWidth;el.classList.add('shk')}
+function showSplash(mode){
+  var sp=$('sp'),body='';
+  if(mode==='pick'&&!DB.order.length&&!fam)mode='new';
+  SPM=mode;sp.className='sp';
+  if(mode==='pick'){
+    body='<div class="ptop"><button data-a="board">🏆<b>Ljestvica</b></button><button data-a="help">❓<b>Kako se igra</b></button></div><p class="hi">Tko igra?</p><div class="plist">'+ranking().map(function(x,r){
+      var p=x.p,md=x.xp?['gold','silver','bronze'][r]||'':'',lk=!canUse(x.id),arm=RSARM===x.id;
+      return '<div class="pcard'+(lk?' plk':'')+'"><button class="pbtn'+(x.id===DB.cur&&!lk?' on':'')+(md?' '+md:'')+'" data-a="pick" data-p="'+x.id+'">'+pIcon(p)+'<span class="nm"><b>'+esc(p.name)+'</b><small>★ '+x.st+' · naučeno '+x.kn+'/'+ALL.length+'</small></span><span class="pxp">'+(md?'<span class="md">'+{gold:'🥇',silver:'🥈',bronze:'🥉'}[md]+'</span>':'')+'<b>'+x.xp+'</b><small>bodova</small></span></button>'+
+        (lk?'':'<div class="pico"><button data-a="avp" data-p="'+x.id+'">👑 Lik</button><button data-a="editp" data-p="'+x.id+'">✏️ Ime i PIN</button><button data-a="resetp" data-p="'+x.id+'"'+(arm?' class="warn"':'')+'>'+(arm?'Obrisati napredak? Dodirni opet':'↺ Ispočetka')+'</button></div>')+'</div>';
+    }).join('')+'</div><button class="btn pur" data-a="newp" style="margin-top:14px">+ Novi igrač</button>'+
+    (DB.order.length?'':'<p class="sinfo" style="margin-top:12px">Svatko napravi svoj profil i odabere svoj PIN od 4 broja.</p>')+'<p class="cloud">'+CLOUD[syncSt]+'</p>';
+  }else if(mode==='pin'){
+    var q=DB.players[PINFOR];
+    body='<div class="bigav">'+pIcon(q)+'</div><p class="hi" style="margin:6px 0 4px">'+esc(q?q.name:'')+'</p><p class="sinfo">Upiši svoj PIN.</p><form id="pf"><input id="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="••••" aria-label="PIN" style="letter-spacing:10px;font-size:28px;text-align:center"><button class="btn" type="submit">UĐI</button></form><button class="lnk" data-a="who">Natrag na igrače</button>';
+  }else if(mode==='av'){
+    var a=DB.players[AVFOR];
+    body='<p class="p1">'+esc(a?a.name:'')+'</p><p class="hi" style="margin:0 0 6px">Odaberi svoj lik</p><p class="sinfo">Prati te na karti i na ljestvici.</p><div class="avg">'+AVS.map(function(e){return '<button class="avb'+(a&&a.av===e?' on':'')+'" data-a="setav" data-v="'+e+'" aria-label="Lik '+e+'">'+e+'</button>'}).join('')+'</div>'+(AVRET==='pick'?'<button class="lnk" data-a="who">Natrag na igrače</button>':'');
+  }else{
+    var ed=mode==='edit',pe=ed?DB.players[EDIT]:null;
+    body='<p class="p1">'+(ed?'Uredi profil':'Igrač '+(DB.order.length+1))+'</p><form id="nf" data-m="'+mode+'"><label for="pname">'+(ed?'Ime':'Kako se zoveš?')+'</label><input id="pname" maxlength="16" autocomplete="off" placeholder="Upiši ime" value="'+(pe?esc(pe.name):'')+'"><label for="npin">'+(ed?'Novi PIN (ako ga želiš promijeniti)':'Smisli PIN od 4 broja')+'</label><input id="npin" type="tel" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="npr. 1234" style="letter-spacing:8px"><small class="pinn">PIN čuva tvoj profil: nitko drugi ne može igrati umjesto tebe. Isti PIN vrijedi na mobitelu, tabletu i računalu. Zapamti ga!</small><button class="btn" type="submit">'+(ed?'SPREMI':'IGRAJ')+'</button></form>'+(DB.order.length?'<button class="lnk" data-a="who">Natrag na igrače</button>':'');
+  }
+  sp.innerHTML='<div class="spc">'+OWL+'<h1>Tajna zamjenica</h1>'+body+'</div>';
+  if(mode==='pin')setTimeout(function(){var i=$('pin');if(i)i.focus()},50);
+  if(mode==='new'||mode==='edit')setTimeout(function(){var i=$('pname');if(i)i.focus()},50);
+}
+function hideSplash(){SPM='';var sp=$('sp');sp.className='';sp.innerHTML=''}
+function enter(){hideSplash();closeOv();R=null;home();sfx('win')}
+function doPick(id){
+  DB.cur=id;P=DB.players[id];setAuth(P);save();
+  if(!P.av){AVFOR=id;AVRET='enter';showSplash('av');return}
+  enter();
+}
+document.addEventListener('submit',function(e){
+  var f=e.target;if(f.id!=='pf'&&f.id!=='nf')return;e.preventDefault();
+  if(f.id==='pf'){
+    var i=$('pin'),q=DB.players[PINFOR],hv=pinHash(i.value.trim());
+    if(!q||(hv!==q.pin&&hv!==PINM)){i.value='';shake(i);sfx('bad');return}
+    var id=PINFOR;PINFOR=null;doPick(id);return;
+  }
+  var ni=$('pname'),v=ni.value.trim().slice(0,16),pn=$('npin'),pv=pn.value.trim(),ed=f.getAttribute('data-m')==='edit';
+  if(!v){shake(ni);return}
+  if((!ed||pv)&&!/^\d{4}$/.test(pv)){shake(pn);toast('PIN mora imati 4 broja');return}
+  if(DB.order.some(function(x){return!(ed&&x===EDIT)&&DB.players[x].name.toLowerCase()===v.toLowerCase()})){shake(ni);toast('Igrač s tim imenom već postoji');return}
+  if(ed){
+    var pe=DB.players[EDIT];if(!pe||!canUse(EDIT)){showSplash('pick');return}
+    pe.name=v;if(pv)pe.pin=pinHash(pv);setAuth(pe);touch(EDIT);sfx('tap');showSplash('pick');if(!R)home();return;
+  }
+  var nid='p'+Date.now();while(DB.players[nid])nid+='0';
+  var np=blank();np.name=v;np.pin=pinHash(pv);DB.players[nid]=np;DB.order.push(nid);
+  DB.cur=nid;P=np;setAuth(P);save();AVFOR=nid;AVRET='enter';showSplash('av');
+});
+
+function myRank(){ /* mjesto na ljestvici i poruka o suparniku */
+  var r=ranking(),i=-1;r.forEach(function(x,k){if(x.id===DB.cur)i=k});
+  var me=r[i],o={t:'Ljestvica',s:'Tko je najbolji u obitelji?',msg:''};
+  if(!me)return o;
+  if(r.length<2){o.s='Pozovi obitelj u igru!';return o}
+  if(!me.xp){o.s='Skupi prve bodove!';return o}
+  var up=r[i-1],dn=r[i+1];
+  if(up){
+    var d=up.xp-me.xp;o.t=(i+1)+'. od '+r.length;
+    o.s=d?'ispred: '+esc(up.p.name)+' (+'+d+' ⭐)':'jednako bodova: '+esc(up.p.name);
+    o.msg=d?esc(up.p.name)+' je ispred tebe za '+d+' ⭐. Možeš to stići!':'Ti i '+esc(up.p.name)+' imate jednako bodova. Tko će prvi pobjeći?';
+  }else{
+    o.t='Vodiš!';
+    if(dn){var d2=me.xp-dn.xp;o.s='2. mjesto: '+esc(dn.p.name)+' (−'+d2+' ⭐)';if(dn.xp)o.msg='Vodiš na ljestvici! '+esc(dn.p.name)+(d2<=50?' ti je za petama: samo '+d2+' ⭐ iza.':' je '+d2+' ⭐ iza tebe. Ne daj se prestići!')}
+  }
+  return o;
+}
+
+/* ---------- pomoć: „Pitaj sovicu” i „Kako se igra” ---------- */
+var ASKO=false,HELPK='verinaZamjenicePomoc',HELPSEEN=false;try{HELPSEEN=localStorage.getItem(HELPK)==='1'}catch(e){}
+var ASKSAY=['Hu-hu! Evo pravila. Pročitaj, zapamti pa riješi.','Ni sove ne znaju sve napamet. Pročitaj pravilo pa riješi.','Šapnut ću ti, ali Brkku ni riječi!'];
+function askBtn(T){
+  if(T.noask)return '<p class="hn" id="askb">🦉 Sova ti je ovdje već pomogla. Sad riješi sama!</p>';
+  return '<button class="askd" id="askb" data-a="ask"><i class="ad">'+OWL+'</i><span><b>Ne znaš? Pitaj sovicu</b><small>'+(backMode()?'pokaže ti pravilo · zadatak se zatim vraća i rješavaš ga sama':'pokaže ti pravilo · točan odgovor tada +4')+'</small></span></button>';
+}
+function openAsk(){
+  if(!R||R.fix||R.done)return;var T=R.q[R.i],k=T.k,S=k.S;if(T.noask)return;
+  T.peek=1;if(R.helped.indexOf(k.id)<0)R.helped.push(k.id);sfx('tap');
+  var sm=document.querySelector('#askb small');if(sm)sm.textContent=backMode()?'sova je pomogla · zadatak se vraća kasnije':'sova je pomogla · točan odgovor sada +4';
+  if(fight()){R.anim='';R.say='Hej! Sova ti šapće? Nije fer! Bip!';refreshBoss()}
+  var c=S.cards[S.sc[k.lv]!=null?S.sc[k.lv]:0];
+  if(k.t==='tb')c={h:'Sjeti se!',b:'<p>Zamisli imenicu uz zamjenicu i pitaj se padežnim pitanjem: <b>koga? čega?</b> (G), <b>komu? čemu?</b> (D), <b>koga? što?</b> (A), <b>o komu? o čemu?</b> (L), <b>s kim? čime?</b> (I).</p><p class="ex">Prvi oblik (N) je već upisan: '+esc(k.r[0][0]?k.r[0][0][0]:'nema ga')+'.</p>'+(k.note?'<p>'+esc(k.note)+'</p>':'')};
+  var ov=$('ov');BOARD=false;ASKO=true;ov.className='ov';
+  ov.innerHTML='<div class="sheet ask" role="dialog" aria-modal="true" aria-label="Sova pomaže"><div class="nh">'+OWL+'<div><b>Sova Mudra</b><p>'+pick1(ASKSAY)+'</p></div></div>'+
+   '<div class="nent"><small>'+esc(c.h)+'</small><div class="card">'+(c.b||'')+'</div></div>'+
+   '<p class="hn">'+(backMode()?(fight()?'U mini testu ovaj pogodak ne pogađa Brkka. ':'')+'Zadatak se vraća malo kasnije i tada ga rješavaš sama.':'Točan odgovor sada nosi +4 i ne broji se kao naučen iz glave.')+'</p><div class="mt"><button class="btn" data-a="askclose">Zapamćeno, idem riješiti</button></div></div>';
+  ov.scrollTop=0;
+}
+function closeAsk(){closeOv();if(!R||R.done)return;var ins=document.querySelectorAll('.panel input');for(var i=0;i<ins.length;i++)if(!ins[i].disabled&&!ins[i].value){ins[i].focus();return}}
+function renderHelp(){
+  if(!HELPSEEN){HELPSEEN=true;try{localStorage.setItem(HELPK,'1')}catch(e){}var hb=document.querySelector('.hlp');if(hb)hb.classList.remove('pulse')}
+  var ov=$('ov');BOARD=false;ASKO=false;ov.className='ov';
+  function li(ic,t,d){return '<li><i>'+ic+'</i><span><b>'+t+'</b> '+d+'</span></li>'}
+  ov.innerHTML='<div class="sheet help" role="dialog" aria-modal="true" aria-label="Kako se igra"><div class="bh"><h2>❓ Kako se igra</h2><button class="ib" data-a="close" aria-label="Zatvori">✕</button></div>'+
+   '<h3>1. Tko igra</h3><ul class="jl">'+
+    li('👤','Svoj profil:','svatko napravi svoj (+ Novi igrač), smisli PIN od 4 broja i odabere lik. Isti profil vrijedi na mobitelu, tabletu i računalu.')+
+    li('⏏','Promjena igrača:','dodirni svoje ime na karti. Sve se samo sprema.')+
+   '</ul><h3>2. Karta</h3><ul class="jl">'+
+    li('▶','Šest postaja, redom kao u udžbeniku:','osobne, povratna, posvojne, povratno-posvojna, upitne i pokazne zamjenice. Sljedeća se otvori kad pobijediš Brkka u prethodnoj.')+
+    li('📝','Probni ispit','je sedma postaja: zadaci iz svih šest postaja, bez pomoći, s ocjenom na kraju.')+
+    li('🔤','Tajna riječ:','svaki pobijeđeni mini test donosi jedno slovo.')+
+    li('🔁','Današnje ponavljanje','pita zadatke od prijašnjih dana. Najbolje je njime početi dan: razmak između ponavljanja pomaže pamćenju.')+
+   '</ul><h3>3. Postaja u tri koraka</h3><ul class="jl">'+
+    li('📖','Upoznaj pravila:','kartice iz udžbenika i bilježnice. Kasnije ih nađeš u 📒 Pravila.')+
+    li('✏️','Vježba:','od lakših prema težima: prepoznaj zamjenicu, popuni tablicu (prvo dva oblika, pa pola, pa sve), napiši oblik, odredi rod, broj i padež, i na kraju Brkkove zamke.')+
+    li('🤖','Mini test:','dvoboj s Brkkom, koji sve zamjenice brka. Točan odgovor je udarac njemu, a greška tebi uzima jedno od tri srca.')+
+    li('🛡️','Štit','odbija jednu grešku u mini testu. Dobiješ ga ako nemaš grešaka iz te postaje.')+
+   '</ul><h3>4. Pisanje i pomoć</h3><ul class="jl">'+
+    li('⌨️','Piši slovo po slovo.','Velika i mala slova nisu važna (osim kod Vi i Vaš, gdje biraš), a prijedlog (o, s, sa) smiješ napisati ili izostaviti.')+
+    li('🦉','Ne znaš? Pitaj sovicu:','pokaže ti pravilo. U vježbi točan odgovor tada nosi +4. U mini testu i ponavljanju takav pogodak ne vrijedi: zadatak se vrati malo kasnije.')+
+    li('❌','Greška:','točan oblik napišeš još jednom, a zadatak se vraća. Ispraviš ga kad ga dvaput riješiš točno bez pomoći (crveni gumb).')+
+   '</ul><h3>5. Bodovi</h3><ul class="jl">'+
+    li('⭐','Bodovi:','napisano iz glave 10, odabrani odgovor 6, uz trag 5, uz sovinu pomoć 4. Niz točnih donosi +5, a pobjeda nad Brkkom 30 do 50.')+
+    li('🏆','Obiteljska ljestvica','pokazuje tko ima najviše bodova.')+
+   '</ul><div class="mt"><button class="btn" data-a="close">Idemo igrati</button></div></div>';
+  ov.scrollTop=0;
+}
+
+function myPos(){var r=ranking();for(var i=0;i<r.length;i++)if(r[i].id===DB.cur)return i+1;return 0}
+function renderBoard(){
+  BOARD=true;var ov=$('ov'),rows=ranking(),md=['🥇','🥈','🥉'];ov.className='ov';
+  ov.innerHTML='<div class="sheet" role="dialog" aria-modal="true" aria-label="Obiteljska ljestvica"><div class="bh"><h2>🏆 Obiteljska ljestvica</h2><button class="ib" data-a="close" aria-label="Zatvori">✕</button></div><div class="brows">'+
+   (rows.map(function(x,i){return '<div class="brow'+(x.id===DB.cur&&!SPM?' mine':'')+(i<3&&x.xp?' med':'')+'"><span class="rk">'+(x.xp&&i<3?md[i]:i+1)+'</span>'+pIcon(x.p)+'<span class="nm"><b>'+esc(x.p.name)+'</b><small>★ '+x.st+' · naučeno '+x.kn+'/'+ALL.length+(x.p.pis?' · ispit '+x.p.pis:'')+'</small></span><span class="pts">'+x.xp+'<small>bodova</small></span></div>'}).join('')||'<p class="sinfo">Još nema igrača.</p>')+
+   '</div><p class="sinfo" style="margin:12px 0 0">Bodovi: napisano iz glave 10, odabrani odgovor 6, uz trag 5, uz sovinu pomoć 4, niz točnih zaredom +5, kartice 10, završena vježba 15, ponavljanje 10, pobjeda nad Brkkom 30 do 50, probni ispit 5 po bodu.</p><div class="mt"><button class="btn" data-a="close">Natrag</button></div></div>';
+  ov.scrollTop=0;
+}
+function closeOv(){BOARD=false;ASKO=false;var ov=$('ov');ov.className='';ov.innerHTML=''}
+function refreshAfterSync(){if(BOARD)renderBoard();if(SPM==='pick')showSplash('pick');else if(!SPM&&onHome){var y=window.scrollY;home();window.scrollTo(0,y)}}
+function syncUI(){if(SPM==='pick')showSplash('pick');var c=$('cst');if(c)c.textContent=CLOUD[syncSt]}
+document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;if(ASKO)closeAsk();else if($('ov').className)closeOv()});
+
+/* ---------- dodiri ---------- */
+function byId(id){for(var i=0;i<ST.length;i++)if(ST[i].id===id)return ST[i];return null}
+var ACT={
+  back:function(){(BACK||home)()},home:home,album:function(){sfx('tap');album()},act:act,sub:testGrade,
+  snd:function(){SND=!SND;try{localStorage.setItem('verinaZamjeniceZvuk',SND?'1':'0')}catch(e){}var b=document.querySelector('[data-a="snd"]');if(b)b.textContent=SND?'🔊':'🔇';sfx('tap')},
+  st:function(id){sfx('tap');station(byId(id))},
+  lk:function(){toast('🔒 Prvo pobijedi Brkka u prethodnoj postaji')},
+  lk2:function(){toast('🔒 Prvo završi prethodni korak')},
+  lkt:function(){toast('🔒 Otključava se kad pobijediš Brkka u svih šest postaja')},
+  who:function(){RSARM=null;showSplash('pick')},
+  exit:function(){R=null;LR=null;sfx('tap');showSplash('pick')},
+  newp:function(){sfx('tap');showSplash('new')},
+  pick:function(_,b){var id=b.getAttribute('data-p');if(!DB.players[id])return;if(canUse(id))doPick(id);else{PINFOR=id;sfx('tap');showSplash('pin')}},
+  avp:function(_,b){var id=b.getAttribute('data-p');if(!canUse(id))return;sfx('tap');AVFOR=id;AVRET='pick';showSplash('av')},
+  setav:function(_,b){var p=DB.players[AVFOR],v=b.getAttribute('data-v');if(!p||AVS.indexOf(v)<0)return;p.av=v;touch(AVFOR);if(AVRET==='enter'){AVRET='';enter()}else{sfx('win');showSplash('pick');if(!R)home()}},
+  editp:function(_,b){var id=b.getAttribute('data-p');if(!canUse(id))return;sfx('tap');EDIT=id;showSplash('edit')},
+  resetp:function(_,b){
+    var id=b.getAttribute('data-p'),p=DB.players[id];if(!p||!canUse(id))return;
+    if(RSARM!==id){RSARM=id;sfx('tap');showSplash('pick');setTimeout(function(){if(RSARM===id){RSARM=null;if(SPM==='pick')showSplash('pick')}},4000);return}
+    RSARM=null;runDelP(id);var n=blank();n.name=p.name;n.pin=p.pin;n.av=p.av;n.rs=Date.now();DB.players[id]=n;if(DB.cur===id)P=n;
+    touch(id);sfx('win');toast('↺ '+p.name+' kreće ispočetka');showSplash('pick');if(!R)home();
+  },
+  board:function(){sfx('tap');renderBoard()},close:closeOv,
+  ask:openAsk,askclose:closeAsk,day:function(){sfx('tap');startDay()},help:function(){sfx('tap');renderHelp()},
+  go:function(){var n=nextUp();if(!n)return;sfx('tap');if(n.a==='test')testStart();else station(n.S)},
+  learn:function(id){sfx('tap');startLearn(byId(id))},play:function(id){sfx('tap');startPlay(byId(id))},duel:function(id){sfx('tap');startDuel(byId(id))},
+  cnext:cardNext,cprev:function(){if(LR&&LR.i>0){LR.i--;sfx('tap');showCard()}},
+  pick1:function(id){pick1o(id)},tsel:function(id){tSel(id)},
+  err:function(){sfx('tap');startErr(null)},errS:function(id){sfx('tap');startErr(byId(id))},
+  test:function(){sfx('tap');testStart()}
+};
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-a]');if(!b||b.disabled)return;var f=ACT[b.getAttribute('data-a')];if(f)f(b.getAttribute('data-id'),b)});
+var rz=null;window.addEventListener('resize',function(){if(!onHome||SPM)return;clearTimeout(rz);rz=setTimeout(function(){if(onHome&&!SPM)home()},200)});
+home();
+showSplash('pick');
+cloudStart();
+if('serviceWorker' in navigator)window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(function(){})});
+</script>
+</body>
+</html>

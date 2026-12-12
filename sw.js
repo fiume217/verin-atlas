@@ -1,11 +1,11 @@
-const C='verine-ucilice-v10';
-const ASSETS=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable-512.png','apple-touch-icon.png','povijest/icon-512.png','geografija/icon-512.png','engleski/icon-512.png','povijest/fonts.css'];
+const C='verine-ucilice-v11';
+const ASSETS=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable-512.png','apple-touch-icon.png','povijest/icon-512.png','geografija/icon-512.png','engleski/icon-512.png','hrvatski/icon-512.png','povijest/fonts.css'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>Promise.all(ASSETS.map(a=>fetch(new Request(a,{cache:'reload'})).then(res=>res.ok&&c.put(a,res)).catch(()=>{})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('verine-ucilice-')&&k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
   const r=e.request,u=new URL(r.url);
   if(r.method!=='GET'||u.origin!==location.origin)return;
-  const p=u.pathname;if(p.includes('/povijest/')&&!p.endsWith('icon-512.png')&&!p.endsWith('fonts.css'))return;if(p.includes('/geografija/')&&!p.endsWith('icon-512.png'))return;if(p.includes('/engleski/')&&!p.endsWith('icon-512.png'))return;
+  const p=u.pathname;if(p.includes('/povijest/')&&!p.endsWith('icon-512.png')&&!p.endsWith('fonts.css'))return;if(p.includes('/geografija/')&&!p.endsWith('icon-512.png'))return;if(p.includes('/engleski/')&&!p.endsWith('icon-512.png'))return;if(p.includes('/hrvatski/')&&!p.endsWith('icon-512.png'))return;
   // stranica: prvo mreza, pa predmemorija (da se izmjene vide odmah)
   const nav=r.mode==='navigate'||p.endsWith('/')||p.endsWith('/index.html');
   e.respondWith(caches.open(C).then(c=>c.match(r,{ignoreSearch:true}).then(hit=>{
