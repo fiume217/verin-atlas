@@ -1,0 +1,116 @@
+{
+ "title": "Tajna zamjenica 2.0 – cijela učilica u lekcijama (jezgra: bilježnica, bonus: udžbenik)",
+ "type": [
+  "app"
+ ],
+ "goal": "Svih šest postaja postaju nizovi kratkih lekcija složenih po Verinoj bilježnici: pravilo, odmah zadaci o njemu, konkretna pomoć; gradivo koje je samo u udžbeniku neobavezan je bonus.",
+ "success": "Do nedjelje 13. 12. navečer Enes na adresi probe prođe barem jednu postaju i odobri objavu na Verinoj adresi; od ponedjeljka 14. 12. Vera prolazi 37 lekcija iz bilježnice, a mini test i probni ispit ne postave nijedan zadatak koji je samo u udžbeniku.",
+ "users": "Vera (6. razred, izvorna govornica, uči sama na tabletu u Chromeu; ispit 17. 12.); probu isprobava Enes na svom uređaju.",
+ "must_have": [
+  {
+   "item": "Svih šest postaja kao lekcije koje se otvaraju redom",
+   "accept": "Otvori svaku postaju: vidiš popis lekcija (13, 3, 6, 4, 5, 6). U novoj postaji otvorena je samo prva; nakon završene lekcije dobije kvačicu i otvori se sljedeća."
+  },
+  {
+   "item": "Jezgra je bilježnica: pravila i rečenice iz bilježnice",
+   "accept": "Lekcija 1 postaje 1 počinje rečenicom „Emil je plemenit i vedar dječak” i definicijom iz bilježnice; tablica „ja” u instrumentalu pokazuje „mnom” (kako je u bilježnici), a priznaje i „mnome”."
+  },
+  {
+   "item": "Pravilo pa odmah zadatak, u svakoj lekciji",
+   "accept": "U svakoj lekciji prvi je ekran jedna kartica s gumbom „Probaj”, a sljedeći zadatak o tom pravilu; nigdje dvije kartice zaredom."
+  },
+  {
+   "item": "Konkretno objašnjenje nakon greške, zadatak se vraća na kraju lekcije",
+   "accept": "Namjerno pogriješi: objašnjenje govori o toj rečenici i točnom odgovoru, opća kartica se ne otvara, a isti zadatak dođe ponovno prije ekrana „Lekcija gotova”."
+  },
+  {
+   "item": "Sova u dva koraka za svaki zadatak učilice",
+   "accept": "Dodirni sovu u bilo kojem zadatku: prvo trag baš za taj zadatak bez odgovora; „Pokaži rješenje” daje odgovor i zašto, a zadatak se vrati na kraju lekcije bez sove."
+  },
+  {
+   "item": "Sve tablice prvo kroz rečenice, zatim sve manje pomoći",
+   "accept": "Lekcije sklonidbe (ja … oni, sebe, moj, tko i što, koji): oblik po oblik u rečenicama, zatim tablica s 2 prazna polja, u sljedećoj lekciji prethodna tablica napola prazna. Krivi oblik dobije objašnjenje (dulji umjesto kraćeg, drugi padež, druga zamjenica)."
+  },
+  {
+   "item": "Bonus iz udžbenika: neobavezne lekcije na dnu postaje",
+   "accept": "Ispod mini testa je naslov „Bonus iz udžbenika” s lekcijama označenima zvjezdicom. Otvore se kad su lekcije gotove; mini test i sljedeća postaja otvoreni su i bez njih; završen bonus donosi bodove."
+  },
+  {
+   "item": "Mini test i probni ispit pitaju samo bilježnicu",
+   "accept": "Pokreni mini testove i probni ispit više puta: nijedan zadatak nije iz bonusa. Isto vrijedi za mješovitu vježbu, Današnje ponavljanje i „Ispravi greške”."
+  },
+  {
+   "item": "Verina učilica ostaje netaknuta do odobrenja",
+   "accept": "Otvori fiume217.github.io/verin-atlas/hrvatski/: piše Verzija 1.6 i sve radi kao prije. Nova verzija je na /verin-atlas/hrvatski-proba/, ima svoje igrače i ne šalje bodove na obiteljsku ljestvicu."
+  }
+ ],
+ "nice_to_have": [
+  "Album pravila (📒) s tablicama, dodatak iz udžbenika posebno označen",
+  "Napredak lekcija sprema se i spaja među uređajima (za objavu Veri)",
+  "Padežna pitanja uz tablicu „tko i što” ne odaju odgovor"
+ ],
+ "out_of_scope": [
+  "Objava na Verinoj adresi (tek nakon Enesova odobrenja)",
+  "Nova grafika, zvukovi i likovi",
+  "Izmjene igrača, PIN-a i obiteljske ljestvice",
+  "Gradivo izvan zamjenica",
+  "Ispravci u Verinu rukopisu (razlike se popisuju, ne ispravljaju)"
+ ],
+ "constraints": [
+  "Spremno za Veru u nedjelju 13. 12. navečer; ispit je u četvrtak 17. 12.",
+  "Jedna HTML datoteka, isti izgled i likovi",
+  "Id zadataka se ne mijenja i zadaci se ne brišu; novi idu na kraj postaje",
+  "Uz objavu Veri podići verziju i ime predmemorije u hrvatski/sw.js (v8)",
+  "Hrvatski standardni jezik; gdje se bilježnica i gramatika razilaze, vrijedi gramatika, a razlike se popisuju"
+ ],
+ "assumptions": [
+  {
+   "text": "Bonus su samo sadržaji kojih u bilježnici nema: kad dulji a kad kraći oblik, se/si, povratni glagoli, sklonidba moja, ovaj i ova te pisanje oblika pokaznih zamjenica, što/šta, upitne i odnosne. Zadaci koji pravilo iz bilježnice primjenjuju na nove rečenice ostaju jezgra.",
+   "from": "u-scope",
+   "risk": "med"
+  },
+  {
+   "text": "Odnosne zamjenice, koje su 12. 12. maknute iz zadataka, vraćaju se samo kao bonus-lekcija (4 zadatka), nikad u testovima.",
+   "from": "u-scope",
+   "risk": "med"
+  },
+  {
+   "text": "Lekcije se otvaraju redom; bonus se otvara tek kad su sve lekcije postaje gotove.",
+   "from": "inferred",
+   "risk": "low"
+  },
+  {
+   "text": "Tablice pokazuju oblike kako su u bilježnici; dvostruki oblici iz udžbenika (mnome, njime, kome, mome…) priznaju se, ali se ne prikazuju.",
+   "from": "u-material",
+   "risk": "low"
+  },
+  {
+   "text": "Kod objave Veri: bodovi, zvjezdice, slova i otvorene postaje ostaju; lekcije kreću od prve, a u postajama koje je već prošla sve su lekcije i mini test odmah otvoreni.",
+   "from": "app-data",
+   "risk": "med"
+  },
+  {
+   "text": "Nove rečenice za zadatke i tablice te 250-ak tragova pišem ja; Enes ih pregleda na probi.",
+   "from": "u-material",
+   "risk": "med"
+  },
+  {
+   "text": "Greška u bonus-zadatku vraća se unutar bonus-lekcije, ali ne ulazi u „Ispravi greške” ni u štit.",
+   "from": "inferred",
+   "risk": "low"
+  }
+ ],
+ "reject_if": [
+  "Sova ili objašnjenje greške pokažu opću karticu umjesto teksta o tom zadatku",
+  "Dvije kartice s pravilima zaredom bez zadatka između",
+  "Pogrešno riješen zadatak ne vrati se prije kraja lekcije",
+  "Zadatak koji je samo u udžbeniku pojavi se u mini testu ili probnom ispitu",
+  "Bilo kakva promjena na Verinoj adresi prije Enesova odobrenja",
+  "Jezična greška u tragu, rečenici ili objašnjenju"
+ ],
+ "open_risks": [
+  "37 lekcija u tri dana (pon–sri) puno je: oko 12 lekcija na dan uz mini testove",
+  "Tri mjesta u bilježnici pročitana su nesigurno (završava, obale, ovaj magarac)",
+  "Jezičnu točnost tragova i rečenica provjerio sam sam; nije ih pregledao nitko drugi"
+ ]
+}
