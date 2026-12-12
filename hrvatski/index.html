@@ -275,7 +275,7 @@ details.nb[disabled]{opacity:.55;pointer-events:none}
 <div id="sp"></div>
 <div id="ov"></div>
 <script>
-var VERZIJA='Verzija 1.5 · 12. 12. 2026.';
+var VERZIJA='Verzija 1.6 · 12. 12. 2026.';
 /* ---------- gradivo: udžbenik str. 19–34 i Verina bilježnica ----------
    lv: 1 = prepoznaj (b), 2 = sklonidba u tablici (a), 3 = napiši oblik (d), 4 = rod, broj, padež (c), 5 = zamka (f, g)
    [riječ] u rečenici = podcrtana zamjenica.
@@ -289,6 +289,7 @@ var BLIZ=['blizu govorne osobe','blizu sugovorne osobe','daleko od obiju osoba']
 var BLIZS={'blizu govorne osobe':'onaj tko govori','blizu sugovorne osobe':'onaj s kim se govori','daleko od obiju osoba':'blizu negovorne osobe'};
 var PRIP=['govornoj osobi','sugovornoj osobi','negovornoj osobi'];
 var VRSTE=['osobna','povratna','posvojna','povratno-posvojna','upitna','odnosna','pokazna'];
+var VRSTE6=['osobna','povratna','posvojna','povratno-posvojna','upitna','pokazna']; /* (1.6) sve vrste iz gradiva, uvijek istim redom */
 function ch(lv,q,o,a,why){return{t:'ch',lv:lv,q:q,o:o,a:a,why:why}}
 function wr(lv,q,ask,a,why){return{t:'wr',lv:lv,q:q,ask:ask,a:a.split('|'),why:why}}
 /* tablica: z = naslov, cols = stupci, r = 7 redaka (N–I); ćelije odvaja ';', oblici iz udžbenika '/', '-' = nema oblika;
@@ -395,7 +396,7 @@ var ST=[
  cards:[
   {h:'Čije je što?',b:'<p><b>Posvojne zamjenice</b> zamjenjuju posvojne pridjeve i označuju pripada li što govornoj, sugovornoj ili negovornoj osobi. Odgovaraju na pitanje <b>Čiji? Čija? Čije?</b></p><table class="rt"><tr><th></th><th>jednina</th><th>množina</th></tr><tr><td>1. osoba</td><td>moj</td><td>naš</td></tr><tr><td>2. osoba</td><td>tvoj</td><td>vaš</td></tr><tr><td>3. osoba</td><td>njegov, njezin</td><td>njihov</td></tr></table><p class="ex"><b>Perino</b> je drvce spremno. → <b>Moje</b> je drvce spremno.</p>'},
   {h:'Njih ili njihov?',b:'<p>Pazi, ove dvije se lako pobrkaju!</p><ul><li><b>njih</b> je <b>osobna</b> zamjenica (od oni): <i>Vidio sam <b>njih</b>.</i></li><li><b>njihov</b> je <b>posvojna</b> zamjenica: kaže čije je što: <i>To je <b>njihov</b> pas.</i></li></ul>'},
-  {h:'Rod, broj i padež',b:'<p>Posvojne zamjenice sklanjaju se kao posvojni pridjevi pa su u <b>istom rodu, broju i padežu kao imenica</b> na koju se odnose.</p><p>Savjet: uz zamjenicu uvijek zamisli imenicu.</p><p class="ex"><b>Moja</b> baka je najbolja. (ž. r., jd., N)<br><b>Mojoj</b> baki ništa nije teško. (ž. r., jd., D)<br><b>Njezina</b> kosa (kosa je jedna → jednina!)</p>'},
+  {h:'Rod, broj i padež',b:'<p>Posvojne zamjenice sklanjaju se kao posvojni pridjevi pa su u <b>istom rodu, broju i padežu kao imenica</b> na koju se odnose.</p><p>Savjet: uz zamjenicu uvijek zamisli imenicu.</p><p class="ex"><b>Moja</b> baka je najbolja. (ž. r., jd., N)<br><b>Mojoj</b> baki ništa nije teško. (ž. r., jd., D)<br><b>Njezina</b> kosa (kosa je jedna → jednina!)<br>Draga <b>moja</b> bako, dođi! (ž. r., jd., V – dozivanje)</p>'},
   {h:'Sklonidba: moj i moja',tb:['moj (m. r., jd.)','moja (ž. r., jd.)'],b:'<p>U muškom rodu posvojne zamjenice imaju <b>dulje i kraće</b> oblike u genitivu, dativu, akuzativu i lokativu. U akuzativu muškoga roda razlikuju se oblik <b>za živo</b> (vidim <b>mog</b> brata – kao genitiv) i <b>za neživo</b> (vidim <b>moj</b> stol – kao nominativ).</p>'},
   {h:'Vaš velikim slovom',b:'<p><b>Vaš</b> pišemo velikim slovom kad se <b>jednoj osobi</b> obraćamo s poštovanjem: <i>Poštovani učitelju, uvijek će Vas se sjećati Vaš učenik.</i></p><p>Kad se obraćamo <b>većem broju osoba</b>: <b>vaš</b> malim slovom.</p>'}
  ],
@@ -429,7 +430,13 @@ var ST=[
   ch(5,'Koja je od ovih zamjenica posvojna?',['njihov','njih'],'njihov','Njihov kaže čije je što (posvojna). Njih zamjenjuje osobe (osobna).'),
   wr(5,'Kuća pripada njima. → To je ___ kuća.','Upiši posvojnu zamjenicu:','njihova','Čija kuća? Njihova. Njima je osobna, a njihova posvojna zamjenica.'),
   C(4,ch(5,'Poštovana gospođo, ___ pismo je stiglo.',['Vaše','vaše'],'Vaše','Jednoj osobi s poštovanjem: Vaše velikim slovom.')),
-  C(4,ch(5,'Učenici, ___ torbe ostale su u razredu.',['vaše','Vaše'],'vaše','Obraćamo se većem broju osoba: vaše malim slovom.'))
+  C(4,ch(5,'Učenici, ___ torbe ostale su u razredu.',['vaše','Vaše'],'vaše','Obraćamo se većem broju osoba: vaše malim slovom.')),
+  C(4,ch(5,'Razrednice, jučer smo vidjeli ___ novu kuću.',['Vašu','vašu'],'Vašu','Obraćamo se jednoj osobi (razrednici) s poštovanjem: Vašu velikim slovom.')),
+  C(4,ch(5,'Učenici šestih razreda, ___ razrednici čekaju vas u zbornici.',['vaši','Vaši'],'vaši','Obraćamo se većem broju osoba (učenicima): vaši malim slovom.')),
+  C(4,ch(5,'Poštovani ravnatelju, ___ učenici zahvaljuju Vam na pomoći.',['Vaši','vaši'],'Vaši','Obraćamo se jednoj osobi (ravnatelju) s poštovanjem: Vaši velikim slovom.')),
+  wr(3,'Dođi ovamo, ___ dijete! (moj)','Upiši zamjenicu u pravom obliku:','moje','Dozivamo dijete: vokativ (oj!). Dijete je s. r., jd. → moje.'),
+  wr(3,'Slušaj me, ___ prijatelju! (moj)','Upiši zamjenicu u pravom obliku:','moj','Dozivamo prijatelja: vokativ (oj!). Prijatelj je m. r., jd. → moj.'),
+  ch(4,'Draga [moja] bako, sretan ti rođendan!',['ž. r., jd., V','ž. r., jd., N','ž. r., mn., N','ž. r., jd., D'],'ž. r., jd., V','Dozivamo baku: vokativ (oj!). Ženski rod, jednina.')
  ]},
 {id:'s4',n:'Povratno-posvojna zamjenica',sh:'Svoj',c:'#3a86ff',L:'L',
  hook:'Svoj, svoja, svoje: kad stvar pripada baš onome tko obavlja radnju. Tea nosi svoju majicu, a ne tuđu!',
@@ -469,9 +476,9 @@ var ST=[
  taunt:'<s>Šta</s>? <s>Šta</s>? <s>Šta</s> je to „što”? Bip!',
  cards:[
   {h:'Pitanja',b:'<p><b>Upitne zamjenice</b> su upitne riječi u upitnim rečenicama. Zamjenjuju riječ ili riječi koje se očekuju u odgovoru: <b>tko, što, koji, čiji, kakav, kolik</b>.</p><p class="ex"><b>Tko</b> je najbolji prijatelj prijedlogu? – Imenica.<br><b>Čega</b> se najviše boji pitanje? – Čestice da.</p><ul><li><b>tko</b> – osoba · <b>što</b> – stvar</li><li><b>koji</b> – biramo jedan od više</li><li><b>čiji</b> – komu pripada</li><li><b>kakav</b> – osobina · <b>kolik</b> – veličina</li></ul>'},
-  {h:'Sklonidba: tko, što, koji',tb:['tko i što','koji (m. r., jd.)'],b:'<p>Padežne oblike zamjenica tko i što poznaješ kao padežna pitanja. Zamjenice koji, čiji, kakav i kolik sklanjaju se kao pridjevi.</p>'},
+  {h:'Sklonidba: tko, što, koji',tb:['tko i što','koji (m. r., jd.)','koji (m. r., mn.)'],b:'<p>Padežne oblike zamjenica tko i što poznaješ kao padežna pitanja. Zamjenice koji, čiji, kakav i kolik sklanjaju se kao pridjevi.</p>'},
   {h:'Što, a ne šta',b:'<p>U razgovornom jeziku često se čuje <b>šta</b>. U hrvatskom standardnom jeziku upitna zamjenica glasi <b>što</b>.</p><p class="ex"><s>Šta</s> <b>Što</b> si želio raditi danas?</p>'},
-  {h:'Upitne i odnosne',b:'<p>Iste riječi mogu biti i <b>odnosne zamjenice</b>: tada ne pitaju, nego <b>spajaju dvije rečenice</b>.</p><p class="ex">Pogriješio je onaj <b>tko</b> napiše vlastitu imenicu malim slovom.<br>Najbolji je prijatelj prijedlogu imenica, <b>što</b> potvrđuje njihov odnos.</p>'}
+  {h:'Nauči više: upitne i odnosne',b:'<p class="mut">Dodatak iz udžbenika. Na ovo se ne odnose zadaci u učilici.</p><p>Iste riječi mogu biti i <b>odnosne zamjenice</b>: tada ne pitaju, nego <b>spajaju dvije rečenice</b>.</p><p class="ex">Pogriješio je onaj <b>tko</b> napiše vlastitu imenicu malim slovom.<br>Najbolji je prijatelj prijedlogu imenica, <b>što</b> potvrđuje njihov odnos.</p>'}
  ],
  sc:{1:0,2:1,3:1,4:1,5:2},
  k:[
@@ -482,12 +489,12 @@ var ST=[
   ch(1,'___ je odnos između lokativa i prijedloga? – Nerazdvojiv.',['Kakav','Tko','Kolik','Čiji'],'Kakav','Pitamo za osobinu → kakav.'),
   ch(1,'___ je taj kamion? – Velik kao kuća.',['Kolik','Koji','Čiji','Tko'],'Kolik','Pitamo za veličinu → kolik.'),
   ch(1,'___ se najviše boji pitanje? – Čestice da.',['Čega','Koga','Što','Čemu'],'Čega','Bojati se čega? Genitiv od što.'),
-  C(3,ch(1,'[Tko] je pojeo kolač?',['upitna','odnosna'],'upitna','Pita nešto, a rečenica završava upitnikom.')),
-  C(3,ch(1,'Pogriješio je onaj [tko] napiše vlastitu imenicu malim slovom.',['upitna','odnosna'],'odnosna','Ne pita ništa, nego spaja dvije rečenice.')),
-  C(3,ch(1,'[Što] si želio raditi danas?',['upitna','odnosna'],'upitna','Pita nešto: upitna zamjenica.')),
-  C(3,ch(1,'Najbolji je prijatelj prijedlogu imenica, [što] potvrđuje njihov odnos.',['upitna','odnosna'],'odnosna','Spaja dvije rečenice: odnosna zamjenica.')),
-  C(3,ch(1,'Ovo je dječak [koji] je pobijedio.',['upitna','odnosna'],'odnosna','Spaja dvije rečenice: odnosna zamjenica.')),
-  C(3,ch(1,'[Koji] je tvoj omiljeni predmet?',['upitna','odnosna'],'upitna','Pita nešto: upitna zamjenica.')),
+  ch(1,'[Tko] je pojeo kolač?',['osobna','upitna'],'upitna','Tko pita za osobu: upitna zamjenica.'),
+  ch(1,'[On] je pojeo kolač.',['osobna','upitna'],'osobna','On zamjenjuje osobu o kojoj se govori: osobna zamjenica.'),
+  ch(1,'[Čiji] je ovo kaput?',['posvojna','upitna'],'upitna','Čiji pita komu što pripada: upitna zamjenica.'),
+  ch(1,'Ovo je [moj] kaput.',['posvojna','upitna'],'posvojna','Moj kaže komu kaput pripada: posvojna zamjenica.'),
+  ch(1,'S [kim] ideš u kino?',['osobna','upitna'],'upitna','Pita za osobu (s kim?): upitna zamjenica tko u instrumentalu.'),
+  ch(1,'Idem u kino s [njim].',['osobna','upitna'],'osobna','Njim zamjenjuje osobu (on): osobna zamjenica.'),
   tb('tko i što',['tko','što'],['tko;što','koga;čega','komu~kome;čemu','koga;što','-;-','komu~kome;čemu','kim~kime;čim~čime']),
   tb('koji (m. r., jd.)',['oblik'],['koji','kojeg/kojega','kojem/kojemu','kojeg/kojega','-','kojem/kojemu','kojim'],'Akuzativ je ovdje za živo; za neživo je koji.','U akuzativu napiši oblik za živo.'),
   wr(3,'O ___ razmišljaš? (tko)','Upiši zamjenicu u pravom obliku:','komu|kome','O komu? Lokativ od tko.'),
@@ -501,7 +508,8 @@ var ST=[
   ch(4,'[Čije] su ovo knjige?',['ž. r., mn., N','ž. r., jd., G','s. r., jd., N','ž. r., mn., A'],'ž. r., mn., N','Knjige: ž. r., množina, nominativ.'),
   ch(4,'[Kakvu] haljinu želiš?',['ž. r., jd., A','ž. r., jd., N','ž. r., mn., A','ž. r., jd., I'],'ž. r., jd., A','Želiš što? Haljinu: ž. r., jd., akuzativ.'),
   ch(5,'___ si želio raditi danas?',['Što','Šta'],'Što','U hrvatskom standardnom jeziku: što, a ne šta.'),
-  ch(5,'___ ćeš joj darovati za rođendan?',['Što','Šta'],'Što','U hrvatskom standardnom jeziku: što, a ne šta.')
+  ch(5,'___ ćeš joj darovati za rođendan?',['Što','Šta'],'Što','U hrvatskom standardnom jeziku: što, a ne šta.'),
+  tb('koji (m. r., mn.)',['oblik'],['koji','kojih','kojim/kojima','koje','-','kojim/kojima','kojim/kojima'],'Akuzativ množine: koje (vidim koje dječake?).')
  ]},
 {id:'s6',n:'Pokazne zamjenice',sh:'Pokazne',c:'#ff5d73',L:'I',
  hook:'Ovaj, taj, onaj: pokazne zamjenice pokazuju na što i kažu kojoj je osobi to blizu.',
@@ -509,9 +517,10 @@ var ST=[
  cards:[
   {h:'Ovaj, taj, onaj',b:'<p><b>Pokazne zamjenice</b> pokazuju na što i određuju kojoj je osobi što blisko.</p><table class="rt"><tr><th></th><th>Koji?</th><th>Kakav?</th><th>Kolik?</th></tr><tr><td>blizu <b>govorne</b> osobe</td><td>ovaj</td><td>ovakav</td><td>ovolik</td></tr><tr><td>blizu <b>sugovorne</b> osobe</td><td>taj</td><td>takav</td><td>tolik</td></tr><tr><td><b>daleko</b> od obiju osoba<br>(blizu negovorne osobe)</td><td>onaj</td><td>onakav</td><td>onolik</td></tr></table><p class="ex">Tata: Želim <b>ovaj</b> televizor! (televizor je uz tatu, koji govori)<br>Prodavač: <b>Taj</b> televizor nije za vas. (televizor je uz tatu, s kojim prodavač razgovara)<br>Prodavač: Bolje da uzmete <b>onaj</b> tamo. (televizor je daleko od obojice)</p>'},
   {h:'Sklonidba: ovaj i ova',tb:['ovaj (m. r., jd.)','ova (ž. r., jd.)'],b:'<p>Pokazne zamjenice sklanjaju se kao pridjevi. Savjet: uz zamjenicu uvijek dodaj imenicu, lakše je.</p>'},
-  {h:'Osobna ili pokazna?',b:'<p>Oblici osobnih i pokaznih zamjenica katkad se jednako pišu. <b>Pokazna</b> stoji uz imenicu na koju pokazuje.</p><table class="rt"><tr><th>osobna</th><th>pokazna</th></tr><tr><td><b>Ti</b> si mi najdraža osoba.</td><td><b>Ti</b> dječaci su baš pristojni.</td></tr><tr><td><b>Ona</b> je potvrdila dolazak.</td><td><b>Ona</b> djevojčica raduje se dolasku.</td></tr><tr><td>Mislila sam <b>te</b> nazvati.</td><td>Pozovi <b>te</b> prijatelje.</td></tr></table><p>Pokazne zamjenice pokazuju na što, a osobne zamjenjuju govornu, sugovornu i negovornu osobu.</p>'}
+  {h:'Osobna ili pokazna?',b:'<p>Oblici osobnih i pokaznih zamjenica katkad se jednako pišu. <b>Pokazna</b> stoji uz imenicu na koju pokazuje.</p><table class="rt"><tr><th>osobna</th><th>pokazna</th></tr><tr><td><b>Ti</b> si mi najdraža osoba.</td><td><b>Ti</b> dječaci su baš pristojni.</td></tr><tr><td><b>Ona</b> je potvrdila dolazak.</td><td><b>Ona</b> djevojčica raduje se dolasku.</td></tr><tr><td>Mislila sam <b>te</b> nazvati.</td><td>Pozovi <b>te</b> prijatelje.</td></tr></table><p>Pokazne zamjenice pokazuju na što, a osobne zamjenjuju govornu, sugovornu i negovornu osobu.</p>'},
+  {h:'Svih šest vrsta',b:'<p>Kad ne znaš koja je vrsta, pitaj se redom:</p><table class="rt"><tr><td><b>osobna</b></td><td>zamjenjuje osobu: ja, ti, on, mi, vi, oni (me, mu, ga, njih…)</td></tr><tr><td><b>povratna</b></td><td>radnja se vraća na onoga tko je obavlja: sebe, se, si, sobom</td></tr><tr><td><b>posvojna</b></td><td>čije je? moj, tvoj, njegov, njezin, naš, vaš, njihov</td></tr><tr><td><b>povratno-posvojna</b></td><td>pripada onome tko obavlja radnju: svoj</td></tr><tr><td><b>upitna</b></td><td>pita: tko, što, koji, čiji, kakav, kolik</td></tr><tr><td><b>pokazna</b></td><td>pokazuje: ovaj, taj, onaj (ovakav, takav, onakav…)</td></tr></table><p>Pazi na parove koji se lako pobrkaju: <i>njih</i> (osobna) i <i>njihov</i> (posvojna), <i>njegov</i> i <i>svoj</i>, <i>ti</i> (osobna) i <i>ti dječaci</i> (pokazna).</p>'}
  ],
- sc:{1:0,2:1,3:1,4:1,5:2},
+ sc:{1:0,2:1,3:1,4:1,5:2,6:3},
  k:[
   ch(1,'Želim [ovaj] televizor!',BLIZ,'blizu govorne osobe','Govori tata, a televizor je uz njega → ovaj.'),
   ch(1,'[Taj] televizor nije za vas.',BLIZ,'blizu sugovorne osobe','Govori prodavač, a televizor je uz tatu, s kojim razgovara → taj.'),
@@ -539,7 +548,26 @@ var ST=[
   ch(5,'[Ona] je potvrdila svoj dolazak.',['osobna','pokazna'],'osobna','Ona zamjenjuje osobu i ne stoji uz imenicu → osobna.'),
   ch(5,'[Ona] djevojčica raduje se dolasku.',['osobna','pokazna'],'pokazna','Ona stoji uz imenicu djevojčica → pokazna.'),
   ch(5,'Mislila sam [te] nazvati.',['osobna','pokazna'],'osobna','Te znači tebe: osobna zamjenica.'),
-  ch(5,'Pozovi [te] prijatelje na rođendan.',['osobna','pokazna'],'pokazna','Te stoji uz imenicu prijatelje → pokazna.')
+  ch(5,'Pozovi [te] prijatelje na rođendan.',['osobna','pokazna'],'pokazna','Te stoji uz imenicu prijatelje → pokazna.'),
+  ch(1,'[Ove] godine idemo na more.',BLIZ,'blizu govorne osobe','Ove je oblik zamjenice ovaj (ova). Ov- znači blizu govorne osobe.'),
+  ch(1,'Pozdravi [te] žene od mene.',BLIZ,'blizu sugovorne osobe','Te je oblik zamjenice taj (ta). T- znači blizu sugovorne osobe.'),
+  ch(1,'Ne volim [onakve] filmove.',BLIZ,'daleko od obiju osoba','Onakve je oblik zamjenice onakav. On- znači daleko od obiju osoba.'),
+  ch(1,'[Tolika] torba neće stati u ormar.',BLIZ,'blizu sugovorne osobe','Tolika je oblik zamjenice tolik. T- znači blizu sugovorne osobe.'),
+  ch(1,'Sjećaš li se [onih] ljudi s izleta?',BLIZ,'daleko od obiju osoba','Onih je oblik zamjenice onaj. On- znači daleko od obiju osoba.'),
+  ch(6,'[Mi] smo pobijedili na natjecanju.',VRSTE6,'osobna','Mi zamjenjuje osobe koje govore: osobna zamjenica.'),
+  ch(6,'Umivam [se] hladnom vodom.',VRSTE6,'povratna','Umivam sebe → se: povratna zamjenica.'),
+  ch(6,'[Njihov] pas laje cijelu noć.',VRSTE6,'posvojna','Čiji pas? Njihov: posvojna zamjenica.'),
+  ch(6,'Ana je zaboravila [svoju] torbu.',VRSTE6,'povratno-posvojna','Torba pripada Ani, koja obavlja radnju → svoju: povratno-posvojna.'),
+  ch(6,'[Čiju] si knjigu posudio?',VRSTE6,'upitna','Čiju pita komu knjiga pripada: upitna zamjenica.'),
+  ch(6,'[Onu] kuću na brdu sagradio je djed.',VRSTE6,'pokazna','Onu pokazuje na kuću: pokazna zamjenica.'),
+  ch(6,'Sestra [mu] je posudila bicikl.',VRSTE6,'osobna','Mu je kraći oblik od njemu (on): osobna zamjenica.'),
+  ch(6,'Ponio je kišobran sa [sobom].',VRSTE6,'povratna','Sa sobom: radnja se vraća na onoga tko je obavlja. Povratna zamjenica.'),
+  ch(6,'[Kakvu] haljinu želiš?',VRSTE6,'upitna','Kakvu pita za osobinu: upitna zamjenica.'),
+  ch(6,'Učiteljica je pohvalila [naš] razred.',VRSTE6,'posvojna','Čiji razred? Naš: posvojna zamjenica.'),
+  ch(6,'Djeca su pospremila [svoje] igračke.',VRSTE6,'povratno-posvojna','Igračke pripadaju djeci, koja ih spremaju → svoje: povratno-posvojna.'),
+  ch(6,'[Taj] film smo već gledali.',VRSTE6,'pokazna','Taj pokazuje na film: pokazna zamjenica.'),
+  ch(6,'[Njih] nismo vidjeli na izletu.',VRSTE6,'osobna','Njih zamjenjuje osobe (oni) i ne kaže čije je što: osobna, a ne posvojna.'),
+  ch(6,'[Te] cipele su mi male.',VRSTE6,'pokazna','Te stoji uz imenicu cipele i pokazuje na njih: pokazna.')
  ]}
 ];
 var TK={},ALL=[];
@@ -706,7 +734,7 @@ var PADT=['tko?','koga?','komu?','koga?','oj!','o komu?','s kim?'];
 function normA(s){return String(s).toLowerCase().replace(/[.,!?;:„”"'()]/g,' ').trim().replace(/\s+/g,' ').replace(/^(o|s|sa|u|na|bez|za|od|k|ka|prema|izvan) /,'')}
 function okW(acc,val){var v=normA(val);return !!v&&acc.some(function(a){return normA(a)===v})}
 function sentHtml(q){return esc(q).replace(/ → /g,'<br><span class="arr">→</span> ').replace(/\[([^\]]+)\]/g,'<u class="pw">$1</u>').replace(/___/g,'<span class="gap">&nbsp;</span>')}
-function optsOf(k){if(k.o==='pad')return PADS.slice();if(k.o==='os')return OSOBE.slice();if(k.o===BLIZ||k.o.length===3)return k.o.slice();return shuffle(k.o)}
+function optsOf(k){if(k.o==='pad')return PADS.slice();if(k.o==='os')return OSOBE.slice();if(k.o===BLIZ||k.o===VRSTE6||k.o.length===3)return k.o.slice();return shuffle(k.o)}
 function optLbl(k,o){return k.o==='pad'?'<b>'+o+'</b><small>'+PADQ[o]+'</small>':k.o===BLIZ?'<b>'+esc(o)+'</b><small>'+BLIZS[o]+'</small>':esc(o)}
 /* što se u zadatku s odabirom pita: po skupu ponuđenih odgovora */
 function isSet(o,set){return Array.isArray(o)&&o.every(function(x){return set.indexOf(x)>=0})}
@@ -738,7 +766,7 @@ function tblHtml(k,T,test){ /* T = zadatak (prazna polja), bez T = cijela tablic
   return h+'</table>'+(nt?'<div class="mut tbn">'+esc(nt)+'</div>':'')+'</div>';
 }
 function cardHtml(c){return (c.b||'')+(c.tb?c.tb.map(function(z){return tblHtml(tbByName(z))}).join(''):'')}
-function kindsName(k){return k.t==='tb'?'Tablica':k.lv===1?'Prepoznaj':k.lv===3?'Napiši oblik':k.lv===4?(k.o==='pad'?'Padež':'Rod, broj, padež'):'Zamka!'}
+function kindsName(k){return k.t==='tb'?'Tablica':k.lv===6?'Sve vrste':k.lv===1?'Prepoznaj':k.lv===3?'Napiši oblik':k.lv===4?(k.o==='pad'?'Padež':'Rod, broj, padež'):'Zamka!'}
 function ansText(k){return k.t==='ch'?k.a:k.t==='wr'?k.a[0]:''}
 function gradeT(k,good,stg){
   var r=rec(k.id);r.t=Date.now();
@@ -748,7 +776,7 @@ function gradeT(k,good,stg){
 function addXp(n){P.xp+=n;if(R)R.xp+=n}
 
 /* ---------- stanje napretka ---------- */
-function unlocked(i){return i===0||stp(ST[i-1].id).s>0}
+function unlocked(i){return i===0||stp(ST[i-1].id).p>0} /* (1.6) sljedeća postaja otvara se nakon vježbe, ne tek nakon mini testa */
 function known(k){var r=rec(k.id);return r.h>=2&&!r.e}
 function discovered(){return ALL.filter(function(k){return stp(k.S.id).l})}
 function errs(S){return discovered().filter(function(k){return rec(k.id).e>0&&(!S||k.S===S)})}
@@ -824,6 +852,7 @@ function station(S){
    step('learn','📖','1. Upoznaj pravila',kart(S.cards.length)+' iz udžbenika i bilježnice.',false,s.l)+
    step('play','✏️','2. Vježba',x?'Nastavi gdje si stala: '+Math.min(x.i+1,x.q.length)+' / '+x.q.length:'Od lakših prema težima, sa sovinom pomoći.',!s.l,s.p)+
    step('duel','🤖','3. Mini test: Brkko',s.s?'Najbolje: '+'★'.repeat(s.s)+'☆'.repeat(3-s.s)+'. Probaj za tri zvjezdice!':'Pobijedi Brkka i osvoji slovo „'+S.L+'”.',!s.p,s.s>0)+
+   (s.l&&S.tbs.length>1?'<button class="btn s mt" data-a="tbl" data-id="'+S.id+'" style="width:100%">📋 Vježbaj tablice ('+S.tbs.length+')</button>':'')+
    (shield?'<div class="tip mt">'+shield+'</div>':'')+
    (er?'<button class="btn red" data-a="errS" data-id="'+S.id+'">Ispravi greške postaje ('+er+')</button>':'')+'</div>';
   set(h,home);
@@ -877,6 +906,7 @@ function startPlay(S){ /* od lakših prema težima: prepoznaj → tablica → na
   var w=shuffle(lvl(S,3)).slice(0,6);w.forEach(function(k,i){q.push(mk(k,i<w.length/2?'hint':'head'))});
   shuffle(lvl(S,4)).slice(0,5).forEach(function(k){q.push(mk(k))});
   shuffle(lvl(S,5)).forEach(function(k){q.push(mk(k))});
+  shuffle(lvl(S,6)).slice(0,5).forEach(function(k){q.push(mk(k))}); /* (1.6) na kraju: vrsta među svih šest */
   begin('play',S,q);
 }
 function startDuel(S){
@@ -887,9 +917,16 @@ function startDuel(S){
   shuffle(lvl(S,3)).slice(0,2).forEach(function(k){q.push(mk(k))});
   shuffle(lvl(S,4)).slice(0,2).forEach(function(k){q.push(mk(k))});
   shuffle(lvl(S,5)).slice(0,3).forEach(function(k){q.push(mk(k))});
+  shuffle(lvl(S,6)).slice(0,2).forEach(function(k){q.push(mk(k))});
   q=shuffle(q);review(S,2).forEach(function(k){q.splice(rnd(q.length+1),0,mk(k,'head',true))});
   begin('duel',S,q,{shield:!errs(S).length,say:S.taunt,first:true});
 }
+/* (1.6) Vježbaj tablice: sve tablice postaje redom; svaka tablica ide uz trag → pola → iz glave (korak se pamti na ovom uređaju) */
+var TBLK='verinZamjeniceTablice',TBLS=['hint','mid','head'];
+function tblAll(){try{var o=JSON.parse(localStorage.getItem(TBLK)||'{}');return o&&typeof o==='object'?o:{}}catch(e){return{}}}
+function tblStage(k){var r=rec(k.id),x=+(tblAll()[DB.cur+'|'+k.id]||0)||0;return Math.min(2,Math.max(x,r.h>=1?2:r.t?1:0))}
+function tblSet(k,n){if(!DB.cur)return;var o=tblAll();o[DB.cur+'|'+k.id]=Math.min(2,Math.max(0,n));try{localStorage.setItem(TBLK,JSON.stringify(o))}catch(e){}}
+function startTbl(S){if(!S||!S.tbs.length){S?station(S):home();return}begin('tbl',S,S.tbs.map(function(k){var T=mk(k,TBLS[tblStage(k)]);T.si=tblStage(k);return T}))}
 function startErr(S){
   var list=shuffle(errs(S)).slice(0,8);if(!list.length){S?station(S):home();return}
   begin('err',S||null,list.map(function(k){return mk(k,'head')}),{list:list});
@@ -960,6 +997,7 @@ function judge(T,good,badCells){
     if(fg){R.anim='';R.say='To ti je šapnula sova! Ne vrijedi. Bip!';refreshBoss()}
     sfx('ok');finishQ(false,'Dobro. Ovaj se zadatak vraća malo kasnije, a tada ga riješi bez pomoći.');return;
   }
+  if(R.mode==='tbl'&&k.t==='tb'&&!T.rq&&!T.back&&T.si!=null)tblSet(k,good&&!T.peek?T.si+1:good?T.si:T.si-1);
   gradeT(k,good,good&&T.peek?'hint':T.stg);
   if(good){
     R.ok++;R.combo++;var g=T.peek?4:T.stg!=='head'?5:k.t==='ch'?6:10;if(T.back&&g>6)g=6;if(k.t==='tb'&&T.rq&&g>5)g=5; /* ispravak tablice: samo polja s greškom */
@@ -1027,6 +1065,11 @@ function finish(){
     h='<h2>Pobjeda nad Brkkom!</h2>'+stars3(st)+(firstWin?'<div class="mut">Novo slovo tajne riječi:</div><div class="mt"><span class="prize">'+S.L+'</span></div>':'')+
       '<div class="mut" style="margin:10px 0 12px">⭐ +'+(xp+20+st*10)+hl+(st<3?'<br>Za tri zvjezdice pobijedi bez izgubljenog srca.':'')+'</div>'+ml+
       (nx?'<button class="btn" data-a="st" data-id="'+nx.id+'">Sljedeća postaja ▶</button>':'<div class="secret">'+SECRET+'</div><div class="mut" style="margin:8px 0 12px">Tajna riječ je otkrivena! Tajnu zamjenica znaju samo znalci, a sad si i ti među njima. 👑</div><button class="btn" data-a="test">📝 Probni ispit</button>')+'<div class="row"><button class="btn s" data-a="home">Karta</button></div>';
+  }else if(m==='tbl'){
+    P.rounds++;addXp(5);save();sfx('win');
+    say=miss.length?'Tablice gotove! One s greškom čekaju u „Ispravi greške”.':'Sve tablice točno! Svaki put je manje traga, dok ih ne pišeš iz glave.';
+    h='<h2>Tablice gotove</h2><div class="big">⭐ +'+(xp+5)+'</div><div class="mut" style="margin:6px 0 12px">'+(miss.length?'':'Bez greške.')+hl+'</div>'+ml+
+      '<button class="btn" data-a="tbl" data-id="'+S.id+'">📋 Još jedan krug</button><div class="row"><button class="btn s" data-a="st" data-id="'+S.id+'">Natrag na postaju</button><button class="btn s" data-a="home">Karta</button></div>';
   }else if(m==='day'){
     P.rounds++;addXp(10);save();sfx('win');dayMark();
     var left=dayPick().length,eAll=errs().length,more=!left&&dayList().length>0;
@@ -1061,6 +1104,7 @@ function testStart(){
   function take(pool){pool=shuffle(pool.filter(function(k){return used.indexOf(k)<0}));if(pool[0]){used.push(pool[0]);rest.push(mk(pool[0]))}}
   ST.forEach(function(S){take(lvl(S,1).concat(lvl(S,5)));take(lvl(S,3).concat(lvl(S,4)))}); /* iz svake postaje: jedno prepoznavanje ili zamka, jedan oblik ili padež */
   take(ALL.filter(function(k){return k.lv===5&&k.t!=='tb'}));
+  var l6=ALL.filter(function(k){return k.lv===6});take(l6);take(l6); /* (1.6) dvije vrste među svih šest */
   var tasks=[mk(pick1(ALL.filter(function(k){return k.t==='tb'})),'head')].concat(shuffle(rest));
   TS={tasks:tasks,sel:{},graded:false};
   var h=topBar(true)+scene('Probni ispit: '+zad(tasks.length)+', bez pomoći. Riješi sve pa predaj; ocjenu dobiješ na kraju.')+'<div class="panel">';
@@ -1205,7 +1249,7 @@ function renderHelp(){
     li('👤','Svoj profil:','svatko napravi svoj (+ Novi igrač), smisli PIN od 4 broja i odabere lik. Isti profil vrijedi na mobitelu, tabletu i računalu.')+
     li('⏏','Promjena igrača:','dodirni svoje ime na karti. Sve se samo sprema.')+
    '</ul><h3>2. Karta</h3><ul class="jl">'+
-    li('▶','Šest postaja, redom kao u udžbeniku:','osobne, povratna, posvojne, povratno-posvojna, upitne i pokazne zamjenice. Sljedeća se otvori kad pobijediš Brkka u prethodnoj.')+
+    li('▶','Šest postaja, redom kao u udžbeniku:','osobne, povratna, posvojne, povratno-posvojna, upitne i pokazne zamjenice. Sljedeća se otvori kad završiš vježbu u prethodnoj. Mini test riješi kad budeš spremna: donosi slovo tajne riječi, a svih šest otvara probni ispit.')+
     li('📝','Probni ispit','je sedma postaja: zadaci iz svih šest postaja, bez pomoći, s ocjenom na kraju.')+
     li('🔤','Tajna riječ:','svaki pobijeđeni mini test donosi jedno slovo.')+
     li('🔁','Današnje ponavljanje','pita zadatke od prijašnjih dana: do 12 u krugu, najslabije prve, najviše dva kruga na dan. Najbolje je njime početi dan: razmak između ponavljanja pomaže pamćenju.')+
@@ -1213,6 +1257,7 @@ function renderHelp(){
     li('📖','Upoznaj pravila:','kartice iz udžbenika i bilježnice. Kasnije ih nađeš pod 📒 Bilježnica.')+
     li('✏️','Vježba:','od lakših prema težima: prepoznaj zamjenicu, dopuni tablicu (prvo fale dva oblika, zatim pola), napiši oblik, odredi padež ili rod, broj i padež, i na kraju Brkkove zamke.')+
     li('🤖','Mini test:','dvoboj s Brkkom, koji sve zamjenice brka. Tablicu sada pišeš cijelu iz glave. Točan odgovor je udarac njemu, a greška tebi uzima jedno od tri srca. Prekriženo u Brkkovu oblačiću je krivo!')+
+    li('📋','Vježbaj tablice:','u postaji s više tablica: sve tablice redom. Svaka ide uz trag, pa pola, pa iz glave.')+
     li('🛡️','Štit','odbija jednu grešku u mini testu. Dobiješ ga ako nemaš grešaka iz te postaje.')+
    '</ul><h3>4. Pisanje i pomoć</h3><ul class="jl">'+
     li('⌨️','Piši slovo po slovo.','Velika i mala slova nisu važna (osim kod Vi i Vaš, gdje biraš), a prijedlog (o, s, sa) smiješ napisati ili izostaviti.')+
@@ -1245,7 +1290,7 @@ var ACT={
   back:function(){(BACK||home)()},home:home,album:function(){sfx('tap');album()},act:act,sub:testGrade,
   snd:function(){SND=!SND;try{localStorage.setItem('verinaZamjeniceZvuk',SND?'1':'0')}catch(e){}var b=document.querySelector('[data-a="snd"]');if(b)b.textContent=SND?'🔊':'🔇';sfx('tap')},
   st:function(id){sfx('tap');station(byId(id))},
-  lk:function(){toast('🔒 Prvo pobijedi Brkka u prethodnoj postaji')},
+  lk:function(){toast('🔒 Prvo završi vježbu u prethodnoj postaji')},
   lk2:function(){toast('🔒 Prvo završi prethodni korak')},
   lkt:function(){toast('🔒 Otključava se kad pobijediš Brkka u svih šest postaja')},
   who:function(){RSARM=null;showSplash('pick')},
@@ -1264,7 +1309,7 @@ var ACT={
   board:function(){sfx('tap');renderBoard()},close:closeOv,
   ask:openAsk,askclose:closeAsk,day:function(){sfx('tap');startDay()},help:function(){sfx('tap');renderHelp()},
   go:function(){var n=nextUp();if(!n)return;sfx('tap');if(n.a==='test')testStart();else station(n.S)},
-  learn:function(id){sfx('tap');startLearn(byId(id))},play:function(id){sfx('tap');startPlay(byId(id))},duel:function(id){sfx('tap');startDuel(byId(id))},
+  learn:function(id){sfx('tap');startLearn(byId(id))},tbl:function(id){sfx('tap');startTbl(byId(id))},play:function(id){sfx('tap');startPlay(byId(id))},duel:function(id){sfx('tap');startDuel(byId(id))},
   cnext:cardNext,cprev:function(){if(LR&&LR.i>0){LR.i--;sfx('tap');showCard()}},
   pick1:function(id){pick1o(id)},tsel:function(id){tSel(id)},
   err:function(){sfx('tap');startErr(null)},errS:function(id){sfx('tap');startErr(byId(id))},
