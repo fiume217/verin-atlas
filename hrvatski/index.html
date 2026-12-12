@@ -299,7 +299,7 @@ table.dt.mini td{height:38px;font-size:16px}
 <div id="sp"></div>
 <div id="ov"></div>
 <script>
-var VERZIJA='Verzija 2.1 · 12. 12. 2026.';
+var VERZIJA='Verzija 2.2 · 12. 12. 2026.';
 /* ---------- gradivo: udžbenik str. 19–34 i Verina bilježnica ----------
    lv: 1 = prepoznaj (b), 2 = sklonidba u tablici (a), 3 = napiši oblik (d), 4 = rod, broj, padež (c), 5 = zamka (f, g)
    [riječ] u rečenici = podcrtana zamjenica.
@@ -889,15 +889,10 @@ var CIJI=['Čiji?','Čija?','Čije?'];
   add(S5,ch(1,'U ___ je zaljubljen usklik? – Usklik je zaljubljen u uskličnik.',['koga','komu','čega','čiji'],'koga','Zaljubljen u koga? Akuzativ zamjenice tko.')); /* 29 */
   [['nas','osobna','Nas je oblik zamjenice mi (bez nas, vidi nas): osobna.'],['te','osobna','Te je kraći oblik od tebe (vidi te): osobna.'],['mi','osobna','Mi je nominativ (mi idemo) ili kraći oblik od meni (daje mi): osobna.'],['njih','osobna','Njih je oblik zamjenice oni (bez njih): osobna.'],['njihov','posvojna','Njihov kaže čije je nešto (njihov pas): posvojna. Nije isto što i njih!'],['meni','osobna','Meni je oblik zamjenice ja (ide prema meni): osobna.'],['moj','posvojna','Moj kaže čije je nešto (moj pas): posvojna.'],['svojim','povratno-posvojna','Svojim je oblik zamjenice svoj: povratno-posvojna.'],['svojoj','povratno-posvojna','Svojoj je oblik zamjenice svoj: povratno-posvojna.'],['si','povratna','Si je kraći oblik od sebi: povratna.'],['se','povratna','Se je kraći oblik od sebe: povratna.'],['koga','upitna','Koga je oblik zamjenice tko, padežno pitanje: upitna.'],['čijem','upitna','Čijem je oblik zamjenice čiji, kojom pitamo: upitna.']]
    .forEach(function(x){add(S5,ch(6,'['+x[0]+']',V5,x[1],x[2]))}); /* 30–42 */
-  add(S5,ch(5,'Pogriješio je onaj [tko] napiše vlastitu imenicu malim slovom.',['upitna','odnosna'],'odnosna','Ne pita ništa, nego spaja dvije rečenice: odnosna.')); /* 43 */
-  add(S5,ch(5,'[Što] si želio raditi danas?',['upitna','odnosna'],'upitna','Pita nešto i očekuje odgovor: upitna.')); /* 44 */
-  add(S5,ch(5,'Ovo je dječak [koji] je pobijedio.',['upitna','odnosna'],'odnosna','Spaja dvije rečenice (Ovo je dječak. Dječak je pobijedio.): odnosna.')); /* 45 */
-  add(S5,ch(5,'[Koji] je tvoj omiljeni predmet?',['upitna','odnosna'],'upitna','Pita nešto i očekuje odgovor: upitna.')); /* 46 */
   S5.cards=[
    {h:'Upitne zamjenice',b:'<p><b>Upitne zamjenice</b> upitne su riječi u upitnim rečenicama: <b>tko, što, koji, čiji, kakav, kolik</b>.</p><p class="ex"><b>Tko</b> se uvijek može pouzdati u imenicu? – Pridjev.<br><b>Čiji</b> je sin veznik? – Veznik je sin rečenice.</p><ul><li><b>tko</b> pita za osobu, <b>što</b> za stvar</li><li><b>koji</b>: jedan od više njih · <b>čiji</b>: komu pripada</li><li><b>kakav</b>: osobina · <b>kolik, koliko</b>: veličina ili količina</li></ul>'},
    {h:'Razvrstaj po vrsti',b:'<p>Zamjenicu možeš razvrstati i kad stoji sama, bez rečenice:</p><table class="rt"><tr><td><b>osobna</b></td><td>oblik zamjenica ja, ti, on, mi, vi, oni: mene, te, mu, nas…</td></tr><tr><td><b>posvojna</b></td><td>čije je? moj, tvoj, njegov, naš, vaš, njihov</td></tr><tr><td><b>povratno-posvojna</b></td><td>oblik zamjenice svoj</td></tr><tr><td><b>povratna</b></td><td>sebe, sebi, se, si, sobom</td></tr><tr><td><b>upitna</b></td><td>oblik zamjenica tko, što, koji, čiji, kakav, kolik</td></tr></table>'},
-   {h:'Što, a ne šta',bn:1,b:'<p>U razgovornom jeziku često se čuje <b>šta</b>. U hrvatskom standardnom jeziku upitna zamjenica glasi <b>što</b>.</p><p class="ex"><s>Šta</s> <b>Što</b> si želio raditi danas?</p>'},
-   {h:'Upitne i odnosne',bn:1,b:'<p>Iste riječi mogu biti i <b>odnosne zamjenice</b>: tada ne pitaju, nego <b>spajaju dvije rečenice</b>.</p><p class="ex">Pogriješio je onaj <b>tko</b> napiše vlastitu imenicu malim slovom.<br>Najbolji je prijatelj prijedlogu imenica, <b>što</b> potvrđuje njihov odnos.</p>'}
+   {h:'Što, a ne šta',bn:1,b:'<p>U razgovornom jeziku često se čuje <b>šta</b>. U hrvatskom standardnom jeziku upitna zamjenica glasi <b>što</b>.</p><p class="ex"><s>Šta</s> <b>Što</b> si želio raditi danas?</p>'}
   ];
   S5.les=[
    ['Upitne zamjenice','c0 1 2 4 3 5 6'],
@@ -906,12 +901,11 @@ var CIJI=['Čiji?','Čija?','Čije?'];
    ['Sklonidba: koji (množina)','i28 28:sen 28:hint 15:mid'],
    ['Razvrstaj po vrsti','c1 30 31 33 34 35 36 37 39 41 42 28:mid']
   ];
-  S5.bon=[['Što, a ne šta','c2 26 27'],['Upitne i odnosne','c3 43 44 45 46']];
-  bonus(S5,[26,27,43,44,45,46]);
+  S5.bon=[['Što, a ne šta','c2 26 27']];
+  bonus(S5,[26,27]);
   (function(){
    function up(w,d){return 'Pita li „'+w+'” nešto i očekuje li rečenica odgovor (upitna), ili „'+w+'” '+d+'?'}
    function rb(n,p){return 'Zamjenica se slaže s imenicom „'+n+'”. Odredi joj rod i broj, a padež pitanjem: '+p}
-   function odn(w){return 'Pita li „'+w+'” nešto i očekuje li rečenica odgovor, ili „'+w+'” samo spaja dvije rečenice u jednu?'}
    tips(S5,{1:'Traži se onaj tko se može pouzdati u imenicu. Kojom zamjenicom pitamo za onoga tko nešto čini?',
     2:'Prilog nešto misli. Kojom zamjenicom pitamo za stvar ili misao?',
     3:'Odgovor kaže komu veznik pripada kao sin: rečenici. Kojom zamjenicom pitamo za pripadanje?',
@@ -940,8 +934,7 @@ var CIJI=['Čiji?','Čija?','Čije?'];
     38:'Od koje je zamjenice oblik „svojoj”? Sjeti se: … baki poklonit ću cvijeće.',
     39:'Sjeti se tablice: sebi, si. Koja je to zamjenica?',40:'Sjeti se tablice: sebe, se. Koja je to zamjenica?',
     41:'To je padežno pitanje. Od koje je zamjenice oblik „koga”?',
-    42:'U … razredu si? Pita li ta riječ nešto?',
-    43:odn('tko'),44:odn('što'),45:odn('koji'),46:odn('koji')});
+    42:'U … razredu si? Pita li ta riječ nešto?'});
   })();
 
   /* ====================== 6. POKAZNE ====================== */
