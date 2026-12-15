@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tajna razlomaka</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#e8590c">
+<meta name="description" content="Učilica za matematiku: računanje s razlomcima (6. razred).">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+/* VOICE   šarena igra za dvanaestogodišnjakinju, ista obitelj kao povijest, geografija, glagoli i zamjenice
+   IDEA    sedam postaja i probni ispit; u svakoj kratke lekcije: pravilo s primjerom pa odmah zadaci
+   COLOUR  narančasti zalazak #ffd29a → #8f2f06, zlatni gumbi, bijele ploče
+   TYPE    Baloo 2 za naslove, gumbe i račune, Nunito za tekst
+   LAYOUT  jedan stupac do 720px; zadatak u bijeloj ploči, ispod brojčana tipkovnica */
+:root{color-scheme:light;--ink:#1b1a1f;--mut:#5d5a66;--gold:#ffc21a;--gold2:#d68f00;--red:#e63946;--ok:#16a34a;--okbg:#dcfce7;--bad:#ef4444;--badbg:#fee2e2;--line:#ffe3c7;--acc:#d9480f;--acc2:#a83808;--tint:#fff0e0;--edge:#ffd2a8;--sh:#f5c9a0}
+*{box-sizing:border-box;min-width:0}
+html{min-height:100%;background:#8f2f06}
+body{margin:0;min-height:100vh;font:16px/1.5 Nunito,system-ui,sans-serif;color:var(--ink);background:linear-gradient(180deg,#ffd29a 0%,#ff9838 30%,#e8590c 64%,#8f2f06 100%) fixed;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 6px var(--acc)}
+.app{max-width:720px;margin:0 auto;padding:0 16px 56px}
+.top{display:flex;align-items:center;gap:10px;padding:14px 0 12px;color:#5c1f04}
+.logo{font:800 25px/1.05 'Baloo 2',system-ui,sans-serif;letter-spacing:-.02em;margin-right:auto;text-shadow:0 1px 0 rgba(255,255,255,.4)}
+.ib{width:46px;height:46px;flex:none;border-radius:16px;background:#fff;color:var(--ink);display:grid;place-items:center;box-shadow:0 4px 0 rgba(0,0,0,.2);font:800 22px/1 'Baloo 2',sans-serif;text-decoration:none}
+.chip{background:#fff;color:var(--ink);border-radius:99px;padding:6px 14px;font:800 16px/1.1 'Baloo 2',sans-serif;box-shadow:0 3px 0 rgba(0,0,0,.18);display:flex;gap:6px;align-items:center}
+button.chip{min-height:40px}
+.panel{background:#fff;border-radius:24px;padding:16px;margin-top:16px;box-shadow:0 6px 0 rgba(0,0,0,.16)}
+.panel h2{font:800 22px/1.15 'Baloo 2',sans-serif;margin:0 0 6px}
+.mut{color:var(--mut)}.mt{margin-top:14px}.ctr{text-align:center}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;padding:10px 20px;border-radius:18px;background:var(--gold);color:var(--ink);font:800 21px/1.1 'Baloo 2',sans-serif;box-shadow:0 5px 0 var(--gold2);transition:transform .08s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--gold2)}
+.btn.s{background:var(--tint);box-shadow:0 5px 0 var(--sh);font-size:18px;min-height:50px}.btn.s:active{box-shadow:0 1px 0 var(--sh)}
+.btn.w{background:#fff;box-shadow:0 5px 0 rgba(0,0,0,.18)}.btn.w:active{box-shadow:0 1px 0 rgba(0,0,0,.18)}
+.btn.pur{background:var(--acc);color:#fff;box-shadow:0 5px 0 var(--acc2)}.btn.pur:active{box-shadow:0 1px 0 var(--acc2)}
+.row{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}.row>*{flex:1 1 150px}
+.foot{color:#fff;text-align:center;font-size:14px;line-height:1.5;margin-top:26px;padding:8px 12px;border-radius:14px;background:rgba(60,20,4,.45)}
+/* svladano */
+.mast .mh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font:800 24px/1.1 'Baloo 2',sans-serif}
+.mast .mh span{font-size:30px;color:var(--acc2)}
+.mast p{margin:8px 0 0;font:700 14px/1.4 Nunito,sans-serif}
+.prog{height:14px;border-radius:9px;background:var(--tint);overflow:hidden;margin-top:8px}.prog b{display:block;height:100%;background:linear-gradient(90deg,#ffb000,#e8590c);transition:width .3s}
+/* postaje i lekcije */
+.step{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;width:100%;text-align:left;padding:12px;border-radius:18px;background:#fff;border:2px solid var(--line);margin-top:10px;box-shadow:0 5px 0 rgba(0,0,0,.16)}
+.step:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.16)}
+.step .ic{width:52px;height:52px;border-radius:16px;background:var(--c,#e8590c);color:#fff;display:grid;place-items:center;font:800 26px/1 'Baloo 2',sans-serif;text-shadow:0 2px 0 rgba(0,0,0,.2)}
+.step b{display:block;font:800 19px/1.15 'Baloo 2',sans-serif}.step small{display:block;color:var(--mut);font-weight:700;font-size:14px;line-height:1.3}
+.step .go{font:800 22px/1 'Baloo 2',sans-serif;color:var(--acc)}
+.step.lock{opacity:.6;box-shadow:none}.step.done .go{color:var(--ok)}
+.panel .step{box-shadow:0 4px 0 var(--sh);background:#fffaf5}
+.panel .step:active{box-shadow:0 1px 0 var(--sh)}
+.sk{display:grid;grid-template-columns:1fr auto;gap:4px 10px;margin:10px 0 0;font:700 15px/1.3 Nunito,sans-serif}
+.sk i{font-style:normal;font-size:19px;line-height:1;letter-spacing:3px;color:#d8cfc6;white-space:nowrap}.sk i b{color:var(--ok)}.sk i.er{color:var(--bad)}
+/* pravilo */
+.card p{margin:8px 0;font-weight:600}.card ol,.card ul{margin:6px 0;padding-left:24px;font-weight:700}
+.card .ex{background:#fff8e1;border-left:5px solid #e0b44a;border-radius:10px;padding:10px 12px;font:800 20px/2 'Baloo 2',sans-serif;overflow-x:auto}
+.card .ex small{font:700 14px/1.3 Nunito,sans-serif;color:var(--mut)}
+.cnum{font:800 15px/1 'Baloo 2',sans-serif;color:var(--acc2);margin-bottom:6px}
+/* razlomci */
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .12em;line-height:1.12}
+.fr>i{font-style:normal;padding:0 .22em;display:block}
+.fr>i:first-child{border-bottom:.1em solid currentColor}
+.fr.dbl>i:first-child{border-bottom-width:.16em;padding-bottom:.14em}.fr.dbl>i:last-child{padding-top:.14em}
+.mx{white-space:nowrap}
+.pa{font-size:1.7em;font-weight:500;vertical-align:middle;line-height:1}
+sup{font-size:.62em;line-height:0}
+/* zadatak */
+.qh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;font:800 16px/1 'Baloo 2',sans-serif}
+.lvl{background:var(--tint);border-radius:99px;padding:5px 10px;font-size:14px;color:var(--acc2);text-align:right}
+.q{font:800 25px/2 'Baloo 2',sans-serif;margin:14px 0 6px;overflow-x:auto}
+.q.tx{font:700 18px/1.5 Nunito,sans-serif}.q.tx .fr,.q.tx .mx{font:800 20px/1.12 'Baloo 2',sans-serif}
+.q p{margin:0 0 8px}
+.prt{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;margin-top:12px;font:800 18px/1.3 'Baloo 2',sans-serif}
+.prt .pl{font:700 17px/1.35 Nunito,sans-serif}
+.prt.col{flex-direction:column;align-items:stretch}
+.fw{display:inline-flex;align-items:center;gap:8px}
+.fb2{display:inline-flex;flex-direction:column;gap:5px;align-items:stretch;position:relative}
+.fb2:after{content:"";position:absolute;left:-3px;right:-3px;top:50%;height:4px;margin-top:-2px;background:var(--ink);border-radius:2px}
+.box{min-width:66px;height:54px;padding:0 10px;border-radius:14px;border:3px solid var(--edge);background:#fffaf5;font:800 26px/1 'Baloo 2',sans-serif;text-align:center;display:inline-grid;place-items:center}
+.box.bw{height:64px}.box.bx{min-width:120px}
+.box.on{border-color:var(--acc);background:#fff;box-shadow:0 0 0 4px rgba(232,89,12,.22)}
+.box.on:empty:after{content:"";width:3px;height:26px;background:var(--acc);animation:blink 1s steps(2) infinite}
+.box.okI{border-color:var(--ok);background:var(--okbg)}.box.badI{border-color:var(--bad);background:var(--badbg)}.box.frm{border-color:#e0a800;background:#fff6d6}
+.box:disabled{cursor:default;color:var(--ink)}
+@keyframes blink{50%{opacity:0}}
+.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.kp button{min-height:54px;border-radius:14px;background:var(--tint);font:800 26px/1 'Baloo 2',sans-serif;box-shadow:0 4px 0 var(--sh)}
+.kp button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--sh)}
+.kp button:disabled{opacity:.3;cursor:default}
+@media (min-width:560px){.kp{grid-template-columns:repeat(6,1fr)}}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;width:100%}
+.opt{min-height:54px;padding:8px 10px;border-radius:16px;background:#fffaf5;border:3px solid var(--edge);font:800 19px/1.3 'Baloo 2',sans-serif;box-shadow:0 4px 0 var(--sh);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center}
+.opt:active{transform:translateY(3px);box-shadow:0 1px 0 var(--sh)}
+.opt.on{border-color:var(--acc);background:#ffe1c4}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.no{border-color:var(--bad);background:var(--badbg)}
+.opt:disabled{cursor:default}
+.opt svg{width:100%;height:auto}
+.fb{margin-top:14px;padding:12px 14px;border-radius:16px;font-weight:800}
+.fb.ok{background:var(--okbg);color:#0f5a2a}.fb.no{background:var(--badbg);color:#8a1c14}.fb.okish{background:#fff6d6;color:#6b4b00}
+.fb div{font-weight:700;margin-top:4px;color:var(--ink)}
+.sol{font:800 19px/2 'Baloo 2',sans-serif;overflow-x:auto}.sol small{font:700 14px/1.3 Nunito,sans-serif;color:var(--mut)}
+.stp{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.stp li{background:#fffaf5;border-radius:14px;padding:8px 12px;border-left:5px solid var(--edge);font:700 16px/1.6 Nunito,sans-serif}
+.stp li.dn{border-left-color:var(--ok)}.stp li.cur{border-left-color:var(--acc);background:#fff}
+.stp li .fr,.stp li .mx,.stp li b{font:800 20px/1.12 'Baloo 2',sans-serif}
+.shk{animation:shk .35s}
+/* tablica i dijagram */
+table.ft{border-collapse:collapse;margin:8px 0;font:700 17px/1.3 Nunito,sans-serif;width:100%;max-width:420px}
+.ft th,.ft td{border:2px solid var(--edge);padding:6px 10px;text-align:left}.ft th{background:var(--tint);font-weight:800}.ft td:last-child,.ft th:last-child{text-align:center;width:96px}
+.chart{display:block;width:100%;max-width:520px;height:auto;margin:6px 0}
+.chart text{font:700 13px Nunito,sans-serif;fill:#1b1a1f}
+/* sova */
+.askd{display:flex;align-items:center;gap:10px;width:100%;margin-top:12px;padding:8px 12px;border-radius:16px;background:#fff8e1;border:2px dashed #e0b44a;text-align:left;color:var(--ink)}
+.askd b{display:block;font:800 16px/1.2 'Baloo 2',sans-serif}
+.askd small{font:600 13px/1.25 Nunito,sans-serif;color:var(--mut)}
+.askd .ad{width:44px;height:48px;flex:0 0 44px;font-style:normal;display:grid;place-items:center}
+.owl{width:96px;flex:none}
+.askd .owl{width:44px}
+.sheet.ask{background:#fffaf0}
+.nh{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.nh .owl{width:66px}
+.nh b{font:800 20px/1.1 'Baloo 2',sans-serif}
+.nh p{margin:2px 0 0;font:600 15px/1.35 Nunito,sans-serif;color:var(--mut)}
+.nent{background:#fff;border-radius:14px;padding:10px 12px;border-left:5px solid #e0b44a;font:700 16px/1.5 Nunito,sans-serif}
+.nent+.nent{margin-top:10px}
+.hn{margin:10px 0 0;font:600 15px/1.4 Nunito,sans-serif;color:var(--mut)}
+/* igrači, PIN i ljestvica (isti raspored kao u ostalim učilicama) */
+.sp{position:fixed;inset:0;z-index:50;background:linear-gradient(180deg,#ffd29a 0%,#ff9838 30%,#e8590c 64%,#8f2f06 100%);display:flex;padding:20px 16px;overflow-y:auto}
+.sp>.spc{margin:auto}
+.spc{width:min(100%,460px);background:#fff;border-radius:32px;padding:22px 20px 24px;text-align:center;box-shadow:0 12px 0 rgba(0,0,0,.18)}
+.spc .owl{width:80px;display:block;margin:0 auto}
+.spc h1{font:800 clamp(26px,7vw,36px)/1.05 'Baloo 2',sans-serif;margin:6px 0 12px;letter-spacing:-.02em}
+.p1{display:inline-block;background:linear-gradient(90deg,#ff5d73,#e8590c);color:#fff;border-radius:99px;padding:6px 16px;font:800 16px/1 'Baloo 2',sans-serif;letter-spacing:.04em;margin:4px 0 12px}
+.hi{font:800 26px/1.2 'Baloo 2',sans-serif;margin:0 0 12px}
+.sinfo{font:600 15px/1.4 Nunito,sans-serif;margin:0 0 12px;color:#4a3a30}
+.cloud{font:700 13px/1.35 Nunito,sans-serif;color:var(--mut);margin:14px 0 0}
+.ptop{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+.ptop button{display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 14px;min-height:52px;border-radius:16px;background:#fff4d6;box-shadow:0 4px 0 rgba(0,0,0,.12);font-size:24px;line-height:1}
+.ptop b{font:800 16px/1.1 'Baloo 2',sans-serif}
+.plist{display:grid;gap:10px;text-align:left}
+.pbtn{display:flex;align-items:center;gap:12px;width:100%;padding:10px 14px;border-radius:18px;background:#fff7ee;border:3px solid transparent;box-shadow:0 4px 0 var(--sh);min-height:64px;text-align:left}
+.pbtn.on{border-color:var(--acc);background:var(--tint)}
+.pbtn .nm{flex:1}
+.pbtn .nm b{display:block;font:800 20px/1.1 'Baloo 2',sans-serif;overflow-wrap:anywhere}
+.pbtn .nm small{font-weight:700;color:var(--mut)}
+.pxp{flex:none;display:grid;justify-items:end;text-align:right}
+.pxp .md{font-size:24px;line-height:1}
+.pxp b{font:800 20px/1 'Baloo 2',sans-serif;color:var(--acc2)}
+.pxp small{font:700 11px/1.2 Nunito,sans-serif;color:var(--mut)}
+.pbtn.gold{background:linear-gradient(135deg,#fff3c4,#ffd36b);box-shadow:0 4px 0 #c98a00}
+.pbtn.silver{background:linear-gradient(135deg,#f4f6fa,#d9dee8);box-shadow:0 4px 0 #a9b0bf}
+.pbtn.bronze{background:linear-gradient(135deg,#fbe9dc,#e9b48c);box-shadow:0 4px 0 #b97a4a}
+.plk .pxp::after{content:'🔒';font-size:16px}
+.pico{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin:8px 4px 4px}
+.pico button{min-height:40px;padding:0 12px;border-radius:12px;background:var(--tint);font:800 15px/1 'Baloo 2',sans-serif;box-shadow:0 2px 0 rgba(0,0,0,.1)}
+.pico button.warn{background:var(--red);color:#fff}
+i.av{font-style:normal;width:46px;height:46px;flex:none;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#fff6d6,#ffd36b);font-size:28px;line-height:1;box-shadow:0 3px 0 rgba(0,0,0,.16)}
+i.av.ini{color:#fff;font:800 22px/1 'Baloo 2',sans-serif}
+.bigav i.av{width:88px;height:88px;font-size:54px;margin:0 auto}
+.bigav i.av.ini{font-size:40px}
+.plr{gap:8px;padding:4px 12px 4px 4px;max-width:46%}
+.plr i.av{width:32px;height:32px;font-size:20px;box-shadow:none}
+.plr i.av.ini{font-size:16px}
+.plr span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.spc form{display:grid;gap:10px;text-align:left}
+.spc label{font:800 16px/1.2 'Baloo 2',sans-serif}
+.spc input{width:100%;min-height:54px;padding:8px 14px;border-radius:16px;border:3px solid var(--edge);background:#fffaf5;font:800 22px/1.2 'Baloo 2',sans-serif}
+.spc input::placeholder{letter-spacing:1px;font-size:18px;color:#c9a98f}
+.pinn{display:block;margin-top:-4px;font:600 14px/1.35 Nunito,sans-serif;color:var(--mut)}
+.lnk{display:block;margin:14px auto 0;font:800 15px/1 'Baloo 2',sans-serif;color:var(--acc2);text-decoration:underline;min-height:44px}
+.avg{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.avb{aspect-ratio:1;border-radius:18px;background:#fff7ee;border:3px solid transparent;box-shadow:0 4px 0 var(--sh);font-size:34px;line-height:1;display:grid;place-items:center}
+.avb.on{border-color:var(--acc);background:var(--tint)}
+.ov{position:fixed;inset:0;z-index:60;background:rgba(40,16,4,.62);display:grid;align-items:center;justify-items:center;padding:16px;overflow-y:auto}
+.sheet{width:min(100%,560px);background:#fff;border-radius:28px;padding:20px;box-shadow:0 10px 0 rgba(0,0,0,.18);margin:auto 0}
+.bh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.bh h2{font:800 clamp(22px,6vw,30px)/1.05 'Baloo 2',sans-serif;margin:0}
+.bh .ib{background:var(--tint);box-shadow:none}
+.brows{display:grid;gap:8px}
+.brow{display:grid;grid-template-columns:34px 46px minmax(0,1fr) auto;gap:10px;align-items:center;background:#fff7ee;border-radius:16px;padding:8px 12px}
+.brow.med{background:#fff6d6}
+.brow.mine{outline:3px solid var(--acc)}
+.brow .rk{font:800 22px/1 'Baloo 2',sans-serif;text-align:center}
+.brow .nm b{display:block;font:800 18px/1.1 'Baloo 2',sans-serif;overflow-wrap:anywhere}
+.brow .nm small{font:700 13px/1.3 Nunito,sans-serif;color:var(--mut)}
+.brow .pts{text-align:right;font:800 24px/1 'Baloo 2',sans-serif;color:var(--acc2)}
+.brow .pts small{display:block;font:700 11px/1.2 Nunito,sans-serif;color:var(--mut)}
+.help h3{font:800 19px/1.2 'Baloo 2',sans-serif;margin:16px 0 8px;color:var(--acc2)}
+.jl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.jl li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;align-items:start;font:600 15px/1.4 Nunito,sans-serif}
+.jl i{font-style:normal;font-size:19px;line-height:1.15;text-align:center}
+.jl b{font-weight:800}
+details.nb{border:2px solid var(--line);border-radius:18px;margin-top:10px;padding:0 12px 4px;background:#fffaf5}
+details.nb summary{padding:12px 0;cursor:pointer;font:800 18px/1.2 'Baloo 2',sans-serif}
+details.nb h3{font:800 17px/1.2 'Baloo 2',sans-serif;margin:12px 0 4px;color:var(--acc2)}
+.xr{padding:10px 0;border-bottom:2px solid var(--line);font:700 16px/1.5 Nunito,sans-serif}.xr:last-child{border-bottom:0}
+.xr .xh{display:flex;gap:8px;align-items:baseline;font:800 17px/1.3 'Baloo 2',sans-serif}
+.xr .q{font-size:20px;margin:6px 0}
+.big{font:800 44px/1.1 'Baloo 2',sans-serif;color:var(--acc2)}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#1b1a1f;color:#fff;padding:12px 18px;border-radius:16px;font:800 16px/1.2 'Baloo 2',sans-serif;z-index:80;box-shadow:0 6px 0 rgba(0,0,0,.25);width:max-content;max-width:90vw;text-align:center}
+.pop{position:fixed;left:50%;top:38%;transform:translateX(-50%);font:800 34px/1 'Baloo 2',sans-serif;color:var(--gold);text-shadow:0 3px 0 rgba(0,0,0,.3);pointer-events:none;animation:rise 1s both;z-index:70;white-space:nowrap}
+.cf{position:fixed;top:-40px;font-size:26px;pointer-events:none;animation:fall 1.7s linear both;z-index:8}
+@keyframes shk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes rise{from{opacity:0;transform:translate(-50%,20px)}30%{opacity:1}to{opacity:0;transform:translate(-50%,-70px)}}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.cf,.pop{display:none}}
+@media (max-width:440px){.logo{font-size:21px}.q{font-size:22px}.box{min-width:58px}}
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+<div id="sp"></div>
+<div id="ov"></div>
+<script>
+/* Tajna razlomaka – izvor je u mapi izvor/ (stil.css, math.js, app.js); ovu datoteku slaže izvor/build.py */
+/* ---------- razlomci ---------- */
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=a%b;a=b;b=t}return a||1}
+function lcm(a,b){return a/gcd(a,b)*b}
+function Fr(n,d){if(d==null)d=1;var g=gcd(n,d);return{n:n/g,d:d/g}}
+function fadd(a,b){return Fr(a.n*b.d+b.n*a.d,a.d*b.d)}
+function fsb(a,b){return Fr(a.n*b.d-b.n*a.d,a.d*b.d)}
+function fmul(a,b){return Fr(a.n*b.n,a.d*b.d)}
+function fdiv(a,b){return Fr(a.n*b.d,a.d*b.n)}
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function pk(a){return a[ri(0,a.length-1)]}
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=ri(0,i),t=a[i];a[i]=a[j];a[j]=t}return a}
+/* operand: w = cijeli dio, n/d = razlomački dio; prirodni broj je {w:k,n:0,d:1} */
+function I(k){return{w:k,n:0,d:1}}
+function Q(n,d){return{w:0,n:n,d:d}}
+function M(w,n,d){return{w:w,n:n,d:d}}
+function V(o){return Fr(o.w*o.d+o.n,o.d)}
+function imp(o){return{n:o.w*o.d+o.n,d:o.d}}
+function OF(f){return f.d===1?I(f.n):Q(f.n,f.d)}
+function X(o){return 'F('+(o.w*o.d+o.n)+','+o.d+')'}
+function rp(ds){for(;;){var d=pk(ds),n=ri(1,d-1);if(gcd(n,d)===1)return Q(n,d)}}
+function rq(ds,nmax){var d=pk(ds),n=ri(1,nmax);return gcd(n,d)===1&&n!==d?Q(n,d):null}
+function rm(ds,wm){var f=rp(ds);f.w=ri(1,wm);return f}
+/* ---------- prikaz ---------- */
+function fh(n,d){return '<span class="fr"><i>'+n+'</i><i>'+d+'</i></span>'}
+function mh(w,n,d){return '<span class="mx">'+w+fh(n,d)+'</span>'}
+function H(o){return o.dec?o.dec:o.n===0?String(o.w):o.w?mh(o.w,o.n,o.d):fh(o.n,o.d)}
+function ih(o){var i=imp(o);return fh(i.n,i.d)}
+function SH(f){return f.d===1?String(f.n):fh(f.n,f.d)}
+function MH(f){if(f.d===1)return String(f.n);var w=Math.floor(f.n/f.d);return w?mh(w,f.n-w*f.d,f.d):fh(f.n,f.d)}
+function par(x){return '<span class="pa">(</span>'+x+'<span class="pa">)</span>'}
+function sq(x){return x+'<sup>2</sup>'}
+function dfh(a,b){return '<span class="fr dbl"><i>'+a+'</i><i>'+b+'</i></span>'}
+function dc(x){return String(Math.round(x*100)/100).replace('.',',')}
+function sm(t){return '<small>'+t+'</small> '}
+function sum(a){return a.reduce(function(x,y){return x+y},0)}
+/* lanac do konačnog zapisa: neskraćeno = skraćeno = mješoviti broj (zadnje je podebljano) */
+function chain(n,d){var R=Fr(n,d),a=[];
+  if(d===1)a.push(String(n));
+  else{if(R.n!==n)a.push(fh(n,d));a.push(SH(R));if(R.d!==1&&R.n>R.d)a.push(MH(R))}
+  a[a.length-1]='<b>'+a[a.length-1]+'</b>';return a}
+function solAS(a,b,sg){var A=imp(a),B=imp(b);if(A.d===1&&B.d===1)return '<b>'+(A.n+sg*B.n)+'</b>';
+  var L=lcm(A.d,B.d),x=A.n*L/A.d,y=B.n*L/B.d,s=sg>0?' + ':' − ',st=[];
+  if(a.w||b.w)st.push(fh(A.n,A.d)+s+fh(B.n,B.d));
+  if(A.d!==L||B.d!==L)st.push(fh(x,L)+s+fh(y,L));
+  st.push(fh(x+s+y,L));
+  return st.concat(chain(x+sg*y,L)).join(' = ')}
+function mulCore(An,Ad,Bn,Bd){var g1=gcd(An,Bd),g2=gcd(Bn,Ad),n1=An/g1,d2=Bd/g1,n2=Bn/g2,d1=Ad/g2,st=[],nt=[];
+  if(g1>1||g2>1){st.push(fh(n1,d1)+' · '+fh(n2,d2));if(g1>1)nt.push(An+' i '+Bd+' s '+g1);if(g2>1)nt.push(Bn+' i '+Ad+' s '+g2)}
+  st.push(fh(n1+' · '+n2,d1+' · '+d2));
+  return{c:st.concat(chain(n1*n2,d1*d2)).join(' = '),n:nt.length?'Kratimo '+nt.join(', ')+'.':''}}
+function solMul(a,b){var A=imp(a),B=imp(b),m=mulCore(A.n,A.d,B.n,B.d);if(a.w||b.w)m.c=fh(A.n,A.d)+' · '+fh(B.n,B.d)+' = '+m.c;return m}
+function solDiv(a,b){var A=imp(a),B=imp(b),m=mulCore(A.n,A.d,B.d,B.n),st=[];
+  if(a.w||b.w)st.push(fh(A.n,A.d)+' : '+fh(B.n,B.d));
+  st.push(fh(A.n,A.d)+' · '+fh(B.d,B.n));m.c=st.join(' = ')+' = '+m.c;return m}
+function nt(m){return m.n?'<br>'+sm(m.n):''}
+function one(e,a,h,s,ex){return{q:'Izračunaj: '+e,parts:[{k:'f',a:a}],h:h,s:s,ex:ex}}
+
+/* ---------- tipovi zadataka (svaki poziv daje nove brojeve) ---------- */
+var D2=[2,3,4,5,6,7,8,9,10,12],D3=[2,3,4,5,6,8],D4=[2,3,4,5,6,10];
+function hintZN(a,b){return 'Prvo ih svedi na zajednički nazivnik, a onda po starom. Najmanji zajednički nazivnik brojeva '+a.d+' i '+b.d+' je '+lcm(a.d,b.d)+'.'}
+function g_z1(){var d=pk([5,7,8,9,10,11,12,15]),sg=pk([1,-1]),a=ri(1,d+4),b=ri(1,d+4);
+  if(gcd(a,d)>1||gcd(b,d)>1||a===b)return null;if(sg<0&&a<b){var t=a;a=b;b=t}
+  var s=sg>0?' + ':' − ',e=fh(a,d)+s+fh(b,d);
+  return one(e,Fr(a+sg*b,d),'Nazivnici su jednaki: '+(sg>0?'zbroji':'oduzmi')+' brojnike, a nazivnik prepiši. Na kraju skrati ako se može.',e+' = '+fh(a+s+b,d)+' = '+chain(a+sg*b,d).join(' = '),'F('+a+','+d+')'+(sg>0?'+':'-')+'F('+b+','+d+')')}
+function g_z2(){var f=rp([3,4,5,7,8,9,10]),v=ri(0,3),a,b,sg;
+  if(v===0){a=I(1);b=f;sg=-1}else if(v===1){a=I(ri(1,5));b=f;sg=1}else if(v===2){a=Q(f.n+f.d,f.d);b=I(1);sg=-1}else{a=I(ri(2,6));b=f;sg=-1}
+  var s=sg>0?' + ':' − ',e=H(a)+s+H(b);
+  return one(e,sg>0?fadd(V(a),V(b)):fsb(V(a),V(b)),'Prirodni broj zapiši kao razlomak s istim nazivnikom, npr. 1 = '+fh(f.d,f.d)+'.',e+' = '+solAS(a,b,sg),X(a)+(sg>0?'+':'-')+X(b))}
+function g_z3(){var a=rp(D2),b=rp(D2);if(a.d===b.d||lcm(a.d,b.d)>60)return null;var e=H(a)+' + '+H(b);
+  return one(e,fadd(V(a),V(b)),hintZN(a,b),e+' = '+solAS(a,b,1),X(a)+'+'+X(b))}
+function g_z4(){var a=rp(D2),b=rp(D2);if(a.d===b.d||lcm(a.d,b.d)>60)return null;if(ri(0,3)===0)a=Q(a.n+a.d,a.d);
+  var va=V(a),vb=V(b);if(va.n*vb.d===vb.n*va.d)return null;if(va.n*vb.d<vb.n*va.d){var t=a;a=b;b=t}
+  var e=H(a)+' − '+H(b);return one(e,fsb(V(a),V(b)),hintZN(a,b),e+' = '+solAS(a,b,-1),X(a)+'-'+X(b))}
+function g_z5(){var a=rm(D3,4),b=ri(0,9)<7?rm(D3,3):rp(D3);if(lcm(a.d,b.d)>24)return null;if(ri(0,1)){var t=a;a=b;b=t}
+  var e=H(a)+' + '+H(b);return one(e,fadd(V(a),V(b)),'Mješovite brojeve pretvori u neprave razlomke pa svedi na zajednički nazivnik. Može i ovako: posebno zbroji cijele, posebno razlomke.',e+' = '+solAS(a,b,1),X(a)+'+'+X(b))}
+function g_z6(){var a,b;if(ri(0,3)===0){b=rm(D3,3);a=I(b.w+ri(1,6))}else{a=rm(D3,6);b=ri(0,9)<7?rm(D3,4):rp(D3)}
+  if(lcm(a.d,b.d)>24)return null;var va=V(a),vb=V(b);if(va.n*vb.d<=vb.n*va.d)return null;
+  var e=H(a)+' − '+H(b);return one(e,fsb(va,vb),'Mješovite brojeve pretvori u neprave razlomke pa svedi na zajednički nazivnik. Prirodni broj zapiši s nazivnikom 1.',e+' = '+solAS(a,b,-1),X(a)+'-'+X(b))}
+function g_m1(){var n=ri(2,9),f=rp([3,4,5,6,7,8,9,10,12]),a=I(n),b=f;if(ri(0,1)){a=f;b=I(n)}var m=solMul(a,b),e=H(a)+' · '+H(b);
+  return one(e,fmul(V(a),V(b)),'Prirodni broj zapiši kao razlomak s nazivnikom 1: '+n+' = '+fh(n,1)+'. Zatim množi brojnik s brojnikom, nazivnik s nazivnikom.',e+' = '+m.c+nt(m),X(a)+'*'+X(b))}
+function g_m2(){var P=[2,3,4,5,7,9,11],a=rp(P),b=rp(P);if(gcd(a.n,b.d)>1||gcd(b.n,a.d)>1)return null;var m=solMul(a,b),e=H(a)+' · '+H(b);
+  return one(e,fmul(V(a),V(b)),'Brojnik puta brojnik, nazivnik puta nazivnik.',e+' = '+m.c,X(a)+'*'+X(b))}
+function g_m3(){var P=[4,6,8,9,10,12,14,15,16,20,21],a=rq(P,24),b=rq(P,24);if(!a||!b)return null;
+  if(gcd(a.n,b.d)===1&&gcd(b.n,a.d)===1)return null;if(a.n===1&&b.n===1)return null;var m=solMul(a,b),e=H(a)+' · '+H(b);
+  return one(e,fmul(V(a),V(b)),'Prije množenja krati unakrsno: brojnik jednog razlomka s nazivnikom drugog. Brojevi ostanu mali.',e+' = '+m.c+nt(m),X(a)+'*'+X(b))}
+function g_m4(){var K=[2,3,4,5,7],k=[pk(K),pk(K),pk(K)],f=[];
+  for(var t=0;t<3;t++){var N=ri(1,5)*k[t],Dn=ri(1,5)*k[(t+1)%3];if(gcd(N,Dn)>1||Dn===1||N>30||Dn>30)return null;f.push(Q(N,Dn))}
+  var R=Fr(f[0].n*f[1].n*f[2].n,f[0].d*f[1].d*f[2].d),ns=f.map(function(x){return x.n}),ds=f.map(function(x){return x.d});
+  for(var i=0;i<3;i++)for(var j=0;j<3;j++){var g=gcd(ns[i],ds[j]);ns[i]/=g;ds[j]/=g}
+  var e=H(f[0])+' · '+H(f[1])+' · '+H(f[2]);
+  return one(e,R,'Kod tri razlomka radi isto: krati svaki brojnik s nazivnicima dok god ide, pa tek onda množi.',e+' = '+fh(ns.join(' · '),ds.join(' · '))+' = '+chain(ns[0]*ns[1]*ns[2],ds[0]*ds[1]*ds[2]).join(' = ')+'<br>'+sm('Prije množenja skraćeni su brojnici s nazivnicima.'),f.map(X).join('*'))}
+function g_m5(v,g){var a=rm([2,3,4,5,6,8],3),b=ri(0,1)?rm([2,3,4,5],2):rp([2,3,4,5,6,7,9]);if(ri(0,1)&&!g){var t=a;a=b;b=t}
+  var R=fmul(V(a),V(b));if(R.n/R.d>30)return null;var m=solMul(a,b),e=H(a)+' · '+H(b),
+   T=one(e,R,'Mješoviti broj prvo pretvori u nepravi razlomak: cijeli dio pomnoži nazivnikom i dodaj brojnik. Tek onda množi.',e+' = '+m.c+nt(m),X(a)+'*'+X(b));
+  T.steps=[];[a,b].forEach(function(o){if(o.w&&o.n)T.steps.push({p:'Pretvori '+H(o)+' u nepravi razlomak.',k:'f',a:V(o),imp:1,w:o.w+' · '+o.d+' + '+o.n+' = '+(o.w*o.d+o.n)+', pa je '+H(o)+' = '+ih(o)+'.'})});
+  T.steps.push({p:'Sad pomnoži (smiješ prvo kratiti) i zapiši skraćen rezultat.',k:'f',a:R,w:e+' = '+m.c});
+  return T}
+function g_m6(){var a=rm([2,3,4,5,6,9],5),b=I(ri(2,12));if(ri(0,1)){var t=a;a=b;b=t}var m=solMul(a,b),e=H(a)+' · '+H(b);
+  return one(e,fmul(V(a),V(b)),'Mješoviti broj pretvori u nepravi razlomak, a prirodni zapiši s nazivnikom 1. Krati prije množenja.',e+' = '+m.c+nt(m),X(a)+'*'+X(b))}
+function g_d1(){var v=ri(0,2),o=v===0?rq(D2,12):v===1?I(ri(2,12)):rm([2,3,4,5],3);if(!o)return null;var i=imp(o),
+   s=v===0?'Zamijeni brojnik i nazivnik: '+H(o)+' → <b>'+fh(i.d,i.n)+'</b>':v===1?o.w+' = '+fh(o.w,1)+', pa je recipročni broj <b>'+fh(1,o.w)+'</b>':H(o)+' = '+ih(o)+', pa je recipročni broj <b>'+fh(i.d,i.n)+'</b>';
+  return{q:'Koji je broj recipročan broju '+H(o)+'?',parts:[{k:'f',a:Fr(i.d,i.n),one:1}],h:'Zamijeni mjesta brojniku i nazivniku. Prirodni broj prvo zapiši s nazivnikom 1, a mješoviti kao nepravi razlomak.',s:s,ex:'1/'+X(o)}}
+function g_d2(v,g){var a=ri(0,4)?rp(D2):rq(D2,12),b=rp(D2);if(!a)return null;var va=V(a),vb=V(b);if(va.n*vb.d===vb.n*va.d)return null;
+  var R=fdiv(va,vb),m=solDiv(a,b),e=H(a)+' : '+H(b),T=one(e,R,'Dijeliti razlomkom znači množiti njegovim recipročnim razlomkom: prvi razlomak prepiši, drugi okreni.',e+' = '+m.c+nt(m),X(a)+'/'+X(b));
+  T.steps=[{p:'Koji je broj recipročan djelitelju '+H(b)+'?',k:'f',a:Fr(b.d,b.n),raw:1,w:'Zamijeni brojnik i nazivnik: '+fh(b.d,b.n)+'.'},
+   {p:'Sad pomnoži: '+H(a)+' · '+fh(b.d,b.n)+'. Ne moraš još kratiti.',k:'f',a:R,raw:1,fin:1,w:H(a)+' · '+fh(b.d,b.n)+' = '+fh(a.n+' · '+b.d,a.d+' · '+b.n)+' = '+fh(a.n*b.d,a.d*b.n)+'.'},
+   {p:'Zapiši skraćen rezultat.',k:'f',a:R,w:e+' = '+m.c}];
+  return T}
+function g_d3(){var f=rp([2,3,4,5,7,8,9]),a,b;if(ri(0,2)){a=I(ri(2,17));b=f}else{a=f;b=I(ri(2,9))}var m=solDiv(a,b),e=H(a)+' : '+H(b);
+  return one(e,fdiv(V(a),V(b)),'Prirodni broj zapiši kao razlomak s nazivnikom 1. Zatim množi recipročnim brojem djelitelja.',e+' = '+m.c+nt(m),X(a)+'/'+X(b))}
+function g_d4(){var r=ri(0,9),a,b;if(r<6){a=rm(D3,4);b=rm(D3,3)}else if(r<8){a=rm(D3,4);b=rp(D2)}else{a=rp(D2);b=rm(D3,3)}
+  var R=fdiv(V(a),V(b));if(R.n/R.d>30||R.n===R.d)return null;var m=solDiv(a,b),e=H(a)+' : '+H(b);
+  return one(e,R,'Mješovite brojeve prvo pretvori u neprave razlomke. Zatim množi recipročnim brojem djelitelja.',e+' = '+m.c+nt(m),X(a)+'/'+X(b))}
+function g_d5(v,g){var a=ri(0,3)?rp(D2):rq(D2,11),b=rp(D2);if(!a)return null;var va=V(a),vb=V(b);if(va.n*vb.d===vb.n*va.d)return null;
+  var R=fdiv(va,vb),m=solDiv(a,b),e=dfh(H(a),H(b)),
+   T={q:'Izračunaj dvojni razlomak: '+e,parts:[{k:'f',a:R}],h:'Glavna razlomačka crta znači dijeljenje: gornji razlomak podijeli donjim. Kraće: vanjski puta vanjski kroz unutarnji puta unutarnji.',
+    s:e+' = '+H(a)+' : '+H(b)+' = '+m.c+nt(m)+'<br>'+sm('Kraće, vanjski puta vanjski kroz unutarnji puta unutarnji:')+fh(a.n+' · '+b.d,a.d+' · '+b.n),ex:X(a)+'/'+X(b)};
+  T.steps=[{p:'Zapiši kao dijeljenje: '+H(a)+' : '+H(b)+'. Koji je broj recipročan djelitelju?',k:'f',a:Fr(b.d,b.n),raw:1,w:'Djelitelj je donji razlomak '+H(b)+'. Recipročni broj je '+fh(b.d,b.n)+'.'},
+   {p:'Pomnoži '+H(a)+' · '+fh(b.d,b.n)+' i zapiši skraćen rezultat.',k:'f',a:R,w:H(a)+' : '+H(b)+' = '+m.c}];
+  return T}
+var DEC=[['0,5',1,2,5,10],['1,5',3,2,15,10],['2,5',5,2,25,10],['0,2',1,5,2,10],['0,4',2,5,4,10],['0,6',3,5,6,10],['1,2',6,5,12,10],['0,25',1,4,25,100],['0,75',3,4,75,100],['5,5',11,2,55,10],['0,1',1,10,1,10],['0,3',3,10,3,10]];
+function rdec(){var x=pk(DEC),o=Q(x[1],x[2]);o.dec=x[0];o.rn=x[3];o.rd=x[4];return o}
+function asF(o){if(o.dec)return o.dec+' = '+(o.rn===o.n?fh(o.n,o.d):fh(o.rn,o.rd)+' = '+fh(o.n,o.d));if(o.n===0)return o.w+' = '+fh(o.w,1);if(o.w)return H(o)+' = '+ih(o);return ''}
+function g_d6(){var v=ri(0,4),a,b;
+  if(v===0){a=I(ri(2,9));b=rp(D2)}else if(v===1){a=rp(D2);b=I(ri(2,9))}else if(v===2){a=rdec();b=ri(0,1)?rm([2,3,5],2):rp([3,4,5,6,8])}else if(v===3){a=rm(D3,3);b=rp(D2)}else{a=rp(D2);b=rm(D3,3)}
+  var R=fdiv(V(a),V(b));if(R.n===R.d||R.n/R.d>30)return null;
+  var pre=[asF(a),asF(b)].filter(Boolean).map(function(x){return sm('Zapiši kao razlomak:')+x+'<br>'}).join(''),A=imp(a),B=imp(b),m=solDiv(Q(A.n,A.d),Q(B.n,B.d)),e=dfh(H(a),H(b));
+  return{q:'Izračunaj dvojni razlomak: '+e,parts:[{k:'f',a:R}],h:'Sve zapiši kao razlomke: prirodni broj s nazivnikom 1, mješoviti kao nepravi razlomak, decimalni kao razlomak (0,5 = '+fh(5,10)+'). Zatim gornji podijeli donjim.',
+   s:pre+e+' = '+fh(A.n,A.d)+' : '+fh(B.n,B.d)+' = '+m.c+nt(m),ex:X(a)+'/'+X(b)}}
+function g_d7(){var a=rp(D4),b=rp(D4),c=rp(D4),e=rp(D4),s1=pk([1,-1]),s2=pk([1,-1]);if(a.d===b.d||c.d===e.d)return null;
+  var T=s1>0?fadd(V(a),V(b)):fsb(V(a),V(b)),B=s2>0?fadd(V(c),V(e)):fsb(V(c),V(e));if(T.n<=0||B.n<=0)return null;
+  var R=fdiv(T,B);if(R.n===R.d)return null;var S1=s1>0?' + ':' − ',S2=s2>0?' + ':' − ',top=H(a)+S1+H(b),bot=H(c)+S2+H(e),m=solDiv(Q(T.n,T.d),Q(B.n,B.d));
+  return{q:'Izračunaj: '+dfh(top,bot),parts:[{k:'f',a:R}],h:'Prvo izračunaj račun iznad glavne crte, zatim onaj ispod nje. Na kraju gornji rezultat podijeli donjim.',
+   s:sm('Gore:')+top+' = '+solAS(a,b,s1)+'<br>'+sm('Dolje:')+bot+' = '+solAS(c,e,s2)+'<br>'+sm('Zatim:')+fh(T.n,T.d)+' : '+fh(B.n,B.d)+' = '+m.c+nt(m),
+   ex:'('+X(a)+(s1>0?'+':'-')+X(b)+')/('+X(c)+(s2>0?'+':'-')+X(e)+')'}}
+function g_k1(){var o=rq([2,3,4,5,6,7,8,9,10],12);if(!o)return null;var e=sq(par(H(o)));
+  return one(e,Fr(o.n*o.n,o.d*o.d),'Kvadrirati znači pomnožiti broj samim sobom: kvadriraj i brojnik i nazivnik.',e+' = '+H(o)+' · '+H(o)+' = '+fh(o.n+' · '+o.n,o.d+' · '+o.d)+' = '+chain(o.n*o.n,o.d*o.d).join(' = '),X(o)+'**2')}
+function g_k2(){var n=ri(2,9),d=ri(2,9);if(gcd(n,d)>1)return null;var top=ri(0,1),e=top?fh(sq(n),d):fh(n,sq(d));
+  return one(e,top?Fr(n*n,d):Fr(n,d*d),'Pazi: nema zagrade! Kvadrira se samo ono na čemu piše dvojka.',e+' = '+(top?fh(n+' · '+n,d):fh(n,d+' · '+d))+' = '+chain(top?n*n:n,top?d:d*d).join(' = ')+'<br>'+sm('Kvadrira se samo '+(top?'brojnik':'nazivnik')+'.'),top?'F('+n+'**2,'+d+')':'F('+n+','+d+'**2)')}
+function g_k3(){var o=rm([2,3,4,5],3),i=imp(o),e=sq(par(H(o)));
+  return one(e,Fr(i.n*i.n,i.d*i.d),'Mješoviti broj prvo pretvori u nepravi razlomak, a zatim kvadriraj brojnik i nazivnik.',e+' = '+sq(par(ih(o)))+' = '+fh(i.n+' · '+i.n,i.d+' · '+i.d)+' = '+chain(i.n*i.n,i.d*i.d).join(' = '),X(o)+'**2')}
+function g_r1(v,g){var A=rp(D3),B=rp(D3),C=rp(D3),f=g?ri(0,3):ri(0,5),mul=f===0||f===1||f===4,Mv=mul?fmul(V(B),V(C)):fdiv(V(B),V(C)),op=mul?' · ':' : ',first=H(B)+op+H(C),pm,e,R,ex;
+  if(Mv.d>60||(!mul&&B.n===C.n&&B.d===C.d))return null;
+  if(f===0||f===2){pm=1;e=H(A)+' + '+first;R=fadd(V(A),Mv);ex=X(A)+'+'+X(B)+(mul?'*':'/')+X(C)}
+  else if(f===1||f===3){pm=-1;e=H(A)+' − '+first;R=fsb(V(A),Mv);ex=X(A)+'-'+X(B)+(mul?'*':'/')+X(C)}
+  else if(f===4){pm=-1;e=first+' − '+H(A);R=fsb(Mv,V(A));ex=X(B)+'*'+X(C)+'-'+X(A)}
+  else{pm=1;e=first+' + '+H(A);R=fadd(Mv,V(A));ex=X(B)+'/'+X(C)+'+'+X(A)}
+  if(R.n<=0)return null;
+  var m=mul?solMul(B,C):solDiv(B,C),MO=OF(Mv),two=f>=4?solAS(MO,A,pm):solAS(A,MO,pm),second=f>=4?H(MO)+(pm>0?' + ':' − ')+H(A):H(A)+(pm>0?' + ':' − ')+H(MO),
+   T=one(e,R,'Redoslijed: prvo množenje i dijeljenje, tek onda zbrajanje i oduzimanje.',sm('Prvo '+(mul?'množenje':'dijeljenje')+':')+first+' = '+m.c+'<br>'+sm('Zatim:')+second+' = '+two,ex);
+  if(f<4)T.steps=[{p:'Što računaš prvo?',k:'c',o:[first,H(A)+(pm>0?' + ':' − ')+H(B)],a:0,w:'Množenje i dijeljenje dolaze prije zbrajanja i oduzimanja, pa je prvo '+first+'.'},
+    {p:'Izračunaj: '+first,k:'f',a:Mv,raw:1,w:first+' = '+m.c},
+    {p:'Sad dovrši: '+second+'. Zapiši skraćen rezultat.',k:'f',a:R,w:second+' = '+two}];
+  return T}
+function g_r2(){var A=rp(D3),B=rp(D3),C=rp(D3),f=ri(0,3),pm=f===1?-1:f===3?pk([1,-1]):1;if(A.d===B.d)return null;
+  var S=pm>0?fadd(V(A),V(B)):fsb(V(A),V(B));if(S.n<=0)return null;
+  var SO=OF(S),sgn=pm>0?' + ':' − ',br=par(H(A)+sgn+H(B)),inner='('+X(A)+(pm>0?'+':'-')+X(B)+')',e,R,m,ex,second;
+  if(f<2){e=br+' · '+H(C);R=fmul(S,V(C));m=solMul(SO,C);ex=inner+'*'+X(C);second=H(SO)+' · '+H(C)}
+  else if(f===2){e=br+' : '+H(C);R=fdiv(S,V(C));m=solDiv(SO,C);ex=inner+'/'+X(C);second=H(SO)+' : '+H(C)}
+  else{e=H(C)+' · '+br;R=fmul(V(C),S);m=solMul(C,SO);ex=X(C)+'*'+inner;second=H(C)+' · '+H(SO)}
+  return one(e,R,'Redoslijed: prvo ono u zagradi, zatim množenje ili dijeljenje.',sm('Prvo zagrada:')+H(A)+sgn+H(B)+' = '+solAS(A,B,pm)+'<br>'+sm('Zatim:')+second+' = '+m.c,ex)}
+function g_r3(){var A=rq([2,3,4,5],5),B=rp(D3),f=ri(0,3);if(!A)return null;var A2=Fr(A.n*A.n,A.d*A.d),sqA=sq(par(H(A))),k=sm('Prvo kvadriranje:')+sqA+' = '+SH(A2)+'<br>'+sm('Zatim:'),e,R,s,ex;
+  if(f===0){e=sqA+' + '+H(B);R=fadd(A2,V(B));s=k+SH(A2)+' + '+H(B)+' = '+solAS(OF(A2),B,1);ex=X(A)+'**2+'+X(B)}
+  else if(f===1){R=fsb(V(B),A2);if(R.n<=0)return null;e=H(B)+' − '+sqA;s=k+H(B)+' − '+SH(A2)+' = '+solAS(B,OF(A2),-1);ex=X(B)+'-'+X(A)+'**2'}
+  else if(f===2){e=sqA+' · '+H(B);R=fmul(A2,V(B));s=k+SH(A2)+' · '+H(B)+' = '+solMul(OF(A2),B).c;ex=X(A)+'**2*'+X(B)}
+  else{if(A.d===B.d||A.n>A.d)return null;var S=fadd(V(A),V(B));e=sq(par(H(A)+' + '+H(B)));R=Fr(S.n*S.n,S.d*S.d);
+    s=sm('Prvo zagrada:')+H(A)+' + '+H(B)+' = '+solAS(A,B,1)+'<br>'+sm('Zatim kvadriranje:')+sq(par(SH(S)))+' = '+chain(S.n*S.n,S.d*S.d).join(' = ');ex='('+X(A)+'+'+X(B)+')**2'}
+  return one(e,R,'Redoslijed: 1. zagrade, 2. kvadriranje, 3. množenje i dijeljenje, 4. zbrajanje i oduzimanje.',s,ex)}
+var NAZ=[[2,3,6],[2,4,8],[2,5,10],[3,4,12],[2,3,4],[3,6,9]];
+function g_a1(){var F=shuf(pk(NAZ)),a=rp([F[0]]),b=rp([F[1]]),c=rp([F[2]]),f=ri(0,2),s1=f===2?-1:1,s2=f===1?-1:1;
+  var L=lcm(lcm(a.d,b.d),c.d),x=a.n*L/a.d,y=b.n*L/b.d,z=c.n*L/c.d,r=x+s1*y+s2*z;if(r<=0||x+s1*y<=0)return null;
+  var S1=s1>0?' + ':' − ',S2=s2>0?' + ':' − ',ex='a'+S1+'b'+S2+'c';
+  return{q:'Zadano je a = '+H(a)+', b = '+H(b)+', c = '+H(c)+'.<br>Izračunaj: '+ex,parts:[{k:'f',a:Fr(r,L)}],h:'Umjesto slova upiši zadane razlomke. Zatim sve svedi na zajednički nazivnik '+L+'.',
+   s:ex+' = '+H(a)+S1+H(b)+S2+H(c)+' = '+fh(x,L)+S1+fh(y,L)+S2+fh(z,L)+' = '+fh(x+S1+y+S2+z,L)+' = '+chain(r,L).join(' = '),ex:X(a)+(s1>0?'+':'-')+X(b)+(s2>0?'+':'-')+X(c)}}
+function g_a2(){var F=shuf(pk(NAZ)),a=rp([F[0]]),c=rp([F[1]]),n=ri(2,6),m=ri(2,6),sg=pk([1,-1]),P1=fmul(Fr(n),V(a)),P2=fmul(Fr(m),V(c)),R=sg>0?fadd(P1,P2):fsb(P1,P2);if(R.n<=0)return null;
+  var S=sg>0?' + ':' − ',ex=n+' · a'+S+m+' · c';
+  return{q:'Zadano je a = '+H(a)+', c = '+H(c)+'.<br>Izračunaj: '+ex,parts:[{k:'f',a:R}],h:'Umjesto slova upiši razlomke. Prvo oba množenja, zatim '+(sg>0?'zbrajanje':'oduzimanje')+'.',
+   s:ex+' = '+n+' · '+H(a)+S+m+' · '+H(c)+' = '+SH(P1)+S+SH(P2)+' = '+solAS(OF(P1),OF(P2),sg),ex:n+'*'+X(a)+(sg>0?'+':'-')+m+'*'+X(c)}}
+function g_a3(){var k=ri(2,6),c=ri(1,4),a=ri(0,9)<6?rp([2,3,4,5,6,10]):rm([2,3,5],3),sg=ri(0,3)?1:-1,P=fmul(Fr(k),V(a)),R=sg>0?fadd(P,Fr(c)):fsb(P,Fr(c));if(R.n<=0||(R.n===V(a).n&&R.d===V(a).d))return null;
+  var S=sg>0?' + ':' − ',ex=k+'a'+S+c,m=solMul(I(k),a);
+  return{q:'Izračunaj vrijednost izraza '+ex+' za a = '+H(a)+'.',parts:[{k:'f',a:R}],h:k+'a znači '+k+' · a. Umjesto a upiši '+H(a)+', pomnoži, pa '+(sg>0?'dodaj':'oduzmi')+' '+c+'.',
+   s:ex+' = '+k+' · '+H(a)+S+c+'<br>'+sm('Množenje:')+k+' · '+H(a)+' = '+m.c+'<br>'+sm('Zatim:')+SH(P)+S+c+' = '+solAS(OF(P),I(c),sg),ex:k+'*'+X(a)+(sg>0?'+':'-')+c}}
+function g_a4(){var x=rp([2,3,4,5,6]),p=ri(2,7),q=ri(2,7),r=ri(2,7),three=ri(0,3)>0,k=three?p+q-r:p+q;if(k<=1)return null;
+  var ex=three?p+'x + '+q+'x − '+r+'x':p+'x + '+q+'x',num=three?p*x.n+' + '+q*x.n+' − '+r*x.n:p*x.n+' + '+q*x.n;
+  return{q:'Izračunaj vrijednost izraza '+ex+' za x = '+H(x)+'.',parts:[{k:'f',a:Fr(k*x.n,x.d)}],h:'Umjesto svakog x upiši '+H(x)+'. Svi razlomci imaju isti nazivnik, pa računaj samo s brojnicima.',
+   s:ex+' = '+p+' · '+H(x)+' + '+q+' · '+H(x)+(three?' − '+r+' · '+H(x):'')+' = '+fh(num,x.d)+' = '+chain(k*x.n,x.d).join(' = ')+'<br>'+sm('Kraće: '+ex+' = '+k+'x.'),ex:'('+p+'+'+q+(three?'-'+r:'')+')*'+X(x)}}
+function g_a5(){var x=pk([Q(1,2),Q(2,3),Q(3,2),Q(3,4),Q(1,3),Q(2,5),Q(4,3),Q(5,2),Q(1,4),Q(3,5)]),c=ri(1,3),X2=Fr(x.n*x.n,x.d*x.d),ex=sq('x')+' + '+c;
+  return{q:'Izračunaj vrijednost izraza '+ex+' za x = '+H(x)+'.',parts:[{k:'f',a:fadd(X2,Fr(c))}],h:sq('x')+' znači x · x. Prvo kvadriraj '+H(x)+', a zatim dodaj '+c+'.',
+   s:ex+' = '+sq(par(H(x)))+' + '+c+' = '+SH(X2)+' + '+c+' = '+solAS(OF(X2),I(c),1),ex:X(x)+'**2+'+c}}
+function lets(){var k=ri(2,4),L=shuf('abcdmnxy'.split('')).slice(0,k).sort(),cut=ri(1,k-1);return[L.slice(0,cut).join(''),L.slice(cut).join(''),L.join('')]}
+function monoT(h1,h2,L,coef,s,ex){return{q:'Pojednostavi: '+h1+L[0]+' · '+h2+L[1],parts:[{k:'f',a:coef,l:'Broj ispred slova (koeficijent):'},{k:'c',l:'Slova:',o:[L[2],L[2].slice(0,-1),L[0]+' + '+L[1]],a:0}],h:'Brojeve pomnoži s brojevima, a slova samo prepiši jedno do drugog, po abecedi.',s:s,ex:ex}}
+function g_a6(){var L=lets(),c1=ri(0,3)?ri(2,6):1,c2=ri(2,9),k=c1*c2,h1=c1===1?'':String(c1);
+  return monoT(h1,String(c2),L,Fr(k),h1+L[0]+' · '+c2+L[1]+' = '+(c1===1?'':c1+' · ')+c2+' · '+L[0]+' · '+L[1]+' = <b>'+k+L[2]+'</b>',c1+'*'+c2)}
+function g_a7(){var L=lets(),v=ri(0,2),c1,c2,h1,h2,pre='';
+  if(v===0){var d=pk([['0,1',1,10,[10,20,30]],['0,5',1,2,[2,4,6,8]],['0,2',1,5,[5,10,15]],['0,25',1,4,[4,8,12]]]);c1=Fr(d[1],d[2]);h1=d[0];c2=Fr(pk(d[3]));h2=String(c2.n);pre=d[0]+' = '+fh(d[1],d[2])+'. '}
+  else if(v===1){var f=rp([2,3,4,5]);c1=V(f);h1=H(f);c2=Fr(f.d*ri(1,4));h2=String(c2.n)}
+  else{var a=rp([2,3,4,5,6]),b=rp([2,3,4,5,6]);if(gcd(a.n,b.d)===1&&gcd(b.n,a.d)===1)return null;c1=V(a);h1=H(a);c2=V(b);h2=H(b)}
+  var k=fmul(c1,c2),u=k.n===1&&k.d===1;
+  return monoT(h1,h2,L,k,sm(pre+'Brojevi:')+h1+' · '+h2+' = '+SH(k)+'<br>'+sm('Slova:')+L[0]+' · '+L[1]+' = '+L[2]+'<br>'+sm('Rezultat:')+'<b>'+(u?'':SH(k))+L[2]+'</b>'+(u?'<br>'+sm('Koeficijent 1 ne pišemo.'):''),'F('+c1.n+','+c1.d+')*F('+c2.n+','+c2.d+')')}
+function g_o1(){var b=pk([2,3,4,5,6,8,10]),a=ri(1,b-1);if(gcd(a,b)>1)return null;var n=b*ri(2,12),m=solMul(Q(a,b),I(n));
+  return{q:'Koliko je '+fh(a,b)+' od '+n+'?',parts:[{k:'f',a:Fr(a*n,b)}],h:'Riječ „od” znači puta: '+fh(a,b)+' · '+n+'. Prvo skrati '+n+' i '+b+'.',s:fh(a,b)+' od '+n+' = '+fh(a,b)+' · '+n+' = '+m.c+nt(m),ex:'F('+a+','+b+')*'+n}}
+function g_o2(){var P=[3,4,5,6,8,9,10,12],a=rp(P),b=rp(P);if(gcd(a.n,b.d)===1&&gcd(b.n,a.d)===1)return null;var m=solMul(a,b);
+  return{q:'Koliko je '+H(a)+' od '+H(b)+'?',parts:[{k:'f',a:fmul(V(a),V(b))}],h:'Riječ „od” znači puta. Krati unakrsno prije množenja.',s:H(a)+' od '+H(b)+' = '+H(a)+' · '+H(b)+' = '+m.c+nt(m),ex:X(a)+'*'+X(b)}}
+/* zadaci riječima i dijagrami su stalni (fx = broj inačica) */
+var W1=[{t:'Razred ima 24 učenika. '+fh(5,6)+' učenika trenira neki sport. Koliko učenika trenira sport?',l:'Odgovor: Sport trenira',u:'učenika.',a:20,s:fh(5,6)+' od 24 = '+fh(5,6)+' · 24 = 5 · 4 = <b>20</b>'},
+ {t:'Knjiga ima 240 stranica. Maja je pročitala '+fh(5,8)+' knjige. Koliko je stranica pročitala?',l:'Odgovor: Pročitala je',u:'stranica.',a:150,s:fh(5,8)+' od 240 = '+fh(5,8)+' · 240 = 5 · 30 = <b>150</b>'},
+ {t:'Put do škole dug je 900 metara. Luka je prešao '+fh(2,3)+' puta. Koliko je metara prešao?',l:'Odgovor: Prešao je',u:'metara.',a:600,s:fh(2,3)+' od 900 = '+fh(2,3)+' · 900 = 2 · 300 = <b>600</b>'}];
+function g_w1(v){var x=W1[v];return{tx:1,q:x.t,parts:[{k:'n',l:x.l,u:x.u,a:x.a}],h:'Traži se dio od cjeline. Riječ „od” znači puta: razlomak pomnoži ukupnim brojem.',s:x.s}}
+function g_w2(v){var hint='Put je brzina puta vrijeme. Mješovite brojeve prvo pretvori u neprave razlomke.',a,b,m;
+  if(v<2){a=v?M(80,1,2):M(18,1,2);b=v?M(1,1,3):M(2,1,2);m=solMul(a,b);
+    return{tx:1,q:(v?'Automobil vozi ':'Biciklist vozi ')+H(a)+' km na sat. Koliko kilometara prijeđe za '+H(b)+' sata?',parts:[{k:'f',l:'Odgovor: Prijeđe',u:'km.',a:fmul(V(a),V(b))}],h:hint,s:sm('put = brzina · vrijeme')+'<br>'+H(a)+' · '+H(b)+' = '+m.c+nt(m),ex:X(a)+'*'+X(b)}}
+  a=M(15,1,2);b=M(12,3,4);var S=fadd(V(a),V(b));
+  return{tx:1,q:'Dva biciklista krenu istodobno s istog mjesta u suprotnim smjerovima. Prvi vozi '+H(a)+' km na sat, a drugi '+H(b)+' km na sat. Koliko su kilometara udaljeni nakon 2 sata?',parts:[{k:'f',l:'Odgovor: Udaljeni su',u:'km.',a:fmul(S,Fr(2))}],h:hint+' Svaki prijeđe svoj put, a udaljenost je zbroj ta dva puta.',
+   s:sm('U jednom satu udalje se za:')+H(a)+' + '+H(b)+' = '+solAS(a,b,1)+'<br>'+sm('Za 2 sata:')+MH(S)+' · 2 = '+solMul(OF(S),I(2)).c,ex:'('+X(a)+'+'+X(b)+')*2'}}
+var W4=[{t:'U razredu je 25 učenika. 20 % učenika nosi naočale. Koliko učenika nosi naočale?',l:'Odgovor: Naočale nosi',u:'učenika.',p:20,x:25},
+ {t:'Iva dobiva 40 € džeparca mjesečno. 15 % stavlja u kasicu. Koliko eura mjesečno stavi u kasicu?',l:'Odgovor: U kasicu stavi',u:'eura.',p:15,x:40},
+ {t:'U voćnjaku je 300 stabala. 35 % stabala su jabuke. Koliko je stabala jabuka u voćnjaku?',l:'Odgovor: U voćnjaku je',u:'stabala jabuka.',p:35,x:300}];
+function g_w4(v){var w=W4[v],y=w.p*w.x/100;return{tx:1,q:w.t,parts:[{k:'n',l:w.l,u:w.u,a:y}],h:'Traži se postotni iznos: y = p % · x. Postotak zapiši kao razlomak s nazivnikom 100.',s:w.p+' % od '+w.x+' = '+fh(w.p,100)+' · '+w.x+' = '+fh(w.p*w.x,100)+' = <b>'+dc(y)+'</b>',ex:'F('+w.p+',100)*'+w.x}}
+var W3=[{t:'Bicikl košta 320 €. Na sniženju je 15 %. Koliki je popust u eurima i koliko bicikl košta nakon sniženja?',p:15,x:320},
+ {t:'Tenisice koštaju 85 €. Sniženje je 20 %. Koliki je popust u eurima i koliko tenisice koštaju nakon sniženja?',p:20,x:85},
+ {t:'Perilica rublja košta 450 €. Tko plati gotovinom, dobiva 9 % popusta. Koliki je popust u eurima i koliko se plaća gotovinom?',p:9,x:450}];
+function g_w3(v){var w=W3[v],y=w.p*w.x/100,z=w.x-y;return{tx:1,q:w.t,parts:[{k:'n',l:'Popust iznosi',u:'€.',a:y},{k:'n',l:'Nova cijena je',u:'€.',a:z}],h:'Prvo izračunaj postotni iznos (popust): y = p % · x. Zatim ga oduzmi od cijene.',
+  s:sm('Popust:')+w.p+' % od '+w.x+' = '+fh(w.p,100)+' · '+w.x+' = '+fh(w.p*w.x,100)+' = <b>'+dc(y)+' €</b><br>'+sm('Nova cijena:')+w.x+' − '+dc(y)+' = <b>'+dc(z)+' €</b>',ex:'F('+w.p+',100)*'+w.x,ex2:w.x+'-F('+w.p+',100)*'+w.x}}
+function g_p2(v,g){var p=pk([5,10,15,20,25,30,40,50,60,75,4,8,12,2]),x=pk([20,40,50,60,80,100,120,150,200,250,300,400,500,600,800,900,1200]);if(p*x%100)return null;var y=p*x/100,
+   T={q:'Koliko je '+p+' % od '+x+'?',parts:[{k:'n',a:y}],h:'Postotak je razlomak s nazivnikom 100: '+p+' % = '+fh(p,100)+'. Postotni iznos: y = p % · x.',s:p+' % od '+x+' = '+fh(p,100)+' · '+x+' = '+fh(p+' · '+x,100)+' = '+fh(p*x,100)+' = <b>'+y+'</b>',ex:'F('+p+',100)*'+x};
+  T.steps=[{p:'Postotak je razlomak s nazivnikom 100. Upiši brojnik:',k:'i',l:p+' % =',u:'/ 100',a:p,w:p+' % = '+fh(p,100)+'.'},{p:'Izračunaj postotni iznos: '+fh(p,100)+' · '+x,k:'n',a:y,w:T.s}];
+  return T}
+function g_p3(){var p=pk([3,4,6,7,8,9,11,12,15,35,45]),x=ri(13,999);if(p*x%100===0)return null;var y=p*x/100;
+  return{q:'Koliko je '+p+' % od '+x+'?',parts:[{k:'n',a:y}],h:'y = p % · x = '+fh(p,100)+' · '+x+'. Dijeljenje sa 100 pomiče decimalni zarez dva mjesta ulijevo.',s:p+' % od '+x+' = '+fh(p,100)+' · '+x+' = '+fh(p*x,100)+' = <b>'+dc(y)+'</b>',ex:'F('+p+',100)*'+x}}
+var THEMES=[{t:'Omiljeno voće',h:'Voće',c:['jabuka','banana','jagoda','naranča']},{t:'Omiljena boja',h:'Boja',c:['plava','crvena','zelena','žuta','ljubičasta']},{t:'Kućni ljubimci',h:'Ljubimac',c:['pas','mačka','ribica','papiga']},{t:'Omiljeni predmet',h:'Predmet',c:['matematika','tjelesni','likovni','glazbeni','priroda']}];
+function tbl(th,f){return '<table class="ft"><tr><th>'+th.h+'</th><th>Frekvencija</th></tr>'+th.c.map(function(c,i){return '<tr><td>'+c+'</td><td>'+f[i]+'</td></tr>'}).join('')+'</table>'}
+function g_s1(){var th=pk(THEMES),f=th.c.map(function(){return ri(1,9)}),i=ri(0,f.length-1);
+  return{tx:1,q:'<p><b>'+th.t+'</b></p>'+tbl(th,f),parts:[{k:'i',l:'Frekvencija podatka „'+th.c[i]+'”:',a:f[i]},{k:'i',l:'Ukupan broj podataka:',a:sum(f)}],h:'Frekvencija kazuje koliko se puta podatak pojavljuje: pročitaj je iz tablice. Ukupan broj podataka je zbroj svih frekvencija.',s:'Frekvencija podatka „'+th.c[i]+'” je <b>'+f[i]+'</b>.<br>'+sm('Ukupno:')+f.join(' + ')+' = <b>'+sum(f)+'</b>'}}
+function g_s2(){var th=pk(THEMES),f=th.c.map(function(){return ri(1,12)}),t=sum(f);if([12,15,16,18,20,24,25,30,36,40].indexOf(t)<0)return null;var i=ri(0,f.length-1);
+  return{tx:1,q:'<p><b>'+th.t+'</b></p>'+tbl(th,f)+'<p>Kolika je relativna frekvencija podatka „'+th.c[i]+'”?</p>',parts:[{k:'f',a:Fr(f[i],t)}],h:'Relativna frekvencija = frekvencija podatka : ukupan broj podataka. Prvo zbroji sve frekvencije. Na kraju skrati.',s:sm('Ukupno:')+f.join(' + ')+' = '+t+'<br>'+sm('Relativna frekvencija:')+chain(f[i],t).join(' = '),ex:'F('+f[i]+','+t+')'}}
+var DS=[{t:'Omiljeni sport u 6. a',h:'Sport',c:['nogomet','košarka','rukomet','plivanje','tenis'],f:[8,5,3,6,2],d:[0,3]},
+ {t:'Prodani sladoledi u jednom satu',h:'Okus',c:['čokolada','vanilija','jagoda','limun'],f:[9,6,7,3],d:[0,3]},
+ {t:'Kako učenici dolaze u školu',h:'Način',c:['pješice','autobus','auto','bicikl'],f:[10,7,5,2],d:[1,3]}];
+function chart(c,f,small){var n=c.length,top=Math.max.apply(null,f)+1,W=small?260:420,Hh=small?170:230,L=30,B=small?24:30,T=10,pw=(W-L-8)/n,bw=pw*.62,ph=Hh-B-T,s='<svg class="chart" viewBox="0 0 '+W+' '+Hh+'" role="img" aria-label="Stupčasti dijagram">';
+  for(var y=0;y<=top;y++){var yy=T+ph-ph*y/top;s+='<line x1="'+L+'" x2="'+(W-4)+'" y1="'+yy+'" y2="'+yy+'" stroke="'+(y?'#e6d3c2':'#1b1a1f')+'" stroke-width="'+(y?1:2)+'"/>'+((!small||y%2===0)?'<text x="'+(L-6)+'" y="'+(yy+4)+'" text-anchor="end">'+y+'</text>':'')}
+  f.forEach(function(v,i){var x=L+pw*i+(pw-bw)/2,h=ph*v/top;s+='<rect x="'+x+'" y="'+(T+ph-h)+'" width="'+bw+'" height="'+h+'" rx="3" fill="#e8590c"/><text x="'+(x+bw/2)+'" y="'+(Hh-B+16)+'" text-anchor="middle">'+(small?c[i].slice(0,3)+'.':c[i])+'</text>'});
+  return s+'</svg>'}
+function g_s3(v){var D=DS[v];return{tx:1,q:'<p><b>'+D.t+'</b></p>'+chart(D.c,D.f)+'<p>Očitaj dijagram i popuni tablicu frekvencija.</p>',parts:D.c.map(function(c,i){return{k:'i',l:c+':',a:D.f[i]}}),h:'Visina stupca odgovara frekvenciji. Od vrha stupca pogledaj ulijevo, na brojeve uz os.',s:D.c.map(function(c,i){return c+': <b>'+D.f[i]+'</b>'}).join(', ')}}
+function g_s4(v){var D=DS[v],mx=D.f.indexOf(Math.max.apply(null,D.f)),i=D.d[0],j=D.d[1];
+  return{tx:1,q:'<p><b>'+D.t+'</b></p>'+chart(D.c,D.f),parts:[{k:'c',l:'Koji podatak ima najveću frekvenciju?',o:D.c.slice(),a:mx,ns:1},{k:'i',l:'Koliko je ukupno podataka?',a:sum(D.f)},{k:'i',l:'Koliko je više odgovora „'+D.c[i]+'” nego „'+D.c[j]+'”?',a:D.f[i]-D.f[j]}],h:'Najveću frekvenciju ima najviši stupac. Za ukupan broj zbroji visine svih stupaca.',
+   s:sm('Najviši stupac:')+'<b>'+D.c[mx]+'</b> ('+D.f[mx]+')<br>'+sm('Ukupno:')+D.f.join(' + ')+' = <b>'+sum(D.f)+'</b><br>'+sm('Razlika:')+D.f[i]+' − '+D.f[j]+' = <b>'+(D.f[i]-D.f[j])+'</b>'}}
+function g_s5(v){var D=DS[v],f=D.f,a=f.slice(),b=f.slice(),t=a[0];a[0]=a[1];a[1]=t;b[2]+=2;
+  return{tx:1,q:'<p><b>'+D.t+'</b></p>'+tbl(D,f)+'<p>Koji stupčasti dijagram prikazuje podatke iz tablice?</p>',parts:[{k:'c',o:[chart(D.c,f,1),chart(D.c,a,1),chart(D.c,b,1)],a:0}],h:'Usporedi stupac po stupac: visina svakog stupca mora biti jednaka frekvenciji iz tablice.',s:'Točan je dijagram u kojem su visine stupaca redom '+f.join(', ')+'.'}}
+
+var SKD=[['z1','z','Jednaki nazivnici',g_z1],['z2','z','Prirodni broj i razlomak',g_z2],['z3','z','Zbrajanje, različiti nazivnici',g_z3],['z4','z','Oduzimanje, različiti nazivnici',g_z4],['z5','z','Zbrajanje mješovitih brojeva',g_z5],['z6','z','Oduzimanje mješovitih brojeva',g_z6],
+ ['m1','m','Prirodni broj · razlomak',g_m1],['m2','m','Razlomak · razlomak',g_m2],['m3','m','Množenje s kraćenjem',g_m3],['m4','m','Tri razlomka',g_m4],['m5','m','Množenje mješovitih brojeva',g_m5],['m6','m','Mješoviti · prirodni broj',g_m6],
+ ['d1','d','Recipročni broj',g_d1],['d2','d','Razlomak : razlomak',g_d2],['d3','d','Dijeljenje s prirodnim brojem',g_d3],['d4','d','Dijeljenje mješovitih brojeva',g_d4],['d5','d','Dvojni razlomak',g_d5],['d6','d','Dvojni: prirodni, mješoviti, decimalni',g_d6],['d7','d','Dvojni razlomak s računom',g_d7],
+ ['k1','k','Kvadrat razlomka',g_k1],['k2','k','Kvadrat bez zagrade',g_k2],['k3','k','Kvadrat mješovitog broja',g_k3],['r1','k','Redoslijed bez zagrada',g_r1],['r2','k','Redoslijed sa zagradama',g_r2],['r3','k','Redoslijed s kvadratom',g_r3],
+ ['a1','a','Vrijednost izraza a ± b ± c',g_a1],['a2','a','Vrijednost izraza s množenjem',g_a2],['a3','a','Vrijednost izraza za zadani a',g_a3],['a4','a','Izraz s više x',g_a4],['a5','a','Izraz s kvadratom',g_a5],['a6','a','Množenje monoma',g_a6],['a7','a','Monomi s razlomkom ili decimalnim brojem',g_a7],
+ ['o1','p','Razlomak od broja',g_o1],['o2','p','Razlomak od razlomka',g_o2],['w1','p','Riječima: dio od cjeline',g_w1,3],['w2','p','Riječima: put',g_w2,3],['p2','p','Postotni iznos',g_p2],['p3','p','Postotni iznos, decimalni rezultat',g_p3],['w4','p','Riječima: postotak',g_w4,3],['w3','p','Riječima: popust',g_w3,3],
+ ['s1','s','Frekvencija iz tablice',g_s1],['s2','s','Relativna frekvencija',g_s2],['s3','s','Očitavanje dijagrama',g_s3,3],['s4','s','Pitanja o dijagramu',g_s4,3],['s5','s','Dijagram za tablicu',g_s5,3]];
+var SK={},SKL=SKD.map(function(x){var s={id:x[0],st:x[1],nm:x[2],gen:x[3],fx:x[4]||0};SK[s.id]=s;return s});
+function okTask(t){return t.parts.concat(t.steps||[]).every(function(p){return p.k==='f'?p.a.n>0&&p.a.d<=100&&p.a.n/p.a.d<=400:p.k==='c'?true:p.a>=0})}
+function mixOpts(p){if(p.k!=='c'||p.ns)return;var idx=shuf(p.o.map(function(_,i){return i}));p.o=idx.map(function(i){return p.o[i]});p.a=idx.indexOf(p.a)}
+function gen(id,v,g){var sk=SK[id];if(sk.fx&&(v==null||v>=sk.fx))v=ri(0,sk.fx-1);
+  for(var i=0;i<3000;i++){var t=sk.gen(v,g);if(t&&okTask(t)){t.sk=id;t.v=sk.fx?v:null;t.parts.concat(t.steps||[]).forEach(mixOpts);return t}}
+  throw new Error('gen '+id)}
+
+/* ---------- pravila (kartice) ---------- */
+function ex(h){return '<p class="ex">'+h+'</p>'}
+function dbl(a,b,c,d){return dfh(fh(a,b),fh(c,d))}
+var STS=[
+{id:'z',nm:'Zbrajanje i oduzimanje',sub:'ponavljanje',c:'#e8590c',les:[
+ {id:'Lz1',nm:'Jednaki i različiti nazivnici',seq:'z1 z1 z2 z3 z3 z4 z4',cards:[
+  {h:'Jednaki nazivnici',b:'<p>Razlomke <b>jednakih nazivnika</b> zbrajamo tako da zbrojimo <b>brojnike</b>, a <b>nazivnik</b> prepišemo. Kod oduzimanja brojnike oduzmemo.</p>'+ex(fh(3,5)+' + '+fh(4,5)+' = '+fh('3 + 4',5)+' = '+fh(7,5)+' = '+mh(1,2,5))+'<p>Prirodni broj prvo zapiši kao razlomak s istim nazivnikom:</p>'+ex('1 − '+fh(3,8)+' = '+fh(8,8)+' − '+fh(3,8)+' = '+fh(5,8))},
+  {h:'Različiti nazivnici',b:'<p>Prvo ih <b>svedemo na zajednički nazivnik</b>, a onda po starom.</p>'+ex(fh(3,4)+' + '+fh(1,3)+' = '+fh(9,12)+' + '+fh(4,12)+' = '+fh(13,12)+' = '+mh(1,1,12))+'<p>Na kraju rezultat <b>skrati do kraja</b>:</p>'+ex(fh(1,4)+' + '+fh(5,12)+' = '+fh(3,12)+' + '+fh(5,12)+' = '+fh(8,12)+' = '+fh(2,3))}]},
+ {id:'Lz2',nm:'Mješoviti brojevi',seq:'z5 z5 z6 z6 z2',cards:[
+  {h:'Mješoviti brojevi',b:'<p>Pretvori ih u <b>neprave razlomke</b> pa računaj kao i prije.</p>'+ex(mh(5,3,4)+' − '+mh(2,1,6)+' = '+fh(23,4)+' − '+fh(13,6)+' = '+fh(69,12)+' − '+fh(26,12)+' = '+fh(43,12)+' = '+mh(3,7,12))+'<p>Može i ovako: posebno cijeli, posebno razlomci.</p>'+ex(mh(2,1,2)+' + '+mh(3,3,4)+' = 5 + '+fh(5,4)+' = '+mh(6,1,4))+'<p>Kad oduzimaš od prirodnog broja, jedan cijeli pretvori u razlomak:</p>'+ex('10 − '+mh(1,1,4)+' = '+mh(9,4,4)+' − '+mh(1,1,4)+' = '+mh(8,3,4))}]}]},
+{id:'m',nm:'Množenje',c:'#c92a2a',les:[
+ {id:'Lm1',nm:'Prirodni broj i razlomak',seq:'m1 m1 m1 m2 m2',cards:[
+  {h:'Množenje razlomaka',b:'<p>Množenje je kraće zbrajanje:</p>'+ex(fh(2,5)+' + '+fh(2,5)+' + '+fh(2,5)+' = 3 · '+fh(2,5)+' = '+fh(6,5))+'<p>Prirodni broj zapiši kao razlomak s nazivnikom 1 (3 = '+fh(3,1)+'). Zatim množi <b>brojnik s brojnikom, nazivnik s nazivnikom</b>.</p>'+ex('4 · '+fh(3,4)+' = '+fh(4,1)+' · '+fh(3,4)+' = '+fh(12,4)+' = 3')+ex(fh(2,3)+' · '+fh(5,7)+' = '+fh('2 · 5','3 · 7')+' = '+fh(10,21))+'<p>Pazi: 3 · '+fh(1,2)+' = '+fh(3,2)+', a '+mh(3,1,2)+' = 3 + '+fh(1,2)+'. To nije isto!</p>'}]},
+ {id:'Lm2',nm:'Krati prije množenja',seq:'m2 m3 m3 m3 m4 m4',cards:[
+  {h:'Krati prije množenja',b:'<p>Prije množenja smiješ <b>kratiti unakrsno</b>: brojnik jednog razlomka s nazivnikom drugog. Brojevi ostanu mali, a rezultat je odmah skraćen.</p>'+ex(fh(5,6)+' · '+fh(7,10)+' = '+fh(1,6)+' · '+fh(7,2)+' = '+fh(7,12)+'<br>'+sm('Kratimo 5 i 10 s 5.'))+'<p>Isto vrijedi i za tri razlomka: krati svaki brojnik s nazivnicima dok god ide.</p>'}]},
+ {id:'Lm3',nm:'Mješoviti brojevi',seq:'m5* m5* m5 m6 m6 m5',cards:[
+  {h:'Množenje mješovitih brojeva',b:'<p>Mješoviti broj <b>prvo pretvori u nepravi razlomak</b>, tek onda množi.</p>'+ex(mh(2,1,4)+' · '+mh(2,1,3)+' = '+fh(9,4)+' · '+fh(7,3)+' = '+fh(3,4)+' · '+fh(7,1)+' = '+fh(21,4)+' = '+mh(5,1,4))+ex(mh(3,2,3)+' · 12 = '+fh(11,3)+' · '+fh(12,1)+' = '+fh(11,1)+' · '+fh(4,1)+' = 44')}]}]},
+{id:'d',nm:'Dijeljenje i dvojni razlomci',c:'#c2255c',les:[
+ {id:'Ld1',nm:'Dijeljenje razlomaka',seq:'d1 d1 d2* d2* d2 d2',cards:[
+  {h:'Recipročni broj',b:'<p>Recipročni broj dobiješ kad brojniku i nazivniku <b>zamijeniš mjesta</b>.</p>'+ex(fh(3,4)+' → '+fh(4,3)+' &nbsp; &nbsp; 5 = '+fh(5,1)+' → '+fh(1,5)+' &nbsp; &nbsp; '+mh(2,1,3)+' = '+fh(7,3)+' → '+fh(3,7))},
+  {h:'Dijeljenje razlomaka',b:'<p>Razlomak se dijeli razlomkom tako da se <b>pomnoži recipročnim razlomkom djelitelja</b>.</p>'+ex(fh('a','b')+' : '+fh('c','d')+' = '+fh('a','b')+' · '+fh('d','c'))+ex(fh(2,3)+' : '+fh(3,4)+' = '+fh(2,3)+' · '+fh(4,3)+' = '+fh(8,9))+'<p>Prvi razlomak prepiši, znak : zamijeni znakom ·, a drugi razlomak okreni.</p>'}]},
+ {id:'Ld2',nm:'Prirodni i mješoviti brojevi',seq:'d3 d3 d4 d4 d2',cards:[
+  {h:'Prirodni i mješoviti brojevi',b:'<p>Prirodni broj zapiši kao razlomak s nazivnikom 1, a mješoviti kao nepravi razlomak. Dalje je sve isto.</p>'+ex('17 : '+fh(5,7)+' = '+fh(17,1)+' · '+fh(7,5)+' = '+fh(119,5)+' = '+mh(23,4,5))+ex(mh(4,3,5)+' : '+mh(2,3,10)+' = '+fh(23,5)+' : '+fh(23,10)+' = '+fh(23,5)+' · '+fh(10,23)+' = 2')}]},
+ {id:'Ld3',nm:'Dvojni razlomci',seq:'d5* d5 d5 d6 d6 d7',cards:[
+  {h:'Dvojni razlomci',b:'<p>Razlomačka crta znači dijeljenje: a : b = '+fh('a','b')+'. U dvojnom razlomku <b>glavna (duža) crta</b> dijeli gornji razlomak donjim.</p>'+ex(dbl(2,3,5,8)+' = '+fh(2,3)+' : '+fh(5,8)+' = '+fh(2,3)+' · '+fh(8,5)+' = '+fh(16,15)+' = '+mh(1,1,15))+'<p>Kraće: vanjski puta vanjski kroz unutarnji puta unutarnji, '+fh('2 · 8','3 · 5')+'.</p><p>Prirodni broj zapiši s nazivnikom 1. Ako je gore ili dolje račun, prvo izračunaj njega.</p>'+ex(dfh(6,fh(4,5))+' = '+fh(6,1)+' · '+fh(5,4)+' = '+fh(30,4)+' = '+fh(15,2)+' = '+mh(7,1,2))}]}]},
+{id:'k',nm:'Kvadrati i redoslijed računanja',c:'#862e9c',les:[
+ {id:'Lk1',nm:'Kvadrat razlomka',seq:'k1 k1 k2 k2 k3 k3',cards:[
+  {h:'Kvadrat razlomka',b:'<p>Kvadrirati znači pomnožiti broj samim sobom.</p>'+ex(sq(par(fh(2,3)))+' = '+fh(2,3)+' · '+fh(2,3)+' = '+fh(4,9))+'<p><b>Pazi na zagradu!</b> Bez nje se kvadrira samo ono na čemu dvojka piše:</p>'+ex(fh(sq(2),3)+' = '+fh(4,3)+' '+sm('(kvadrira se samo brojnik)'))+ex(fh(2,sq(3))+' = '+fh(2,9)+' '+sm('(kvadrira se samo nazivnik)'))+'<p>Mješoviti broj prvo pretvori u nepravi razlomak:</p>'+ex(sq(par(mh(3,1,2)))+' = '+sq(par(fh(7,2)))+' = '+fh(49,4)+' = '+mh(12,1,4))}]},
+ {id:'Lk2',nm:'Redoslijed računanja',seq:'r1* r1 r1 r2 r2 r3 r3',cards:[
+  {h:'Redoslijed računanja',b:'<ol><li>zagrade</li><li>kvadriranje</li><li>množenje i dijeljenje</li><li>zbrajanje i oduzimanje</li></ol>'+ex(fh(2,3)+' − '+fh(1,8)+' : '+fh(3,4)+' = '+fh(2,3)+' − '+fh(1,8)+' · '+fh(4,3)+' = '+fh(2,3)+' − '+fh(1,6)+' = '+fh(3,6)+' = '+fh(1,2))+ex(par(fh(1,2)+' + '+fh(1,4))+' · '+fh(2,3)+' = '+fh(3,4)+' · '+fh(2,3)+' = '+fh(1,2))}]}]},
+{id:'a',nm:'Algebarski izrazi',c:'#364fc7',les:[
+ {id:'La1',nm:'Vrijednost izraza',seq:'a1 a1 a2 a2 a3 a3',cards:[
+  {h:'Vrijednost izraza',b:'<p>Umjesto slova upiši zadani broj pa izračunaj. Između broja i slova je množenje: 5a znači 5 · a.</p>'+ex(sm('a = '+fh(1,3)+', c = '+fh(1,6))+'<br>5 · a − 2 · c = 5 · '+fh(1,3)+' − 2 · '+fh(1,6)+' = '+fh(5,3)+' − '+fh(1,3)+' = '+fh(4,3)+' = '+mh(1,1,3))}]},
+ {id:'La2',nm:'Jedan izraz, razne vrijednosti',seq:'a4 a4 a4 a5 a5',cards:[
+  {h:'Isti izraz, razne vrijednosti',b:'<p>Umjesto <b>svakog</b> x upiši isti broj.</p>'+ex(sm('5x + 4x − 3x za x = '+fh(1,2))+'<br>5 · '+fh(1,2)+' + 4 · '+fh(1,2)+' − 3 · '+fh(1,2)+' = '+fh('5 + 4 − 3',2)+' = '+fh(6,2)+' = 3')+'<p>Kvadrat: '+sq('x')+' znači x · x.</p>'+ex(sm('x = '+fh(2,3)+':')+sq('x')+' + 2 = '+fh(4,9)+' + 2 = '+mh(2,4,9))}]},
+ {id:'La3',nm:'Pojednostavljivanje',seq:'a6 a6 a6 a7 a7',cards:[
+  {h:'Pojednostavljivanje',b:'<p>Brojeve pomnoži s brojevima, a slova samo prepiši jedno do drugog.</p>'+ex('2 · a · 5 · b = 2 · 5 · a · b = 10ab')+ex('3bc · 4d = 3 · 4 · bc · d = 12bcd')+'<p>Decimalni broj zapiši kao razlomak. Koeficijent 1 ne pišemo:</p>'+ex('0,1abc · 10x = '+fh(1,10)+' · 10 · abcx = abcx')}]}]},
+{id:'p',nm:'Postotak i zadaci riječima',c:'#0b7285',les:[
+ {id:'Lp1',nm:'Dio od cjeline',seq:'o1 o1 o2 o2 w1#0 w1#1 w2#0',cards:[
+  {h:'Dio od cjeline',b:'<p>Riječ <b>od</b> znači <b>puta</b>.</p>'+ex(fh(2,3)+' od '+fh(6,8)+' = '+fh(2,3)+' · '+fh(6,8)+' = '+fh(1,2))+ex(fh(4,5)+' od 30 = '+fh(4,5)+' · 30 = 24')+'<p>U zadatku riječima na kraju napiši <b>odgovor rečenicom</b>.</p>'+ex(sm('Razred ima 30 učenika, '+fh(4,5)+' ide na izlet.')+'<br>'+sm('Odgovor: Na izlet ide 24 učenika.'))}]},
+ {id:'Lp2',nm:'Postotak i postotni iznos',seq:'p2* p2* p2 p2 p3 p3',cards:[
+  {h:'Postotak i postotni iznos',b:'<p><b>Postotak</b> je razlomak s nazivnikom 100: 5 % = '+fh(5,100)+'.</p><p><b>Osnovna vrijednost</b> (x) je veličina čiji se postotak traži. <b>Postotni iznos</b> (y) je broj koji dobiješ kad izračunaš taj postotak.</p>'+ex('y = p % · x')+ex(sm('Koliko je 5 % od 300?')+'<br>'+fh(5,100)+' · 300 = 5 · 3 = 15')}]},
+ {id:'Lp3',nm:'Zadaci riječima',seq:'w4#0 w4#1 w3#0 w3#1 w2#1',cards:[
+  {h:'Zadaci s postotkom',b:'<p>Prvo pronađi osnovnu vrijednost i postotak, pa izračunaj postotni iznos.</p><p><b>Popust (sniženje):</b> izračunaj postotni iznos, a zatim ga oduzmi od cijene.</p>'+ex(sm('Jakna košta 250 €, popust je 10 %.')+'<br>'+fh(10,100)+' · 250 = 25 €<br>250 − 25 = 225 €')}]}]},
+{id:'s',nm:'Dijagram i tablica',c:'#2b8a3e',les:[
+ {id:'Ls1',nm:'Frekvencija i relativna frekvencija',seq:'s1 s1 s2 s2 s2',cards:[
+  {h:'Frekvencija',b:'<p><b>Frekvencija</b> je broj koji kazuje koliko se puta neki podatak pojavljuje u skupu podataka.</p><p><b>Relativna frekvencija</b> kazuje koliki je udio tog podatka u odnosu na cijelo:</p>'+ex(sm('relativna frekvencija =')+fh('frekvencija podatka','ukupan broj podataka'))+ex(sm('Od 24 učenika njih 6 ima psa:')+fh(6,24)+' = '+fh(1,4))}]},
+ {id:'Ls2',nm:'Stupčasti dijagram',seq:'s3#0 s4#0 s3#1 s4#1 s5#0 s5#1',cards:[
+  {h:'Stupčasti dijagram',b:'<p><b>Stupčasti dijagram</b> je grafički prikaz sastavljen od pravokutnika jednakih širina. <b>Visina</b> stupca odgovara frekvenciji podatka.</p>'+chart(['pas','mačka','zec'],[5,3,2])+'<p>Ovdje je frekvencija podatka „pas” 5, a ukupno je 5 + 3 + 2 = 10 podataka.</p>'}]}]}];
+var LES={};STS.forEach(function(S){S.les.forEach(function(L){L.S=S;L.seq=L.seq.split(' ').map(function(x){var m=/^(\w+?)(\*)?(?:#(\d))?$/.exec(x);return{sk:m[1],g:m[2]?1:0,v:m[3]==null?null:+m[3]}});LES[L.id]=L})});
+/* probni ispit: 12 zadataka istih tipova kao ogledni primjer u udžbeniku (str. 147) */
+var EXAM=[['z3','z5'],['z4','z6'],['m3','m5'],['d2','d4'],['r1'],['r2'],['d5','d6'],['a5'],['a1','a2'],['p2','p3'],['w3'],['s2','s4']];
+
+var VERZIJA='Verzija 1.0 · 15. 12. 2026.';
+var OWL='<svg class="owl" viewBox="0 0 120 130" aria-hidden="true"><polygon points="28,40 38,22 48,44" fill="#a86f38"/><polygon points="92,40 82,22 72,44" fill="#a86f38"/><ellipse cx="60" cy="70" rx="40" ry="44" fill="#c98b4f"/><ellipse cx="22" cy="74" rx="9" ry="26" fill="#a86f38"/><ellipse cx="98" cy="74" rx="9" ry="26" fill="#a86f38"/><ellipse cx="60" cy="84" rx="25" ry="27" fill="#f6e3c4"/><circle cx="44" cy="58" r="15" fill="#fff"/><circle cx="76" cy="58" r="15" fill="#fff"/><circle cx="46" cy="59" r="7" fill="#1b1a1f"/><circle cx="74" cy="59" r="7" fill="#1b1a1f"/><circle cx="48" cy="56" r="2.4" fill="#fff"/><circle cx="76" cy="56" r="2.4" fill="#fff"/><polygon points="60,64 53,75 67,75" fill="#ffc21a"/><ellipse cx="48" cy="114" rx="9" ry="4" fill="#ff9a1a"/><ellipse cx="72" cy="114" rx="9" ry="4" fill="#ff9a1a"/></svg>';
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+/* ---------- igrači i pohrana (isti način kao u ostalim učilicama) ----------
+   Napredak: k[tip] = {h: broj prolaza u kojima je tip riješen točno bez sove (najviše 2), p: prolaz u kojem je zadnji put brojen,
+   e: zadnji put pogrešno, t: vrijeme}; l[lekcija] = koliko je puta završena; ex = probni ispit.
+   Tip zadatka je SVLADAN kad je h = 2: točno bez sove u dva različita prolaza (lekcija, ponavljanje ili probni ispit). */
+var KEY='verinaMatematika1',WLD='matematika';
+var AVS=['🐢','🦔','🐿️','🦦','🦥','🐞','🦋','🐬','🦜','🦩','🐳','🦒','🦘','🐝','🐹','🐰'],OLDAV=['🦊','🐱','🐶','🐼','🐸','🦄','🐯','🐙','🦁','🐧','🐨','🐵'];
+var IDOK=/^p[0-9]{6,20}$/;
+function num(x){x=+x;return isFinite(x)?x:0}
+function pct(x){return Math.min(100,Math.max(0,num(x)|0))}
+function blank(){return{name:'',pin:'',av:'',xp:0,t:0,k:{},l:{},ex:null}}
+function sane(p){ /* sve što dolazi s diska ili iz oblaka prolazi ovuda: samo poznata polja, brojevi su brojevi */
+  var o=blank();if(!p||typeof p!=='object')return o;
+  o.name=String(p.name||'').trim().slice(0,16);o.pin=String(p.pin||'').slice(0,12);o.av=AVS.indexOf(p.av)>=0||OLDAV.indexOf(p.av)>=0?p.av:'';
+  o.xp=Math.max(0,num(p.xp));o.t=num(p.t);if(p.rs)o.rs=num(p.rs);
+  var k=p.k&&typeof p.k==='object'?p.k:{};
+  Object.keys(k).forEach(function(id){var x=k[id];if(SK.hasOwnProperty(id)&&x&&typeof x==='object')o.k[id]={h:Math.min(2,Math.max(0,num(x.h)|0)),p:num(x.p),e:x.e?1:0,t:num(x.t)}});
+  var l=p.l&&typeof p.l==='object'?p.l:{};
+  Object.keys(l).forEach(function(id){if(LES.hasOwnProperty(id)){var n=Math.max(0,num(l[id])|0);if(n)o.l[id]=n}});
+  var e=p.ex;if(e&&typeof e==='object')o.ex={l:pct(e.l),b:pct(e.b),n:Math.max(0,num(e.n)|0),t:num(e.t),w:(Array.isArray(e.w)?e.w:[]).filter(function(x){return SK.hasOwnProperty(x)}).slice(0,12)};
+  return o;
+}
+var DB={cur:null,players:{},order:[]};
+try{(function(){
+  var raw=JSON.parse(localStorage.getItem(KEY)||'null');if(!raw||typeof raw.players!=='object'||!raw.players)return;
+  Object.keys(raw.players).forEach(function(id){if(!IDOK.test(id))return;var p=sane(raw.players[id]);if(p.name)DB.players[id]=p});
+  (Array.isArray(raw.order)?raw.order:[]).forEach(function(id){if(DB.players.hasOwnProperty(id)&&DB.order.indexOf(id)<0)DB.order.push(id)});
+  Object.keys(DB.players).forEach(function(id){if(DB.order.indexOf(id)<0)DB.order.push(id)});
+  if(typeof raw.cur==='string'&&DB.players.hasOwnProperty(raw.cur))DB.cur=raw.cur;
+})()}catch(e){}
+var P=DB.cur?DB.players[DB.cur]:blank(); /* napredak igrača koji upravo igra */
+function store(){try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}}
+function save(){if(!DB.cur)return;P.t=Date.now();DB.players[DB.cur]=P;store();if(fam){dirty[DB.cur]=1;dirty._o=1;pushSoon()}}
+function touch(id){var p=DB.players[id];if(!p)return;p.t=Date.now();store();if(fam){dirty[id]=1;dirty._o=1;pushSoon()}}
+function pKnown(p){var n=0;SKL.forEach(function(s){var r=p.k[s.id];if(r&&r.h>=2)n++});return n}
+function ranking(){ /* svi igrači; prvo po svladanom, zatim po bodovima */
+  return DB.order.filter(function(id){return DB.players[id]}).map(function(id,k){var p=DB.players[id];return{id:id,k:k,p:p,xp:p.xp||0,kn:pKnown(p)}})
+    .sort(function(a,b){return b.kn-a.kn||b.xp-a.xp||a.k-b.k});
+}
+/* PIN: isti način i isti glavni PIN za roditelja kao u ostalim učilicama */
+var AUTHK='verinAuth_'+KEY,PINM='1hcp';
+function pinHash(p){var x=7,s=String(p);for(var i=0;i<s.length;i++)x=(x*31+s.charCodeAt(i))%1000003;return x.toString(36)}
+function authName(){try{return localStorage.getItem(AUTHK)||''}catch(e){return ''}}
+function setAuth(p){try{localStorage.setItem(AUTHK,p.name.trim().toLowerCase())}catch(e){}}
+function canUse(id){var p=DB.players[id];return !!p&&(!p.pin||authName()===p.name.trim().toLowerCase())}
+
+/* ---- Oblak: ista obitelj i isti Firebase kao ostale učilice; ova igra PIŠE SAMO u polje 'matematika' (i zajednički ts) ---- */
+var FBC={apiKey:"AIzaSyBz7B7e0RScUkrhwSPMvi3NowpdvsLM5XY",authDomain:"verin-atlas.firebaseapp.com",projectId:"verin-atlas",storageBucket:"verin-atlas.firebasestorage.app",messagingSenderId:"776359473099",appId:"1:776359473099:web:4e82665a996c673b0b904e"};
+var FAM='verinObitelj',DEF_FAM='VERA-W27B3H-5',fam='';
+try{fam=localStorage.getItem(FAM)||'';if(/^VERA-W27B3H(-[234])?$/.test(fam)){fam=DEF_FAM;localStorage.setItem(FAM,fam)}if(!fam&&localStorage.getItem(FAM+'Off')!=='1')fam=DEF_FAM}catch(e){}
+var fref=null,fsub=null,pushT=null,syncSt=fam?'spajam':'off',dirty={},firstSnap=true;
+function stab(o){if(Array.isArray(o))return '['+o.map(stab).join(',')+']';if(o&&typeof o==='object')return '{'+Object.keys(o).sort().map(function(k){return JSON.stringify(k)+':'+stab(o[k])}).join(',')+'}';return JSON.stringify(o)}
+function clone(o){return JSON.parse(JSON.stringify(o))}
+function newer(x,y){return x.t>y.t||(x.t===y.t&&stab(x)>=stab(y))}
+function loadJs(u){return new Promise(function(ok,no){var s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+function mergeP(a,b){ /* a = ovaj uređaj, b = oblak; rezultat je isti kojim god redom stigli */
+  var ra=a.rs||0,rb=b.rs||0;
+  if(ra!==rb)return clone(ra>rb?a:b); /* „Ispočetka” pobjeđuje stariji napredak */
+  var o=clone(newer(a,b)?a:b); /* ime, PIN i lik: od novijeg */
+  o.k={};
+  [a.k,b.k].forEach(function(src){Object.keys(src).forEach(function(id){var x=src[id],y=o.k[id];if(!y||(x!==y&&newer(x,y)))o.k[id]={h:x.h,p:x.p,e:x.e,t:x.t}})});
+  o.l={};
+  [a.l,b.l].forEach(function(src){Object.keys(src).forEach(function(id){o.l[id]=Math.max(o.l[id]||0,src[id])})});
+  var ea=a.ex,eb=b.ex;o.ex=!ea?(eb?clone(eb):null):!eb?clone(ea):clone(newer(ea,eb)?ea:eb);
+  if(ea&&eb){o.ex.b=Math.max(ea.b,eb.b);o.ex.n=Math.max(ea.n,eb.n)}
+  o.xp=Math.max(a.xp,b.xp);o.t=Math.max(a.t,b.t);
+  return o;
+}
+function seedFrom(d,rem){ /* imena, PIN-ovi i likovi iz Tajne zamjenica (samo čitanje), bez napretka: da nitko ne mora praviti profil ispočetka */
+  var z=d&&d.zamjenice,src=z&&z.players,chg=false;if(!src||typeof src!=='object')return false;
+  var ord=(Array.isArray(z.order)?z.order:[]).filter(function(id){return typeof id==='string'&&src[id]});
+  Object.keys(src).forEach(function(id){if(ord.indexOf(id)<0)ord.push(id)});
+  ord.forEach(function(id){
+    var q=src[id];if(!IDOK.test(id)||DB.players[id]||rem[id]||!q||typeof q!=='object')return;
+    var nm=String(q.name||'').trim().slice(0,16);if(!nm)return;
+    if(Object.keys(DB.players).some(function(x){return DB.players[x].name.toLowerCase()===nm.toLowerCase()}))return;
+    var p=blank();p.name=nm;p.pin=String(q.pin||'').slice(0,12);p.av=AVS.indexOf(q.av)>=0||OLDAV.indexOf(q.av)>=0?q.av:'';
+    DB.players[id]=p;DB.order.push(id);chg=true;
+  });
+  return chg;
+}
+function onRemote(r,d){
+  var rp=r&&r.players&&typeof r.players==='object'?r.players:{},ro=r&&Array.isArray(r.order)?r.order:[],rem={},chg=false,first=firstSnap;
+  Object.keys(rp).forEach(function(id){if(!IDOK.test(id))return;var p=sane(rp[id]);if(p.name)rem[id]=p});
+  if(firstSnap){ /* isto ime na dva uređaja = isti igrač */
+    Object.keys(DB.players).forEach(function(lid){
+      if(rem[lid])return;var nm=DB.players[lid].name.toLowerCase();
+      var rid=Object.keys(rem).filter(function(x){return!DB.players[x]&&rem[x].name.toLowerCase()===nm})[0];
+      if(!rid)return;
+      DB.players[rid]=DB.players[lid];delete DB.players[lid];DB.order=DB.order.map(function(x){return x===lid?rid:x});if(DB.cur===lid)DB.cur=rid;delete dirty[lid];chg=true;
+    });
+    firstSnap=false;
+  }
+  Object.keys(rem).forEach(function(id){
+    var Rm=rem[id];if(!DB.players[id]){DB.players[id]=Rm;chg=true;return}
+    var m=mergeP(DB.players[id],Rm);
+    if(stab(m)!==stab(DB.players[id])){DB.players[id]=m;chg=true}
+    if(stab(m)!==stab(Rm))dirty[id]=1;
+  });
+  if(first&&seedFrom(d,rem))chg=true;
+  Object.keys(DB.players).forEach(function(id){if(!rem[id])dirty[id]=1});
+  ro=ro.filter(function(id){return typeof id==='string'&&IDOK.test(id)});
+  var no=ro.filter(function(id,i){return DB.players[id]&&ro.indexOf(id)===i});
+  DB.order.forEach(function(id){if(no.indexOf(id)<0&&DB.players[id])no.push(id)});
+  Object.keys(DB.players).forEach(function(id){if(no.indexOf(id)<0)no.push(id)});
+  if(no.join()!==DB.order.join()){DB.order=no;chg=true}
+  if(DB.order.some(function(id){return ro.indexOf(id)<0}))dirty._o=1;
+  if(chg){if(DB.cur&&DB.players[DB.cur])P=DB.players[DB.cur];store();refreshAfterSync()}
+  if(Object.keys(dirty).length)pushSoon(300);
+}
+function pushSoon(ms){if(!fref)return;clearTimeout(pushT);pushT=setTimeout(push,ms==null?600:ms)}
+function push(){
+  var ids=Object.keys(dirty);if(!fref||!ids.length)return;
+  var u={},sent=dirty;dirty={};
+  ids.forEach(function(id){if(id!=='_o'&&DB.players[id])u[WLD+'.players.'+id]=clone(DB.players[id])});
+  if(DB.order.length)u[WLD+'.order']=firebase.firestore.FieldValue.arrayUnion.apply(null,DB.order);
+  u.ts=firebase.firestore.FieldValue.serverTimestamp();
+  fref.update(u).catch(function(e){
+    Object.keys(sent).forEach(function(k){dirty[k]=1});
+    if(e&&e.code==='not-found')fref.set({ts:Date.now()},{merge:true}).then(function(){pushSoon(100)}).catch(function(){syncSt='greska';syncUI()});
+    else{syncSt='greska';syncUI()}
+  });
+}
+function flush(){if(fref&&Object.keys(dirty).length){clearTimeout(pushT);try{push()}catch(e){}}}
+function cloudStart(){
+  if(!fam)return;syncSt='spajam';syncUI();
+  var b='https://www.gstatic.com/firebasejs/10.14.1/';
+  (window.firebase&&firebase.firestore?Promise.resolve():loadJs(b+'firebase-app-compat.js').then(function(){return loadJs(b+'firebase-auth-compat.js')}).then(function(){return loadJs(b+'firebase-firestore-compat.js')}))
+  .then(function(){if(!firebase.apps.length)firebase.initializeApp(FBC);return firebase.auth().signInAnonymously()})
+  .then(function(){
+    if(fsub)fsub();
+    fref=firebase.firestore().collection('obitelji').doc(fam);firstSnap=true;
+    fsub=fref.onSnapshot(function(sn){
+      syncSt='ok';var d=sn.exists?sn.data():null;
+      if(!d){Object.keys(DB.players).forEach(function(id){dirty[id]=1});dirty._o=1;fref.set({ts:Date.now()},{merge:true}).then(function(){pushSoon(100)}).catch(function(){syncSt='greska';syncUI()})}
+      else onRemote(d[WLD],d);
+      syncUI();
+    },function(){syncSt='greska';syncUI()});
+  }).catch(function(){syncSt='offline';syncUI()});
+}
+window.addEventListener('online',function(){if(fam&&syncSt!=='ok')cloudStart()});
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')flush()});
+window.addEventListener('pagehide',flush);
+
+/* ---------- sitnice ---------- */
+function toast(msg){var e=document.createElement('div');e.className='toast';e.textContent=msg;document.body.appendChild(e);setTimeout(function(){e.remove()},2400)}
+function shake(el){el.classList.remove('shk');void el.offsetWidth;el.classList.add('shk')}
+function popText(t){var e=document.createElement('div');e.className='pop';e.textContent=t;document.body.appendChild(e);setTimeout(function(){e.remove()},1000)}
+function confetti(){var em=['🎉','⭐','✨','🦉','🎊'];for(var i=0;i<16;i++){(function(i){var e=document.createElement('span');e.className='cf';e.textContent=em[i%em.length];e.style.left=(4+ri(0,92))+'%';e.style.animationDelay=(i*.06)+'s';document.body.appendChild(e);setTimeout(function(){e.remove()},2800)})(i)}}
+function ov(html){BOARD=false;var o=$('ov');o.className='ov';o.innerHTML=html;o.scrollTop=0}
+function closeOv(){BOARD=false;var o=$('ov');o.className='';o.innerHTML=''}
+function topBar(title,back){return '<div class="top">'+(back?'<button class="ib" data-a="'+back+'" aria-label="Natrag">←</button>':'')+'<div class="logo">'+title+'</div>'+(back?'':'<button class="chip plr" data-a="who" aria-label="Promijeni igrača">'+pIcon(P)+'<span>'+esc(P.name||'Igrač')+'</span></button><button class="ib" data-a="help" aria-label="Kako se igra">?</button>')+'</div>'}
+
+/* ---------- stanje igre ---------- */
+var R=null,onHome=false,CURS=null,IN={},KIND={},RES={},AB=null;
+var SPM='',PINFOR=null,EDIT=null,AVFOR=null,AVRET='',RSARM=null,BOARD=false;
+function rec(sk){return P.k[sk]||(P.k[sk]={h:0,p:0,e:0,t:0})}
+function markOk(sk,clean,pts){var r=rec(sk);r.t=Date.now();if(!clean)return;if(r.p!==R.pass){r.h=Math.min(2,r.h+1);r.p=R.pass}r.e=0;P.xp+=pts;R.pts+=pts}
+function markBad(sk){var r=rec(sk);r.h=0;r.e=1;r.p=0;r.t=Date.now()}
+function stKnown(S){return SKL.filter(function(k){var r=P.k[k.id];return k.st===S.id&&r&&r.h>=2}).length}
+function stAll(S){return SKL.filter(function(k){return k.st===S.id}).length}
+function revList(){ /* viđeni tipovi koji još nisu svladani: prvo pogrešni, zatim oni s manje pogodaka, zatim najstariji */
+  return SKL.filter(function(k){var r=P.k[k.id];return r&&r.h<2}).sort(function(a,b){var x=P.k[a.id],y=P.k[b.id];return y.e-x.e||x.h-y.h||x.t-y.t}).map(function(k){return k.id});
+}
+
+/* ---------- početna ---------- */
+function home(){
+  onHome=true;R=null;CURS=null;var kn=pKnown(P),N=SKL.length,pend=revList().length;
+  $('app').innerHTML=topBar('Tajna razlomaka')+
+   '<div class="panel mast"><div class="mh"><b>Svladano</b><span><b id="knx">'+kn+'</b> / '+N+'</span></div><div class="prog"><b style="width:'+Math.round(kn/N*100)+'%"></b></div>'+
+   '<p class="mut">Tip zadatka je svladan kad ga riješiš točno bez sove dvaput, u dva različita prolaza. · ⭐ <span id="xpx">'+P.xp+'</span> bodova</p></div>'+
+   '<button class="btn mt" data-a="rev">🔁 Ponavljanje'+(pend?' · '+Math.min(8,pend)+' '+(Math.min(8,pend)===1?'zadatak':Math.min(8,pend)<5?'zadatka':'zadataka'):'')+'</button>'+
+   STS.map(function(S,i){var done=S.les.filter(function(L){return P.l[L.id]>0}).length;
+     return '<button class="step" data-a="st" data-id="'+S.id+'" style="--c:'+S.c+'"><span class="ic">'+(i+1)+'</span><span><b>'+S.nm+(S.sub?' <small style="display:inline">('+S.sub+')</small>':'')+'</b><small>svladano '+stKnown(S)+' / '+stAll(S)+' · lekcije '+done+' / '+S.les.length+'</small></span><span class="go">'+(done===S.les.length?'✓':'▶')+'</span></button>'}).join('')+
+   '<button class="step" data-a="exam" style="--c:#1b1a1f"><span class="ic">8</span><span><b>Probni ispit</b><small>12 zadataka kao na ispitu, bez sove'+(P.ex?' · zadnji put '+P.ex.l+' %, najbolje '+P.ex.b+' %':'')+'</small></span><span class="go">▶</span></button>'+
+   '<div class="row"><button class="btn w s" data-a="rules">📒 Pravila</button><button class="btn w s" data-a="board">🏆 Ljestvica</button></div>'+
+   '<p class="foot">'+VERZIJA+'<br><span id="cst">'+CLOUD[syncSt]+'</span></p>';
+}
+function station(S){
+  onHome=false;R=null;CURS=S;var ks=SKL.filter(function(k){return k.st===S.id}),kn=stKnown(S);
+  $('app').innerHTML=topBar(S.nm,'home')+'<div class="panel"><div class="mast"><div class="mh"><b>Svladano</b><span>'+kn+' / '+ks.length+'</span></div><div class="prog"><b style="width:'+Math.round(kn/ks.length*100)+'%"></b></div></div>'+
+   S.les.map(function(L,i){var done=P.l[L.id]>0,open=i===0||P.l[S.les[i-1].id]>0;
+     return '<button class="step'+(open?'':' lock')+(done?' done':'')+'" data-a="'+(open?'les':'lk')+'" data-id="'+S.id+'|'+i+'" style="--c:'+S.c+'"><span class="ic">'+(i+1)+'</span><span><b>'+L.nm+'</b><small>pravilo i '+L.seq.length+' zadataka'+(done?' · riješeno '+P.l[L.id]+'×':'')+'</small></span><span class="go">'+(done?'✓':open?'▶':'🔒')+'</span></button>'}).join('')+
+   '<div class="sk">'+ks.map(function(k){var r=P.k[k.id],h=r?r.h:0;return '<span>'+k.nm+'</span><i'+(r&&r.e?' class="er"':'')+' aria-label="'+h+' od 2">'+(h>=1?'<b>●</b>':'●')+(h>=2?'<b>●</b>':'●')+'</i>'}).join('')+'</div>'+
+   '<p class="hn">Dvije zelene točke: tip zadatka je svladan. Crvene točke: zadnji put je bilo pogrešno.</p></div>';
+  window.scrollTo(0,0);
+}
+
+/* ---------- lekcija, ponavljanje, probni ispit ---------- */
+function newRun(mode,title,q){R={mode:mode,title:title,pass:Date.now(),q:q,i:0,ok:0,pts:0,n0:q.length,kn0:pKnown(P),t0:Date.now(),ci:0,cards:[]};onHome=false}
+function startLes(S,li){var L=S.les[li];if(!L)return;newRun('les',L.nm,L.seq.map(function(x){return{sk:x.sk,g:x.g,v:x.v,ret:0}}));R.S=S;R.L=L;R.li=li;R.cards=L.cards;showCard()}
+function startRev(){
+  var ids=revList().slice(0,8);
+  if(!ids.length){ids=shuf(SKL.filter(function(k){return P.k[k.id]}).map(function(k){return k.id})).slice(0,8)}
+  if(!ids.length){toast('Prvo riješi jednu lekciju, pa se vrati na ponavljanje');return}
+  newRun('rev','Ponavljanje',ids.map(function(id){return{sk:id,g:0,v:null,ret:0}}));showTask();
+}
+function examIntro(){ov('<div class="sheet" role="dialog" aria-modal="true" aria-label="Probni ispit"><div class="bh"><h2>📝 Probni ispit</h2><button class="ib" data-a="close" aria-label="Zatvori">✕</button></div><ul class="jl"><li><i>✏️</i><span><b>12 zadataka</b> istih tipova kao u oglednom ispitu u udžbeniku, s novim brojevima.</span></li><li><i>🦉</i><span><b>Bez sove</b> i bez provjere nakon svakog zadatka, kao na pravom ispitu.</span></li><li><i>📄</i><span>Računaj <b>na papiru</b>. Na ispitu imaš 45 minuta.</span></li><li><i>📊</i><span>Na kraju vidiš <b>postotak točnih</b> i što treba ponoviti. Ocjene nema.</span></li></ul><div class="mt"><button class="btn" data-a="examgo">KRENI</button></div></div>')}
+function startExam(){closeOv();newRun('ex','Probni ispit',EXAM.map(function(a){return{sk:pk(a),g:0,v:null,ret:0}}));showTask()}
+function showCard(){
+  var c=R.cards[R.ci];if(!c){showTask();return}R.view='card';
+  $('app').innerHTML=topBar(esc(R.title),'quit')+'<div class="panel card"><div class="cnum">Pravilo '+(R.cards.length>1?(R.ci+1)+' / '+R.cards.length:'')+'</div><h2>'+c.h+'</h2>'+c.b+
+   '<div class="row">'+(R.ci?'<button class="btn s" data-a="cprev">Natrag</button>':'')+'<button class="btn" data-a="cnext" id="chk">'+(R.ci+1<R.cards.length?'DALJE':'NA ZADATKE')+'</button></div></div>';
+  window.scrollTo(0,0);
+}
+function curParts(it){var T=it.t;if(it.g&&T.steps)return it.si<T.steps.length?[{p:T.steps[it.si],i:'s'+it.si}]:[];return T.parts.map(function(p,i){return{p:p,i:i}})}
+function boxIds(it){var a=[];curParts(it).forEach(function(x){var id='p'+x.i;if(x.p.k==='f')a.push(id+'w',id+'n',id+'d');else if(x.p.k!=='c')a.push(id+'x')});return a}
+function defBox(it){var ps=curParts(it);for(var j=0;j<ps.length;j++){var k=ps[j].p.k;if(k!=='c')return 'p'+ps[j].i+(k==='f'?'n':'x')}return null}
+var BOXL={w:'Cijeli dio',n:'Brojnik',d:'Nazivnik',x:'Odgovor'};
+function boxH(id,cls,dis){return '<button type="button" class="box '+cls+(RES[id]?' '+RES[id]:'')+(AB===id&&!dis?' on':'')+'" data-a="box" data-id="'+id+'" aria-label="'+BOXL[id.slice(-1)]+'"'+(dis?' disabled':'')+'>'+esc(IN[id]||'')+'</button>'}
+function partH(p,pid,dis){
+  var h;
+  if(p.k==='f')h='<span class="fw">'+boxH(pid+'w','bw',dis)+'<span class="fb2">'+boxH(pid+'n','',dis)+boxH(pid+'d','',dis)+'</span></span>';
+  else if(p.k==='c')h='<div class="opts">'+p.o.map(function(o,i){var c=IN[pid+'c']===i,r=RES[pid+'c'];return '<button type="button" class="opt'+(r&&i===p.a&&dis?' ok':c&&r==='bad'?' no':c?' on':'')+'" data-a="opt" data-id="'+pid+'|'+i+'"'+(dis?' disabled':'')+'>'+o+'</button>'}).join('')+'</div>';
+  else h=boxH(pid+'x','bx',dis);
+  return '<div class="prt'+(p.k==='c'?' col':'')+'">'+(p.l?'<span class="pl">'+p.l+'</span>':'')+h+(p.u?'<span class="pl">'+p.u+'</span>':'')+'</div>';
+}
+function kpH(){var dec=AB&&KIND[AB]==='n';return '<div class="kp" id="kp">'+['1','2','3','4','5','6','7','8','9',',','0','⌫'].map(function(k){return '<button type="button" data-a="key" data-id="'+k+'"'+(k===','&&!dec?' disabled':'')+' aria-label="'+(k==='⌫'?'Obriši':k===','?'Decimalni zarez':k)+'">'+k+'</button>'}).join('')+'</div>'}
+function owlBtn(it){return '<button class="askd" data-a="owl"><i class="ad">'+OWL+'</i><span><b>Ne znaš? Pitaj sovicu</b><small>'+(it.owl?'sova je već pomogla · ovaj tip zadatka vraća se na kraju':'prvo trag, a ako ne ide, i rješenje · tada se zadatak ne broji u svladano')+'</small></span></button>'}
+function fbH(cls,title,more){return '<div class="fb '+cls+'" role="status">'+title+(more||'')+'</div>'}
+function showTask(){
+  var it=R.q[R.i];R.view='task';
+  if(!it.t){it.t=gen(it.sk,it.v,it.g);it.si=0;it.dn=[];it.fb='';IN={};KIND={};RES={};AB=null}
+  var T=it.t,G=!!(it.g&&T.steps),ps=curParts(it),tot=R.q.length;
+  ps.forEach(function(x){var id='p'+x.i,k=x.p.k;if(k==='f')KIND[id+'w']=KIND[id+'n']=KIND[id+'d']='f';else if(k!=='c')KIND[id+'x']=k});
+  if(it.done)AB=null;else if(!AB||boxIds(it).indexOf(AB)<0)AB=defBox(it);
+  var b='<div class="qh"><span>Zadatak '+(R.i+1)+' / '+tot+'</span><span class="lvl">'+SK[it.sk].nm+(it.ret?' · ponovno':'')+'</span></div><div class="prog"><b style="width:'+Math.round(R.i/tot*100)+'%"></b></div>'+
+    '<div class="q'+(T.tx?' tx':'')+'" id="q">'+T.q+'</div>';
+  if(G)b+='<ol class="stp">'+it.dn.map(function(h){return '<li class="dn">'+h+'</li>'}).join('')+(ps.length?'<li class="cur"><div>'+ps[0].p.p+'</div>'+partH(ps[0].p,'p'+ps[0].i,it.done)+'</li>':'')+'</ol>';
+  else b+=ps.map(function(x){return partH(x.p,'p'+x.i,it.done)}).join('');
+  b+='<div id="fb">'+(it.fb||'')+'</div>';
+  if(!it.done)b+=(boxIds(it).length?kpH():'')+'<button class="btn mt" data-a="chk" id="chk">PROVJERI</button>'+(R.mode==='ex'?'<button class="lnk" data-a="skip">Ne znam, idem na sljedeći zadatak</button>':owlBtn(it));
+  else b+='<button class="btn mt" data-a="chk" id="chk">'+(R.i+1<R.q.length?'DALJE':'ZAVRŠI')+'</button>';
+  $('app').innerHTML=topBar(esc(R.title),'quit')+'<div class="panel" id="task">'+b+'</div>';
+}
+function setAB(id){AB=id;var bs=document.querySelectorAll('.box');for(var i=0;i<bs.length;i++)bs[i].classList.toggle('on',bs[i].getAttribute('data-id')===id);var c=document.querySelector('#kp [data-id=","]');if(c)c.disabled=KIND[id]!=='n'}
+function typeKey(k){
+  if(!R||R.view!=='task'||!AB)return;var it=R.q[R.i];if(!it||it.done)return;var v=IN[AB]||'',dec=KIND[AB]==='n';
+  if(k==='⌫')v=v.slice(0,-1);
+  else if(k===','){if(!dec||!v||v.indexOf(',')>=0)return;v+=','}
+  else{if(v.replace(',','').length>=(dec?7:4))return;v+=k}
+  IN[AB]=v;var b=document.querySelector('.box[data-id="'+AB+'"]');if(b)b.textContent=v;
+  var pre=AB.slice(0,-1);['w','n','d','x'].forEach(function(s){delete RES[pre+s];var o=document.querySelector('.box[data-id="'+pre+s+'"]');if(o)o.classList.remove('badI','frm','okI')});
+}
+function moveAB(dir){var it=R&&R.q[R.i];if(!it||it.done)return;var ids=boxIds(it),i=ids.indexOf(AB);if(i<0||!ids.length)return;setAB(ids[(i+dir+ids.length)%ids.length])}
+function evalPart(p,pid){
+  if(p.k==='c'){var c=IN[pid+'c'];return c==null?{r:'empty'}:{r:c===p.a?'ok':'bad'}}
+  if(p.k==='n'||p.k==='i'){var s=IN[pid+'x']||'';if(!s)return{r:'empty'};var v=parseFloat(s.replace(',','.'));return{r:isFinite(v)&&Math.abs(v-p.a)<1e-6?'ok':'bad'}}
+  var w=IN[pid+'w']||'',n=IN[pid+'n']||'',d=IN[pid+'d']||'';
+  if(!w&&!n&&!d)return{r:'empty'};
+  if(n&&!d&&!w){w=n;n=''} /* samo gornje polje = prirodni broj (da se ne mora dirati lijevo polje) */
+  if((n&&!d)||(!n&&d))return{r:'half'};if(d&&+d===0)return{r:'zero'};
+  var W=+w||0,N=+n||0,Dn=d?+d:1,val=Fr(W*Dn+N,Dn);
+  if(val.n!==p.a.n||val.d!==p.a.d)return{r:'bad'};
+  if(p.raw||(p.one&&Dn===1&&d))return{r:'ok'}; /* one: kod recipročnog broja smije ostati nazivnik 1 (npr. 3/1) */
+  if(p.imp)return W?{r:'form',msg:'Vrijednost je točna, ali zapiši je kao nepravi razlomak: bez cijelog dijela.'}:{r:'ok'};
+  if(!d)return{r:'ok'};
+  if(Dn===1||N===0)return{r:'form',msg:'Vrijednost je točna, ali to je prirodni broj. Zapiši ga bez razlomačke crte.'};
+  if(gcd(N,Dn)>1)return{r:'form',msg:'Vrijednost je točna, ali razlomak se još može skratiti. Skrati do kraja!'};
+  if(W&&N>=Dn)return{r:'form',msg:'Vrijednost je točna, ali razlomački dio mora biti manji od 1. Uredi zapis.'};
+  return{r:'ok'};
+}
+function paint(p,pid,r){var c=r==='ok'?'okI':r==='form'?'frm':'badI';if(p.k==='f')RES[pid+'w']=RES[pid+'n']=RES[pid+'d']=c;else if(p.k==='c')RES[pid+'c']=r;else RES[pid+'x']=c}
+function givenOne(p,pid){
+  if(p.k==='c'){var c=IN[pid+'c'];return c==null?'—':/<svg/.test(p.o[c])?'odabrani dijagram':p.o[c]}
+  if(p.k!=='f')return esc(IN[pid+'x']||'—');
+  var w=IN[pid+'w']||'',n=IN[pid+'n']||'',d=IN[pid+'d']||'';return !w&&!n?'—':esc(w)+(n?fh(esc(n),esc(d)):'');
+}
+function ansOne(p){return p.k==='f'?MH(p.a)+(p.a.d!==1&&p.a.n>p.a.d?' ili '+SH(p.a):''):p.k==='c'?(/<svg/.test(p.o[p.a])?'označeni dijagram':p.o[p.a]):dc(p.a)}
+function ansAll(ps){return ps.length===1&&!ps[0].p.l?'Točno je: <b>'+ansOne(ps[0].p)+'</b>':'Točno je: '+ps.map(function(x){return (x.p.l?x.p.l+' ':'')+'<b>'+ansOne(x.p)+'</b>'+(x.p.u?' '+x.p.u:'')}).join(' &nbsp; ')}
+function backTxt(it){return (it.ret||0)>=2?'':' Ovaj tip zadatka vraća se na kraju'+(SK[it.sk].fx?'.':', s novim brojevima.')}
+function requeue(it){if(R.mode==='ex'||(it.ret||0)>=2)return;var v=it.v,f=SK[it.sk].fx;if(f)v=((v==null?it.t.v:v)+1)%f;R.q.push({sk:it.sk,g:it.g,v:v,ret:(it.ret||0)+1})}
+function ptsOf(T){return T.parts.every(function(p){return p.k==='c'})?5:10}
+function check(){
+  if(!R||R.view!=='task')return;var it=R.q[R.i];if(it.done){next();return}
+  var T=it.t,G=!!(it.g&&T.steps),ps=curParts(it),rs=ps.map(function(x){return evalPart(x.p,'p'+x.i)});
+  var inc=rs.filter(function(r){return r.r==='empty'||r.r==='half'||r.r==='zero'})[0];
+  if(inc){toast(inc.r==='half'?'Upiši i brojnik i nazivnik':inc.r==='zero'?'Nazivnik ne može biti 0':ps.length>1?'Odgovori na sve dijelove zadatka':'Prvo upiši odgovor');var t=$('task');if(t)shake(t);return}
+  RES={};ps.forEach(function(x,j){paint(x.p,'p'+x.i,rs[j].r)});
+  var bad=rs.some(function(r){return r.r==='bad'}),form=rs.filter(function(r){return r.r==='form'})[0];
+  if(G){checkStep(it,ps[0],rs[0]);return}
+  if(!bad&&form){it.fb=fbH('okish',form.msg);showTask();return}
+  it.given=ps.map(function(x){return givenOne(x.p,'p'+x.i)}).join('; ');
+  if(R.mode==='ex'){it.done=1;it.res=bad?0:1;next();return}
+  if(bad){it.done=1;it.res=0;markBad(it.sk);requeue(it);
+    it.fb=fbH('no','Nije točno.'+backTxt(it),'<div>'+ansAll(ps)+'</div><div class="sol">'+T.s+'</div>')}
+  else{it.done=1;it.res=1;var clean=!it.owl,pts=ptsOf(T);markOk(it.sk,clean,pts);
+    if(clean){if(!it.ret)R.ok++;it.fb=fbH('ok','Točno! +'+pts+' ⭐');popText('+'+pts+' ⭐')}
+    else{requeue(it);it.fb=fbH('ok','Točno!','<div>Sova je pomogla, pa se ovaj tip zadatka vraća na kraju i ne broji se u svladano.</div>')}}
+  save();showTask();
+}
+function checkStep(it,x,r){
+  var T=it.t,s=x.p,pid='p'+x.i;
+  if(r.r==='form'){it.fb=fbH('okish',r.msg);showTask();return}
+  if(r.r==='bad'){it.bad=1;it.tries=(it.tries||0)+1;
+    if(it.tries<2){it.fb=fbH('no','Nije točno. Ispravi pa provjeri još jednom.');showTask();return}
+    it.dn.push(s.p+'<br><span class="mut">Rješenje koraka:</span> '+s.w);it.fb=fbH('no','Evo rješenja tog koraka. Idemo dalje.')}
+  else{it.dn.push(s.p+' <b>'+givenOne(s,pid)+'</b> ✓');it.fb='';
+    var strict=s.k==='f'&&s.fin&&evalPart({k:'f',a:s.a},pid).r==='ok',nx=T.steps[it.si+1];
+    if(strict&&nx&&nx.k==='f'&&!nx.raw){it.dn.push(nx.p+' <b>Već je skraćeno</b> ✓');it.si++}}
+  it.tries=0;IN={};RES={};AB=null;it.si++;
+  if(it.si>=T.steps.length){it.done=1;
+    if(it.bad){it.res=0;markBad(it.sk);requeue(it);it.fb=fbH('no','Zadatak je gotov, ali s greškom u koraku.'+backTxt(it),'<div class="sol">'+T.s+'</div>')}
+    else{it.res=1;var clean=!it.owl;markOk(it.sk,clean,10);
+      if(clean){if(!it.ret)R.ok++;it.fb=fbH('ok','Točno, korak po korak! +10 ⭐');popText('+10 ⭐')}
+      else{requeue(it);it.fb=fbH('ok','Točno!','<div>Sova je pomogla, pa se ovaj tip zadatka vraća na kraju i ne broji se u svladano.</div>')}}
+    save()}
+  showTask();
+}
+function skipTask(){if(!R||R.mode!=='ex')return;var it=R.q[R.i];if(it.done)return;it.done=1;it.res=0;it.given='';next()}
+function next(){IN={};KIND={};RES={};AB=null;R.i++;if(R.i>=R.q.length)finish();else{showTask();window.scrollTo(0,0)}}
+function openOwl(){
+  if(!R||R.view!=='task'||R.mode==='ex')return;var it=R.q[R.i];if(it.done)return;it.owl=Math.max(it.owl||0,1);
+  ov('<div class="sheet ask" role="dialog" aria-modal="true" aria-label="Sova pomaže"><div class="nh">'+OWL+'<div><b>Sova Mudra</b><p>Evo traga. Ostalo je na tebi.</p></div></div><div class="nent">'+it.t.h+'</div><p class="hn">Uz sovinu pomoć zadatak se ne broji u svladano i vraća se na kraju.</p><div class="row"><button class="btn" data-a="owlclose">Idem riješiti</button><button class="btn s" data-a="owl2">Pokaži rješenje</button></div></div>');
+}
+function owlSol(){
+  var it=R&&R.q[R.i];if(!it||it.done)return;var T=it.t;it.owl=2;it.done=1;it.res=0;requeue(it);
+  it.fb=fbH('okish','Sova je pokazala rješenje.','<div>'+backTxt(it).trim()+'</div><div class="sol">'+T.s+'</div>');save();showTask();
+  ov('<div class="sheet ask" role="dialog" aria-modal="true" aria-label="Rješenje"><div class="nh">'+OWL+'<div><b>Rješenje</b><p>Prouči korake. Takav zadatak dolazi opet na kraju.</p></div></div><div class="nent"><div class="sol">'+T.s+'</div></div><div class="mt"><button class="btn" data-a="owlnext">DALJE</button></div></div>');
+}
+function finish(){
+  if(R.mode==='ex'){examEnd();return}R.view='end';
+  var les=R.mode==='les';if(les)P.l[R.L.id]=(P.l[R.L.id]||0)+1;save();
+  var kn=pKnown(P),nx=les?R.S.les[R.li+1]:null;
+  $('app').innerHTML=topBar(esc(R.title),'quit')+'<div class="panel ctr"><h2>'+(les?'Lekcija je gotova!':'Ponavljanje je gotovo!')+'</h2><p class="big" id="endok">'+R.ok+' / '+R.n0+'</p><p class="mut" style="margin:0">točno iz prve, bez sove</p>'+
+   '<p><b>⭐ +'+R.pts+' bodova · Svladano '+kn+' / '+SKL.length+(kn>R.kn0?' (+'+(kn-R.kn0)+')':'')+'</b></p>'+
+   '<p class="hn">'+(les?'Tip zadatka postaje svladan kad ga točno riješiš i drugi put, u Ponavljanju ili kad ponoviš lekciju.':'Ono što još nije svladano čeka te u sljedećem ponavljanju.')+'</p>'+
+   (nx?'<button class="btn mt" data-a="les" data-id="'+R.S.id+'|'+(R.li+1)+'">Sljedeća lekcija: '+nx.nm+'</button>':'')+
+   '<div class="row"><button class="btn s" data-a="rev">🔁 Ponavljanje</button><button class="btn s" data-a="quit">'+(les?'Natrag na postaju':'Početna')+'</button></div></div>';
+  if(R.ok===R.n0)confetti();window.scrollTo(0,0);
+}
+function examEnd(){
+  R.view='end';var ok=0,wrong=[];
+  R.q.forEach(function(it){if(it.res){ok++;markOk(it.sk,true,10)}else{markBad(it.sk);if(wrong.indexOf(it.sk)<0)wrong.push(it.sk)}});
+  var p=Math.round(ok/R.q.length*100),mins=Math.max(1,Math.round((Date.now()-R.t0)/60000));
+  P.ex={l:p,b:Math.max(p,P.ex?P.ex.b:0),n:(P.ex?P.ex.n:0)+1,t:Date.now(),w:wrong};save();
+  $('app').innerHTML=topBar('Probni ispit','home')+'<div class="panel"><div class="ctr"><h2>Rezultat probnog ispita</h2><p class="big" id="expct">'+p+' %</p><p style="margin:0"><b>'+ok+' od '+R.q.length+'</b> zadataka točno · trajalo je '+mins+' min (na ispitu imaš 45)</p></div>'+
+   (wrong.length?'<h2 class="mt">Za ponavljanje</h2><ul id="exw">'+wrong.map(function(id){return '<li><b>'+SK[id].nm+'</b></li>'}).join('')+'</ul><p class="hn">Ti tipovi zadataka čekaju te u Ponavljanju.</p>':'<p class="ctr"><b>Sve je točno. Bravo!</b></p>')+
+   '<div class="row"><button class="btn s" data-a="rev">🔁 Ponavljanje</button><button class="btn s" data-a="home">Početna</button></div></div>'+
+   '<div class="panel"><h2>Zadaci</h2>'+R.q.map(function(it,i){var T=it.t;return '<div class="xr"><div class="xh"><span>'+(it.res?'✅':'❌')+'</span><span>'+(i+1)+'. '+SK[it.sk].nm+'</span></div>'+(it.res||!T?'':'<div class="q'+(T.tx?' tx':'')+'">'+T.q+'</div><div>Tvoj odgovor: <b>'+(it.given||'bez odgovora')+'</b></div><div class="sol">'+T.s+'</div>')+'</div>'}).join('')+'</div>';
+  if(ok===R.q.length)confetti();window.scrollTo(0,0);
+}
+function quit(){
+  if(R&&R.mode==='ex'&&R.view==='task'){ov('<div class="sheet" role="dialog" aria-modal="true" aria-label="Prekid ispita"><div class="bh"><h2>Prekinuti ispit?</h2></div><p class="sinfo">Rezultat ovog probnog ispita neće se spremiti.</p><div class="row"><button class="btn" data-a="close">Nastavi ispit</button><button class="btn s" data-a="home">Prekini</button></div></div>');return}
+  var S=R&&R.S;R=null;if(S)station(S);else home();
+}
+
+/* ---------- pravila, pomoć, ljestvica ---------- */
+function rules(){
+  onHome=false;R=null;
+  $('app').innerHTML=topBar('📒 Pravila','home')+'<div class="panel"><p class="mut" style="margin:0">Sva pravila iz lekcija na jednom mjestu.</p>'+STS.map(function(S,i){return '<details class="nb"><summary>'+(i+1)+'. '+S.nm+'</summary>'+S.les.map(function(L){return L.cards.map(function(c){return '<h3>'+c.h+'</h3><div class="card">'+c.b+'</div>'}).join('')}).join('')+'</details>'}).join('')+'</div>';
+  window.scrollTo(0,0);
+}
+function renderHelp(){
+  function li(ic,t,d){return '<li><i>'+ic+'</i><span><b>'+t+'</b> '+d+'</span></li>'}
+  ov('<div class="sheet help" role="dialog" aria-modal="true" aria-label="Kako se igra"><div class="bh"><h2>❓ Kako se igra</h2><button class="ib" data-a="close" aria-label="Zatvori">✕</button></div><ul class="jl">'+
+   li('📚','Lekcije:','prvo kratko pravilo s primjerom, zatim odmah zadaci. Što pogriješiš, vrati se na kraju lekcije s novim brojevima.')+
+   li('📄','Računaj na papiru,','kao na ispitu. U učilicu upiši rezultat. U nekim zadacima upisuješ i korake.')+
+   li('🔢','Razlomak:','dodirni polje pa tipkaj. Lijevo je cijeli dio (za mješoviti broj), gore brojnik, dolje nazivnik. Za prirodni broj ispuni samo lijevo polje.')+
+   li('✂️','Skrati do kraja!','Nepravi razlomak i mješoviti broj jednako vrijede, ali neskraćen rezultat se ne priznaje.')+
+   li('🦉','Sova:','prvo da trag, a ako ne ide, i cijelo rješenje. Taj se zadatak tada ne broji i vraća se na kraju.')+
+   li('✅','Svladano:','tip zadatka je svladan kad ga riješiš točno bez sove dvaput, u dva različita prolaza: u lekciji, pa u Ponavljanju ili probnom ispitu.')+
+   li('🔁','Ponavljanje:','do 8 zadataka iz onoga što još nije svladano, uvijek s novim brojevima.')+
+   li('📝','Probni ispit:','12 zadataka bez sove. Na kraju vidiš postotak točnih i što treba ponoviti.')+
+   li('⭐','Bodovi:','10 za svaki točan zadatak bez sove (5 kad samo biraš odgovor). Ljestvica se ipak slaže po svladanom.')+
+   '</ul><div class="mt"><button class="btn" data-a="close">Idemo računati</button></div></div>');
+}
+function renderBoard(){
+  var rows=ranking(),md=['🥇','🥈','🥉'];
+  ov('<div class="sheet" role="dialog" aria-modal="true" aria-label="Obiteljska ljestvica"><div class="bh"><h2>🏆 Obiteljska ljestvica</h2><button class="ib" data-a="close" aria-label="Zatvori">✕</button></div><div class="brows">'+
+   (rows.map(function(x,i){return '<div class="brow'+(x.id===DB.cur&&!SPM?' mine':'')+(i<3&&x.kn?' med':'')+'"><span class="rk">'+(x.kn&&i<3?md[i]:i+1)+'</span>'+pIcon(x.p)+'<span class="nm"><b>'+esc(x.p.name)+'</b><small>⭐ '+x.xp+' bodova'+(x.p.ex?' · ispit '+x.p.ex.b+' %':'')+'</small></span><span class="pts">'+x.kn+'<small>svladano od '+SKL.length+'</small></span></div>'}).join('')||'<p class="sinfo">Još nema igrača.</p>')+
+   '</div><p class="sinfo" style="margin:12px 0 0">Ljestvica se slaže po broju svladanih tipova zadataka. Bodovi odlučuju samo kad je svladano jednako.</p><div class="mt"><button class="btn" data-a="close">Natrag</button></div></div>');
+  BOARD=true;
+}
+function refreshAfterSync(){if(BOARD)renderBoard();if(SPM==='pick')showSplash('pick');else if(!SPM&&onHome){var y=window.scrollY;home();window.scrollTo(0,y)}}
+function syncUI(){if(SPM==='pick')showSplash('pick');var c=$('cst');if(c)c.textContent=CLOUD[syncSt]}
+
+/* ---------- igrači: odabir, PIN, lik ---------- */
+var PCOL=['#ff5d73','#ffa400','#13b5a0','#7a5cff','#ff7a3d','#3a86ff','#16a34a'];
+var CLOUD={ok:'☁️ Spojeno. Napredak se sprema i vidi na svim uređajima.',spajam:'⏳ Spajam se s oblakom i tražim igrače…',offline:'📴 Nema interneta. Napredak se čuva na ovom uređaju i šalje kad se spojiš.',greska:'⚠️ Spajanje s oblakom nije uspjelo. Napredak se čuva samo na ovom uređaju.',off:'Ovaj uređaj nije spojen s obiteljskim kodom, pa se napredak čuva samo ovdje.'};
+function pIcon(p){
+  if(p&&p.av)return '<i class="av">'+p.av+'</i>';
+  var nm=(p&&p.name)||'?',h=0;for(var i=0;i<nm.length;i++)h+=nm.charCodeAt(i);
+  return '<i class="av ini" style="background:'+PCOL[h%PCOL.length]+'">'+esc(Array.from(nm)[0].toUpperCase())+'</i>';
+}
+function showSplash(mode){
+  var sp=$('sp'),body='';
+  if(mode==='pick'&&!DB.order.length&&!fam)mode='new';
+  SPM=mode;sp.className='sp';
+  if(mode==='pick'){
+    body='<div class="ptop"><button data-a="board">🏆<b>Ljestvica</b></button><button data-a="help">❓<b>Kako se igra</b></button></div><p class="hi">Tko računa?</p><div class="plist">'+ranking().map(function(x,r){
+      var p=x.p,md=x.kn?['gold','silver','bronze'][r]||'':'',lk=!canUse(x.id),arm=RSARM===x.id;
+      return '<div class="pcard'+(lk?' plk':'')+'"><button class="pbtn'+(x.id===DB.cur&&!lk?' on':'')+(md?' '+md:'')+'" data-a="pick" data-p="'+x.id+'">'+pIcon(p)+'<span class="nm"><b>'+esc(p.name)+'</b><small>⭐ '+x.xp+' bodova</small></span><span class="pxp">'+(md?'<span class="md">'+{gold:'🥇',silver:'🥈',bronze:'🥉'}[md]+'</span>':'')+'<b>'+x.kn+' / '+SKL.length+'</b><small>svladano</small></span></button>'+
+        (lk?'':'<div class="pico"><button data-a="avp" data-p="'+x.id+'">👑 Lik</button><button data-a="editp" data-p="'+x.id+'">✏️ Ime i PIN</button><button data-a="resetp" data-p="'+x.id+'"'+(arm?' class="warn"':'')+'>'+(arm?'Obrisati napredak? Dodirni opet':'↺ Ispočetka')+'</button></div>')+'</div>';
+    }).join('')+'</div><button class="btn pur" data-a="newp" style="margin-top:14px">+ Novi igrač</button>'+
+    (DB.order.length?'':'<p class="sinfo" style="margin-top:12px">Svatko napravi svoj profil i odabere svoj PIN od 4 broja.</p>')+'<p class="cloud">'+CLOUD[syncSt]+'</p>';
+  }else if(mode==='pin'){
+    var q=DB.players[PINFOR];
+    body='<div class="bigav">'+pIcon(q)+'</div><p class="hi" style="margin:6px 0 4px">'+esc(q?q.name:'')+'</p><p class="sinfo">Upiši svoj PIN. Isti je kao u ostalim učilicama.</p><form id="pf"><input id="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="••••" aria-label="PIN" style="letter-spacing:10px;font-size:28px;text-align:center"><button class="btn" type="submit">UĐI</button></form><button class="lnk" data-a="who">Natrag na igrače</button>';
+  }else if(mode==='av'){
+    var a=DB.players[AVFOR];
+    body='<p class="p1">'+esc(a?a.name:'')+'</p><p class="hi" style="margin:0 0 6px">Odaberi svoj lik</p><p class="sinfo">Prati te na ljestvici.</p><div class="avg">'+AVS.map(function(e){return '<button class="avb'+(a&&a.av===e?' on':'')+'" data-a="setav" data-v="'+e+'" aria-label="Lik '+e+'">'+e+'</button>'}).join('')+'</div>'+(AVRET==='pick'?'<button class="lnk" data-a="who">Natrag na igrače</button>':'');
+  }else{
+    var ed=mode==='edit',pe=ed?DB.players[EDIT]:null;
+    body='<p class="p1">'+(ed?'Uredi profil':'Igrač '+(DB.order.length+1))+'</p><form id="nf" data-m="'+mode+'"><label for="pname">'+(ed?'Ime':'Kako se zoveš?')+'</label><input id="pname" maxlength="16" autocomplete="off" placeholder="Upiši ime" value="'+(pe?esc(pe.name):'')+'"><label for="npin">'+(ed?'Novi PIN (ako ga želiš promijeniti)':'Smisli PIN od 4 broja')+'</label><input id="npin" type="tel" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="npr. 1234" style="letter-spacing:8px"><small class="pinn">PIN čuva tvoj profil: nitko drugi ne može igrati umjesto tebe. Isti PIN vrijedi na mobitelu, tabletu i računalu. Zapamti ga!</small><button class="btn" type="submit">'+(ed?'SPREMI':'IGRAJ')+'</button></form>'+(DB.order.length?'<button class="lnk" data-a="who">Natrag na igrače</button>':'');
+  }
+  sp.innerHTML='<div class="spc">'+OWL+'<h1>Tajna razlomaka</h1>'+body+'</div>';
+  if(mode==='pin')setTimeout(function(){var i=$('pin');if(i)i.focus()},50);
+  if(mode==='new'||mode==='edit')setTimeout(function(){var i=$('pname');if(i)i.focus()},50);
+}
+function hideSplash(){SPM='';var sp=$('sp');sp.className='';sp.innerHTML=''}
+function enter(){hideSplash();closeOv();R=null;home()}
+function doPick(id){
+  DB.cur=id;P=DB.players[id];setAuth(P);save();
+  if(!P.av||AVS.indexOf(P.av)<0&&OLDAV.indexOf(P.av)<0){AVFOR=id;AVRET='enter';showSplash('av');return}
+  enter();
+}
+document.addEventListener('submit',function(e){
+  var f=e.target;if(f.id!=='pf'&&f.id!=='nf')return;e.preventDefault();
+  if(f.id==='pf'){
+    var i=$('pin'),q=DB.players[PINFOR],hv=pinHash(i.value.trim());
+    if(!q||(hv!==q.pin&&hv!==PINM)){i.value='';shake(i);return}
+    var id=PINFOR;PINFOR=null;doPick(id);return;
+  }
+  var ni=$('pname'),v=ni.value.trim().slice(0,16),pn=$('npin'),pv=pn.value.trim(),ed=f.getAttribute('data-m')==='edit';
+  if(!v){shake(ni);return}
+  if((!ed||pv)&&!/^\d{4}$/.test(pv)){shake(pn);toast('PIN mora imati 4 broja');return}
+  if(DB.order.some(function(x){return!(ed&&x===EDIT)&&DB.players[x].name.toLowerCase()===v.toLowerCase()})){shake(ni);toast('Igrač s tim imenom već postoji');return}
+  if(ed){
+    var pe=DB.players[EDIT];if(!pe||!canUse(EDIT)){showSplash('pick');return}
+    pe.name=v;if(pv)pe.pin=pinHash(pv);setAuth(pe);touch(EDIT);showSplash('pick');if(!R)home();return;
+  }
+  var nid='p'+Date.now();while(DB.players[nid])nid+='0';
+  var np=blank();np.name=v;np.pin=pinHash(pv);DB.players[nid]=np;DB.order.push(nid);
+  DB.cur=nid;P=np;setAuth(P);save();AVFOR=nid;AVRET='enter';showSplash('av');
+});
+
+/* ---------- dodiri i tipke ---------- */
+function byId(id){for(var i=0;i<STS.length;i++)if(STS[i].id===id)return STS[i];return null}
+var ACT={
+  home:function(){closeOv();home();window.scrollTo(0,0)},quit:quit,close:closeOv,
+  st:function(id){station(byId(id))},
+  les:function(id){var p=String(id).split('|');closeOv();startLes(byId(p[0]),+p[1])},
+  lk:function(){toast('🔒 Prvo završi prethodnu lekciju')},
+  rev:startRev,exam:examIntro,examgo:startExam,rules:rules,help:renderHelp,board:renderBoard,
+  cnext:function(){R.ci++;showCard()},cprev:function(){if(R.ci>0){R.ci--;showCard()}},
+  box:function(id){var it=R&&R.q[R.i];if(it&&!it.done)setAB(id)},
+  key:function(k){typeKey(k)},
+  opt:function(id){var it=R&&R.q[R.i];if(!it||it.done)return;var p=String(id).split('|');IN[p[0]+'c']=+p[1];delete RES[p[0]+'c'];showTask()},
+  chk:check,skip:skipTask,owl:openOwl,owl2:owlSol,owlclose:closeOv,owlnext:function(){closeOv();next()},
+  who:function(){RSARM=null;showSplash('pick')},
+  newp:function(){showSplash('new')},
+  pick:function(_,b){var id=b.getAttribute('data-p');if(!DB.players[id])return;if(canUse(id))doPick(id);else{PINFOR=id;showSplash('pin')}},
+  avp:function(_,b){var id=b.getAttribute('data-p');if(!canUse(id))return;AVFOR=id;AVRET='pick';showSplash('av')},
+  setav:function(_,b){var p=DB.players[AVFOR],v=b.getAttribute('data-v');if(!p||AVS.indexOf(v)<0)return;p.av=v;touch(AVFOR);if(AVRET==='enter'){AVRET='';enter()}else{showSplash('pick');if(!R)home()}},
+  editp:function(_,b){var id=b.getAttribute('data-p');if(!canUse(id))return;EDIT=id;showSplash('edit')},
+  resetp:function(_,b){
+    var id=b.getAttribute('data-p'),p=DB.players[id];if(!p||!canUse(id))return;
+    if(RSARM!==id){RSARM=id;showSplash('pick');setTimeout(function(){if(RSARM===id){RSARM=null;if(SPM==='pick')showSplash('pick')}},4000);return}
+    RSARM=null;var n=blank();n.name=p.name;n.pin=p.pin;n.av=p.av;n.rs=Date.now();DB.players[id]=n;if(DB.cur===id)P=n;
+    touch(id);toast('↺ '+p.name+' kreće ispočetka');showSplash('pick');if(!R)home();
+  }
+};
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-a]');if(!b||b.disabled)return;var f=ACT[b.getAttribute('data-a')];if(f)f(b.getAttribute('data-id'),b)});
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'){if($('ov').className)closeOv();return}
+  if(SPM||$('ov').className||!R||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(R.view==='card'){if(e.key==='Enter'){e.preventDefault();ACT.cnext()}return}
+  if(R.view!=='task')return;
+  var k=e.key;
+  if(k==='Enter'){e.preventDefault();check();return}
+  if(/^[0-9]$/.test(k)){typeKey(k);return}
+  if(k===','||k==='.'){typeKey(',');return}
+  if(k==='Backspace'){e.preventDefault();typeKey('⌫');return}
+  if(k==='Tab'){e.preventDefault();moveAB(e.shiftKey?-1:1);return}
+  if(k==='ArrowRight'||k==='ArrowDown'){e.preventDefault();moveAB(1);return}
+  if(k==='ArrowLeft'||k==='ArrowUp'){e.preventDefault();moveAB(-1);return}
+  if((k==='/'||k===' ')&&AB&&/[wn]$/.test(AB)&&KIND[AB]==='f'){e.preventDefault();moveAB(1)}
+});
+/* za automatske testove (izvor/test_mat.py) */
+window.__mat={set:function(t){var it=R.q[R.i];t.sk=it.sk;it.t=t;it.g=t.steps?1:0;it.si=0;it.dn=[];it.fb='';it.done=0;it.owl=0;it.bad=0;it.tries=0;IN={};KIND={};RES={};AB=null;showTask()},run:function(){return R},player:function(){return P},db:function(){return DB},skills:SKL,stations:STS,exam:EXAM,gen:gen,known:function(){return pKnown(P)},
+  cur:function(){var it=R&&R.q&&R.q[R.i];if(!it||!it.t)return null;return{sk:it.sk,v:it.t.v,g:!!(it.g&&it.t.steps),si:it.si,done:!!it.done,ret:it.ret||0,owl:it.owl||0,q:it.t.q,parts:curParts(it).map(function(x){return{id:'p'+x.i,k:x.p.k,a:x.p.a,raw:!!x.p.raw,one:!!x.p.one,imp:!!x.p.imp,n:x.p.o?x.p.o.length:0}})}}};
+home();
+showSplash('pick');
+cloudStart();
+if('serviceWorker' in navigator)window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(function(){})});
+</script>
+</body>
+</html>

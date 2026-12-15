@@ -1,0 +1,138 @@
+{
+  "title": "Tajna razlomaka – učilica iz matematike (računanje s razlomcima), verzija 1",
+  "type": [
+    "app"
+  ],
+  "goal": "Vera do ispita u ponedjeljak samostalno računa s razlomcima u tipovima zadataka s ispita, s naglaskom na množenje i dijeljenje, algebarske izraze, postotak i zadatke riječima",
+  "success": "Do nedjelje 20. 12. navečer Vera napravi probni ispit u učilici, a Enes iz njega vidi postotak točnih i koje tipove zadataka treba ponoviti. Razlomak i mješoviti broj Vera upisuje na tabletu bez pomoći odrasle osobe.",
+  "users": "Vera (6. razred) na svom tabletu, uz papir i olovku; Enes pregledava sadržaj i napredak.",
+  "must_have": [
+    {
+      "item": "Nova učilica „Tajna razlomaka” u mapi matematika/ i peta pločica na početnoj stranici Verinih učilica",
+      "accept": "Na tabletu otvori fiume217.github.io/verin-atlas/: vidiš petu pločicu, dodir otvara učilicu. Nakon prvog otvaranja radi i bez interneta, a Chrome nudi instalaciju."
+    },
+    {
+      "item": "8 postaja: Zbrajanje i oduzimanje (ponavljanje), Množenje, Dijeljenje i dvojni razlomci, Kvadrati i redoslijed računanja, Algebarski izrazi, Postotak i zadaci riječima, Dijagram i tablica, Probni ispit. Sve postaje otvorene odmah; kratke lekcije unutar postaje idu redom",
+      "accept": "Otvori postaju Množenje: 3 lekcije, otvorena samo prva; nakon završene lekcije otvara se sljedeća. Postaja Algebarski izrazi otvara se odmah, bez prolaska kroz prethodne."
+    },
+    {
+      "item": "Lekcija: pravilo s primjerom, odmah zadaci na to pravilo, pogrešni se vraćaju na kraju lekcije",
+      "accept": "Lekcija počinje karticom s pravilom i riješenim primjerom. Namjerno pogriješi jedan zadatak: isti tip zadatka (s novim brojevima) dođe opet prije kraja lekcije."
+    },
+    {
+      "item": "Upis rezultata na tabletu: cijeli broj, razlomak, mješoviti broj i decimalni broj",
+      "accept": "U zadatku s rezultatom 1 1/2 upiši cijeli dio 1, brojnik 1, nazivnik 2 samo dodirima i brojčanom tipkovnicom. Decimalni broj prolazi i sa zarezom i s točkom (12,5 i 12.5)."
+    },
+    {
+      "item": "Provjera rezultata: točno je ako je jednako i potpuno skraćeno; nepravi razlomak i mješoviti broj oba vrijede",
+      "accept": "Za rezultat 3/2: upis 3/2 je točan, upis 1 1/2 je točan, upis 6/4 daje poruku „Skrati do kraja” i zadatak ostaje otvoren bez kazne, upis 1/2 je netočan."
+    },
+    {
+      "item": "Sova u dva koraka: prvo trag koji ne otkriva rezultat, zatim rješenje s objašnjenjem",
+      "accept": "Dodirni sovu: trag bez rezultata. Dodirni opet: cijelo rješenje s koracima. Taj se zadatak ne broji u svladano i vraća se na kraju lekcije s novim brojevima."
+    },
+    {
+      "item": "Korak po korak pa izračunaj: prvi zadaci u lekciji traže ključne međukorake, ostali samo rezultat",
+      "accept": "U lekciji Dijeljenje razlomaka prva dva zadatka traže recipročni broj, zatim umnožak, zatim skraćen rezultat; pogrešan korak je označen i može se ispraviti. Ostali zadaci traže samo rezultat."
+    },
+    {
+      "item": "Računski zadaci dobivaju nove brojeve pri svakom prolazu; zadaci riječima i dijagrami su stalni",
+      "accept": "Otvori istu lekciju dvaput: računski zadaci imaju druge brojeve, zadaci riječima isti tekst. Automatska provjera, 500 izvlačenja po tipu zadatka: rezultat je pozitivan, nazivnici su najviše 100, nema dijeljenja nulom."
+    },
+    {
+      "item": "Glavna ljestvica je Svladano: tip zadatka je svladan kad je riješen točno bez sove dvaput, u dva različita prolaza",
+      "accept": "Na početnom ekranu i u svakoj postaji prvo piše „Svladano X / N”. Riješi isti tip točno dvaput u istoj lekciji: X se ne mijenja. Riješi ga točno još jednom u Ponavljanju: X raste za 1. Bodovi rastu samo za točno bez sove."
+    },
+    {
+      "item": "Ponavljanje: zadaci iz započetih lekcija koji još nisu svladani, s novim brojevima",
+      "accept": "Nakon jedne završene lekcije gumb Ponavljanje daje do 8 zadataka iz te lekcije s novim brojevima; ondje se drugi točan odgovor broji za svladano."
+    },
+    {
+      "item": "Zadaci riječima s rečenicom odgovora u kojoj je prazno mjesto za broj",
+      "accept": "Zadatak o popustu završava rečenicom odgovora s praznim mjestom (npr. „Platio je ___ eura.”); upis točnog broja u prazno mjesto je točan."
+    },
+    {
+      "item": "Dijagram i tablica: stupčasti dijagram nacrtan u učilici, tablica frekvencija, relativna frekvencija",
+      "accept": "Lekcija prikazuje stupčasti dijagram; Vera očitava vrijednosti u tablicu frekvencija, upisuje relativnu frekvenciju kao razlomak i bira koji od 3 dijagrama odgovara zadanoj tablici."
+    },
+    {
+      "item": "Probni ispit: 12 zadataka istih tipova kao ogledni primjer udžbenika (str. 147: zadaci 1, 2, 4, 7, 8, 9, 12, 13, 15, 17, 18 i 20), bez sove",
+      "accept": "Pokreni probni ispit: 12 zadataka s novim brojevima, sova nije dostupna. Na kraju vidiš postotak točnih i popis tipova za ponavljanje; ocjena se nigdje ne prikazuje."
+    },
+    {
+      "item": "Igrači na tabletu: ime i avatar, odvojen napredak, spremljen na uređaju",
+      "accept": "Napravi igrače Vera i Test, riješi lekciju kao Test: Vera nema taj napredak. Zatvori i ponovno otvori učilicu: napredak je ostao."
+    },
+    {
+      "item": "Oblak, PIN i obiteljska ljestvica kao u ostalim učilicama: ista obitelj i isti Firebase, ova učilica piše samo u polje matematika; ljestvica rangira po svladanom",
+      "accept": "Napravi igrača s PIN-om na tabletu, riješi zadatak; otvori učilicu na drugom uređaju s istom obitelji: igrač i njegovo svladano su tamo, a za ulazak traži PIN. Ljestvica je poredana po svladanom, ne po bodovima."
+    }
+  ],
+  "nice_to_have": [
+    "Ponavljanje raspoređeno po danima",
+    "Tajna riječ, robot Brkko i zvukovi kao u Tajni zamjenica",
+    "Stranica Ispravi greške"
+  ],
+  "out_of_scope": [
+    "Jednadžbe i svi sadržaji kojih nema u Verinoj bilježnici",
+    "Crtanje dijagrama rukom (zamjena: odabir točnog dijagrama)",
+    "Školska ocjena na probnom ispitu, jer bi pragovi bili izmišljeni",
+    "Kalkulator",
+    "Unos cijelog postupka; postupak ostaje na papiru",
+    "Promjene u zamjenicama (hrvatski/) prije ispita 17. 12."
+  ],
+  "constraints": [
+    "Rok: verzija na tabletu danas, 15. 12. 2026.",
+    "Statična aplikacija na GitHub Pages (repo fiume217/verin-atlas), bez novih servisa",
+    "Sadržaj samo iz bilježnice (tema Računanje s razlomcima); udžbenik Matematički izazovi 6, 1. dio služi samo za redoslijed i brojeve stranica; pravila i zadaci pisani vlastitim riječima, bez prepisivanja udžbenika",
+    "Sadržaj predlaže Claude, Enes ga pregledava i ispravlja",
+    "Tablet + papir: učilica provjerava rezultat i ključne međukorake",
+    "Prije objave: automatski test prema ovoj specifikaciji i provjera da je mapa hrvatski/ nepromijenjena"
+  ],
+  "assumptions": [
+    {
+      "text": "Školski ispit sliči oglednom primjeru sa str. 145–147: 12 otvorenih zadataka u 45 minuta.",
+      "from": "u-success",
+      "risk": "med"
+    },
+    {
+      "text": "Postupak se piše na papiru, a učilica provjerava rezultat i ključne međukorake.",
+      "from": "app-platform",
+      "risk": "med"
+    },
+    {
+      "text": "Učiteljica priznaje i nepravi razlomak i mješoviti broj, ali traži skraćen rezultat.",
+      "from": "u-success",
+      "risk": "med"
+    },
+    {
+      "text": "Drugi točan odgovor za svladano mora doći u drugom prolazu: u ponovljenoj lekciji, Ponavljanju ili probnom ispitu.",
+      "from": "u-success",
+      "risk": "med"
+    },
+    {
+      "text": "Tekstove zadataka riječima i podatke za dijagrame piše Claude po uzoru na bilježnicu.",
+      "from": "u-purpose",
+      "risk": "low"
+    },
+    {
+      "text": "Kalkulator nije dopušten na ispitu, pa ga ni učilica nema.",
+      "from": "u-success",
+      "risk": "low"
+    }
+  ],
+  "reject_if": [
+    "Ne prizna točan rezultat u dopuštenom obliku (3/2 ili 1 1/2) ili prizna neskraćen rezultat",
+    "Svladano raste nakon sove ili nakon dva točna u istom prolazu",
+    "Vera ne može upisati mješoviti ili decimalni broj na tabletu bez pomoći",
+    "Zadatak izvan bilježnice ili tekst prepisan iz udžbenika",
+    "Bilo kakva promjena u mapi hrvatski/"
+  ],
+  "open_risks": [
+    "Malo vremena za Enesov pregled sadržaja večeras; moguće su greške u tekstovima.",
+    "Generirani brojevi mogu dati nezgodne zadatke; zato ograničeni rasponi i automatska provjera.",
+    "Format školskog ispita nije poznat.",
+    "Tipkovnica na tabletu može se ponašati drukčije nego u testu; provjera na stvarnom tabletu tek večeras.",
+    "Oblak dijeli Firebase dokument s ostalim učilicama; pisanje mora ići samo u polje matematika."
+  ]
+}
