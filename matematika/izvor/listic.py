@@ -260,7 +260,7 @@ L.append(dict(dat="postotak", naslov="Postotak", cjelina="Postotak (udžbenik, s
 BOJE = ["#FFE45E", "#FFA6C4", "#9EEBCF", "#D3C2FF", "#A6D8FF"]
 def tablica(zag, redovi, prazno=False):
     return '<table class="ft"><tr>' + "".join(f"<th>{x}</th>" for x in zag) + "</tr>" + "".join(f'<tr><td>{a}</td><td>{"" if prazno else b}</td></tr>' for a, b in redovi) + "</table>"
-def graf(c, f, u=5.2, sir=74):
+def graf(c, f, u=5.2, sir=74, slova=2.9):
     """Stupčasti dijagram za ispis; mjere u milimetrima."""
     mx_, L_, T_, B_ = max(f), 8, 3, 7
     ph, pw = mx_ * u, (sir - L_ - 2) / len(c); bw = pw * .56
@@ -271,7 +271,7 @@ def graf(c, f, u=5.2, sir=74):
         s += f'<text x="{L_ - 1.6}" y="{yy + 1.2:.2f}" text-anchor="end">{y}</text>'
     for i, (ime, v) in enumerate(zip(c, f)):
         x = L_ + pw * i + (pw - bw) / 2
-        s += f'<rect x="{x:.2f}" y="{T_ + ph - v * u:.2f}" width="{bw:.2f}" height="{v * u:.2f}" fill="{BOJE[i % 5]}" stroke="#1D2150" stroke-width=".5"/><text x="{x + bw / 2:.2f}" y="{T_ + ph + 4.4:.2f}" text-anchor="middle">{ime}</text>'
+        s += f'<rect x="{x:.2f}" y="{T_ + ph - v * u:.2f}" width="{bw:.2f}" height="{v * u:.2f}" fill="{BOJE[i % 5]}" stroke="#1D2150" stroke-width=".5"/><text x="{x + bw / 2:.2f}" y="{T_ + ph + 4.4:.2f}" text-anchor="middle" style="font-size:{slova}px">{ime}</text>'
     return s + f'<path d="M{L_} {T_ - 2}V{T_ + ph}H{sir}" fill="none" stroke="#1D2150" stroke-width=".6"/></svg>'
 def pod(*stavke):
     """Potpitanja: svako ima tekst i traku kockica za račun i odgovor."""
@@ -294,7 +294,7 @@ dij = I.rucno(
             "a) " + ", ".join(f"{c} {f}" for c, f in zip(VO_C, VO_F)) + "<br>b) jagoda (9)<br>c) " + " + ".join(map(str, VO_F)) + f" = <b>25</b><br>d) <b>{fr(4, 25)}</b>",
             tvrdnje=[f"max({VO_F})==9", f"{VO_F}.index(9)==2"], uski=True),
     dict(tip="ručno", vrsta="c", q="Nacrtaj stupčasti dijagram za podatke iz tablice. Stupci moraju biti jednako široki.", prilog=tablica(["Predmet", "Frekvencija"], zip(PR_C, PR_F)),
-         pot=[""], crtanje=True, dijelovi=[], a=None, ex=None, s="Visine stupaca: " + ", ".join(f"{c} {f}" for c, f in zip(PR_C, PR_F)) + ".<br>" + graf(PR_C, PR_F, 3.2, 80)),
+         pot=[""], crtanje=True, dijelovi=[], a=None, ex=None, s="Visine stupaca: " + ", ".join(f"{c} {f}" for c, f in zip(PR_C, PR_F)) + ".<br>" + graf(PR_C, PR_F, 3.2, 70, 2.35)),
     rijecima(f"Od 28 učenika u razredu njih 24 ima kućnog ljubimca. Kolika je relativna frekvencija podatka „ima ljubimca”? Skrati do kraja.", "F(24,28)", [6, 7],
              f"{fr(24, 28)} = <b>{fr(6, 7)}</b><br>" + sm("Kratimo 24 i 28 s 4."), f"Relativna frekvencija je {fr(6, 7)}."))
 L.append(dict(dat="dijagram", naslov="Stupčasti dijagram", cjelina="Stupčasti dijagram (udžbenik, str. 126–131)", sest7=True,
@@ -414,12 +414,12 @@ b,strong{font-weight:800}
 .str{position:relative;width:210mm;height:297mm;padding:13mm 15mm 15mm;page-break-after:always;overflow:hidden;display:flex;flex-direction:column}
 .str:last-child{page-break-after:auto}
 header{flex:none;display:flex;justify-content:space-between;align-items:flex-end;gap:8mm;padding-bottom:2.5mm;border-bottom:.7mm solid #1D2150}
-h1{margin:0;white-space:nowrap;font-family:'SSn';font-size:22pt;line-height:1.05;font-weight:800}
+h1{flex:none;margin:0;white-space:nowrap;font-family:'SSn';font-size:22pt;line-height:1.05;font-weight:800}
 h1 span{padding:0 1.2mm;background:linear-gradient(transparent 58%,#FFE45E 58%,#FFE45E 93%,transparent 93%)}
-.ime{font-size:10.5pt;white-space:nowrap}
+.ime{flex:1 1 auto;min-width:0;display:flex;justify-content:flex-end;align-items:flex-end;gap:1.5mm;font-size:10.5pt;white-space:nowrap}
 .pr{display:inline-block;width:14mm;border-bottom:.35mm solid #1D2150}
-.ime .pr{width:36mm;margin:0 3mm 0 1.5mm}
-.ime .pr.kr{width:22mm;margin-right:0}
+.ime .pr{flex:0 1 36mm;min-width:10mm;margin:0 2.5mm 0 0}
+.ime .pr.kr{flex:0 1 22mm;margin-right:0}
 .uvod{flex:none;margin:2.5mm 0 0;font-size:10.5pt}
 .tijelo>.red:first-child{margin-top:3.5mm}
 .tijelo{flex:1;min-height:0;display:flex;flex-direction:column}
@@ -568,8 +568,9 @@ RASTEGNI = """(function(){var MM=96/25.4;[].forEach.call(document.querySelectorA
   redovi.forEach(function(r){uk+=+r.dataset.vis});
   redovi.forEach(function(r){var vis=+r.dataset.vis,v=(vis+Math.min(slobodno*vis/uk,vis*.5)).toFixed(2)+'mm',d=r.querySelector('.dva');
     if(d)d.style.minHeight=v;else [].forEach.call(r.querySelectorAll('.kocke'),function(k){k.style.minHeight=v})})})})()"""
-PRELIJEVA = """[].map.call(document.querySelectorAll('.str'),function(s){var t=s.querySelector('.tijelo'),r=s.querySelector('.rje'),d=s.querySelector('.savjet')||r,n=s.querySelector('.noga');
-  return s.scrollHeight>s.clientHeight+1||s.scrollWidth>s.clientWidth+1||(t?t.scrollHeight>t.clientHeight+1:false)||(r?d.getBoundingClientRect().bottom>n.getBoundingClientRect().top-4:false)})"""
+PRELIJEVA = """[].map.call(document.querySelectorAll('.str'),function(s){var t=s.querySelector('.tijelo'),r=s.querySelector('.rje'),d=s.querySelector('.savjet')||r,n=s.querySelector('.noga'),h=s.querySelector('header'),desno=h.getBoundingClientRect().right+1;
+  var siroko=[].some.call(s.querySelectorAll('header *,.tijelo *,.rje *,.dolje,.savjet'),function(e){return !e.closest('.kocke')&&e.getBoundingClientRect().right>desno});
+  return siroko||s.scrollHeight>s.clientHeight+1||s.scrollWidth>s.clientWidth+1||(t?t.scrollHeight>t.clientHeight+1:false)||(r?d.getBoundingClientRect().bottom>n.getBoundingClientRect().top-4:false)})"""
 from playwright.sync_api import sync_playwright
 OUT.mkdir(exist_ok=True)
 tmp = pathlib.Path(tempfile.mkdtemp(prefix="listici-"))
