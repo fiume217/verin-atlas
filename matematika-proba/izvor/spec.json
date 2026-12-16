@@ -1,0 +1,65 @@
+{
+  "title": "Tajna razlomaka – proba 2.0 (pilot cjeline Množenje)",
+  "type": ["app", "pdf"],
+  "goal": "Vera kroz kratke kartice shvati zašto se razlomci množe tako kako se množe, a samo računanje vježba na papiru, kao na ispitu.",
+  "success": "U četvrtak 17. 12. Vera sama prođe ulaznu provjeru i tri lekcije Množenja, riješi listić na papiru, a Enes u pregledu za roditelje vidi koliko je pitanja riješila iz prve i koje je kartice označila kao cringe. Po tome se odlučuje idu li ostale cjeline u istom obliku.",
+  "users": "Vera (6. razred) na svom tabletu, uz bilježnicu i olovku; Enes pregledava tekstove prije nje i ispisuje listić.",
+  "must_have": [
+    {"item": "Sadržaj ima 9 cjelina redom kao u udžbeniku i pripremu za ispit; otvorena je samo prva", "accept": "Na prvom otvaranju 10 redaka; otvoriti se da samo Ulazna provjera; lekcije Množenja su zaključane, a cjeline 3–10 nose oznaku „stiže”."},
+    {"item": "Ulazna provjera iz zbrajanja otključava Množenje", "accept": "Nakon tri točna odgovora prva lekcija Množenja postaje dostupna; prije toga nije."},
+    {"item": "Lekcije se otključavaju redom", "accept": "Lm2 je zaključana dok Lm1 nije gotova, Lm3 dok Lm2 nije gotova; izravna adresa zaključane lekcije vraća na sadržaj."},
+    {"item": "Svaka lekcija ide istim redom: kuka, riješeni primjer, sad ti, pravilo i zamka, tri pitanja", "accept": "provjera.py potvrđuje redoslijed vrsta kartica u sve tri lekcije Množenja."},
+    {"item": "Riješeni primjer otkriva korake jedan po jedan, svaki sa svojim „zašto”", "accept": "Na početku nema nijednog koraka; svaki dodir dodaje točno jedan; „Dalje” se pojavi tek kad su svi otkriveni."},
+    {"item": "Sad ti: prvo papir, onda usporedba", "accept": "Rješenja nema dok se ne dodirne „Usporedi”; nakon svih koraka bira se „Isto je kao moje” ili „Nije isto”; „Nije isto” daje drugi par zadataka; bez izbora nema „Dalje”."},
+    {"item": "Pitanja: pogrešno se vraća na kraju, bilježi se „iz prve”", "accept": "Pogrešan odgovor pokaže objašnjenje, pitanje se ponovi prije kraja lekcije, a rezultat „iz prve” je za jedan manji; lekcija nije gotova dok sva pitanja nisu točna."},
+    {"item": "Nigdje nema upisa", "accept": "U cijeloj aplikaciji nema polja input, textarea ni select."},
+    {"item": "Napredak se pamti na uređaju", "accept": "Nakon ponovnog učitavanja stranice gotove lekcije ostaju gotove, a sljedeća otključana."},
+    {"item": "Šalabahter skuplja pravilo i zamku svake gotove lekcije", "accept": "Prazan na početku; nakon jedne gotove lekcije Množenja ima jedno pravilo i jednu zamku, nakon tri gotove tri."},
+    {"item": "Zagrijavanje: 3 pitanja iz gotovih lekcija", "accept": "Gumba nema dok nijedna lekcija nije gotova; kasnije otvara točno 3 pitanja i pamti da je danas riješeno."},
+    {"item": "Skriveni 6/7 u svakoj lekciji Množenja", "accept": "U „Sad ti” svake lekcije jedan rezultat je 6/7 i može se dodirnuti; brojač na sadržaju raste do 3 od 3."},
+    {"item": "Gumb cringe na svakoj kartici", "accept": "Dodir označi karticu, drugi dodir skine oznaku; označene kartice vide se u pregledu za roditelje."},
+    {"item": "Roditeljski način", "accept": "Dugi pritisak na verziju ili ?roditelj=1 otključa sve lekcije i pokaže pregled (iz prve, sad ti, 6/7, cringe); „Poništi napredak” traži drugi dodir."},
+    {"item": "Listić za ispis: PDF A4, tri razine, rješenja po koracima na zasebnoj stranici", "accept": "PDF ima 3 stranice; 13 zadataka; svaki rezultat potvrđen neovisnim računom (listic.py); poveznica u aplikaciji vodi na postojeću datoteku."},
+    {"item": "Video na kraju cjeline", "accept": "Gumb otvara prozor s YouTube playerom i poveznicom na YouTube; YouTube se ne učitava prije dodira."},
+    {"item": "Svaki račun na karticama potvrđen neovisnim računom", "accept": "provjera.py prolazi; namjerno pokvaren broj u sadržaju provjera uhvati."},
+    {"item": "Radi na tabletu uspravno i položeno te na mobitelu", "accept": "Na 800×1280, 1280×800 i 360×740 nema vodoravnog klizanja ni na jednoj kartici, a glavni gumb je cijeli vidljiv."},
+    {"item": "Verzija 1.0 i početna stranica nisu dirane", "accept": "git status pokazuje promjene samo u mapi matematika-proba/."},
+    {"item": "Bez grešaka u konzoli", "accept": "Prolaz kroz sve lekcije ne ispiše nijednu grešku."}
+  ],
+  "nice_to_have": [
+    "Ostalih 7 cjelina i priprema za ispit u istom obliku",
+    "Nastavak lekcije tamo gdje je prekinuta",
+    "Oblak, PIN i obiteljska ljestvica kao u 1.0"
+  ],
+  "out_of_scope": [
+    "Upis rezultata u aplikaciju (računa se na papiru)",
+    "Oblak, PIN i ljestvica u pilotu",
+    "Izmjene verzije 1.0, početne stranice i njezina service workera",
+    "Poveznica na pilot s početne stranice"
+  ],
+  "constraints": [
+    "Ispit je u ponedjeljak 21. 12. 2026.; pilot mora biti na tabletu u četvrtak 17. 12.",
+    "Statična stranica na GitHub Pages (repo fiume217/verin-atlas), zasebna mapa matematika-proba/",
+    "Tekstovi su vlastiti, ne prepisuju se iz udžbenika; gradivo i redoslijed prate bilježnicu i udžbenik (str. 100–106)",
+    "Jezik: standardni hrvatski, bez obraćanja u ženskom ili muškom rodu",
+    "Zadaci na listiću dolaze iz generatora verzije 1.0 (matematika/izvor/math.js)"
+  ],
+  "assumptions": [
+    {"text": "Vera ima oko 45 minuta dnevno: pola kartice, pola papir", "from": "Claude, 16. 12.", "risk": "Ako je manje, tri lekcije i listić ne stanu u jedan dan"},
+    {"text": "„6-7” je meme six-seven", "from": "Claude, 16. 12.; Enes nije ispravio", "risk": "Ako je mislio nešto drugo, 6/7 je samo ukras"},
+    {"text": "Video „Množenje razlomaka MAXtv R6L6” na YouTubeu dopušta ugradnju", "from": "nije provjereno", "risk": "Ako ne dopušta, ostaje poveznica koja otvara YouTube"},
+    {"text": "Kraćenje se u Verinoj bilježnici piše križanjem broja i malim novim brojem pokraj", "from": "uobičajeni zapis; nije provjereno u bilježnici", "risk": "Ako učiteljica piše drukčije, treba uskladiti prikaz"}
+  ],
+  "reject_if": [
+    "Bilo koji račun na kartici ili listiću nije točan",
+    "Lekcija se može završiti bez točnog odgovora na sva pitanja",
+    "Izmjena dira verziju 1.0 ili početnu stranicu",
+    "Na tabletu se glavni gumb ne vidi ili stranica klizi vodoravno"
+  ],
+  "open_risks": [
+    "Tekstove je pisao Claude; Enes ih pregledava prije nego što ih Vera vidi.",
+    "Ugradnja YouTube videa nije se mogla isprobati iz razvojnog okruženja.",
+    "Dugi pritisak na verziju nije isproban na stvarnom tabletu; zamjena je adresa s ?roditelj=1.",
+    "Lekcija prekinuta na pola kreće ispočetka."
+  ]
+}
