@@ -1,30 +1,33 @@
 #!/usr/bin/env python3
-"""Crta ikone učilice (sova i razlomak na narančastoj podlozi) i sprema ih u mapu matematika/."""
+"""Crta ikone učilice (žuta naljepnica 6/7) i sprema ih u mapu matematika/.
+
+    python3 ikone.py
+"""
 import pathlib
 from playwright.sync_api import sync_playwright
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent
-OWL = '<polygon points="28,40 38,22 48,44" fill="#a86f38"/><polygon points="92,40 82,22 72,44" fill="#a86f38"/><ellipse cx="60" cy="70" rx="40" ry="44" fill="#c98b4f"/><ellipse cx="22" cy="74" rx="9" ry="26" fill="#a86f38"/><ellipse cx="98" cy="74" rx="9" ry="26" fill="#a86f38"/><ellipse cx="60" cy="84" rx="25" ry="27" fill="#f6e3c4"/><circle cx="44" cy="58" r="15" fill="#fff"/><circle cx="76" cy="58" r="15" fill="#fff"/><circle cx="46" cy="59" r="7" fill="#1b1a1f"/><circle cx="74" cy="59" r="7" fill="#1b1a1f"/><circle cx="48" cy="56" r="2.4" fill="#fff"/><circle cx="76" cy="56" r="2.4" fill="#fff"/><polygon points="60,64 53,75 67,75" fill="#ffc21a"/><ellipse cx="48" cy="114" rx="9" ry="4" fill="#ff9a1a"/><ellipse cx="72" cy="114" rx="9" ry="4" fill="#ff9a1a"/>'
+APP = pathlib.Path(__file__).resolve().parent.parent
 
-def page(rx, scale):
-    art = f'''<g transform="translate(256 256) scale({scale}) translate(-256 -256)">
-<g transform="translate(40 118) scale(2.9)">{OWL}</g>
-<circle cx="386" cy="150" r="98" fill="#fff"/><circle cx="386" cy="150" r="98" fill="none" stroke="#8f2f06" stroke-opacity=".18" stroke-width="6"/>
-<text x="386" y="140" text-anchor="middle" font-family="'Baloo 2'" font-weight="800" font-size="92" fill="#c2410c">3</text>
-<rect x="340" y="146" width="92" height="10" rx="5" fill="#c2410c"/>
-<text x="386" y="226" text-anchor="middle" font-family="'Baloo 2'" font-weight="800" font-size="92" fill="#c2410c">4</text></g>'''
-    return f'''<!DOCTYPE html><html><head><link rel="stylesheet" href="fonts.css"><style>html,body{{margin:0;background:transparent}}svg{{display:block}}</style></head><body>
-<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb347"/><stop offset=".55" stop-color="#e8590c"/><stop offset="1" stop-color="#a83808"/></linearGradient></defs>
-<rect width="512" height="512" rx="{rx}" fill="url(#g)"/>{art}</svg><span style="font:800 10px 'Baloo 2'">.</span></body></html>'''
+def stranica(rx, mjerilo):
+    return f'''<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{{font-family:'Shantell Sans';font-weight:300 800;src:url(fonts/shantell-sans-latin-full-normal.woff2) format('woff2')}}
+html,body{{margin:0;background:transparent}}
+.i{{position:relative;width:512px;height:512px;overflow:hidden;border-radius:{rx}px;background:#FFE45E}}
+.k{{position:absolute;inset:0;background-image:linear-gradient(rgba(29,33,80,.09) 3px,transparent 3px),linear-gradient(90deg,rgba(29,33,80,.09) 3px,transparent 3px);background-size:64px 64px;background-position:-2px -2px}}
+.r{{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-7deg) scale({mjerilo});
+  font:800 236px/0.94 'Shantell Sans';font-variation-settings:'INFM' 100,'BNCE' 25,'SPAC' 0;color:#1D2150}}
+.c{{width:236px;height:26px;margin:6px 0 2px;border-radius:13px;background:#1D2150;transform:rotate(-2deg)}}
+.z{{position:absolute;right:{round(256 - 186 * mjerilo - 38 * mjerilo)}px;top:{round(256 - 194 * mjerilo)}px;width:{round(76 * mjerilo)}px;height:{round(76 * mjerilo)}px;background:#2446D6;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}}
+</style></head><body><div class="i"><div class="k"></div><div class="r"><span>6</span><span class="c"></span><span>7</span></div><div class="z"></div></div></body></html>'''
 
 with sync_playwright() as p:
     b = p.chromium.launch()
-    for name, size, rx, scale in [("icon-512.png", 512, 96, 1), ("icon-192.png", 192, 96, 1), ("apple-touch-icon.png", 180, 0, .92), ("icon-maskable-512.png", 512, 0, .74)]:
-        tmp = ROOT / "_ikona.html"
-        tmp.write_text(page(rx, scale), encoding="utf-8")
-        pg = b.new_page(viewport={"width": 512, "height": 512}, device_scale_factor=size / 512)
+    for ime, vel, rx, mj in [("icon-512.png", 512, 96, .88), ("icon-192.png", 192, 96, .88), ("apple-touch-icon.png", 180, 0, .88), ("icon-maskable-512.png", 512, 0, .72)]:
+        tmp = APP / "_ikona.html"
+        tmp.write_text(stranica(rx, mj), encoding="utf-8")
+        pg = b.new_page(viewport={"width": 512, "height": 512}, device_scale_factor=vel / 512)
         pg.goto(tmp.as_uri()); pg.evaluate("document.fonts.ready"); pg.wait_for_timeout(300)
-        pg.locator("svg").screenshot(path=str(ROOT / name), omit_background=True)
+        pg.locator(".i").screenshot(path=str(APP / ime), omit_background=True)
         pg.close(); tmp.unlink()
-        print(name, size)
+        print(ime, vel)
     b.close()
