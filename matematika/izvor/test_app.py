@@ -249,15 +249,36 @@ with sync_playwright() as p:
     nk = [x.inner_text() for x in page.query_selector_all(".nkl li")]
     check(15, len(nk) == 3 and sum("nejasno i nakon pomoći" in x for x in nk) == 1 and sum("pomoć je bila dovoljna" in x for x in nk) == 1 and sum("pomoć otvorena" in x for x in nk) == 1, f"pregled „Ne kužim”: {len(nk)} kartice, svaka sa svojim ishodom")
     check(14, page.locator(".ckl li").count() == 1 and "Jednaki nazivnici" in page.inner_text(".ckl"), "označena kartica je u pregledu")
+    # 16 pogrešni odgovori: prvo pitanje prve lekcije bilo je pogrešno (stavka 8), a u zagrijavanju (stavka 12) riješeno točno
+    pg = [x.inner_text() for x in page.query_selector_all(".pgl li")]
+    check(16, pg == ["Jednaki nazivnici, kartica 8: Nađi grešku (1 put, kasnije točno u zagrijavanju)"], f"pregled „Pogrešni odgovori”: {pg}")
     page.click("#reset"); s1 = page.evaluate("JSON.parse(localStorage.getItem('verinaMatematika2')).lek.Lz1.gotovo")
     page.click("#reset"); page.wait_for_timeout(100); s2 = page.evaluate("Object.keys(JSON.parse(localStorage.getItem('verinaMatematika2')).lek).length")
     check(16, s1 == 1 and s2 == 0, "„Poništi napredak” briše tek na drugi dodir")
+    check(16, page.locator(".pgl li").count() == 0 and "Još nema pogrešnih odgovora." in page.inner_text("#sadrzaj"), "„Poništi napredak” briše i pogrešne odgovore")
     page.click('[data-akc="rod-izlaz"]'); page.wait_for_selector(".cjeline")
     check(16, dostupne(page) == ["Lz1"], "izlaz iz roditeljskog načina opet zaključa")
     ctx.close()
-    # 16 adresa ?roditelj=1
+    # 16 adresa ?roditelj=1: vrijedi jednom i miče se iz adrese
     ctx, page = novi(b); otvori(page, "?roditelj=1")
     check(16, page.locator(".lk:not([disabled])").count() == 18 and page.locator("a.dod").count() == 12, "?roditelj=1 otključa svih 18 lekcija i pokaže listiće")
+    check(16, page.evaluate("location.search") == "", "parametar se nakon čitanja miče iz adrese")
+    ctx.close()
+    # 16 pogrešan odgovor odmah je u pregledu; nakon izlaza ponovno učitavanje ne vraća roditeljski način
+    ctx, page = novi(b); otvori(page); otvori_lekciju(page, "Lz1"); do_vrste(page, "pitanje"); krivo1 = kljuc(page)
+    prodji(page, krivo={krivo1}); na_put(page)
+    page.goto(URL + "?roditelj=1#roditelj"); page.wait_for_selector(".rt")
+    pg = [x.inner_text() for x in page.query_selector_all(".pgl li")]
+    check(16, pg == ["Jednaki nazivnici, kartica 8: Nađi grešku (1 put)"] and page.evaluate("location.search+location.hash") == "#roditelj", f"pogrešan odgovor odmah je u pregledu: {pg}")
+    page.click('[data-akc="rod-izlaz"]'); page.wait_for_selector(".cjeline"); page.reload(); page.wait_for_selector(".cjeline")
+    check(16, dostupne(page) == ["Lz1", "Lz2"] and page.locator('[data-h="roditelj"]').count() == 0 and "Roditeljski" not in page.inner_text("#verzija"), "nakon izlaza ponovno učitavanje ne vraća roditeljski način")
+    ctx.close()
+    # 16 napredak spremljen u 2.0 (bez polja pog): pogreške koje još čekaju zagrijavanje vide se u pregledu
+    ctx, page = novi(b); otvori(page)
+    page.evaluate("localStorage.setItem('verinaMatematika2',JSON.stringify({v:2,lek:{Lz1:{gotovo:1,izPrve:2,od:3,naj:2,ti:'isto',kad:'2026-12-17',puta:1}},cringe:{},s67:{},kriv:{'Lz1-8':2},nk:{},zagr:{},rod:false}))")
+    page.goto(URL + "?roditelj=1#roditelj"); page.wait_for_selector(".rt")
+    pg = [x.inner_text() for x in page.query_selector_all(".pgl li")]
+    check(16, pg == ["Jednaki nazivnici, kartica 9: Gotovo ili nije? (2 puta)"], f"napredak spremljen u 2.0: {pg}")
     ctx.close()
     check(9, max(upis) == 0, f"0 polja za upis na {len(upis)} pregledanih zaslona")
 

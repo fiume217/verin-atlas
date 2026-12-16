@@ -54,11 +54,16 @@ ako se mijenjaju pisma ili ikone; stranica se ionako uvijek prvo traži s mreže
 ## Što je što
 
 - **Iz prve**: koliko je od tri pitanja na kraju lekcije riješeno bez pogreške. Pogrešno pitanje vraća se na kraju lekcije.
+- **Pogrešni odgovori**: popis u pregledu za roditelje, po lekciji i kartici, s brojem pogrešnih odgovora (i na pitanje „Sjećaš se?” i u
+  zagrijavanju). Broji ih polje `pog`, koje se ne briše; polje `kriv` drži samo pogreške koje još čekaju zagrijavanje, pa uz pitanje koje je
+  ondje poslije riješeno točno stoji „kasnije točno u zagrijavanju”. Napredak spremljen u 2.0 nema `pog`: iz njega se vide samo pogreške iz `kriv`.
 - **Sad ti**: dva zadatka riješena na papiru pa uspoređena s koracima; „Nije isto” daje još jedan par.
 - **Ne kužim**: bočica tinte otvara Mrlju s objašnjenjem drugim riječima ili tragom. U pregledu za roditelje vidi se na kojim je karticama
   pomoć tražena i je li bila dovoljna.
 - **Cringe**: oznaka da tekst kartice zvuči usiljeno; služi za popravak teksta, ne govori ništa o gradivu.
 - **Roditeljski način**: dugi pritisak na verziju na dnu sadržaja ili adresa s `?roditelj=1`. Sve je otključano; pregled, listići, poništavanje napretka.
+  Parametar vrijedi jednom i nakon čitanja se miče iz adrese; način ostaje uključen dok se ne izađe gumbom ili dugim pritiskom, a ponovno
+  učitavanje stranice nakon izlaza ga ne vraća.
 - Napredak je samo na uređaju (`localStorage`, ključ `verinaMatematika2`). Oblaka, PIN-a i ljestvice u ovoj verziji nema.
 
 ## Poznato

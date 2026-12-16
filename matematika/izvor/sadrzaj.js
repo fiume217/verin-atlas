@@ -8,7 +8,7 @@
    Polje mt je zapis sa slovima (ne računa se), chk je dodatna tvrdnja (Python, F = Fraction).
    Polje pom je pomoć iza gumba „ne kužim” (pom2 za drugi par zadataka u „Sad ti”). */
 var SADRZAJ={
-verzija:'Verzija 2.0, 16. 12. 2026.',
+verzija:'Verzija 2.1, 16. 12. 2026.',
 cjeline:[
 
 /* ================= 1. ZBRAJANJE I ODUZIMANJE ================= */
@@ -1201,9 +1201,9 @@ cjeline:[
    pom:[{t:'a) Prvo dijeljenje {2/3} : {7/6}. Tek onda pribroji {2/7}.'},{t:'b) Prvo zagrada, onda puta 8.'}],
    pom2:[{t:'a) Prvo množenje {1/3} · {3/4}.'},{t:'b) Prvo kvadrat, onda dijeljenje.'}]},
   {v:'pravilo',n:'Redoslijed računanja',
-   p:'Prvo zagrade, zatim kvadriranje, onda množenje i dijeljenje, na kraju zbrajanje i oduzimanje.',
+   p:'Prvo zagrade, zatim kvadriranje, onda množenje i dijeljenje, na kraju zbrajanje i oduzimanje. Radnje iste razine računaj slijeva nadesno.',
    mini:'{2/3} − {1/8} : {3/4} = {2/3} − {1/6} = {1/2}',
-   zamka:'Ne računaj redom slijeva nadesno. U {1/2} + {1/2} · 4 prvo ide množenje: rezultat je {2 1/2}, a ne 4.',
+   zamka:'Množenje i dijeljenje idu prije zbrajanja i oduzimanja. U {1/2} + {1/2} · 4 prvo ide množenje: rezultat je {2 1/2}, a ne 4.',
    chk:['F(1,2)+F(1,2)*4==2+F(1,2)','(F(1,2)+F(1,2))*4==4'],
    pom:[{t:'Jače radnje idu prve: kvadrat je jači od množenja, množenje od zbrajanja.'},{t:'Zagrada je najjača: ona mijenja red.'}]},
   {v:'pitanje',tip:'Što je prvo?',q:'{3/4} + {1/2} · {2/5}',op:[

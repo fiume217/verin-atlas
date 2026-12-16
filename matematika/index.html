@@ -255,7 +255,7 @@ a.op.veza{text-align:center;text-decoration:none;background:var(--zuta)}
    Polje mt je zapis sa slovima (ne računa se), chk je dodatna tvrdnja (Python, F = Fraction).
    Polje pom je pomoć iza gumba „ne kužim” (pom2 za drugi par zadataka u „Sad ti”). */
 var SADRZAJ={
-verzija:'Verzija 2.0, 16. 12. 2026.',
+verzija:'Verzija 2.1, 16. 12. 2026.',
 cjeline:[
 
 /* ================= 1. ZBRAJANJE I ODUZIMANJE ================= */
@@ -1448,9 +1448,9 @@ cjeline:[
    pom:[{t:'a) Prvo dijeljenje {2/3} : {7/6}. Tek onda pribroji {2/7}.'},{t:'b) Prvo zagrada, onda puta 8.'}],
    pom2:[{t:'a) Prvo množenje {1/3} · {3/4}.'},{t:'b) Prvo kvadrat, onda dijeljenje.'}]},
   {v:'pravilo',n:'Redoslijed računanja',
-   p:'Prvo zagrade, zatim kvadriranje, onda množenje i dijeljenje, na kraju zbrajanje i oduzimanje.',
+   p:'Prvo zagrade, zatim kvadriranje, onda množenje i dijeljenje, na kraju zbrajanje i oduzimanje. Radnje iste razine računaj slijeva nadesno.',
    mini:'{2/3} − {1/8} : {3/4} = {2/3} − {1/6} = {1/2}',
-   zamka:'Ne računaj redom slijeva nadesno. U {1/2} + {1/2} · 4 prvo ide množenje: rezultat je {2 1/2}, a ne 4.',
+   zamka:'Množenje i dijeljenje idu prije zbrajanja i oduzimanja. U {1/2} + {1/2} · 4 prvo ide množenje: rezultat je {2 1/2}, a ne 4.',
    chk:['F(1,2)+F(1,2)*4==2+F(1,2)','(F(1,2)+F(1,2))*4==4'],
    pom:[{t:'Jače radnje idu prve: kvadrat je jači od množenja, množenje od zbrajanja.'},{t:'Zagrada je najjača: ona mijenja red.'}]},
   {v:'pitanje',tip:'Što je prvo?',q:'{3/4} + {1/2} · {2/5}',op:[
@@ -1586,12 +1586,17 @@ return{epizode:epizode,zbroj:zbroj,trake:trake,cokolada:cokolada,pizze:pizze,sto
 var KLJUC='verinaMatematika2',D=SADRZAJ,app=document.getElementById('app');
 
 /* ---------- stanje (pamti se na uređaju) ---------- */
-function prazno(){return{v:2,lek:{},cringe:{},s67:{},kriv:{},nk:{},zagr:{},rod:false}}
+/* kriv: pogreške koje još čekaju zagrijavanje (točan odgovor u zagrijavanju ih skida); pog: svaki pogrešan odgovor, ne briše se (za pregled) */
+function prazno(){return{v:2,lek:{},cringe:{},s67:{},kriv:{},pog:{},nk:{},zagr:{},rod:false}}
 function ucitaj(){var o=null,p=prazno(),k;try{o=JSON.parse(localStorage.getItem(KLJUC)||'null')}catch(e){}
-  if(!o||o.v!==2)o=p;for(k in p)if(o[k]==null)o[k]=p[k];return o}
+  if(!o||o.v!==2)o=p;for(k in p)if(o[k]==null)o[k]=p[k];
+  for(k in o.kriv)if(!o.pog[k])o.pog[k]=o.kriv[k];   /* napredak spremljen u 2.0 nema pog: poznate su samo pogreške koje još čekaju */
+  return o}
 var S=ucitaj();
 function spremi(){try{localStorage.setItem(KLJUC,JSON.stringify(S))}catch(e){}}
-(function(){var m=/[?&]roditelj=([01])/.exec(location.search);if(m){S.rod=m[1]==='1';spremi()}})();
+/* ?roditelj=1 (ili 0) vrijedi jednom: nakon čitanja miče se iz adrese, da ponovno učitavanje stranice ne vrati roditeljski način nakon izlaska */
+(function(){var m=/[?&]roditelj=([01])/.exec(location.search),q;if(!m)return;S.rod=m[1]==='1';spremi();
+  try{q=location.search.replace(/([?&])roditelj=[01]&?/,'$1').replace(/[?&]$/,'');history.replaceState(null,'',location.pathname+q+location.hash)}catch(e){}})();
 
 /* ---------- pomoćno ---------- */
 function $(s,r){return(r||document).querySelector(s)}
@@ -1670,7 +1675,7 @@ function gumb(x){var c=x.c,s=x.st;
 function odgovori(x,oi){var c=x.c,s=x.st,k=x.kljuc;if(s.odg!==null)return;
   s.odg=oi;s.tocno=!!c.op[oi].ok;s.novo=true;
   if(s.tocno){if(!x.ponovno)T.izPrve++;if(T.vrsta==='zagrijavanje'&&S.kriv[k]){S.kriv[k]--;if(!S.kriv[k])delete S.kriv[k]}}
-  else{S.kriv[k]=(S.kriv[k]||0)+1;var kop=nova(c,k);kop.ponovno=true;T.k.splice(T.k.length-1,0,kop)}
+  else{S.kriv[k]=(S.kriv[k]||0)+1;S.pog[k]=(S.pog[k]||0)+1;var kop=nova(c,k);kop.ponovno=true;T.k.splice(T.k.length-1,0,kop)}
   spremi();crtajLekciju()}
 function zavrsi(){if(T.gotovo)return;T.gotovo=true;
   if(T.vrsta==='zagrijavanje')S.zagr={dan:danas(),tocno:T.izPrve,od:T.pitanja};
@@ -1779,10 +1784,15 @@ function crtajSalabahter(){var h='';
   app.innerHTML='<div class="list">'+zaglavlje('Šalabahter')+'<main class="sadrzaj" id="sadrzaj">'+(h||'<p class="t prazno">Šalabahter se puni sam. Svaka gotova lekcija doda jedno pravilo i jednu zamku.</p>')+'</main></div>'}
 function opisKartice(k){var m=/^(.+)-(\d+)$/.exec(k),l=m&&LEK[m[1]],c=l&&l.kartice[+m[2]];if(!c)return k;
   return l.nm+', kartica '+(+m[2]+1)+': '+(c.n||c.tip||c.v)}
-function crtajRoditelja(){var kr=Object.keys(S.cringe),nk=Object.keys(S.nk),TI={isto:'isto iz prve',drugi:'isto tek na drugom paru',nije:'nije isto'},NK={da:'pomoć je bila dovoljna',ne:'nejasno i nakon pomoći'},
+function puta(n){return n+' '+(n%10===1&&n%100!==11?'put':'puta')}
+function poRedu(a){function r(k){var m=/^(.+)-(\d+)$/.exec(k),i=m?RED.indexOf(LEK[m[1]]):-1;return[i<0?RED.length:i,m?+m[2]:0]}
+  return a.slice().sort(function(p,q){var x=r(p),y=r(q);return x[0]-y[0]||x[1]-y[1]})}
+function crtajRoditelja(){var kr=Object.keys(S.cringe),nk=Object.keys(S.nk),pg=poRedu(Object.keys(S.pog)),TI={isto:'isto iz prve',drugi:'isto tek na drugom paru',nije:'nije isto'},NK={da:'pomoć je bila dovoljna',ne:'nejasno i nakon pomoći'},
   h='<p class="t">Ovo vidi samo onaj tko zna za dugi pritisak na verziju. U ovom je načinu sve otključano.</p><div class="rtw"><table class="rt"><tr><th>Lekcija</th><th>Iz prve</th><th>Sad ti</th><th>6/7</th><th>Puta</th></tr>';
   RED.forEach(function(l){var r=S.lek[l.id];h+='<tr><td>'+l.nm+'</td><td>'+(r?raz(r.izPrve,r.od):'još nije')+'</td><td>'+(r&&r.ti?TI[r.ti]:'')+'</td><td>'+(imaS67(l)?(S.s67[l.id]?'da':'ne'):'')+'</td><td>'+(r?r.puta:'')+'</td></tr>'});
-  h+='</table></div><h2>Ne kužim</h2>'+(nk.length?'<ul class="crl nkl">'+nk.map(function(k){var o=S.nk[k];return '<li>'+opisKartice(k)+' ('+(NK[o.st]||'pomoć otvorena')+(o.n>1?', '+o.n+' puta':'')+')</li>'}).join('')+'</ul>':'<p class="t">Pomoć još nije tražena.</p>');
+  /* pitanja na koja je barem jednom odgovoreno pogrešno, redom lekcija; uz ona koja su poslije u zagrijavanju riješena točno stoji napomena */
+  h+='</table></div><h2>Pogrešni odgovori</h2>'+(pg.length?'<ul class="crl pgl">'+pg.map(function(k){return '<li>'+opisKartice(k)+' ('+puta(S.pog[k])+(S.kriv[k]?'':', kasnije točno u zagrijavanju')+')</li>'}).join('')+'</ul>':'<p class="t">Još nema pogrešnih odgovora.</p>');
+  h+='<h2>Ne kužim</h2>'+(nk.length?'<ul class="crl nkl">'+nk.map(function(k){var o=S.nk[k];return '<li>'+opisKartice(k)+' ('+(NK[o.st]||'pomoć otvorena')+(o.n>1?', '+o.n+' puta':'')+')</li>'}).join('')+'</ul>':'<p class="t">Pomoć još nije tražena.</p>');
   h+='<h2>Označeno kao cringe</h2>'+(kr.length?'<ul class="crl ckl">'+kr.map(function(k){return '<li>'+opisKartice(k)+'</li>'}).join('')+'</ul>':'<p class="t">Ništa nije označeno.</p>');
   h+='<h2>Zagrijavanje</h2><p class="t">'+(S.zagr.dan?'Zadnji put '+S.zagr.dan+', iz prve '+S.zagr.tocno+' od '+S.zagr.od+'.':'Još nije rađeno.')+'</p>';
   h+='<h2>Za ispis</h2>'+D.cjeline.map(function(c){return veze((c.listic?[{dat:c.listic.dat,nm:c.nm+': listić'}]:[]).concat(c.ispiti||[]))}).join('');
