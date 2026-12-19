@@ -65,6 +65,9 @@ ako se mijenjaju pisma ili ikone; stranica se ionako uvijek prvo traži s mreže
   Parametar vrijedi jednom i nakon čitanja se miče iz adrese; način ostaje uključen dok se ne izađe gumbom ili dugim pritiskom, a ponovno
   učitavanje stranice nakon izlaza ga ne vraća.
 - Napredak je samo na uređaju (`localStorage`, ključ `verinaMatematika2`). Oblaka, PIN-a i ljestvice u ovoj verziji nema.
+- **Nastavak lekcije** (od 2.3): nedovršena lekcija ili zagrijavanje spremaju se u polje `u` nakon svake kartice (mjesto, stanje kartica,
+  pogrešna pitanja koja čekaju na kraju). Otvaranje lekcije nastavlja ondje; na vrhu sadržaja je gumb „Nastavi gdje si stala”. Kraj lekcije
+  briše zapis. Ako ključ kartice više ne pokazuje na karticu iste vrste (promijenjen sadržaj), zapis se zanemaruje i lekcija kreće ispočetka.
 
 ## Poznato
 

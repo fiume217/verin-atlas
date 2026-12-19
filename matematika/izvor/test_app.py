@@ -77,7 +77,7 @@ def prodji(page, krivo=(), ti="isto", sest7=True, na_kartici=None):
         glavni(page)
     raise RuntimeError("lekcija nema kraja")
 def otvori_lekciju(page, lid):
-    page.click(f'[data-lek="{lid}"]'); page.wait_for_selector(".lekcija")
+    page.click(f'.lk[data-lek="{lid}"]'); page.wait_for_selector(".lekcija")
 def do_vrste(page, v):
     """U otvorenoj lekciji dođi do prve kartice zadane vrste (točnim odgovorima)."""
     for _ in range(300):
@@ -272,6 +272,25 @@ with sync_playwright() as p:
     check(16, pg == ["Jednaki nazivnici, kartica 8: Nađi grešku (1 put)"] and page.evaluate("location.search+location.hash") == "#roditelj", f"pogrešan odgovor odmah je u pregledu: {pg}")
     page.click('[data-akc="rod-izlaz"]'); page.wait_for_selector(".cjeline"); page.reload(); page.wait_for_selector(".cjeline")
     check(16, dostupne(page) == ["Lz1", "Lz2"] and page.locator('[data-h="roditelj"]').count() == 0 and "Roditeljski" not in page.inner_text("#verzija"), "nakon izlaza ponovno učitavanje ne vraća roditeljski način")
+    ctx.close()
+    # 10 nedovršena lekcija: nakon izlaska iz aplikacije nastavlja se gdje je stala
+    ctx, page = novi(b); otvori(page); otvori_lekciju(page, "Lz1"); do_vrste(page, "pitanje"); k1 = kljuc(page)
+    odgovori(page, False); n1 = page.locator(".traka i").count(); glavni(page); k2, gdje2 = kljuc(page), page.inner_text(".gdje")
+    page.reload(); page.wait_for_selector(".lekcija")
+    check(10, (kljuc(page), page.inner_text(".gdje"), page.locator(".traka i").count()) == (k2, gdje2, n1), f"ponovno učitavanje usred lekcije: ista kartica {k2}, {gdje2}, pogrešno pitanje i dalje čeka na kraju")
+    page.click('[data-akc="natrag"]')
+    check(10, kljuc(page) == k1 and page.locator(".opcije .op:not([disabled])").count() == 0, "prethodna kartica pamti dani odgovor")
+    stranica2 = ctx.new_page(); stranica2.goto(URL); stranica2.wait_for_selector(".cjeline")
+    nast = stranica2.inner_text(".nastavi") if stranica2.query_selector(".nastavi") else ""
+    check(10, "Nastavi gdje si stala" in nast and "Jednaki nazivnici" in nast and "nastavi, kartica" in stranica2.inner_text('.lk[data-lek="Lz1"]'), f"otvaranje s ikone: gumb na vrhu sadržaja ({nast!r})")
+    stranica2.click(".nastavi"); stranica2.wait_for_selector(".lekcija")
+    check(10, kljuc(stranica2) == k1, "gumb „Nastavi” otvara karticu na kojoj je stala")
+    prodji(stranica2); na_put(stranica2)
+    st = stranica2.evaluate("JSON.parse(localStorage.getItem('verinaMatematika2'))")
+    check(10, stranica2.locator(".nastavi").count() == 0 and st["u"] == {} and st["lek"]["Lz1"]["izPrve"] == 2 and st["pog"] == {k1: 1}, f"gotova lekcija se više ne nudi za nastavak; iz prve {st['lek']['Lz1']['izPrve']} od {st['lek']['Lz1']['od']}")
+    stranica2.evaluate("s=>{var o=JSON.parse(localStorage.getItem('verinaMatematika2'));o.u={Lz2:{i:3,max:3,izPrve:0,pitanja:4,ti:null,dan:'2026-12-01',kad:1,k:[{k:'Lz2-999',v:'tekst',st:{},p:0}]}};localStorage.setItem('verinaMatematika2',JSON.stringify(o))}", None)
+    stranica2.reload(); stranica2.wait_for_selector(".cjeline"); otvori_lekciju(stranica2, "Lz2")
+    check(10, kljuc(stranica2) == "Lz2-0", "spremljeno mjesto koje više ne odgovara karticama zanemaruje se")
     ctx.close()
     # 16 napredak spremljen u 2.0 (bez polja pog): pogreške koje još čekaju zagrijavanje vide se u pregledu
     ctx, page = novi(b); otvori(page)

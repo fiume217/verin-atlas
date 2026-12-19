@@ -153,8 +153,9 @@ a.op.veza{text-align:center;text-decoration:none;background:var(--zuta)}
 .naslovnica .rijec{padding:0 .14em;background:linear-gradient(transparent 56%,var(--roza) 56%,var(--roza) 93%,transparent 93%);transform:rotate(-1.5deg)}
 .pod{margin:.2em 0;font-size:1.18em;font-weight:600}
 .skup{display:flex;align-items:center;margin:1em 0 1.2em;line-height:1.35}
-.zagr{display:flex;flex-direction:column;gap:.1em;width:100%;margin:0 0 1.1em;padding:.7em 1em;text-align:left;background:var(--nebo);border:2.5px solid var(--tinta);border-radius:var(--rub);cursor:pointer}
-.zagr b{font-size:1.2em;font-weight:800}
+.zagr,.nastavi{display:flex;flex-direction:column;gap:.1em;width:100%;margin:0 0 1.1em;padding:.7em 1em;text-align:left;background:var(--nebo);border:2.5px solid var(--tinta);border-radius:var(--rub);cursor:pointer}
+.zagr b,.nastavi b{font-size:1.2em;font-weight:800}
+.nastavi{background:var(--zuta)}
 .cjeline{list-style:none;margin:0;padding:0}
 .cj{padding:.75em 0 .8em;border-top:2.5px solid var(--tinta)}
 .cj:last-child{border-bottom:2.5px solid var(--tinta)}

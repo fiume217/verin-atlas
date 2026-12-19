@@ -8,7 +8,7 @@
    Polje mt je zapis sa slovima (ne računa se), chk je dodatna tvrdnja (Python, F = Fraction).
    Polje pom je pomoć iza gumba „ne kužim” (pom2 za drugi par zadataka u „Sad ti”). */
 var SADRZAJ={
-verzija:'Verzija 2.2, 16. 12. 2026.',
+verzija:'Verzija 2.3, 19. 12. 2026.',
 cjeline:[
 
 /* ================= 1. ZBRAJANJE I ODUZIMANJE ================= */

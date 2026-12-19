@@ -14,7 +14,7 @@
     {"item": "Sad ti: prvo papir, onda usporedba", "accept": "Rješenja nema dok se ne dodirne „Usporedi”; nakon svih koraka bira se „Isto je kao moje” ili „Nije isto”; „Nije isto” daje drugi par zadataka; bez izbora nema „Dalje”."},
     {"item": "Pitanja: pogrešno se vraća na kraju, bilježi se „iz prve”", "accept": "Pogrešan odgovor pokaže objašnjenje, pitanje se ponovi prije kraja lekcije, a rezultat „iz prve” je za jedan manji; lekcija nije gotova dok sva pitanja nisu točna."},
     {"item": "Nigdje nema upisa", "accept": "U cijeloj aplikaciji nema polja input, textarea ni select."},
-    {"item": "Napredak se pamti na uređaju", "accept": "Nakon ponovnog učitavanja stranice gotove lekcije ostaju gotove, a sljedeća otključana."},
+    {"item": "Napredak se pamti na uređaju", "accept": "Nakon ponovnog učitavanja stranice gotove lekcije ostaju gotove, a sljedeća otključana. Nedovršena lekcija pamti karticu na kojoj je stala i stanje kartica (dani odgovori, otkriveni koraci, pogrešna pitanja koja čekaju na kraju): ponovno učitavanje vraća istu karticu, a na vrhu sadržaja je gumb „Nastavi gdje si stala”; završena lekcija briše spremljeno mjesto."},
     {"item": "Šalabahter skuplja pravilo i zamku svake gotove lekcije", "accept": "Prazan na početku; nakon jedne gotove lekcije ima jedno pravilo i jednu zamku, nakon svih 18."},
     {"item": "Zagrijavanje: 3 pitanja iz gotovih lekcija", "accept": "Gumba nema dok nijedna lekcija nije gotova; kasnije otvara točno 3 pitanja i pamti da je danas riješeno."},
     {"item": "Skriveni 6/7", "accept": "U „Sad ti” 15 lekcija jedan rezultat je 6/7 i može se dodirnuti tek nakon usporedbe; brojač na sadržaju raste do 15 od 15."},

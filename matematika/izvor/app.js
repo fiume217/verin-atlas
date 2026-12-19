@@ -7,7 +7,8 @@ var KLJUC='verinaMatematika2',D=SADRZAJ,app=document.getElementById('app');
 
 /* ---------- stanje (pamti se na uređaju) ---------- */
 /* kriv: pogreške koje još čekaju zagrijavanje (točan odgovor u zagrijavanju ih skida); pog: svaki pogrešan odgovor, ne briše se (za pregled) */
-function prazno(){return{v:2,lek:{},cringe:{},s67:{},kriv:{},pog:{},nk:{},zagr:{},rod:false}}
+/* u: nedovršene lekcije (mjesto i stanje kartica), da se nakon izlaska iz aplikacije nastavi gdje je stala */
+function prazno(){return{v:2,lek:{},cringe:{},s67:{},kriv:{},pog:{},nk:{},zagr:{},u:{},rod:false}}
 function ucitaj(){var o=null,p=prazno(),k;try{o=JSON.parse(localStorage.getItem(KLJUC)||'null')}catch(e){}
   if(!o||o.v!==2)o=p;for(k in p)if(o[k]==null)o[k]=p[k];
   for(k in o.kriv)if(!o.pog[k])o.pog[k]=o.kriv[k];   /* napredak spremljen u 2.0 nema pog: poznate su samo pogreške koje još čekaju */
@@ -73,8 +74,28 @@ function nova(c,kljuc){var st={};
   if(c.v==='ti'){st.faza=0;st.kor=0;st.skup=0;st.izbor=null}
   if(c.v==='kuka')st.otk=false;
   return{c:c,kljuc:kljuc,st:st}}
-function pokreni(lek,kartice,vrsta){
-  T={lek:lek,vrsta:vrsta||'lekcija',k:[],i:0,izPrve:0,pitanja:0,ti:null,gotovo:false,pom:null};
+function idTijeka(lek,vrsta){return vrsta==='zagrijavanje'?'zagr':lek.id}
+function karticaZa(k){var m=/^(.+)-(\d+)$/.exec(k),l=m&&LEK[m[1]];return l&&l.kartice[+m[2]]||null}
+/* spremljeni tijek vrijedi samo ako svaki ključ još pokazuje na karticu iste vrste (i pitanje s istim brojem odgovora) */
+function obnovi(lek,vrsta,u){var k=[],i,x,c;
+  if(!u||!u.k||!u.k.length||u.i<0||u.i>=u.k.length)return false;
+  if(vrsta==='zagrijavanje'&&u.dan!==danas())return false;
+  for(i=0;i<u.k.length;i++){x=u.k[i];c=karticaZa(x.k);
+    if(!c||c.v!==x.v||!x.st)return false;
+    if(c.v==='pitanje'&&(!x.st.red||x.st.red.length!==c.op.length))return false;
+    k.push({c:c,kljuc:x.k,st:x.st,ponovno:!!x.p})}
+  T={lek:lek,vrsta:vrsta,k:k,i:u.i,max:u.max||u.i,izPrve:u.izPrve||0,pitanja:u.pitanja||0,ti:u.ti||null,gotovo:false,pom:null};
+  T.k.push({c:{v:'kraj'},kljuc:lek.id+'-kraj',st:{}});
+  return true}
+function spremiTijek(){if(!T)return;var id=idTijeka(T.lek,T.vrsta);T.max=Math.max(T.max||0,T.i);
+  if(T.gotovo||T.k[T.i].c.v==='kraj'||!T.max){if(S.u[id]){delete S.u[id];spremi()}return}
+  S.u[id]={i:T.i,max:T.max,izPrve:T.izPrve,pitanja:T.pitanja,ti:T.ti,dan:danas(),kad:Date.now(),
+    k:T.k.filter(function(x){return x.c.v!=='kraj'}).map(function(x){var st={},n;for(n in x.st)if(n!=='novo')st[n]=x.st[n];return{k:x.kljuc,v:x.c.v,st:st,p:x.ponovno?1:0}})};
+  spremi()}
+function pokreni(lek,kartice,vrsta){vrsta=vrsta||'lekcija';var id=idTijeka(lek,vrsta);
+  if(S.u[id]){if(obnovi(lek,vrsta,S.u[id])){crtajLekciju(true);return}delete S.u[id];spremi()}
+  if(!kartice.length){T=null;history.replaceState(null,'','#put');crtajPut();return}
+  T={lek:lek,vrsta:vrsta,k:[],i:0,max:0,izPrve:0,pitanja:0,ti:null,gotovo:false,pom:null};
   kartice.forEach(function(x,i){var c=x.kljuc?x.c:x;T.k.push(nova(c,x.kljuc||lek.id+'-'+i));if(c.v==='pitanje')T.pitanja++});
   T.k.push({c:{v:'kraj'},kljuc:lek.id+'-kraj',st:{}});
   crtajLekciju(true)}
@@ -168,12 +189,19 @@ function crtajLekciju(novaKartica){if(novaKartica)T.pom=null;
   var sad=$('#sadrzaj'),nov=$('.novo',sad);sad.scrollTop=sk;s.novo=false;
   if(nov&&nov.scrollIntoView)nov.scrollIntoView({block:'nearest',behavior:'smooth'});
   var f=T.pom?$('#pomda'):$('#glavni');if(T.pom)T.pom.novo=false;
-  if(f&&!f.disabled&&f.focus)f.focus({preventScroll:true})}
+  if(f&&!f.disabled&&f.focus)f.focus({preventScroll:true});
+  spremiTijek()}
 
 /* ---------- sadržaj (prva stranica) ---------- */
-function redLekcije(l){var o=otkljucana(l.id),g=gotova(l.id),r=S.lek[l.id];
-  return '<li><button type="button" class="lk'+(g?' got':o?' otv':' zak')+'" data-akc="otvori" data-lek="'+l.id+'"'+(o?'':' disabled')+'><span class="ln">'+l.nm+'</span>'+
-    '<span class="ls">'+(g?'iz prve '+raz(r.izPrve,r.od):o?'kreni':IK.kljuc)+'</span></button></li>'}
+function uTijeku(id){var u=S.u[id];return u&&u.k&&(id!=='zagr'||u.dan===danas())?u:null}
+function gdjeStala(u){return 'kartica '+(u.i+1)+' od '+u.k.length}
+function redLekcije(l){var o=otkljucana(l.id),g=gotova(l.id),r=S.lek[l.id],u=o&&uTijeku(l.id);
+  return '<li><button type="button" class="lk'+(g&&!u?' got':o?' otv':' zak')+'" data-akc="otvori" data-lek="'+l.id+'"'+(o?'':' disabled')+'><span class="ln">'+l.nm+'</span>'+
+    '<span class="ls">'+(u?'nastavi, '+gdjeStala(u):g?'iz prve '+raz(r.izPrve,r.od):o?'kreni':IK.kljuc)+'</span></button></li>'}
+/* gumb na vrhu sadržaja: zadnja nedovršena lekcija */
+function nastaviHTML(){var zadnji=null;Object.keys(S.u).forEach(function(id){var u=uTijeku(id);if(!u)return;if(id!=='zagr'&&!(LEK[id]&&otkljucana(id)))return;if(!zadnji||u.kad>zadnji.u.kad)zadnji={id:id,u:u}});
+  if(!zadnji)return '';var nm=zadnji.id==='zagr'?'Zagrijavanje':LEK[zadnji.id].nm;
+  return '<button type="button" class="nastavi" '+(zadnji.id==='zagr'?'data-akc="idi" data-h="zagrijavanje"':'data-akc="otvori" data-lek="'+zadnji.id+'"')+'><b>Nastavi gdje si stala</b><span>'+nm+', '+gdjeStala(zadnji.u)+'</span></button>'}
 function redCjeline(c,i){var otv=cjelinaOtvorena(c),got=cjelinaGotova(c),h;
   h='<li class="cj boja-'+c.boja+(got?' got':otv?' otv':' zak')+'" data-cj="'+c.id+'"><div class="cjgl"><span class="br">'+(i+1)+'.</span>'+
     '<span class="ime"><span>'+c.nm+'</span></span><span class="stanje">'+(got?IK.kvaka:otv?'':IK.kljuc)+'</span></div>'+
@@ -187,6 +215,7 @@ function crtajPut(){var uk=RED.filter(imaS67).length,nad=RED.filter(function(l){
   h='<div class="list put"><main class="sadrzaj" id="sadrzaj"><header class="naslovnica"><h1 aria-label="6/7 razlomci"><span class="logo" aria-hidden="true">'+raz(6,7)+'</span><span class="rijec" aria-hidden="true">razlomci</span></h1>'+
     '<p class="pod">Ovdje skužiš zašto. Računaš u bilježnicu.</p>'+
     '<p class="skup"><span class="nalj'+(nad?'':' prazna')+'">'+raz(6,7)+'</span><span>U lekcijama se skriva 6/7. Nađeno: '+nad+' od '+uk+'.</span></p></header>';
+  h+=nastaviHTML();
   if(ima)h+='<button type="button" class="zagr" data-akc="idi" data-h="zagrijavanje"><b>Zagrijavanje</b><span>'+(S.zagr.dan===danas()?'danas riješeno, iz prve '+raz(S.zagr.tocno,S.zagr.od):'3 pitanja iz onoga što već znaš')+'</span></button>';
   h+='<ol class="cjeline">'+D.cjeline.map(redCjeline).join('')+'</ol>'+
     '<div class="alati"><button type="button" class="alat" data-akc="idi" data-h="salabahter">Šalabahter</button>'+(S.rod?'<button type="button" class="alat" data-akc="idi" data-h="roditelj">Za roditelje</button>':'')+'</div>'+
@@ -209,7 +238,7 @@ function poRedu(a){function r(k){var m=/^(.+)-(\d+)$/.exec(k),i=m?RED.indexOf(LE
   return a.slice().sort(function(p,q){var x=r(p),y=r(q);return x[0]-y[0]||x[1]-y[1]})}
 function crtajRoditelja(){var kr=Object.keys(S.cringe),nk=Object.keys(S.nk),pg=poRedu(Object.keys(S.pog)),TI={isto:'isto iz prve',drugi:'isto tek na drugom paru',nije:'nije isto'},NK={da:'pomoć je bila dovoljna',ne:'nejasno i nakon pomoći'},
   h='<p class="t">Ovo vidi samo onaj tko zna za dugi pritisak na verziju. U ovom je načinu sve otključano.</p><div class="rtw"><table class="rt"><tr><th>Lekcija</th><th>Iz prve</th><th>Sad ti</th><th>6/7</th><th>Puta</th></tr>';
-  RED.forEach(function(l){var r=S.lek[l.id];h+='<tr><td>'+l.nm+'</td><td>'+(r?raz(r.izPrve,r.od):'još nije')+'</td><td>'+(r&&r.ti?TI[r.ti]:'')+'</td><td>'+(imaS67(l)?(S.s67[l.id]?'da':'ne'):'')+'</td><td>'+(r?r.puta:'')+'</td></tr>'});
+  RED.forEach(function(l){var r=S.lek[l.id],u=uTijeku(l.id);h+='<tr><td>'+l.nm+'</td><td>'+(r?raz(r.izPrve,r.od):u?'u tijeku, '+gdjeStala(u):'još nije')+'</td><td>'+(r&&r.ti?TI[r.ti]:'')+'</td><td>'+(imaS67(l)?(S.s67[l.id]?'da':'ne'):'')+'</td><td>'+(r?r.puta:'')+'</td></tr>'});
   /* pitanja na koja je barem jednom odgovoreno pogrešno, redom lekcija; uz ona koja su poslije u zagrijavanju riješena točno stoji napomena */
   h+='</table></div><h2>Pogrešni odgovori</h2>'+(pg.length?'<ul class="crl pgl">'+pg.map(function(k){return '<li>'+opisKartice(k)+' ('+puta(S.pog[k])+(S.kriv[k]?'':', kasnije točno u zagrijavanju')+')</li>'}).join('')+'</ul>':'<p class="t">Još nema pogrešnih odgovora.</p>');
   h+='<h2>Ne kužim</h2>'+(nk.length?'<ul class="crl nkl">'+nk.map(function(k){var o=S.nk[k];return '<li>'+opisKartice(k)+' ('+(NK[o.st]||'pomoć otvorena')+(o.n>1?', '+o.n+' puta':'')+')</li>'}).join('')+'</ul>':'<p class="t">Pomoć još nije tražena.</p>');
@@ -274,7 +303,7 @@ function ruta(){var h=location.hash.replace(/^#/,''),l,z,n=$('.let67');zatvoriVi
   if(h.indexOf('l=')===0){l=LEK[h.slice(2)];
     if(l&&otkljucana(l.id)){pokreni(l,l.kartice);return}
     history.replaceState(null,'','#put')}
-  else if(h==='zagrijavanje'){z=zagrijavanje();if(z.length){pokreni({id:'zagr',nm:'Zagrijavanje'},z,'zagrijavanje');return}history.replaceState(null,'','#put')}
+  else if(h==='zagrijavanje'){z=zagrijavanje();if(z.length||uTijeku('zagr')){pokreni({id:'zagr',nm:'Zagrijavanje'},z,'zagrijavanje');return}history.replaceState(null,'','#put')}
   else if(h==='salabahter'){T=null;crtajSalabahter();return}
   else if(h==='roditelj'&&S.rod){T=null;crtajRoditelja();return}
   T=null;crtajPut()}
